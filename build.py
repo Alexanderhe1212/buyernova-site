@@ -839,18 +839,28 @@ def build_site() -> None:
 
         <div class="timeline">
           <div class="tl-item">
-            <span class="card-badge">LATEST RELEASE · v4.5.0 · 2026-11-29</span>
+            <span class="card-badge">LATEST RELEASE · v4.5.1 · 2026-11-30</span>
+            <h3>{'v4.5.1 — 深度企业画像补齐、首封三端质检优选（邮件/WA/TG）与 12 大外贸棘手话术指导引擎' if zh else 'v4.5.1 — Deep Company Intel Miner, 3-Channel Copy Quality Gate & 12-Scenario Sales Playbook Copilot'}</h3>
+            <ul class="check-list">
+              <li>{'【深度客户挖掘与完整画像】一键并发深挖官网多子页与商品库，自动补齐公司地址、客单价带（高客单奢品/中高端精品）、在售 SKU、Wholesale/门店 B2B 信号、老板/采购决策人与完整度评分（0–100%）。' if zh else 'Deep company miner probes key subpages + storefront catalogs to extract physical address, retail price tier, real SKUs, B2B/wholesale signals, decision-makers & profile completeness score.'}</li>
+              <li>{'【三端高回复首封 + 质检门禁优选】邮件/WhatsApp/Telegram 按买家母语独立生成“痛点切入 + 低阻力提问”话术；内置 8 维文案质检（S/A/B/C）、AI 自动重写与“最优优先发出”排序，严控 C 级套话信流出。' if zh else 'Native-language Email, WhatsApp & Telegram first-touch studio with 8-point S/A/B/C copy auditor, 1-pass AI auto-polish, Gate-4B cliché blocker & best-first send ranking.'}</li>
+              <li>{'【12 大外贸棘手话术指导引擎】覆盖嫌贵、低 MOQ、报价失联、要免费样、运费震惊、催定金、账期 OA、延期与客诉等 12 类高频难题：先看懂客户真实心理与避坑点，再一键生成邮件/WhatsApp 回复或 AI 结合客户档案定制。' if zh else '12-scenario export objection & stall copilot: buyer psychology, pitfalls to avoid, 3-step strategy, plus ready-to-send Email/WhatsApp replies with optional CRM-grounded AI customization.'}</li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ Windows x64 v4.5.1 (.zip)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v4.5.1 (.dmg)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
+            </div>
+          </div>
+
+          <div class="tl-item" style="border-left-color:#38bdf8">
+            <span class="card-badge">v4.5.0 · 2026-11-29</span>
             <h3>{'v4.5.0 — 全链路外贸防丢 CRM、多邮箱轮换日发 100+、WhatsApp 边看边归档与 AI 客户卡点总览' if zh else 'v4.5.0 — Anti-Loss Export CRM Vault, Multi-Sender Rotation (100+/day), WhatsApp Archiver & AI Deal Briefs'}</h3>
             <ul class="check-list">
               <li>{'【防丢统一 CRM 档案库】邮件（支持多品牌/多邮箱归档 + 深度沟通门禁）、WhatsApp（边看边一键保存聊天与图片）、微信与报价/PI/刀模等 12 类外贸全流程文件统一按内容指纹存进保险库，每日自动备份至本机与 iCloud / OneDrive。' if zh else 'Unified local-first CRM vault combining multi-brand IMAP archiving, human-in-the-loop WhatsApp active-chat & image archiving, 12-stage trade file taxonomy (+ custom categories), and daily local + cloud backups.'}</li>
               <li>{'【日发 100+ 多邮箱轮换 & 3/7/14 天跟进】上线多发件邮箱轮换池、发件域名 SPF/DKIM/DMARC 自动体检、退信/退订自动排除、客户当地工作时间发送，以及 3/7/14 天同线程自动跟进。' if zh else 'Multi-sender SMTP rotation pool, automatic SPF/DKIM/DMARC domain gate, bounce & unsubscribe suppression, recipient business-hours window, and 3/7/14-day threaded follow-ups.'}</li>
               <li>{'【报价→订单→复购闭环】内置 AI 客户现状与卡点分析卡、外箱 CBM 与计费重算价器、报价单/PI 一键邮件直发、统一版式 CI 商业发票与 PL 装箱单、返单周期预测及 12 个月业务经营报表导出。' if zh else 'AI customer status & blocker briefs, built-in CBM/chargeable-weight margin calculator, 1-click Quote/PI direct email, unified CI/PL export docs, repurchase prediction & 4-CSV business reports.'}</li>
             </ul>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ Windows x64 v4.5.0 (.zip)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v4.5.0 (.dmg)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
-            </div>
           </div>
 
           <div class="tl-item" style="border-left-color:#38bdf8">

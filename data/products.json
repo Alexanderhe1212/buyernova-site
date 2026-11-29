@@ -3,32 +3,32 @@
     "id": "buyer-radar",
     "slug": "buyer-radar",
     "status": "flagship",
-    "version": "4.3.0",
+    "version": "4.4.0",
     "platforms": ["macOS 12+ (Apple Silicon & Intel)", "Windows 10/11 (x64 Standalone)"],
-    "badgeEn": "FLAGSHIP COMMERCIAL · v4.3.0",
-    "badgeZh": "旗舰商用桌面软件 · v4.3.0",
-    "nameEn": "Buyer Radar 4.3",
-    "nameZh": "Buyer Radar 4.3 全球买家雷达",
-    "pitchEn": "24-language native minor-language buyer discovery, 7-platform social executive penetration, live WhatsApp registration verifier, and 5-gate human-reviewed cold outreach in one local-first desktop app.",
-    "pitchZh": "集 24 国小语种母语裂变搜客、7 大海外社媒高管穿透、WhatsApp 真实注册核验与 5 道门禁 AI 先审后发于一体的本地优先外贸获客桌面系统。",
+    "badgeEn": "FLAGSHIP COMMERCIAL · v4.4.0",
+    "badgeZh": "旗舰商用桌面软件 · v4.4.0",
+    "nameEn": "Buyer Radar 4.4",
+    "nameZh": "Buyer Radar 4.4 全球买家雷达",
+    "pitchEn": "3x faster 24-language native buyer discovery, zero-support-email executive penetration, live WhatsApp verifier, and 5-gate safe cold outreach in one local-first desktop app.",
+    "pitchZh": "集 24 国小语种母语极速搜客、全语种客服信箱硬性剔除、欧洲法人页与 7 大社媒高管穿透、WhatsApp 实测验号及 5 道门禁防封发信于一体的外贸获客桌面系统。",
     "highlightsEn": [
-      "24-Language Native Minor-Language Fission (French, German, Italian, Spanish, Arabic, Polish, Japanese, Korean & more)",
-      "7-Platform Deep Social & Exhibition Hunter (LinkedIn Decision-Makers, IG, FB, X, Telegram, Reddit + 2-hop Expo Directories)",
-      "5-Gate Site DNA True-Buyer Filter + 1-Minute Human-in-the-Loop Safe Outreach Queue (100→220+/day warm-up)",
-      "100% Local SQLite Privacy Vault — Your buyer leads and SMTP credentials never touch a shared third-party SaaS cloud"
+      "24-Language Native Fission + 10-Thread Fast Crawl (3–5s streaming results across EU, LatAm, MENA & APAC)",
+      "Zero Customer-Service Junk: Hard-blocks `support@ / sav@ / kundenservice@` & penetrates EU statutory `Impressum` director emails",
+      "7-Platform Social & Live WhatsApp Registration Scanner (strictly excludes +86 domestic peers)",
+      "100% Local SQLite Privacy Vault + 3 Free No-Key Sandbox Searches Before You Pay a Cent"
     ],
     "highlightsZh": [
-      "24 国小语种母语商业裂变（跳过英语红海内卷，直挖法/德/意/西/荷/波兰/阿联酋/日韩本土非英语独立站买家）",
+      "24 国小语种母语裂变 + 10 线程内存连接池极速并发（跳过英语红海，3–5 秒流式捕获本土高毛利买家）",
+      "拒绝无效客服信箱：硬性拉黑 12 国售后/退货/工单前缀，优先穿透欧洲法定法人页（Impressum）直挖老板与采购邮箱",
       "7 大社媒深链归一与 WhatsApp 扫码实测开通核验（自动剔除 +86 国内同行号码与无效空号）",
-      "5 道门禁真买家 DNA 质检 + 1 分钟人工先审后发后台队列（彻底拦截水文博客、展商贩子与高危投诉邮箱）",
-      "100% 本地 SQLite 私有加密存储 + 多租户子账号物理隔离，客户资产绝不上传第三方公共云"
+      "支持新机免码免费试搜 3 次 + 客户数据 100% 存您自己电脑硬盘，断网可查永不泄露"
     ],
-    "ctaPrimaryEn": "Explore Buyer Radar 4.3 →",
-    "ctaPrimaryZh": "查看 Buyer Radar 4.3 详情 →",
+    "ctaPrimaryEn": "Explore Buyer Radar 4.4 →",
+    "ctaPrimaryZh": "查看 Buyer Radar 4.4 详情 →",
     "urlEn": "/products/buyer-radar",
     "urlZh": "/zh/products/buyer-radar",
-    "priceFromEn": "From $9 trial · $199/yr Pro",
-    "priceFromZh": "¥49 体验周卡 · ¥1,280/年专业版"
+    "priceFromEn": "$9 (24h Sprint) · $199/yr Pro",
+    "priceFromZh": "¥39 (24h体验卡) · ¥1,280/年专业版"
   },
   {
     "id": "outreach-pilot",
@@ -53,7 +53,7 @@
       "证据边界保护：官网产品线证据不足时自动挂起，绝不盲发廉价目录垃圾信"
     ],
     "ctaPrimaryEn": "Request Team Suite Access →",
-    "ctaPrimaryZh": "预约企业团队版演示 →",
+    "ctaPrimaryZh": "查看企业团队版权益 →",
     "urlEn": "/pricing#team",
     "urlZh": "/zh/pricing#team",
     "priceFromEn": "Included in Team Plan ($499/yr)",

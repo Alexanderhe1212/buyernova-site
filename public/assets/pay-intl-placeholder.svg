@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <rect width="220" height="220" rx="16" fill="#ffffff"/>
+  <rect x="12" y="12" width="196" height="196" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="110" cy="72" r="24" fill="#2563eb"/>
+  <text x="110" y="79" text-anchor="middle" font-family="-apple-system,Arial,sans-serif" font-size="18" font-weight="800" fill="#ffffff">USD</text>
+  <text x="110" y="122" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" font-weight="700" fill="#1e293b">PayPal / Global Card QR</text>
+  <text x="110" y="144" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="11" fill="#475569">放入 PayPal / Lemon Squeezy</text>
+  <text x="110" y="162" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#2563eb">public/assets/intl-pay.png</text>
+  <text x="110" y="184" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="10.5" fill="#64748b">Visa · MasterCard · PayPal</text>
+</svg>

@@ -1,4 +1,4 @@
-/* Interactive Simulator, OS Detector, Pricing Switcher & Hardware Machine-Code Validator */
+/* Interactive Simulator, Pricing Switcher, FAQ Filter & Hardware Machine-Code Checkout */
 (function () {
   const isZh = document.documentElement.lang.startsWith('zh');
 
@@ -21,10 +21,10 @@
         ['UAE [AR]', 'عطور علامة تجارية متجر']
       ],
       rows: [
-        ['🇫🇷 France', 'Fragonard Parfumeur', 'fragonard.com', 'achats@ / contact@', 'AI 94 pts · Native FR'],
-        ['🇫🇷 France', 'Maison Mathilde M', 'mathilde-m.com', 'export@ / info@', 'AI 91 pts · Native FR'],
-        ['🇩🇪 Germany', 'Candelae Manufaktur', 'candelae.de', 'kontakt@candelae.de', 'AI 89 pts · Native DE'],
-        ['🇮🇹 Italy', 'Profumi Artigianali Milano', 'profumimilano.it', 'commerciale@...', 'AI 88 pts · Native IT']
+        ['🇫🇷 France', 'Fragonard Parfumeur', 'fragonard.com', 'achats@fragonard.com (已滤除 sav@)', 'AI 94 pts · 法人页穿透'],
+        ['🇫🇷 France', 'Maison Mathilde M', 'mathilde-m.com', 'export@mathilde-m.com', 'AI 91 pts · 批发部直邮'],
+        ['🇩🇪 Germany', 'Candelae Manufaktur', 'candelae.de', 'einkauf@candelae.de (已滤除 kundenservice@)', 'AI 90 pts · Impressum'],
+        ['🇮🇹 Italy', 'Profumi Artigianali Milano', 'profumimilano.it', 'acquisti@profumimilano.it', 'AI 88 pts · Native IT']
       ]
     },
     hardware: {
@@ -36,9 +36,9 @@
         ['Brazil [PT]', 'ferramentas ferragens atacado']
       ],
       rows: [
-        ['🇩🇪 Germany', 'Südmetall Beschläge GmbH', 'suedmetall.com', 'einkauf@...', 'AI 93 pts · Native DE'],
-        ['🇪🇸 Spain', 'Ferretería Industrial Iberia', 'ferreteriaiberia.es', 'compras@...', 'AI 90 pts · Native ES'],
-        ['🇵🇱 Poland', 'Technika Narzędzia Sp. z o.o.', 'technika-narzedzia.pl', 'biuro@...', 'AI 87 pts · Native PL']
+        ['🇩🇪 Germany', 'Südmetall Beschläge GmbH', 'suedmetall.com', 'einkauf@suedmetall.com', 'AI 93 pts · Impressum'],
+        ['🇪🇸 Spain', 'Ferretería Industrial Iberia', 'ferreteriaiberia.es', 'compras@ferreteriaiberia.es', 'AI 90 pts · 采购专线'],
+        ['🇵🇱 Poland', 'Technika Narzędzia Sp. z o.o.', 'technika-narzedzia.pl', 'zakupy@technika-narzedzia.pl (已滤除 bok@)', 'AI 87 pts · Native PL']
       ]
     },
     lighting: {
@@ -49,9 +49,9 @@
         ['Netherlands [NL]', 'verlichting designlampen groothandel']
       ],
       rows: [
-        ['🇮🇹 Italy', 'Luce & Design Venezia', 'lucedesign.it', 'ufficio.acquisti@...', 'AI 92 pts · Native IT'],
-        ['🇳🇱 Netherlands', 'Noordlicht Interieur BV', 'noordlicht.nl', 'inkoop@...', 'AI 89 pts · Native NL'],
-        ['🇫🇷 France', 'Atelier Lumière Lyon', 'atelierlumiere.fr', 'bonjour@...', 'AI 88 pts · Native FR']
+        ['🇮🇹 Italy', 'Luce & Design Venezia', 'lucedesign.it', 'acquisti@lucedesign.it', 'AI 92 pts · Native IT'],
+        ['🇳🇱 Netherlands', 'Noordlicht Interieur BV', 'noordlicht.nl', 'inkoop@noordlicht.nl (已滤除 klantenservice@)', 'AI 89 pts · Native NL'],
+        ['🇫🇷 France', 'Atelier Lumière Lyon', 'atelierlumiere.fr', 'direction@atelierlumiere.fr', 'AI 88 pts · Mentions Légales']
       ]
     }
   };
@@ -77,7 +77,18 @@
     renderFissionSim();
   }
 
-  /* 2. Pricing Currency & Billing Cycle Switcher */
+  /* 2. FAQ Category Filter Pills */
+  document.querySelectorAll('[data-faq-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-faq-cat');
+      document.querySelectorAll('[data-faq-cat]').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('[data-faq-item]').forEach((item) => {
+        item.style.display = cat === 'all' || item.getAttribute('data-faq-item') === cat ? '' : 'none';
+      });
+    });
+  });
+
+  /* 3. Pricing Currency & Billing Cycle Switcher */
   let curCurrency = isZh ? 'CNY' : 'USD';
   let curCycle = 'annual';
   function syncPricingUI() {
@@ -110,17 +121,11 @@
   );
   syncPricingUI();
 
-  /* 3. Pre-select plan from URL ?plan=pro */
+  /* 4. Pre-select plan & auto-fill Machine Code from URL (?plan=trial&mid=BRM-XXXX-XXXX-XXXX) */
   const params = new URLSearchParams(window.location.search);
   const planParam = params.get('plan');
+  const midParam = params.get('mid');
   const planSel = document.getElementById('orderPlan');
-  if (planParam && planSel) {
-    for (const opt of planSel.options) {
-      if (opt.value === planParam) planSel.value = planParam;
-    }
-  }
-
-  /* 4. Hardware Machine-Code Live Validator (BRM-XXXX-XXXX-XXXX) & Zero-Cost Order Packet */
   const midInput = document.getElementById('machineCodeInput');
   const midStatus = document.getElementById('midStatusText');
   const orderForm = document.getElementById('licenseOrderForm');
@@ -129,7 +134,34 @@
   const waBtn = document.getElementById('btnSendWhatsAppOrder');
   const mailBtn = document.getElementById('btnSendEmailOrder');
   const copyBtn = document.getElementById('btnCopyOrderPacket');
+  const intlPayBtn = document.getElementById('btnDirectIntlCheckout');
 
+  if (planParam && planSel) {
+    for (const opt of planSel.options) {
+      if (opt.value === planParam) planSel.value = planParam;
+    }
+  }
+  if (midParam && midInput) {
+    midInput.value = midParam.trim().toUpperCase();
+  }
+
+  function syncIntlPayButton() {
+    if (!intlPayBtn || !planSel) return;
+    const chosen = planSel.value;
+    const url = intlPayBtn.getAttribute(`data-pay-${chosen}`) || '';
+    if (url) {
+      intlPayBtn.href = url;
+      intlPayBtn.style.display = 'inline-flex';
+    } else {
+      intlPayBtn.style.display = 'none';
+    }
+  }
+  if (planSel) {
+    planSel.addEventListener('change', syncIntlPayButton);
+    syncIntlPayButton();
+  }
+
+  /* 5. Hardware Machine-Code Live Validator (BRM-XXXX-XXXX-XXXX) */
   const MID_RE = /^BRM-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/;
 
   function normalizeMid(raw) {
@@ -149,14 +181,14 @@
     if (!formatted) {
       midStatus.className = 'mid-status';
       midStatus.textContent = isZh
-        ? '打开 Buyer Radar 软件，复制屏幕显示的 17 位本机机器码（如 BRM-8F2A-49C1-E07B）'
+        ? '打开 Buyer Radar 软件，点击复制屏幕上的 17 位机器码（或直接在软件激活屏点「去官网买码」自动带入）'
         : 'Open Buyer Radar on your Mac/PC and paste the 17-character code (e.g. BRM-8F2A-49C1-E07B)';
       return false;
     }
     if (MID_RE.test(formatted)) {
       midStatus.className = 'mid-status ok';
       midStatus.textContent = isZh
-        ? `✓ 硬件机器码校验通过（${formatted}）· 支持签发 ECDSA P-256 一机一码专属授权`
+        ? `✓ 本机硬件机器码核验通过（${formatted}）· 支持签发 ECDSA P-256 一机一码专属授权`
         : `✓ Valid hardware Machine Code (${formatted}) · Ready for ECDSA P-256 license signing`;
       return true;
     }
@@ -188,8 +220,8 @@
       const stamp = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
 
       const summary = isZh
-        ? `【Buyer Radar 官方注册码签发申请】\n套餐档位：${plan}\n本机机器码：${mid}\n客户/企业：${company}\n接收邮箱/微信：${email}\n支付渠道与单号后四位：${payRef || '待扫码/对公确认'}\n提交时间：${stamp}`
-        : `[Buyer Radar Official License Request]\nPlan: ${plan}\nHardware Machine Code: ${mid}\nCompany / Name: ${company}\nDelivery Email: ${email}\nPayment Method / Ref: ${payRef || 'Pending invoice / payment link'}\nSubmitted: ${stamp}`;
+        ? `【Buyer Radar 4.4 官方注册码签发申请】\n套餐档位：${plan}\n本机机器码：${mid}\n客户/企业：${company}\n接收邮箱/微信：${email}\n支付渠道与单号后四位：${payRef || '待扫码/国际卡付确认'}\n提交时间：${stamp}`
+        : `[Buyer Radar 4.4 Official License Request]\nPlan: ${plan}\nHardware Machine Code: ${mid}\nCompany / Name: ${company}\nDelivery Email: ${email}\nPayment Method / Ref: ${payRef || 'Request International Card / PayPal Link'}\nSubmitted: ${stamp}`;
 
       if (packetOut && packetBox) {
         packetOut.value = summary;

@@ -77,7 +77,7 @@ def main() -> int:
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [n.findtext("s:loc", "", ns) for n in sm_root.findall("s:url", ns)]
     lastmods = [n.findtext("s:lastmod", "", ns) for n in sm_root.findall("s:url", ns)]
-    assert len(urls) == 20 and all(lastmods), f"Expected 20 dated sitemap URLs, got {len(urls)}"
+    assert len(urls) == 22 and all(lastmods), f"Expected 22 dated sitemap URLs, got {len(urls)}"
 
     seen_titles = set()
     seen_descs = set()

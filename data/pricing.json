@@ -1,39 +1,41 @@
 [
   {
     "id": "trial",
-    "code": "TRIAL-7D",
-    "days": 7,
-    "dailyCap": 60,
+    "code": "SPRINT-24H",
+    "hours": 24,
+    "days": 1,
+    "dailyCap": 25,
     "seats": 1,
     "popular": false,
-    "nameEn": "7-Day Live Trial Pass",
-    "nameZh": "7 天实战验证卡",
+    "nameEn": "24-Hour Live Sprint Pass",
+    "nameZh": "24 小时极速实战体验卡",
     "priceUsdMonthly": 9,
     "priceUsdAnnual": 9,
-    "priceCnyMonthly": 49,
-    "priceCnyAnnual": 49,
-    "billingNoteEn": "One-time 7-day hardware pass · 100% credited if you upgrade within 7 days",
-    "billingNoteZh": "一次性 7 天真机体验 · 7 天内升级年卡全额抵扣 ¥49",
-    "descEn": "Test Buyer Radar 4.3 on your own product keywords and target countries before committing to an annual license.",
-    "descZh": "低门槛装在自己电脑上实测您的行业词与目标国家，亲眼验证搜出的真买家独立站与邮箱质量。",
+    "priceCnyMonthly": 39,
+    "priceCnyAnnual": 39,
+    "billingNoteEn": "Exact 24-hour hardware pass (limit 1x per machine) · 100% credited if you upgrade within 48h",
+    "billingNoteZh": "精确 24 小时真机实战（每台电脑终身限领 1 次防薅）· 48h 内升年卡全额抵扣 ¥39",
+    "descEn": "Verify Buyer Radar 4.4 speed and decision-maker precision on your exact product keywords before buying an annual license.",
+    "descZh": "装在自己电脑上用您的真实产品词狂测 24 小时，亲眼验证 3 秒流式搜客速度与纯采购/老板邮箱纯度（不含任何客服死信箱）。",
     "featuresEn": [
-      "1 Hardware Machine-Code License (macOS or Windows)",
-      "Full 24-Language Minor-Language Search Fission",
-      "7-Platform Social & Exhibition Buyer Discovery",
-      "5-Gate Site DNA Filter & Safe Review Queue (up to 60/day)",
-      "Excel/CSV Export of All Discovered Leads"
+      "Exact 24-Hour Hardware Pass (1x Lifetime Limit per BRM ID)",
+      "Full 24-Language Minor-Language Buyer Fission & 3x Fast Crawl",
+      "Strict Zero-Support-Email Filter (Penetrates Impressum & B2B Desks)",
+      "7-Platform Social & WhatsApp Check + Up to 25 Live Test Emails",
+      "Bulk CSV/Excel Export Unlocked Upon Upgrading to Pro/Team"
     ],
     "featuresZh": [
-      "绑定 1 台电脑硬件机器码（支持 Mac 或 Windows）",
-      "完整开放 24 国小语种母语裂变搜客引擎",
-      "开放 7 大海外社媒高管穿透与国际展会名录挖掘",
-      "5 道门禁真买家质检 + 先审后发队列（上限 60 封/日）",
-      "支持将挖到的客户官网与邮箱一键导出 Excel"
+      "精确 24 小时真机实战授权（单台设备硬件码限领 1 次）",
+      "完整开放 24 国母语裂变引擎与 10 线程极速并发深挖",
+      "自动硬性剔除 12 国售后客服邮箱，直挖法人/采购总监邮箱",
+      "开放 7 大社媒穿透、WhatsApp 验号与 25 封真实发信测试",
+      "防搬库保护：批量导出 CSV/Excel 报表在升级正式版后即刻解锁"
     ]
   },
   {
     "id": "pro",
     "code": "PRO-1Y",
+    "hours": 0,
     "days": 365,
     "dailyCap": 220,
     "seats": 1,
@@ -44,30 +46,31 @@
     "priceUsdAnnual": 199,
     "priceCnyMonthly": 199,
     "priceCnyAnnual": 1280,
-    "billingNoteEn": "Billed $199/year (save 43% vs. $29/mo) · 1 PC/Mac + Sub-Accounts",
-    "billingNoteZh": "年付仅 ¥1,280/年（折合 ¥3.5/天，比月付省 46%）· 含全年免费更新",
+    "billingNoteEn": "Billed $199/year (just $0.54/day · save 43%) · Includes 2x/yr free PC transfer",
+    "billingNoteZh": "年付仅 ¥1,280/年（折合 ¥3.5/天，不到业务员一天底薪零头）· 含全年免费更新",
     "descEn": "Built for export factories, trading companies, and B2B founders running daily global buyer acquisition.",
-    "descZh": "专为外贸工厂老板、跨境品牌与资深外贸 SOHO 打造，一台电脑即可跑通全球搜客到成交全流程。",
+    "descZh": "专为外贸工厂老板、跨境品牌与外贸 SOHO 打造：全年无限次挖掘全球高毛利本土买家，成交 1 个小试单即回本十倍。",
     "featuresEn": [
-      "1 Hardware License + Multi-Account Local Workspace Isolation",
+      "1 Hardware License + Unlimited CSV/Excel Full Lead Export",
       "Unlimited 24-Language Global, Map & Trade-Show Searches",
+      "EU Statutory Impressum / Mentions Légales Executive Penetration",
       "Live WhatsApp Registration Scanner (Auto-Excludes +86)",
-      "Server-Side Auto Warm-Up Outreach (100 → 220 emails/day)",
-      "10-Stage Foreign Trade CRM & IMAP Reply Auto-Stop",
-      "1-Click GitHub Hot Updates for 12 Months"
+      "5-Gate Pre-Send Guard + Auto Warm-Up (100 → 220 emails/day)",
+      "Includes 2 Free Machine Re-Bindings/Year + 12-Month Updates"
     ],
     "featuresZh": [
-      "1 台主控电脑授权 + 支持开通本地多子账号数据隔离",
-      "不限次数 24 国小语种搜客、海外地图商圈与全球展会挖掘",
-      "解锁 WhatsApp Web 扫码实测海外号码开通核验（自动滤除 +86）",
-      "后台持久化先审后发队列（100 → 220 封/日阶梯养号防封）",
-      "外贸十步全流程 CRM 漏斗 + 客户回信自动熔断提醒",
-      "尊享 12 个月 GitHub 新功能一键热更新与专属技术支持"
+      "1 台主控电脑全年授权 + 解锁无限制一键导出 Excel / CSV 全库报表",
+      "不限次数 24 国小语种搜客、海外地图商圈与全球展会两跳挖掘",
+      "内置欧洲法定法人页穿透 + 去客服邮箱提纯，直达老板与采购部",
+      "解锁 WhatsApp Web 扫码实测海外号码开通核验（严格剔除 +86）",
+      "5 道门禁质检 + 关窗口后台匀速代发（100 → 220 封/日养号防封）",
+      "尊享每年 2 次重装/换新电脑免费迁移机器码 + 12 个月免费热更新"
     ]
   },
   {
     "id": "team",
     "code": "TEAM-5X",
+    "hours": 0,
     "days": 365,
     "dailyCap": 500,
     "seats": 5,
@@ -80,21 +83,21 @@
     "priceCnyAnnual": 2980,
     "billingNoteEn": "Billed $499/year for up to 5 separate Windows/Mac machines ($99/seat/yr)",
     "billingNoteZh": "¥2,980/年可激活 5 台业务员电脑（单席位仅 ¥596/年，不到传统软件零头）",
-    "descEn": "Equip your entire export sales department with isolated workspaces, custom industry presets, and higher daily caps.",
-    "descZh": "一次采购武装整个外贸业务部，每人独立电脑独立发件箱，支持定制贵司专属产品小语种词库。",
+    "descEn": "Equip your entire export sales department with anti-collision root-domain locks, custom industry glossaries, and 500/day caps.",
+    "descZh": "一次采购武装整个外贸业务部：每人独立电脑独立企业邮，根域名防撞单锁定，员工离职客户资产 100% 留存公司。",
     "featuresEn": [
-      "Up to 5 Independent Hardware Machine-Code Licenses",
+      "Up to 5 Independent Hardware Machine-Code Licenses (Win/Mac)",
       "Includes OutreachPilot Root-Domain Anti-Collision Guard",
       "Up to 500 Emails/Day Warm-Up Ceiling Across Multi-SMTP",
-      "Custom Industry Buyer Glossary & Prompt Tuning",
-      "Priority 1-on-1 Onboarding & License Re-binding Support"
+      "Custom Industry 24-Language Buyer Glossary Setup Included",
+      "Up to 5 Free Seat Re-Bindings/Year (Rep Turnover Protection)"
     ],
     "featuresZh": [
       "包含 5 个独立硬件机器码授权名额（Windows / Mac 混装通用）",
-      "赠送 OutreachPilot 团队根域名防撞单归属锁定策略指导",
-      "单机支持高达 500 封/日阶梯发信上限（支持绑定多企业邮箱）",
-      "免费协助配置贵司细分行业的 24 国小语种买家词库与写信画像",
-      "支持员工离职/换电脑免费申请人工换绑机器码（每年 3 次）"
+      "包含 OutreachPilot 团队根域名防撞单系统，杜绝多业务员抢同一客户",
+      "单机支持高达 500 封/日阶梯发信上限 + 一键配置腾讯/阿里/Gmail 企业邮",
+      "1对1协助定制贵司专属细分品类的 24 国小语种母语商业词库",
+      "支持员工离职/换电脑每年最多 5 次免费换绑机器码 + 支持对公与开票"
     ]
   }
 ]

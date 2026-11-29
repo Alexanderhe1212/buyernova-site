@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Static Bilingual SEO/GEO Website Compiler for RadarStack Software Studio & Buyer Radar.
+"""Static Bilingual SEO/GEO Website Compiler for RadarStack Software Studio & Buyer Radar 4.4.
 
 Reads `config/brand.json`, `data/products.json`, `data/pricing.json`, and `data/articles.json`
-and emits 18 pre-rendered static HTML5 routes (`dist/`), `sitemap.xml`, `robots.txt`, `llms.txt`,
-IndexNow verification key, and `404.html`. Changing `brandName` or `siteUrl` in `config/brand.json`
-rebrands the entire bilingual website in under 1 second.
+and emits 22 pre-rendered static HTML5 routes (`dist/`), `sitemap.xml`, `robots.txt`, `llms.txt`,
+IndexNow verification key, and `404.html`. Changing `brandName`, `siteUrl`, or QR codes in
+`config/brand.json` rebrands and updates checkout across the entire bilingual site in <1 second.
 """
 from __future__ import annotations
 
@@ -15,7 +15,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-INDEXNOW_KEY = "a8f4c291d7e04b6392c150e87a3b6d41"
 
 
 def load_json(rel: str):
@@ -35,6 +34,8 @@ def build_site() -> None:
     site_url = brand["siteUrl"].rstrip("/")
     bname = brand["brandName"]
     dl = brand["downloads"]
+    ck = brand["checkout"]
+    indexnow_key = brand.get("seo", {}).get("indexNowKey", "a8f4c291d7e04b6392c150e87a3b6d41")
 
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -47,7 +48,7 @@ def build_site() -> None:
         "name": bname,
         "url": site_url,
         "email": brand["supportEmail"],
-        "sameAs": [brand["githubOrgUrl"]],
+        "sameAs": [brand["githubOrgUrl"], brand["buyerRadarRepoUrl"]],
         "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "sales and license support",
@@ -88,22 +89,24 @@ def build_site() -> None:
         nav_items = (
             [
                 ("/zh", "首页", "home"),
-                ("/zh/products/buyer-radar", "Buyer Radar 4.3", "radar"),
+                ("/zh/products/buyer-radar", f"Buyer Radar {dl['latestVersion']}", "radar"),
                 ("/zh/products", "软件矩阵", "products"),
                 ("/zh/open-source", "GitHub 开源", "oss"),
-                ("/zh/pricing", "价格与购买", "pricing"),
-                ("/zh/activate", "机器码激活", "activate"),
-                ("/zh/docs", "教程与实战", "docs"),
+                ("/zh/pricing", "价格与算账", "pricing"),
+                ("/zh/activate", "购买与激活", "activate"),
+                ("/zh/changelog", "更新日志", "changelog"),
+                ("/zh/docs", "实战教程", "docs"),
             ]
             if zh
             else [
                 ("/", "Home", "home"),
-                ("/products/buyer-radar", "Buyer Radar 4.3", "radar"),
+                ("/products/buyer-radar", f"Buyer Radar {dl['latestVersion']}", "radar"),
                 ("/products", "Software Suite", "products"),
-                ("/open-source", "GitHub & Open Source", "oss"),
+                ("/open-source", "GitHub Hub", "oss"),
                 ("/pricing", "Pricing", "pricing"),
                 ("/activate", "Buy & Activate", "activate"),
-                ("/docs", "Playbooks & Docs", "docs"),
+                ("/changelog", "Changelog", "changelog"),
+                ("/docs", "Playbooks", "docs"),
             ]
         )
 
@@ -113,15 +116,14 @@ def build_site() -> None:
         )
 
         cta_top_href = "/zh/activate" if zh else "/activate"
-        cta_top_txt = "获取激活码 →" if zh else "Get License →"
+        cta_top_txt = "24h体验 / 领码 →" if zh else "Get License →"
 
         schema_doc = {
             "@context": "https://schema.org",
             "@graph": [org_schema, *extra_graph],
         }
 
-        footer_html = (
-            f"""
+        footer_html = f"""
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -134,16 +136,17 @@ def build_site() -> None:
           <h4>{'旗舰软件与矩阵' if zh else 'Software Matrix'}</h4>
           <ul>
             <li><a href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">Buyer Radar {esc(dl['latestVersion'])}</a></li>
-            <li><a href="{'/zh/products' if zh else '/products'}">{'全部商业软件路线图' if zh else 'All Products & Suite'}</a></li>
-            <li><a href="{'/zh/open-source' if zh else '/open-source'}">{'GitHub 开源项目中心' if zh else 'GitHub Open-Source Hub'}</a></li>
+            <li><a href="{'/zh/products' if zh else '/products'}">{'全部商业软件矩阵' if zh else 'All Products & Suite'}</a></li>
+            <li><a href="{'/zh/open-source' if zh else '/open-source'}">{'GitHub 开源与下载中心' if zh else 'GitHub Open-Source Hub'}</a></li>
+            <li><a href="{'/zh/changelog' if zh else '/changelog'}">{'版本迭代日志 (Changelog)' if zh else 'Release Changelog'}</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>{'商业授权与闭环' if zh else 'Licensing & Checkout'}</h4>
+          <h4>{'商业授权与保障' if zh else 'Licensing & Trust'}</h4>
           <ul>
-            <li><a href="{'/zh/pricing' if zh else '/pricing'}">{'版本对比与透明定价' if zh else 'Pricing & Plans'}</a></li>
+            <li><a href="{'/zh/pricing' if zh else '/pricing'}">{'版本对比与24h体验卡' if zh else 'Pricing & 24h Sprint Pass'}</a></li>
             <li><a href="{'/zh/activate' if zh else '/activate'}">{'提交 BRM 机器码领码' if zh else 'BRM Machine-Code Activation'}</a></li>
-            <li><a href="{'/zh/docs/quickstart-installation-and-machine-code-activation' if zh else '/docs/quickstart-installation-and-machine-code-activation'}">{'Windows / Mac 安装指南' if zh else 'macOS & Windows Quickstart'}</a></li>
+            <li><a href="{'/zh/docs/quickstart-installation-and-machine-code-activation' if zh else '/docs/quickstart-installation-and-machine-code-activation'}">{'Windows / Mac 安装与放行' if zh else 'macOS & Windows Quickstart'}</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -151,17 +154,16 @@ def build_site() -> None:
           <ul>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5道门禁企业邮防封指南' if zh else '5-Gate Cold Email Safety'}</a></li>
-            <li><a href="{esc(brand['githubOrgUrl'])}" target="_blank" rel="noopener">GitHub @Alexanderhe1212 ↗</a></li>
+            <li><a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">GitHub Releases ↗</a></li>
           </ul>
         </div>
       </div>
       <div style="border-top:1px solid rgba(148,163,184,0.14);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
-        <span>© 2026 {esc(bname)}. {'本地优先 · 一机一码数字签名保护 · 保留所有权利。' if zh else 'Local-First Privacy Architecture · ECDSA Hardware Licensing.'}</span>
+        <span>© 2026 {esc(bname)}. {'本地 SQLite 私有架构 · 一机一码 ECDSA 数字签名 · 年卡免费换机保障。' if zh else 'Local-First Privacy Architecture · ECDSA Hardware Licensing.'}</span>
         <span><a href="{switch_href}">{switch_label}</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
       </div>
     </div>
   </footer>"""
-        )
 
         doc = f"""<!DOCTYPE html>
 <html lang="{lang_attr}">
@@ -183,6 +185,7 @@ def build_site() -> None:
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">{json.dumps(schema_doc, ensure_ascii=False)}</script>
 </head>
@@ -213,16 +216,16 @@ def build_site() -> None:
             flat_html.parent.mkdir(parents=True, exist_ok=True)
             flat_html.write_text(doc, encoding="utf-8")
 
-    # Shared Interactive Workbench Component
+    # ── Shared Components ──
     def workbench_html(zh: bool) -> str:
         return f"""
-    <div class="workbench" aria-label="{'Buyer Radar 4.3 实时仿真工作台' if zh else 'Buyer Radar 4.3 Interactive Preview'}">
+    <div class="workbench" aria-label="{'Buyer Radar 4.4 实时仿真工作台' if zh else 'Buyer Radar 4.4 Interactive Preview'}">
       <div class="wb-top">
         <div class="wb-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i>
-          <strong style="font-size:12.5px;margin-left:8px;color:#e2e8f0">Buyer Radar {esc(dl['latestVersion'])} · {'本地客户端实机界面预览' if zh else 'Live Desktop Engine Preview'}</strong>
+          <strong style="font-size:12.5px;margin-left:8px;color:#e2e8f0">Buyer Radar {esc(dl['latestVersion'])} · {'3秒极速流式搜客 + 硬性过滤客服死信箱' if zh else '3x Fast Native Discovery · Zero Support-Desk Junk'}</strong>
         </div>
         <div class="wb-tabs">
-          <button type="button" class="wb-tab active" data-wb-tab="fission">{'🌐 24国小语种裂变' if zh else '🌐 24-Lang Native Fission'}</button>
+          <button type="button" class="wb-tab active" data-wb-tab="fission">{'🌐 24国母语 + 去客服提纯' if zh else '🌐 24-Lang + Zero Support Mail'}</button>
           <button type="button" class="wb-tab" data-wb-tab="social">{'📱 7大社媒 + WhatsApp验号' if zh else '📱 Social & WhatsApp Scanner'}</button>
           <button type="button" class="wb-tab" data-wb-tab="queue">{'🛡️ 5道门禁先审后发' if zh else '🛡️ 5-Gate Review Queue'}</button>
         </div>
@@ -230,18 +233,18 @@ def build_site() -> None:
       <div class="wb-body">
         <div class="wb-panel active" data-wb-panel="fission">
           <div class="fission-bar">
-            <span style="font-size:13px;font-weight:700;color:#34d399">{'试玩体验：切换您的出口产品类目 →' if zh else 'Try live: Switch export vertical →'}</span>
+            <span style="font-size:13px;font-weight:700;color:#34d399">{'在线试玩：切换您的出口产品类目 →' if zh else 'Try live: Switch export vertical →'}</span>
             <select id="simCategory" aria-label="Export Category">
               <option value="perfume">{'美妆香氛 / 礼盒包装（香薰蜡烛·香水）' if zh else 'Fragrance, Cosmetics & Luxury Packaging'}</option>
               <option value="hardware">{'五金工具 / 建筑门窗配件' if zh else 'Hardware Tools & Architectural Fittings'}</option>
               <option value="lighting">{'家居灯饰 / 室内装饰品牌' if zh else 'Home Lighting & Interior Decor Brands'}</option>
             </select>
-            <span style="font-size:12px;color:#94a3b8">{'模式：🔥 纯小语种蓝海（跳过英语内卷）' if zh else 'Mode: 🔥 Pure Native Blue-Ocean (Skip English Competition)'}</span>
+            <span style="font-size:12px;color:#94a3b8">{'✓ 已开启：自动拉黑 support@/sav@/kundenservice@ 售后邮箱' if zh else '✓ Active: Hard-blocks retail support@ / sav@ / kundenservice@'}</span>
           </div>
           <div id="simPills" class="pill-row"></div>
           <div class="table-scroll">
             <table class="demo-table">
-              <thead><tr><th>{'目标市场' if zh else 'Market'}</th><th>{'清洗后真实品牌名' if zh else 'Verified Brand'}</th><th>{'独立站域名' if zh else 'Official Domain'}</th><th>{'采购/企业邮箱' if zh else 'Buyer Mailbox'}</th><th>{'AI 真买家评分' if zh else 'Site DNA Score'}</th></tr></thead>
+              <thead><tr><th>{'目标市场' if zh else 'Market'}</th><th>{'清洗后真实品牌名' if zh else 'Verified Brand'}</th><th>{'独立站域名' if zh else 'Official Domain'}</th><th>{'穿透提取的采购/高管邮箱' if zh else 'Procurement / Exec Mailbox'}</th><th>{'核验来源' if zh else 'Verification'}</th></tr></thead>
               <tbody id="simTableBody"></tbody>
             </table>
           </div>
@@ -250,32 +253,146 @@ def build_site() -> None:
           <p style="margin:0 0 12px;font-size:13.5px;color:#cbd5e1">{'深层帖子 URL 自动归一主页 + 当地母语高管头衔注入 + WhatsApp Web 扫码实测海外手机是否开通（自动剔除 +86 国内同行）：' if zh else 'Deep post/reel URL normalization + native executive role titles + live WhatsApp registration verification (auto-excludes +86):'}</p>
           <div class="table-scroll">
             <table class="demo-table">
-              <thead><tr><th>{'渠道' if zh else 'Channel'}</th><th>{'高管 / 品牌主页' if zh else 'Decision-Maker / Profile'}</th><th>{'反查关联官网' if zh else 'Resolved Website'}</th><th>{'WhatsApp 实测状态' if zh else 'WhatsApp Status'}</th></tr></thead>
+              <thead><tr><th>{'渠道' if zh else 'Channel'}</th><th>{'高管 / 品牌主页' if zh else 'Decision-Maker / Profile'}</th><th>{'反查关联官网' if zh else 'Resolved Website'}</th><th>{'WhatsApp / 邮局实测' if zh else 'Live Verification'}</th></tr></thead>
               <tbody>
                 <tr><td>LinkedIn [FR]</td><td><strong>Fondatrice · Maison Candela Paris</strong></td><td><code>maisoncandela.fr</code></td><td><span class="pill">✓ 已开通 WhatsApp (+33 6...)</span></td></tr>
-                <tr><td>LinkedIn [DE]</td><td><strong>Einkaufsleiter · DuftManufaktur GmbH</strong></td><td><code>duftmanufaktur.de</code></td><td><span class="pill">✓ MX 邮局存活 (einkauf@)</span></td></tr>
+                <tr><td>LinkedIn [DE]</td><td><strong>Einkaufsleiter · DuftManufaktur GmbH</strong></td><td><code>duftmanufaktur.de</code></td><td><span class="pill">✓ 采购专线 einkauf@ 存活</span></td></tr>
                 <tr><td>Instagram</td><td><strong>@atelier_profumi_milano (42K Followers)</strong></td><td><code>atelierprofumi.it</code></td><td><span class="pill">✓ 已开通 WhatsApp (+39 3...)</span></td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <div class="wb-panel" data-wb-panel="queue">
-          <p style="margin:0 0 12px;font-size:13.5px;color:#cbd5e1">{'自动拦截盘点水文、卖参展名单中介与 privacy@/noreply@ 高危邮箱，生成 12 国母语定制开发信草稿，1 分钟人工审阅后后台按 18–30 秒拟人间隔匀速发出：' if zh else 'Automatically blocks listicles, data brokers, and toxic mailboxes (privacy@/noreply@). Review AI-tailored native-language drafts in 1 minute, then dispatch safely at 18–30s intervals:'}</p>
+          <p style="margin:0 0 12px;font-size:13.5px;color:#cbd5e1">{'自动拦截盘点水文、卖参展名单中介与 C 端客服工单信箱，结合贵司名片生成 12 国母语定制草稿，1 分钟人工快审后后台按 18–30 秒间隔匀速发出：' if zh else 'Blocks listicles, data brokers, and Zendesk/Gorgias retail support mailboxes. Review AI-tailored native drafts in 60 seconds, then dispatch safely at 18–30s intervals:'}</p>
           <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
             <div class="card" style="padding:16px">
-              <span class="card-badge">🇫🇷 French Auto-Draft · AI 92分</span>
+              <span class="card-badge">🇫🇷 French Auto-Draft · 直发采购部 achats@</span>
               <h4 style="margin:0 0 6px">Maison Esteban (esteban.fr)</h4>
-              <p style="font-size:12.5px;margin:0">"Bonjour l'équipe Esteban, En découvrant vos collections de bougies parfumées, nous vérifions d'abord la rigidité du carton et le calage anti-casse sur prototype physique..."</p>
+              <p style="font-size:12.5px;margin:0">"Bonjour l'équipe Esteban, En découvrant vos collections, nous vérifions systématiquement les tolérances et prototypes physiques avant série..."</p>
             </div>
             <div class="card" style="padding:16px;border-color:rgba(245,158,11,0.35)">
-              <span class="card-badge" style="color:#fbbf24;background:rgba(245,158,11,0.12)">🛡️ 门禁已自动拦截剔除</span>
-              <h4 style="margin:0 0 6px">visitorslist.com / Cosmoprof List</h4>
-              <p style="font-size:12.5px;margin:0">{'识别为「展会名单数据贩子」+ 高危投诉前缀，已从发信队列永久隔离，保护企业邮箱信誉。' if zh else 'Flagged as Trade-Show List Broker by Gate-1 Site DNA Verifier — permanently quarantined to protect your SMTP domain.'}</p>
+              <span class="card-badge" style="color:#fbbf24;background:rgba(245,158,11,0.12)">🛡️ 已自动拦截客服工单与中介</span>
+              <h4 style="margin:0 0 6px">kundenservice@brand.de / visitorslist.com</h4>
+              <p style="font-size:12.5px;margin:0">{'识别为「C端退换货客服台」与「展会名单贩子」，已自动跳过并转向穿透德国 Impressum 法人公示页提取总经理邮箱。' if zh else 'Rejected C-end retail support desk & list broker — automatically rerouted to statutory Impressum page to extract Managing Director email.'}</p>
             </div>
           </div>
         </div>
       </div>
     </div>"""
+
+    def daily_workflow_html(zh: bool) -> str:
+        steps = (
+            [
+                ("STEP 01 · 早上 9:00（3分钟定蓝海）", "输入 1 个产品词，裂变 24 国本土母语", "告别全中国同行扎堆搜同一批英文词！自动切换法/德/意/西/荷/波兰/阿联酋/日韩地道行业词，10 线程并发在 3–5 秒内流式抓出从不用英语建站的高利润本土品牌与批发商。"),
+                ("STEP 02 · 上午 9:15（去客服精准提纯）", "硬性砍掉客服邮箱，直挖老板与采购部", "自动拉黑 support@ / sav@ / kundenservice@ 等 12 国售后退货客服台与 Zendesk 工单域名；优先穿透欧盟法定法人页（Impressum / Mentions Légales）、Wholesale 批发页与领英高管。"),
+                ("STEP 03 · 上午 10:00（多维交叉验真）", "WhatsApp 扫码验活号 + 5 道门禁体检", "扫码实测海外手机号是否已注册开通 WhatsApp（严格过滤全部 +86 国内同行），同时核验独立站商品库 DNA 与 DNS MX 邮局存活率，把退信率压到最低。"),
+                ("STEP 04 · 下午 2:00（1分钟拍板成交）", "卡片审阅母语开发信，关窗后台匀速发", "系统按贵司真实产品与优势写好 12 国母语开发信摆在审阅台，您花 1 分钟扫一眼点确认，关掉网页后台按 18–30 秒拟人间隔匀速发出，客户一回信立即自动停发提醒接单！"),
+            ]
+            if zh
+            else [
+                ("STEP 01 · 3-Second Native Fission", "Skip Crowded English Red-Ocean Keywords", "Type one product keyword and instantly fan out across 24 idiomatic native languages (French, German, Italian, Spanish, Polish, Arabic, Japanese) with 10-thread streaming speed."),
+                ("STEP 02 · Zero Support-Desk Junk", "Penetrate Procurement & Statutory Director Pages", "Automatically blocks retail customer-service desks (`support@`, `sav@`, `kundenservice@`, Zendesk/Gorgias) and prioritizes `/wholesale`, `/b2b`, and statutory EU `Impressum` director pages."),
+                ("STEP 03 · Live Multi-Channel Check", "Verify WhatsApp Accounts & DNS MX Records", "Batch-check whether overseas mobile numbers have active WhatsApp accounts (excluding +86 peers) and validate live MX mail exchangers before staging any outreach."),
+                ("STEP 04 · 60-Second Human Review", "Approve Tailored Drafts & Let the Daemon Send", "Review concise 12-language drafts tailored to your own factory profile in 1 minute. Our local background queue dispatches at 18–30s human intervals and auto-stops on reply."),
+            ]
+        )
+        cards = "".join(
+            f'<div class="step-card"><span class="step-num">{esc(s[0])}</span><h3 style="margin:0 0 8px;font-size:18.5px">{esc(s[1])}</h3><p style="margin:0;color:var(--muted);font-size:14px">{esc(s[2])}</p></div>'
+            for s in steps
+        )
+        return f"""
+    <section class="section" style="padding-top:24px">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🎯 {'我们能帮您做什么 · 带来什么真实结果' if zh else 'WHAT WE HELP YOU DO & DELIVER'}</div>
+          <h2>{'每天省下 6 小时枯燥手搜，把精力留给报价、打样与收定金' if zh else 'Replace 6 Hours of Manual Scraping with a 15-Minute Daily Revenue Loop'}</h2>
+          <p>{'不是给您一堆没人回的陈旧死名单，而是为您在自己电脑里建一条「每天源源不断产出高毛利精准询盘」的自动化生产线。' if zh else 'Buyer Radar turns cold outbound from a blind volume game into a repeatable, local-first engineering workflow.'}</p>
+        </div>
+        <div class="step-grid">{cards}</div>
+      </div>
+    </section>"""
+
+    def why_choose_roi_html(zh: bool) -> str:
+        return f"""
+    <section class="section" style="padding-top:16px">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">💰 {'为何选择我们 · 给外贸老板算一笔实在账' if zh else 'WHY CHOOSE US · THE EXPORTER ROI LEDGER'}</div>
+          <h2>{'花传统外贸软件二十分之一的钱，拿下一手高纯度海外买家资产' if zh else '10x Higher Lead Purity at 1/15th the Cost of Legacy Trade SaaS'}</h2>
+          <p>{'全年仅需 ¥1,280（折合每天 ¥3.5 元），哪怕一整年只帮您多成交 1 个海外小试单，利润就足以覆盖十年软件费。' if zh else 'At $199/year ($0.54/day), closing a single sample or trial order pays for Buyer Radar many times over.'}</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{'核心评估维度' if zh else 'Evaluation Dimension'}</th>
+                <th><strong>Buyer Radar {esc(dl['latestVersion'])} ({esc(bname)})</strong></th>
+                <th>{'多招 1 名初级外贸业务员手搜' if zh else 'Manual Junior SDR Prospecting'}</th>
+                <th>{'传统国内高价外贸 SaaS / 海关库' if zh else 'Legacy Trade SaaS ($2,800–$5,500/yr)'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>{'非英语本土高利润买家' if zh else 'Non-English Local Brands'}</strong></td><td>✅ <strong>{'24 国母语裂变，直挖同行搜不到的本土品牌' if zh else '24 Native Languages (FR/DE/IT/ES/PL/AR/JP)'}</strong></td><td>❌ {'只会搜英文词，扎堆抢红海低价单' if zh else 'English-only queries; misses 70% of EU/LatAm'}</td><td>❌ {'共享滞后报关单，500 家国内工厂同时压价' if zh else 'Shared historical customs data pitched by 500+ peers'}</td></tr>
+              <tr><td><strong>{'邮箱精准度（去客服化）' if zh else 'Email Purity (No Support Desks)'}</strong></td><td>✅ <strong>{'硬性拉黑 12 国售后客服台，穿透法人页与采购部' if zh else 'Hard-blocks support@/sav@; penetrates Impressum & B2B'}</strong></td><td>⚠️ {'分不清售后与采购，大量发进退货客服台石沉大海' if zh else 'Wastes hours emailing retail Zendesk support desks'}</td><td>❌ {'充斥离职员工死信箱与通用客服信箱，退信率极高' if zh else 'Stale scraped lists with high hard-bounce rates'}</td></tr>
+              <tr><td><strong>{'搜客速度与先审安全感' if zh else 'Speed & Anti-Ban Safety'}</strong></td><td>✅ <strong>{'3–5 秒极速流式出词 + 5 道门禁 1 分钟先审后发' if zh else '3–5s 10-thread crawl + 5-Gate 1-min review queue'}</strong></td><td>❌ {'每天手动点开几十个网页复制粘贴，枯燥易漏' if zh else '20–30 manual leads/day; slow copy-pasting'}</td><td>❌ {'云端共享发信池极易连坐进垃圾箱甚至封企业邮' if zh else 'Shared cloud IP blasts risk domain blacklisting'}</td></tr>
+              <tr><td><strong>{'客户资产归属与防流失' if zh else 'Data Ownership & Retention'}</strong></td><td>✅ <strong>{'100% 存老板自己电脑硬盘，员工离职带不走' if zh else '100% Local SQLite on Your Mac/PC — Yours Forever'}</strong></td><td>⚠️ {'散落在个人表格里，人员流动极易流失撞单' if zh else 'Scattered spreadsheets; high turnover leakage'}</td><td>❌ {'锁在平台云端，明年不交两三万续费全部清零' if zh else 'Locked in vendor cloud; lost if you cancel'}</td></tr>
+              <tr><td><strong>{'每年硬性资金投入' if zh else 'Annual Investment'}</strong></td><td>🔥 <strong>{'¥1,280 / 年（体验卡 ¥39 先验货）' if zh else '$199 / year ($9 24h Sprint Pass)'}</strong></td><td>❌ {'¥70,000 – ¥100,000+ / 年（底薪+社保+工位）' if zh else '$36,000+ / year salary & overhead'}</td><td>❌ {'¥19,800 – ¥39,800 / 年（长约捆绑销售）' if zh else '$2,800 – $5,500 / year mandatory contract'}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>"""
+
+    def full_faq_data(zh: bool) -> list[tuple[str, str, str]]:
+        if zh:
+            return [
+                ("trial", "为什么体验卡设为「24 小时极速卡（¥39）」而不是 7 天免费试用？", "为了保护所有年卡付费老板的商业利益，防止恶意“羊毛党”用脚本挂机 7 天把细分行业的蓝海买家全库搬空。其实您根本不需要先花钱：新电脑打开软件即可免费免码试搜 3 次！开通 24 小时极速卡足够您全速实测全套小语种搜客、WhatsApp 验号与真实发信（每台电脑硬件码限领 1 次，体验期暂锁批量导出报表；48 小时内升级年卡可 100% 全额抵扣 ¥39）。"),
+                ("trial", "新下载打开软件，不买码能先进去看看界面和速度吗？", "完全可以！Buyer Radar 4.4 内置「⚡ 新机免码沙盒模式」，下载打开后点击「免码进工作台试搜 3 次」，无需绑卡、无需注册，直接用您自己的出口产品词真机跑 3 轮 24 国母语检索，亲眼看到挖出来的海外独立站后再决定是否开通。"),
+                ("precision", "软件找客户速度有多快？会不会抓出一堆没用的售后客服邮箱？", "v4.4 引擎采用内存连接池 + 10 线程并发深挖，点击搜索 3–5 秒即流式跳出首批海外买家！更重要的是，系统底层默认硬性拉黑了 12 国 C 端售后退货客服前缀（如 support@、customerservice@、法国 sav@、德国 kundenservice@、西语 atencionalcliente@ 及 Zendesk 工单系统），并自动优先穿透欧盟法定法人公示页（Impressum / Mentions Légales）、Wholesale 批发页与领英老板邮箱，宁缺毋滥。"),
+                ("precision", "我是做冷门工业品 / 机械配件 / 定制包材的，也能搜到精准买家吗？", "非常适合！软件内置包装印刷、五金机械、家居照明、美妆个护、3C电子、服装箱包、汽摩配件、宠物户外 8 大行业模板，同时支持「任意自定义出口品类」——输入您的英文或中文产品词，系统自动生成海外进口批发商、独立品牌商、OEM 贴牌买手搜索胶囊并裂变 24 国母语。"),
+                ("network", "在国内办公室网络环境下能正常使用吗？需要安装 Python 或买昂贵 API 吗？", "Windows 与 Mac 安装包均已内置完整独立运行环境，双击即用，完全不需要装 Python！默认内置免费多引擎聚合检索与离线 12 语种定制模板库；如果您开启海外网络环境或免费注册填入 Serper.dev（官方赠送 2,500 次 Google 实时搜索额度）及 DeepSeek/通义千问密钥（几块钱能写上千封信），速度与个性化程度还将翻倍。"),
+                ("safety", "绑定我们公司自己的腾讯企业邮 / 阿里企业邮 / Gmail 发信安全吗？会不会封号？", "非常安全！与云端群发平台用共享垃圾 IP 连坐封号完全不同，Buyer Radar 通过您自己的企业邮箱客户端协议直发，并强制经过「5 道门禁真买家体检 + DNS MX 邮局核验 + 1 分钟人工卡片快审」，确认后按 18–30 秒随机拟人间隔及首周 100 封/日阶梯养号匀速发出，客户一回信立即自动熔断停发。"),
+                ("safety", "软件是桌面端，我的海外客户名单和邮箱密码安全吗？系统弹窗拦截怎么办？", "100% 物理级私有安全：所有客户库均保存在您本机硬盘 SQLite 数据库中，邮箱授权码使用苹果 macOS 钥匙串（Keychain）或 Windows 系统级 DPAPI 硬件加密，绝不上传任何第三方服务器。新版本独立安装包若首次遇到 Windows SmartScreen 蓝框或 Mac Gatekeeper 提示，点「更多信息→仍要运行」或「右键→打开」即可，更新日志页公开了官方 SHA-256 指纹供随时核验。"),
+                ("license", "「一机一码」如果我重装系统、或者明年换新电脑了怎么办？还要重新买吗？", "绝不需要重新买！我们提供明确的商业换机保障：专业版年卡用户每年享有 **2 次免费换机解绑重签服务**（企业团队版每年享有 **5 次免费换绑名额**，业务员离职换人随时迁移），联系官方微信或 WhatsApp 发送新机器码即可免费换发新码。"),
+                ("license", "支持国内微信/支付宝、对公转账开发票以及海外美金付款吗？后续更新收费吗？", "全部支持！国内客户支持微信/支付宝 0 手续费扫码直付（年卡与团队版支持签合同对公转账及开具正规发票）；海外客户支持 PayPal / Visa / MasterCard 美金结算。有效期内所有 v4.x 新功能迭代均可一键免费升级！"),
+            ]
+        return [
+            ("trial", "Why do you offer a 24-Hour Live Sprint Pass ($9) instead of a 7-day free trial?", "Because Buyer Radar's 10-thread native search engine can discover thousands of niche local buyers quickly, a 7-day unrestricted pass invites automated database scraping abuse. Instead, every new Mac/PC gets **3 free live Sandbox searches with zero payment** right after install, plus an optional 24-Hour Live Sprint Pass ($9, limit 1x per hardware ID, bulk CSV export unlocked on Pro, 100% credited when upgrading to Annual within 48 hours)."),
+            ("trial", "Can I test Buyer Radar on my own keywords before entering any payment details?", "Yes! Download the standalone Windows `.zip` or macOS `.dmg`, launch the app, and click **Enter Free Sandbox (3 Live Searches)**. Run real 24-language searches in your exact product niche first."),
+            ("precision", "How fast is buyer discovery, and how do you avoid useless `support@` customer-service emails?", "v4.4 uses an in-memory connection pool and 10-thread extraction to stream verified leads in 3–5 seconds. By default, Gate-2 strictly blocks retail customer-service & returns mailboxes across 12+ languages (`support@`, `customerservice@`, `sav@`, `kundenservice@`, `atencionalcliente@`, Zendesk/Gorgias) and automatically penetrates `/wholesale`, `/b2b`, and statutory European `Impressum / Mentions Légales` pages to capture Managing Director and procurement emails (`einkauf@`, `achats@`, `purchasing@`)."),
+            ("precision", "Does it work for industrial hardware, machinery, lighting, textiles, or custom OEM niches?", "Yes. Buyer Radar includes 8 built-in B2B industry templates plus a Custom Vertical Builder that generates buyer-intent search pills and 24-language commercial glossaries for any physical product category."),
+            ("network", "Do I need Python, technical skills, or expensive third-party API subscriptions?", "Zero coding or Python install needed. Built-in free multi-engine search and 12-language templates work out of the box, and you can optionally plug in your own Serper.dev (2,500 free Google credits) and OpenAI/DeepSeek/Gemini keys at cost."),
+            ("safety", "Will sending cold outreach through Buyer Radar hurt my Google Workspace, Microsoft 365, or corporate SMTP domain?", "Buyer Radar is engineered specifically to protect corporate domains: it blocks listicles, data brokers, dead MX domains, and high-complaint prefixes (`privacy@`, `legal@`, `noreply@`), stages drafts for a 60-second human review, paces delivery with 18–30s random jitter (100→220/day warm-up), and halts follow-ups automatically upon IMAP reply detection."),
+            ("safety", "Where is my buyer database stored, and why might Windows SmartScreen prompt on new builds?", "100% of your discovered leads stay locally in SQLite on your own machine, and credentials are encrypted via macOS Keychain or Windows DPAPI. Every release is built cleanly via GitHub Actions with public SHA-256 checksums on our Changelog page."),
+            ("license", "What happens if I reinstall Windows/macOS or buy a new computer with a hardware-locked license?", "Your investment is fully protected: Pro Annual includes **2 free hardware machine-code transfers per year** (and Enterprise Team includes **5 free seat re-bindings per year** for staff changes). Just message support with your new `BRM` code."),
+            ("license", "Which payment methods are supported, and are v4.x updates included?", "We accept International Cards (Visa/MasterCard), PayPal, Wire Transfer (commercial invoice provided), WeChat Pay, and Alipay. All v4.x feature updates are 100% free during your active license term."),
+        ]
+
+    def faq_section_html(zh: bool, faqs: list[tuple[str, str, str]]) -> str:
+        tabs = (
+            [("all", "全部问题"), ("trial", "免码试搜与24h体验卡"), ("precision", "搜客速度与去客服精准度"), ("safety", "防封号与本地安全"), ("license", "换机保障·付款·发票")]
+            if zh
+            else [("all", "All Questions"), ("trial", "Sandbox & 24h Pass"), ("precision", "Speed & Zero-Support Purity"), ("safety", "Deliverability & Privacy"), ("license", "PC Transfer & Billing")]
+        )
+        tab_btns = "".join(
+            f'<button type="button" class="faq-tab-btn {"active" if k == "all" else ""}" data-faq-cat="{k}">{esc(lbl)}</button>'
+            for k, lbl in tabs
+        )
+        items_html = "".join(
+            f'<details class="faq-item" data-faq-item="{cat}"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            for cat, q, a in faqs
+        )
+        return f"""
+    <section class="section" style="padding-top:16px" id="faq">
+      <div class="container prose" style="max-width:900px">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">❓ {'购买与激活前必读 · 透明答疑' if zh else 'FREQUENTLY ASKED QUESTIONS'}</div>
+          <h2>{'把您担心的效果、防封、换机与安全问题一次讲透' if zh else 'Clear Answers on Precision, Anti-Ban Safety & License Transfers'}</h2>
+        </div>
+        <div class="faq-tabs">{tab_btns}</div>
+        {items_html}
+      </div>
+    </section>"""
 
     def pricing_cards_html(zh: bool) -> str:
         cards = []
@@ -284,15 +401,15 @@ def build_site() -> None:
             feats = "".join(f"<li>{esc(f)}</li>" for f in (p["featuresZh"] if zh else p["featuresEn"]))
             pop_cls = " featured" if p["popular"] else ""
             badge = (
-                f'<span class="card-badge">{"🔥 85% 外贸企业首选" if zh else "🔥 MOST POPULAR FOR EXPORTERS"}</span>'
+                f'<span class="card-badge">{"🔥 88% 外贸工厂与 SOHO 首选" if zh else "🔥 MOST POPULAR FOR EXPORTERS"}</span>'
                 if p["popular"]
                 else f'<span class="card-badge">{esc(p["code"])}</span>'
             )
             init_price = f"¥{p['priceCnyAnnual']}" if zh else f"${p['priceUsdAnnual']}"
-            u_ann_en = "one-time (7 days)" if p["id"] == "trial" else "/ year"
-            u_mon_en = "one-time (7 days)" if p["id"] == "trial" else "/ month"
-            u_ann_zh = "（7天体验）" if p["id"] == "trial" else "/ 年"
-            u_mon_zh = "（7天体验）" if p["id"] == "trial" else "/ 月"
+            u_ann_en = "one-time (24h pass)" if p["id"] == "trial" else "/ year"
+            u_mon_en = "one-time (24h pass)" if p["id"] == "trial" else "/ month"
+            u_ann_zh = "（24小时极速体验）" if p["id"] == "trial" else "/ 年"
+            u_mon_zh = "（24小时极速体验）" if p["id"] == "trial" else "/ 月"
             init_unit = u_ann_zh if zh else u_ann_en
             cards.append(
                 f"""
@@ -318,9 +435,14 @@ def build_site() -> None:
             )
         return "\n".join(cards)
 
-    # ── Build EN & ZH Routes ──
+    # ── Build All 11 Bilingual Route Pairs (22 Static Pages) ──
     for zh in (False, True):
         pfx = "/zh" if zh else ""
+        faqs = full_faq_data(zh)
+        faq_schema = {
+            "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, q, a in faqs],
+        }
         software_schema = {
             "@type": "SoftwareApplication",
             "name": "Buyer Radar",
@@ -335,27 +457,6 @@ def build_site() -> None:
                 "offerCount": "3",
             },
             "publisher": {"@id": f"{site_url}/#organization"},
-        }
-
-        home_faqs = (
-            [
-                ("为什么 Buyer Radar 采用本地桌面端，而不是纯网页 SaaS？", "外贸客户名录与企业 SMTP 邮箱密码是公司的核心商业机密。Buyer Radar 将所有挖掘到的买家、决策人、跟进记录加密存储在您自己电脑的本地 SQLite 数据库中，绝不上传第三方共享云，同时避免了云端共享 IP 发信导致的连坐封号。"),
-                ("没有海外技术人员，Windows 和苹果电脑安装麻烦吗？", "完全免配置：Windows 10/11 解压即双击运行（已内置全部运行环境，无需装 Python）；macOS 拖入「应用程序」即可运行。首次打开复制屏幕上的 BRM 机器码，在本站激活中心粘贴注册码即可解锁。"),
-                ("7天体验卡（¥49 / $9）和正式年卡功能有阉割吗？", "核心搜客功能完全一致！体验卡开放全部 24 国小语种母语裂变搜客、7 大社媒高管挖掘与每日 60 封先审后发额度，让您用真金白银的目标词验证效果；7 天内升级专业版年卡可 100% 全额抵扣体验费。"),
-                ("后期你们发布的新软件或新版本怎么获取？", "所有商业版期内用户可在软件左上角一键检测 GitHub 最新版本热更新；同时我们会在本站「软件矩阵」与「GitHub 开源中心」持续发布外贸效率、报价核验与 AI 自动化系列工具。"),
-            ]
-            if zh
-            else [
-                ("Why is Buyer Radar a local-first desktop app instead of a cloud SaaS?", "Your discovered overseas buyer lists and corporate SMTP credentials are your core trade secrets. Buyer Radar stores 100% of your leads locally in an encrypted SQLite vault on your Mac or PC—never in a shared SaaS database—and sends directly through your own mailbox IP without shared-pool blacklisting."),
-                ("Does Buyer Radar require Python or technical setup on Windows or macOS?", "Zero setup required. Windows 10/11 ships as a standalone x64 executable (`BuyerRadar.exe`), and macOS ships as a signed `.dmg` bundle for Apple Silicon & Intel. Launch, copy your `BRM-XXXX-XXXX-XXXX` hardware code, and paste your `BRK1` license key."),
-                ("How does 24-language native minor-language search find better buyers?", "Over 70% of regional European, Latin American, and Middle Eastern brands build websites exclusively in French, German, Italian, Spanish, Polish, or Arabic. Pure Native Mode skips overcrowded English queries so you reach high-margin local buyers your competitors never see."),
-                ("Can I try Buyer Radar before purchasing an annual Pro or Team license?", "Yes. Grab a 7-Day Live Trial Pass ($9 / ¥49) to run real searches in your own export category; 100% of your trial fee is credited toward an annual Pro or Team upgrade within 7 days."),
-            ]
-        )
-
-        faq_schema = {
-            "@type": "FAQPage",
-            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in home_faqs],
         }
 
         prod_cards = "".join(
@@ -373,87 +474,60 @@ def build_site() -> None:
             for p in products
         )
 
-        faq_html = "".join(
-            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
-            for q, a in home_faqs
-        )
-
         # 1. HOME PAGE
         home_body = f"""
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">🚀 {'旗舰首发 Buyer Radar ' + dl['latestVersion'] + ' · 24国母语蓝海引擎已上线' if zh else 'NEW RELEASE: Buyer Radar ' + dl['latestVersion'] + ' · 24-Language Native Discovery'}</div>
-        <h1>{('跳出英语内卷红海，<br><span class="gradient-text">用 24 国本土母语精准捕获全球真买家</span>' if zh else 'Stop Competing on Crowded English Keywords.<br><span class="gradient-text">Discover Local B2B Buyers in 24 Native Languages.</span>')}</h1>
-        <p class="hero-sub">{('专为中国出海工厂、跨境品牌与全球 B2B 团队打造的本地优先商业软件矩阵。从 24 国母语独立站裂变、7 大社媒高管穿透、WhatsApp 实测验号，到 5 道门禁 AI 先审后发，数据 100% 留存您自己的电脑。' if zh else 'Local-first AI acquisition and trade automation software studio. Uncover non-English local brands across Europe, LatAm & MENA, verify WhatsApp & executive emails, and run 5-gate safe outreach from your own Mac or Windows PC.')}</p>
+        <div class="eyebrow">🚀 {'全新发布 Buyer Radar ' + dl['latestVersion'] + ' · 3倍极速 + 硬性拉黑客服死信箱' if zh else 'NEW RELEASE: Buyer Radar ' + dl['latestVersion'] + ' · 3x Faster & Zero Support-Desk Junk'}</div>
+        <h1>{('跳出英语红海内卷，<br><span class="gradient-text">用 24 国母语极速直连海外老板与采购部</span>' if zh else 'Skip Crowded English Keywords.<br><span class="gradient-text">Reach Local B2B Decision-Makers in 24 Languages.</span>')}</h1>
+        <p class="hero-sub">{('专为出海工厂、外贸公司与跨境 SOHO 打造的本地优先商业软件矩阵。3–5 秒流式挖掘非英语蓝海独立站，自动砍掉 12 国无效售后客服邮箱，穿透欧洲法人页与 WhatsApp 活号，数据 100% 锁在您自己电脑。' if zh else 'Local-first AI acquisition software studio. Stream non-English local brands in 3–5s, hard-block useless customer-support desks, verify active WhatsApp numbers, and send 5-gate safe outreach from your own Mac or PC.')}</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'下载 Windows 独立版 (.zip)' if zh else 'Download for Windows 10/11'}</a>
-          <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 签名版 (.dmg)' if zh else 'Download for macOS (.dmg)'}</a>
-          <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">🔑 {'¥49 / $9 申请 7 天真机体验码' if zh else 'Get 7-Day Trial Pass ($9)'}</a>
+          <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'免费下载 Windows 独立版（含3次免码试搜）' if zh else 'Download Windows x64 (3 Free Searches)'}</a>
+          <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'免费下载 macOS 签名版 (.dmg)' if zh else 'Download macOS (.dmg)'}</a>
+          <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 / $9 领 24h 极速实战卡' if zh else 'Get 24h Sprint Pass ($9)'}</a>
         </div>
         <div class="hero-meta">
-          <span>✓ {'免装 Python 解压即用' if zh else 'Zero-Dependency Standalone Installer'}</span>
-          <span>✓ {'ECDSA 硬件一机一码保护' if zh else 'ECDSA P-256 Hardware Licensing'}</span>
-          <span>✓ {'客户资产 100% 本地私有存储' if zh else '100% Local SQLite Data Privacy'}</span>
+          <span>✓ {'新机免码免费试搜 3 次' if zh else '3 Free Sandbox Searches (No Card)'}</span>
+          <span>✓ {'硬性屏蔽 12 国售后客服邮箱' if zh else 'Zero Retail Support-Mailbox Junk'}</span>
+          <span>✓ {'年卡享每年 2 次免费换机迁移' if zh else '2x/Year Free PC License Transfer'}</span>
+          <span>✓ {'客户库 100% 本地硬盘私有' if zh else '100% Local SQLite Privacy'}</span>
         </div>
 
         <div class="trust-strip">
-          <div class="trust-item"><strong>🌐 {'24 国地道母语商业裂变' if zh else '24 Native Trade Languages'}</strong><span>{'法/德/意/西/荷/波兰/阿联酋/日韩跳过英语同行轰炸' if zh else 'FR, DE, IT, ES, NL, PL, AR, JA, KO & 15 more local markets'}</span></div>
-          <div class="trust-item"><strong>🛡️ {'5 道发信前真买家门禁' if zh else '5-Gate Pre-Send Safety'}</strong><span>{'自动剔除水文博客、名单贩子与高危投诉邮箱' if zh else 'Blocks listicles, data brokers & toxic compliance mailboxes'}</span></div>
-          <div class="trust-item"><strong>💬 {'WhatsApp 扫码实测核验' if zh else 'Live WhatsApp Verifier'}</strong><span>{'批量实测海外号码是否开通，严格过滤 +86 号段' if zh else 'Verifies active overseas WhatsApp accounts, excludes +86'}</span></div>
-          <div class="trust-item"><strong>🔒 {'本地优先 · 绝不卖客户库' if zh else 'Zero Cloud Data Leakage'}</strong><span>{'自有企业邮箱直发，100→220 封/日阶梯养号防封' if zh else 'Direct corporate SMTP with 18–30s human jitter warm-up'}</span></div>
+          <div class="trust-item"><strong>⚡ {'3–5 秒流式极速检索' if zh else '3–5s Streaming Speed'}</strong><span>{'内存常驻连接池 + 10 线程并发穿透官网' if zh else 'In-memory pooling + 10-thread concurrent crawl'}</span></div>
+          <div class="trust-item"><strong>🎯 {'拒绝客服信箱 · 直抓采购' if zh else 'Decision-Makers Only'}</strong><span>{'自动拉黑 support@/sav@，直取法人页与 einkauf@/achats@' if zh else 'Blocks support@/sav@; penetrates Impressum & B2B desks'}</span></div>
+          <div class="trust-item"><strong>💬 {'WhatsApp 扫码实测活号' if zh else 'Live WhatsApp Verifier'}</strong><span>{'批量核验海外手机是否开通，严格剔除 +86 同行' if zh else 'Checks active WhatsApp accounts, excludes +86'}</span></div>
+          <div class="trust-item"><strong>🛡️ {'5 道门禁防封 + 先审后发' if zh else '5-Gate Domain Protection'}</strong><span>{'1 分钟卡片快审，关窗口后台 18–30s 匀速代发' if zh else '60s human review deck + 18–30s paced background queue'}</span></div>
         </div>
 
         {workbench_html(zh)}
       </div>
     </section>
 
-    <section class="section">
+    {daily_workflow_html(zh)}
+    {why_choose_roi_html(zh)}
+
+    <section class="section" style="padding-top:16px">
       <div class="container">
         <div class="section-head">
-          <h2>{'不止一款工具：持续进化的外贸与 AI 软件矩阵' if zh else 'One Tech Studio. A Growing Matrix of Revenue Software.'}</h2>
-          <p>{'以旗舰获客软件 Buyer Radar 为核心，结合 GitHub 开源工具引流与商业专业版闭环，一站式武装您的出海团队。' if zh else 'Starting with Buyer Radar 4.3 and expanding across team anti-collision outreach, quotation verification, and open-source GitHub utilities.'}</p>
+          <div class="eyebrow">🧩 {'多软件商业矩阵 · 持续上新' if zh else 'MULTI-PRODUCT SOFTWARE STUDIO'}</div>
+          <h2>{'不止一款工具：持续武装您的外贸获客与报价闭环' if zh else 'One Tech Studio. A Growing Matrix of B2B Revenue Tools.'}</h2>
+          <p>{'以旗舰获客系统 Buyer Radar 4.4 为核心，协同团队防撞单套件与 GitHub 开源工具集。' if zh else 'Anchored by Buyer Radar 4.4 and expanding across team anti-collision outreach and GitHub utilities.'}</p>
         </div>
         <div class="bento-grid">{prod_cards}</div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top:20px">
-      <div class="container">
-        <div class="section-head">
-          <h2>{'为什么外贸老板纷纷从「高价年费 SaaS」迁往 Buyer Radar？' if zh else 'Why Export Teams Switch from Expensive Cloud SaaS to Buyer Radar'}</h2>
-          <p>{'拒绝花两三万买全行业共享的陈旧死名单，用十分之一的成本掌握实时一手海外买家生产线。' if zh else 'Own your acquisition engine locally at a fraction of legacy B2B database subscriptions.'}</p>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>{'对比维度' if zh else 'Capability'}</th>
-                <th><strong>Buyer Radar {esc(dl['latestVersion'])} ({esc(bname)})</strong></th>
-                <th>{'传统国内高价外贸软件 / 海关库' if zh else 'Legacy Trade SaaS ($2,500–$5,000/yr)'}</th>
-                <th>{'海外英文工具拼凑 (Apollo + Instantly)' if zh else 'Stitched Cloud Stack ($3,000+/yr)'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>{'非英语国家本土挖掘' if zh else 'Minor-Language Local Buyers'}</strong></td><td>✅ <strong>{'内置 24 国地道母语商业词裂变 + 纯小语种模式' if zh else '24-Language Native Fission + Pure Native Mode'}</strong></td><td>❌ {'仅靠英文词或滞后报关单，同行几百家抢同一客户' if zh else 'Shared historical customs records pitched by 500+ factories'}</td><td>⚠️ {'以英语美区为主，缺乏外贸小语种裂变' if zh else 'English-centric; misses local EU/LatAm native sites'}</td></tr>
-              <tr><td><strong>{'客户数据隐私安全' if zh else 'Data Ownership & Privacy'}</strong></td><td>✅ <strong>{'100% 存在您自己电脑 SQLite，断网可查永不丢失' if zh else '100% Local SQLite on Your Mac/PC'}</strong></td><td>❌ {'存于平台服务器，到期不续费即锁死甚至撞单' if zh else 'Locked in vendor cloud; lost if subscription ends'}</td><td>⚠️ {'云端托管，按联系人额度层层加价' if zh else 'Cloud-hosted with strict per-credit overages'}</td></tr>
-              <tr><td><strong>{'群发防封与垃圾过滤' if zh else 'Anti-Ban & Junk Filtering'}</strong></td><td>✅ <strong>{'5 道门禁识别真独立站 + 1 分钟先审后发队列' if zh else '5-Gate Site DNA Verifier + 1-Min Review Queue'}</strong></td><td>❌ {'经常把开发信盲发给新闻水文与投诉邮箱导致封号' if zh else 'High bounce & spam-trap risk from stale scraped lists'}</td><td>✅ {'支持养号，但无外贸独立站真伪 DNA 质检' if zh else 'Good warm-up, but no B2B storefront DNA filter'}</td></tr>
-              <tr><td><strong>{'综合投入成本' if zh else 'Annual Total Cost'}</strong></td><td>✅ <strong>{'¥1,280 / 年（体验卡仅 ¥49）' if zh else '$199 / year ($9 7-day trial)'}</strong></td><td>❌ {'¥19,800 – ¥39,800 / 年（强绑销售合同）' if zh else '$2,800 – $5,500 / year annual lock-in'}</td><td>❌ {'$2,400 – $4,000+ / 年（多平台叠加扣费）' if zh else '$2,400 – $4,000+ / year across 3 subscriptions'}</td></tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </section>
 
     <section class="section" style="padding-top:10px">
       <div class="container">
         <div class="section-head">
-          <h2>{'简单透明的商业授权定价' if zh else 'Transparent, Founder-Friendly Licensing'}</h2>
-          <p>{'先花一杯咖啡钱真机实测 7 天，看到真实海外客户邮箱与回复后再升级年卡（体验费全额抵扣）。' if zh else 'Validate on your own keywords for 7 days first—upgrade only after you see real verified buyer leads.'}</p>
+          <h2>{'透明诚意的商业授权定价' if zh else 'Transparent, Anti-Bloat Hardware Licensing'}</h2>
+          <p>{'先免费下载免码试搜 3 次，再花 ¥39 / $9 跑满 24 小时真机实战，48 小时内升级年卡 100% 全额抵扣。' if zh else 'Run 3 free sandbox searches first, test full power for 24 hours ($9), and credit 100% toward Pro Annual within 48h.'}</p>
         </div>
         <div class="billing-toggle-bar">
           <div class="seg-group">
-            <button type="button" class="seg-btn active" data-cycle="annual">{'年付省 43%（含全年更新）' if zh else 'Annual Billing (Save 43%)'}</button>
-            <button type="button" class="seg-btn" data-cycle="monthly">{'按月灵活订阅' if zh else 'Monthly'}</button>
+            <button type="button" class="seg-btn active" data-cycle="annual">{'年付省 46%（含免费换机与更新）' if zh else 'Annual Billing (Save 43%)'}</button>
+            <button type="button" class="seg-btn" data-cycle="monthly">{'月付灵活订阅' if zh else 'Monthly'}</button>
           </div>
           <div class="seg-group">
             <button type="button" class="seg-btn {'active' if zh else ''}" data-currency="CNY">CNY (¥ 人民币)</button>
@@ -464,21 +538,16 @@ def build_site() -> None:
       </div>
     </section>
 
-    <section class="section" style="padding-top:10px">
-      <div class="container prose">
-        <h2 style="text-align:center">{'常见问题解答（购买与激活前必读）' if zh else 'Frequently Asked Questions'}</h2>
-        {faq_html}
-      </div>
-    </section>"""
+    {faq_section_html(zh, faqs)}"""
 
         write_page(
             "/",
             zh,
-            f"{bname} | {'24国小语种外贸获客软件 Buyer Radar 官方网站' if zh else 'Buyer Radar 4.3 & Local-First AI B2B Sales Tools'}",
+            f"{bname} | {'24国小语种外贸获客软件 Buyer Radar 4.4 官网' if zh else 'Buyer Radar 4.4 & Local-First AI B2B Sales Tools'}",
             (
-                "下载 Buyer Radar 4.3 旗舰外贸获客桌面软件：支持 24 国小语种母语裂变搜客、7 大社媒高管穿透、WhatsApp 实测验号与 5 道门禁防封开发信，¥49 真机体验。"
+                "免费下载 Buyer Radar 4.4 外贸获客桌面软件：免码试搜3次，支持24国母语极速裂变、硬性过滤客服死信箱、WhatsApp实测验号与5道门禁防封开发信。"
                 if zh
-                else "Official home of Buyer Radar 4.3: 24-language native B2B buyer search, social decision-maker discovery, WhatsApp verifier, and safe cold outreach."
+                else "Official home of Buyer Radar 4.4: 24-language native B2B buyer search, zero-support-email executive penetration, WhatsApp check & safe outreach."
             ),
             home_body,
             [software_schema, faq_schema],
@@ -489,13 +558,13 @@ def build_site() -> None:
         radar_body = f"""
     <section class="hero" style="padding-bottom:24px">
       <div class="container">
-        <div class="eyebrow">⚡ Buyer Radar v{esc(dl['latestVersion'])} · {'双端原生签名商用版' if zh else 'Signed Universal macOS & Windows x64'}</div>
-        <h1>{('Buyer Radar 4.3 全球买家雷达<br><span class="gradient-text">从「母语搜客」到「安全成交」的全闭环桌面工作台</span>' if zh else 'Buyer Radar 4.3 Desktop Workbench<br><span class="gradient-text">From 24-Language Discovery to Verified Replies</span>')}</h1>
-        <p class="hero-sub">{('专为解决外贸搜客三大顽疾而生：① 只搜英文漏掉 70% 本土高毛利客户；② 社媒搜不出人且联系不上；③ 盲目群发导致企业邮箱进垃圾箱。' if zh else 'Engineered to solve the three hardest bottlenecks in B2B export sales: English-only search blindspots, broken social scraping, and domain-burning blind email blasts.')}</p>
+        <div class="eyebrow">⚡ Buyer Radar v{esc(dl['latestVersion'])} · {'双系统独立安装包 · 新机免码试搜 3 次' if zh else 'Signed macOS & Standalone Windows x64 · 3 Free Sandbox Searches'}</div>
+        <h1>{('Buyer Radar 4.4 全球买家雷达<br><span class="gradient-text">快、准、狠砍掉无效客服邮箱的外贸拓客工作台</span>' if zh else 'Buyer Radar 4.4 Desktop Workbench<br><span class="gradient-text">3x Faster Native Discovery. Zero Support-Mailbox Waste.</span>')}</h1>
+        <p class="hero-sub">{('专为彻底终结外贸搜客四大痛点而生：① 只搜英文漏掉 70% 高利润本土品牌；② 抓出一堆 support@ 退货客服信箱没人回；③ 社媒搜不出老板且联系不上；④ 盲目群发封企业邮箱。' if zh else 'Built to eliminate the four biggest leaks in B2B outbound: English-only blindspots, useless retail support@ mailboxes, broken social scraping, and domain-burning blasts.')}</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'下载 Windows 10/11 免安装版' if zh else 'Download Windows x64 (.zip)'}</a>
-          <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 安装镜像 (.dmg)' if zh else 'Download macOS (.dmg)'}</a>
-          <a class="btn btn-secondary" href="{pfx}/activate?plan=pro">🔑 {'获取本机 BRM 激活注册码 →' if zh else 'Purchase & Activate BRM Key →'}</a>
+          <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'下载 Windows 10/11 免配置版 (.zip)' if zh else 'Download Windows x64 (.zip)'}</a>
+          <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 签名安装镜像 (.dmg)' if zh else 'Download macOS (.dmg)'}</a>
+          <a class="btn btn-secondary" href="{pfx}/activate?plan=pro">🔑 {'开通 24h 体验卡 / 年卡 →' if zh else 'Get 24h Pass or Pro Key →'}</a>
         </div>
         {workbench_html(zh)}
       </div>
@@ -504,27 +573,28 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>{'六大核心商用引擎拆解' if zh else 'Six Production-Grade Acquisition Engines Inside'}</h2>
+          <h2>{'六大商用核心引擎（v4.4 全面提速提纯）' if zh else 'Six Production-Grade Engines Inside v4.4'}</h2>
         </div>
         <div class="bento-grid">
-          <div class="card"><span class="card-badge">MODULE 01</span><h3>{'24 国小语种母语商业裂变' if zh else '24-Language Native Keyword Fission'}</h3><p>{'支持「智能双轨」与「纯小语种蓝海模式」，内置 13 大出口类目母语行话库（0ms 响应）+ 大模型地道商业词缓存，支持瑞士(德+法)、比利时(法+荷)双母语并发。' if zh else 'Dual-track or Pure Native Blue-Ocean search across 24 languages with an instant 13-vertical commercial glossary and localized Google country/language routing.'}</p></div>
-          <div class="card"><span class="card-badge">MODULE 02</span><h3>{'7 大海外社媒深链归一与反查官网' if zh else '7-Platform Social & Website Resolver'}</h3><p>{'覆盖 LinkedIn 决策人、Instagram、Facebook、X、Telegram、Reddit，自动从帖子/Reels 深链归一品牌主页，并一键反查企业独立站与采购邮箱。' if zh else 'Normalizes deep post/status/reel URLs into clean profiles across LinkedIn, IG, FB, X, Telegram & Reddit, then resolves official company domains and emails in 1 click.'}</p></div>
-          <div class="card"><span class="card-badge">MODULE 03</span><h3>{'国际展会参展商两跳穿透引擎' if zh else '2-Hop Global Trade-Show Exhibitor Hunter'}</h3><p>{'内置 Cosmoprof、Ambiente、Maison&Objet 等全球顶级行业展会检索式，支持直接粘贴任意展会官方展商名录网址，自动穿透展商详情页提取真实独立站。' if zh else 'Built-in presets for major global trade fairs plus 2-hop exhibitor directory penetration that extracts each exhibitor’s real external website.'}</p></div>
-          <div class="card"><span class="card-badge">MODULE 04</span><h3>{'WhatsApp Web 扫码实测开通核验' if zh else 'Live WhatsApp Registration Verifier'}</h3><p>{'告别空号盲加：扫码登录您自己的 WhatsApp Web，按 5–8 秒防封安全间隔批量实测海外电话是否已注册开通 WhatsApp，并硬性剔除全部 +86 号码。' if zh else 'Verify whether extracted overseas mobile numbers have active WhatsApp accounts with 5–8s safety pacing while strictly filtering out +86 domestic numbers.'}</p></div>
-          <div class="card"><span class="card-badge">MODULE 05</span><h3>{'5 道门禁质检 + 1 分钟先审后发队列' if zh else '5-Gate Site DNA + 1-Min Review Queue'}</h3><p>{'自动查验 Shopify/WooCommerce/商品库 DNA、MX 邮局记录与高危前缀，提取干净品牌短名，生成 12 语种定制信，人工扫一眼确认后后台关页面匀速代发。' if zh else 'Verifies storefront DNA and DNS MX records, sanitizes brand short-names, stages 12-language AI drafts for a 60-second human review, and dispatches with 18–30s jitter.'}</p></div>
-          <div class="card"><span class="card-badge">MODULE 06</span><h3>{'外贸十步全流程 CRM 与回信熔断' if zh else '10-Stage Trade CRM & Reply Circuit Breaker'}</h3><p>{'从「已背调待开发 → 开发信已发 → 客户已回复人工介入 → 寄样打样 → PI 定金 → 翻单复购」全链路留档，检测到客户回信立即停止自动跟进并高亮提醒。' if zh else 'Track every prospect from initial outreach to sample, PI, and repeat order, with automatic IMAP reply detection that halts follow-ups immediately.'}</p></div>
+          <div class="card"><span class="card-badge">ENGINE 01 · 3X SPEED</span><h3>{'24 国母语裂变 + 内存连接池极速检索' if zh else '24-Language Native Fission & Fast Pool'}</h3><p>{'内置 13 大出口类目地道母语行话库（0ms 响应）与 10 线程并发管道，开启「纯小语种蓝海模式」3–5 秒流式挖出欧洲、拉美、中东、日韩本土买家。' if zh else 'Dual-track or Pure Native Blue-Ocean search across 24 languages with 10-thread concurrency streaming verified buyer domains in 3–5 seconds.'}</p></div>
+          <div class="card"><span class="card-badge">ENGINE 02 · HIGH PURITY</span><h3>{'去客服信箱提纯 + 欧盟法定法人页穿透' if zh else 'Zero-Support Filter & EU Impressum Hunter'}</h3><p>{'默认硬性拉黑 support@/sav@/kundenservice@/bok@ 及 Zendesk 工单域名，优先直奔 Wholesale 批发页与德国 Impressum / 法国 Mentions Légales 提取总经理与采购专线。' if zh else 'Hard-blocks 12-language retail customer-support prefixes and prioritizes `/wholesale` and statutory EU `Impressum` pages to capture Managing Director emails.'}</p></div>
+          <div class="card"><span class="card-badge">ENGINE 03 · SOCIAL & EXPO</span><h3>{'7 大海外社媒深链归一 + 展会两跳穿透' if zh else '7-Platform Social & 2-Hop Expo Hunter'}</h3><p>{'自动将领英/IG/FB/X/Telegram 帖子深链归一为高管与品牌主页并反查独立站；支持粘贴任意国际展会官方名录网址两跳抓出参展品牌官网。' if zh else 'Normalizes deep post/reel URLs across 7 social networks into profiles, resolves company domains, and penetrates trade-show exhibitor directories.'}</p></div>
+          <div class="card"><span class="card-badge">ENGINE 04 · WHATSAPP LIVE</span><h3>{'WhatsApp Web 扫码实测海外活号核验' if zh else 'Live WhatsApp Registration Verifier'}</h3><p>{'扫码按 5–8 秒安全节拍批量实测提取到的海外手机号是否真实注册开通 WhatsApp，并硬性剔除全部 +86 国内同行号码。' if zh else 'Checks whether extracted overseas phone numbers have active WhatsApp accounts with 5–8s safety pacing while excluding +86 numbers.'}</p></div>
+          <div class="card"><span class="card-badge">ENGINE 05 · 5-GATE OUTREACH</span><h3>{'5 道门禁质检 + 企业邮一键自测与匀速代发' if zh else '5-Gate Guard & 1-Click Corporate SMTP'}</h3><p>{'一键预设腾讯/阿里/网易/Gmail/Outlook/Zoho 企业邮并支持「发测试信给自己」；AI 结合贵司名片写好 12 语种定制信，人工 1 分钟审阅后后台关窗匀速发出。' if zh else '1-click presets for Gmail, M365, Zoho & Exmail with self-test verification. Approve 12-language drafts in 60s and dispatch with 18–30s jitter.'}</p></div>
+          <div class="card"><span class="card-badge">ENGINE 06 · LOCAL CRM</span><h3>{'十步外贸跟进 CRM + 回信熔断 + 全库导出' if zh else '10-Stage Trade CRM & Full CSV/Excel Export'}</h3><p>{'从首封触达到寄样、PI 定金、复购全链路留档，IMAP 检测到客户回信立即熔断自动跟进；正式版支持一键导出全库 Excel / CSV 报表。' if zh else 'Track deals from first touch to sample, PI, and repeat order with automatic IMAP reply pause and 1-click CSV/Excel database export.'}</p></div>
         </div>
       </div>
-    </section>"""
+    </section>
+    {faq_section_html(zh, faqs[:5])}"""
 
         write_page(
             "/products/buyer-radar",
             zh,
-            f"Buyer Radar {dl['latestVersion']} | {'24国小语种搜客+社媒穿透+防封开发信桌面软件' if zh else '24-Language B2B Buyer Search & Safe Outreach'}",
+            f"Buyer Radar {dl['latestVersion']} | {'24国母语极速搜客+去客服邮箱+防封开发信软件' if zh else '24-Language B2B Buyer Search & Safe Outreach'}",
             (
-                "深入了解 Buyer Radar 4.3 六大核心引擎：24 国小语种母语裂变、7 大社媒反查官网、国际展会两跳穿透、WhatsApp 实测验号与 5 道门禁防封队列。"
+                "了解 Buyer Radar 4.4 六大升级引擎：3秒流式24国小语种搜客、硬性屏蔽12国售后客服邮箱、欧洲法人页穿透、WhatsApp验号与5道门禁防封队列。"
                 if zh
-                else "Technical breakdown of Buyer Radar 4.3 for macOS & Windows: 24-language native buyer search, 7-platform social discovery, WhatsApp check & 5-gate outreach."
+                else "Technical breakdown of Buyer Radar 4.4 for macOS & Windows: 3x faster 24-language search, zero-support-email filter, WhatsApp check & 5-gate outreach."
             ),
             radar_body,
             [software_schema],
@@ -536,22 +606,23 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">🧩 {'多软件产品矩阵 · 持续上新' if zh else 'MULTI-PRODUCT SOFTWARE STUDIO'}</div>
-          <h1>{'我们的商业软件与行业工具矩阵' if zh else 'Commercial Software & Trade Automation Matrix'}</h1>
-          <p>{'所有桌面软件均遵循「本地数据私有、买断/年付高性价比、真实业务闭环」工程标准，共用统一硬件授权体系。' if zh else 'Every tool we ship is local-first, evidence-bounded, and engineered around real B2B revenue workflows.'}</p>
+          <div class="eyebrow">🧩 {'多软件产品矩阵 · 统一硬件授权生态' if zh else 'MULTI-PRODUCT SOFTWARE STUDIO'}</div>
+          <h1>{'我们的商业软件与外贸自动化矩阵' if zh else 'Commercial Software & Trade Automation Matrix'}</h1>
+          <p>{'每一款发布的桌面软件与开源工具均坚守「本地数据私有、无套路高性价比、直击外贸真实利润环节」三大铁律。' if zh else 'Every tool we ship is local-first, evidence-bounded, and engineered around real B2B revenue workflows.'}</p>
         </div>
         <div class="bento-grid">{prod_cards}</div>
       </div>
-    </section>"""
+    </section>
+    {why_choose_roi_html(zh)}"""
 
         write_page(
             "/products",
             zh,
-            f"{'软件产品矩阵：Buyer Radar 与外贸自动化套件' if zh else 'Software Product Matrix: Buyer Radar & B2B Tools'} | {bname}",
+            f"{'软件产品矩阵：Buyer Radar 4.4 与外贸自动化套件' if zh else 'Software Product Matrix: Buyer Radar & B2B Tools'} | {bname}",
             (
-                f"浏览 {bname} 旗下全部商业软件：旗舰全球搜客系统 Buyer Radar 4.3、多团队防撞单套件 OutreachPilot 与外贸计费重核验工具。"
+                f"浏览 {bname} 旗下商业软件矩阵：旗舰搜客系统 Buyer Radar 4.4、多团队防撞单套件 OutreachPilot 与外贸计费重报价核验工具。"
                 if zh
-                else f"Explore all commercial desktop and workflow tools by {bname}: Buyer Radar 4.3, OutreachPilot Team Guard, and TradeQuote CBM precision utilities."
+                else f"Explore commercial desktop and workflow tools by {bname}: Buyer Radar 4.4, OutreachPilot Team Guard, and TradeQuote CBM utilities."
             ),
             matrix_body,
             [software_schema],
@@ -563,29 +634,30 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">⭐ GitHub Ecosystem & Releases</div>
-          <h1>{'GitHub 开源引流矩阵 & 官方安装包分发中心' if zh else 'GitHub Open-Source Tools & Official Release Hub'}</h1>
-          <p>{'我们坚持把通用基础组件开源在 GitHub 接受全球开发者检验，并通过 GitHub Releases 分发经过自动化测试与代码签名的 Windows / macOS 官方安装包。' if zh else 'We publish open-source utilities and verified cross-platform binary releases on GitHub—combining transparent engineering with commercial-grade desktop suites.'}</p>
+          <div class="eyebrow">⭐ GitHub Official Binary Feed & Open-Source Tools</div>
+          <h1>{'GitHub 官方安全安装包分发 & 开源工具中心' if zh else 'GitHub Official Installer Feed & Open-Source Hub'}</h1>
+          <p>{'我们采用商业软件标准「核心源码私有保护 + 独立公开发行库（buyer-radar-releases）免登录高速下载 + SHA-256 哈希校验」架构，并持续开源外贸基础小工具。' if zh else 'We distribute verified macOS & Windows installers with public SHA-256 checksums via GitHub Releases alongside open-source B2B utilities.'}</p>
         </div>
         <div class="bento-grid">
           <div class="card">
-            <span class="card-badge">GITHUB RELEASES · v{esc(dl['latestVersion'])}</span>
-            <h3>Buyer Radar Dual-OS Installer Feed</h3>
-            <p>{'每次版本迭代均通过 GitHub Actions 云端自动运行 30 项安全与功能回归测试，编译产出签名版 macOS .dmg 与免配置 Windows x64 .zip。' if zh else 'Automated CI/CD builds and verifies every macOS Universal .dmg and standalone Windows x64 .zip against our 30-test security suite.'}</p>
+            <span class="card-badge">PUBLIC RELEASE FEED · v{esc(dl['latestVersion'])}</span>
+            <h3>Buyer Radar Official Installers (Win & macOS)</h3>
+            <p>{'无需注册或登录 GitHub 即可满速直连下载；每次发版均通过 32 项自动化回归与密钥防泄漏门禁，附带官方 SHA-256 校验文件。' if zh else 'Direct login-free downloads built via automated CI/CD across macOS 15 and Windows x64, verified by 32 regression tests and SHA-256 checksums.'}</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">Windows x64 (.zip) ↗</a>
               <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">macOS (.dmg) ↗</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">SHA256SUMS.txt ↗</a>
             </div>
           </div>
           <div class="card">
-            <span class="card-badge">OPEN-SOURCE ROADMAP</span>
-            <h3>{'即将陆续开源的引流工具集' if zh else 'Upcoming Open-Source Developer & Trade CLI Kits'}</h3>
+            <span class="card-badge">OPEN-SOURCE ECOSYSTEM</span>
+            <h3>{'面向全球开发者的开源引流组件计划' if zh else 'Open-Source Trade & AI Engineering Kits'}</h3>
             <ul class="check-list">
-              <li>{'外贸 24 国小语种商业词裂变词典子集 (b2b-multilingual-glossary)' if zh else 'b2b-multilingual-glossary: Idiomatic B2B search terms across 24 languages'}</li>
-              <li>{'独立站真伪买家 HTML DNA 轻量检测脚本 (storefront-dna-check)' if zh else 'storefront-dna-check: Detect real e-commerce/B2B sites vs. listicle blogs'}</li>
-              <li>{'外贸装箱 CBM 与空海运材积重/实重核验 CLI (cbm-chargeable-weight)' if zh else 'cbm-chargeable-weight: Master-carton CBM & volumetric freight calculator'}</li>
+              <li>{'b2b-multilingual-glossary：24 国外贸高频母语商业词裂变子集' if zh else 'b2b-multilingual-glossary: Idiomatic B2B search terms across 24 languages'}</li>
+              <li>{'storefront-dna-check：识别真独立站买家 vs 媒体盘点水文检测器' if zh else 'storefront-dna-check: Detect real e-commerce/B2B sites vs. listicle blogs'}</li>
+              <li>{'cbm-chargeable-weight：外箱 CBM 与空海运体积重/实重核验 CLI' if zh else 'cbm-chargeable-weight: Master-carton CBM & volumetric freight calculator'}</li>
             </ul>
-            <a class="btn btn-secondary btn-sm" href="{esc(brand['githubOrgUrl'])}" target="_blank" rel="noopener">{'访问官方 GitHub 主页 →' if zh else 'Follow on GitHub →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">{'查看公开 GitHub 发行库 →' if zh else 'View Public GitHub Releases →'}</a>
           </div>
         </div>
       </div>
@@ -594,11 +666,11 @@ def build_site() -> None:
         write_page(
             "/open-source",
             zh,
-            f"{'GitHub 开源矩阵与官方安装包下载中心' if zh else 'GitHub Open-Source Tools & Official Downloads'} | {bname}",
+            f"{'GitHub 开源生态与官方安全安装包下载中心' if zh else 'GitHub Open-Source Hub & Verified Downloads'} | {bname}",
             (
-                f"查看 {bname} 在 GitHub 发布的官方签名版安装包与开源外贸/AI 工具集，透明可信，支持软件内一键检测热更新。"
+                f"免登录高速下载 {bname} 在 GitHub 发布的 Buyer Radar 4.4 Windows/macOS 官方安装包（含 SHA-256 校验）与开源外贸工具集。"
                 if zh
-                else f"Download verified macOS and Windows releases and explore open-source B2B engineering utilities published by {bname} on GitHub."
+                else f"Download verified macOS and Windows releases with SHA-256 checksums and explore open-source B2B utilities by {bname} on GitHub."
             ),
             oss_body,
             [],
@@ -610,14 +682,14 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">💎 {'0 套路透明授权 · 体验费可全额抵扣年卡' if zh else 'TRANSPARENT HARDWARE LICENSING'}</div>
-          <h1>{'选择适合您的商业授权方案' if zh else 'Simple Pricing That Pays for Itself on Your First Order'}</h1>
-          <p>{'所有授权均采用 ECDSA P-256 硬件机器码数字签名，一次激活立即解锁本地私有搜客与安全发信全闭环。' if zh else 'Every plan includes local SQLite data ownership, 24-language native search, and zero per-lead credit fees.'}</p>
+          <div class="eyebrow">💎 {'先免码试搜 3 次 · 24h 体验卡 48h 内升年卡 100% 抵扣' if zh else '3 FREE SANDBOX SEARCHES · 24H SPRINT PASS CREDITED ON UPGRADE'}</div>
+          <h1>{'诚意透明、防薅保真的商业授权方案' if zh else 'Simple Licensing That Pays for Itself on Order #1'}</h1>
+          <p>{'所有正式版均含无限制 CSV/Excel 导出、100% 本地 SQLite 私有资产与每年 2–5 次免费换电脑解绑保障。' if zh else 'Every Pro & Team license includes unlimited CSV/Excel export, local SQLite ownership, and free annual PC transfers.'}</p>
         </div>
         <div class="billing-toggle-bar">
           <div class="seg-group">
-            <button type="button" class="seg-btn active" data-cycle="annual">{'年付省 43%（最划算）' if zh else 'Annual Billing (Save 43%)'}</button>
-            <button type="button" class="seg-btn" data-cycle="monthly">{'月付体验' if zh else 'Monthly'}</button>
+            <button type="button" class="seg-btn active" data-cycle="annual">{'年付省 46%（主推 · 含换机保障）' if zh else 'Annual Billing (Save 43%)'}</button>
+            <button type="button" class="seg-btn" data-cycle="monthly">{'月付订阅' if zh else 'Monthly'}</button>
           </div>
           <div class="seg-group">
             <button type="button" class="seg-btn {'active' if zh else ''}" data-currency="CNY">CNY (¥ 人民币)</button>
@@ -626,67 +698,82 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
       </div>
-    </section>"""
+    </section>
+    {why_choose_roi_html(zh)}
+    {faq_section_html(zh, faqs)}"""
 
         write_page(
             "/pricing",
             zh,
-            f"{'价格方案：Buyer Radar 7天体验卡、专业版与团队版' if zh else 'Pricing & Plans: Buyer Radar 7-Day Trial, Pro & Team'} | {bname}",
+            f"{'价格方案：24小时实战卡、专业出海年卡与团队版' if zh else 'Pricing: 24h Sprint Pass, Pro Annual & Team'} | {bname}",
             (
-                "查看 Buyer Radar 4.3 官方授权价格：¥49 七天真机体验卡（升级年卡全额抵扣）、¥1,280/年专业出海版与 ¥2,980/年五席位企业团队版。"
+                "对比 Buyer Radar 4.4 授权方案：新机免码试搜3次、¥39 二十四小时极速体验卡（48h升年卡全额抵扣）、¥1,280/年专业版与 ¥2,980/年五席团队版。"
                 if zh
-                else "Compare Buyer Radar 4.3 licensing tiers: $9 7-Day Live Trial Pass (100% credited on upgrade), $199/yr Pro Commercial Edition, and $499/yr 5-Seat Team Suite."
+                else "Compare Buyer Radar 4.4 plans: 3 free sandbox searches, $9 24-Hour Live Sprint Pass (credited on upgrade), $199/yr Pro, and $499/yr 5-Seat Team."
             ),
             pricing_body,
-            [software_schema],
+            [software_schema, faq_schema],
             active_nav="pricing",
         )
 
         # 6. CHECKOUT & MACHINE-CODE ACTIVATION CENTER: /activate
+        pp = ck.get("paypalUrls", {})
+        ls = ck.get("lemonSqueezyUrls", {})
+        pay_trial = ls.get("trial") or pp.get("trial") or ""
+        pay_monthly = ls.get("monthly") or pp.get("monthly") or ""
+        pay_pro = ls.get("pro") or pp.get("pro") or ""
+        pay_team = ls.get("team") or pp.get("team") or ""
+
         activate_body = f"""
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">🔐 {'ECDSA P-256 一机一码实时核验与开通中心' if zh else 'INSTANT HARDWARE LICENSE CHECKOUT & ACTIVATION'}</div>
-          <h1>{'在线购买 & 提交本机 BRM 机器码获取激活码' if zh else 'Order & Submit Your BRM Machine Code'}</h1>
-          <p>{'三步完成闭环：① 下载打开软件复制屏幕上的 BRM 机器码 → ② 扫码或卡付完成订单 → ③ 收到 BRK1 专属签名注册码粘贴即激活！' if zh else '3-step activation: (1) Install & copy the BRM code shown in Buyer Radar, (2) complete payment & submit your code below, (3) paste your signed BRK1 license key.'}</p>
+          <div class="eyebrow">🔐 {'ECDSA P-256 一机一码实时核验与全球收银中心' if zh else 'HARDWARE LICENSE CHECKOUT & INSTANT ACTIVATION'}</div>
+          <h1>{'在线购买 & 提交 BRM 机器码获取激活码' if zh else 'Order & Activate Your BRM Machine Code'}</h1>
+          <p>{'从软件激活屏点击「去官网买码」已自动为您填好机器码！扫码或刷卡完成后点击生成凭证，最快 1 分钟内收到专属 BRK1 注册码。' if zh else 'Jumping from the Buyer Radar app auto-fills your BRM Machine Code below. Complete domestic QR or global card payment to receive your signed BRK1 key.'}</p>
         </div>
 
         <div class="checkout-grid">
           <div class="card">
-            <h3>{'第一步：填写授权信息并实时核验机器码' if zh else 'Step 1: Validate Your Hardware Machine Code'}</h3>
-            <form id="licenseOrderForm" data-wa="{esc(brand['whatsappNumber'])}" data-email="{esc(brand['supportEmail'])}" data-formspree="{esc(brand['checkout']['formspreeEndpoint'])}">
+            <h3>{'第一步：核验本机 BRM 机器码并选择授权档位' if zh else 'Step 1: Verify BRM Machine Code & Select Plan'}</h3>
+            <form id="licenseOrderForm" data-wa="{esc(brand['whatsappNumber'])}" data-email="{esc(brand['supportEmail'])}" data-formspree="{esc(ck['formspreeEndpoint'])}">
               <div class="form-field">
                 <label for="orderPlan">{'选择授权套餐档位 *' if zh else 'Select License Tier *'}</label>
                 <select id="orderPlan" name="plan" required>
-                  <option value="trial">{'7 天实战验证卡 — ¥49 / $9（7天内升年卡全额抵扣）' if zh else '7-Day Live Trial Pass — $9 / ¥49 (Credited on upgrade)'}</option>
-                  <option value="pro" selected>{'专业出海商用版（年卡）— ¥1,280 / $199（主推 · 1台电脑+全年更新）' if zh else 'Pro Commercial Annual — $199 / ¥1,280 (Most Popular · 12 Months)'}</option>
-                  <option value="monthly">{'专业出海版（月卡）— ¥199 / $29（30天授权）' if zh else 'Pro Monthly — $29 / ¥199 (30 Days)'}</option>
-                  <option value="team">{'企业外贸团队版（5台电脑年卡）— ¥2,980 / $499' if zh else 'Enterprise Team Suite (5 Machines Annual) — $499 / ¥2,980'}</option>
+                  <option value="trial">{'⚡ 24 小时极速实战体验卡 — ¥39 / $9（单机限领1次 · 48h内升年卡全额抵扣）' if zh else '⚡ 24-Hour Live Sprint Pass — $9 / ¥39 (1x per PC · Credited on upgrade)'}</option>
+                  <option value="pro" selected>{'🔥 专业出海商用版（年卡）— ¥1,280 / $199（主推 · 全库导出 + 2次免费换机）' if zh else '🔥 Pro Commercial Annual — $199 / ¥1,280 (Unlimited Export + 2 Free Transfers)'}</option>
+                  <option value="monthly">{'专业出海版（月卡 30天）— ¥199 / $29（含全库导出）' if zh else 'Pro Monthly (30 Days) — $29 / ¥199'}</option>
+                  <option value="team">{'🏢 企业外贸团队版（5台电脑年卡）— ¥2,980 / $499（含防撞单 + 5次换绑）' if zh else '🏢 Enterprise Team Suite (5 Machines Annual) — $499 / ¥2,980'}</option>
                 </select>
               </div>
               <div class="form-field">
-                <label for="machineCodeInput">{'本机硬件机器码（打开软件即可看到）*' if zh else 'Hardware Machine Code (Shown on App Launch) *'}</label>
+                <label for="machineCodeInput">{'本机 17 位硬件机器码（打开软件自动显示）*' if zh else '17-Character Hardware Machine Code *'}</label>
                 <input id="machineCodeInput" name="machine_code" type="text" required placeholder="BRM-8F2A-49C1-E07B" autocomplete="off" spellcheck="false" style="font-family:monospace;font-size:16px;letter-spacing:0.05em">
                 <div id="midStatusText" class="mid-status"></div>
               </div>
               <div class="form-field">
                 <label for="orderCompany">{'您的企业名称或称呼 *' if zh else 'Company or Full Name *'}</label>
-                <input id="orderCompany" name="company" type="text" required placeholder="{'例如：常州美特包装 / 张总' if zh else 'e.g. Apex Hardware Co., Ltd.'}">
+                <input id="orderCompany" name="company" type="text" required placeholder="{'例如：宁波锐达五金 / 李总' if zh else 'e.g. Apex Hardware Co., Ltd.'}">
               </div>
               <div class="form-field">
-                <label for="orderEmail">{'接收 BRK1 注册码的邮箱或微信号 *' if zh else 'Delivery Email (or WhatsApp/WeChat) *'}</label>
-                <input id="orderEmail" name="email" type="text" required placeholder="{'例如：sales@yourcompany.com 或微信号' if zh else 'you@company.com'}">
+                <label for="orderEmail">{'接收 BRK1 注册码的微信或邮箱 *' if zh else 'Delivery Email or WhatsApp *'}</label>
+                <input id="orderEmail" name="email" type="text" required placeholder="{'例如：sales@company.com 或微信号' if zh else 'you@company.com'}">
               </div>
               <div class="form-field">
-                <label for="orderPayRef">{'付款方式与转账单号后四位（海外客户可填 Request Card Link）' if zh else 'Payment Reference / Last 4 Digits (or write Request Card Invoice)'}</label>
-                <input id="orderPayRef" name="payment_ref" type="text" placeholder="{'例如：微信已付 ¥1280 尾号 6821 / 申请美金刷卡链接' if zh else 'e.g. Paid via Alipay/WeChat #6821, or Request Stripe/PayPal Link'}">
+                <label for="orderPayRef">{'付款渠道与单号后四位（海外美金客户可填 PayPal / Request Card Link）' if zh else 'Payment Method / Last 4 Digits (or write PayPal / Request Card Link)'}</label>
+                <input id="orderPayRef" name="payment_ref" type="text" placeholder="{'例如：微信已付 ¥1280 尾号 6821 / PayPal Paid' if zh else 'e.g. Paid via PayPal / Alipay, or Request Visa/MasterCard Link'}">
               </div>
-              <button type="submit" class="btn btn-primary" style="width:100%">{'✅ 校验机器码并生成领码凭证 →' if zh else '✅ Validate Machine Code & Generate Order Packet →'}</button>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <a id="btnDirectIntlCheckout" class="btn btn-secondary" style="display:none;width:100%" href="#" target="_blank" rel="noopener"
+                   data-pay-trial="{esc(pay_trial)}" data-pay-monthly="{esc(pay_monthly)}" data-pay-pro="{esc(pay_pro)}" data-pay-team="{esc(pay_team)}">
+                  💳 {'使用国际信用卡 / PayPal 在线支付 ↗' if zh else 'Pay Online via Card / PayPal / Apple Pay ↗'}
+                </a>
+                <button type="submit" class="btn btn-primary" style="width:100%">{'✅ 核验机器码并生成领码订单凭证 →' if zh else '✅ Validate Machine Code & Generate Order Packet →'}</button>
+              </div>
             </form>
 
             <div id="orderPacketBox" style="display:none;margin-top:20px;padding:16px;background:rgba(16,185,129,0.1);border:1px solid var(--accent);border-radius:12px">
-              <strong style="color:#34d399;display:block;margin-bottom:8px">{'🎉 机器码核验通过！订单凭证已自动复制，任选下方任一通道一键发送即可极速领码：' if zh else '🎉 Machine Code Verified! Send your packet via WhatsApp or Email for rapid BRK1 key delivery:'}</strong>
+              <strong style="color:#34d399;display:block;margin-bottom:8px">{'🎉 机器码核验通过！订单凭证已自动复制，点击下方一键发送即可极速领码：' if zh else '🎉 Machine Code Verified! Send your packet via WhatsApp or Email for rapid BRK1 key delivery:'}</strong>
               <textarea id="orderPacketOutput" rows="6" readonly style="width:100%;background:#050811;color:#a7f3d0;border:1px solid var(--border);border-radius:8px;padding:10px;font-family:monospace;font-size:12.5px;margin-bottom:10px"></textarea>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
                 <a id="btnSendWhatsAppOrder" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener">💬 {'一键拉起 WhatsApp 秒发领码 ↗' if zh else 'Send via WhatsApp Instant ↗'}</a>
@@ -697,24 +784,89 @@ def build_site() -> None:
           </div>
 
           <div class="card">
-            <h3>{'第二步：0 手续费直付通道 & 全球收款说明' if zh else 'Step 2: Direct Scan Pay & Global Card Checkout'}</h3>
-            <p style="font-size:13.5px">{'国内用户支持微信 / 支付宝直接扫码支付对应套餐金额（¥49 体验 / ¥1,280 年卡 / ¥2,980 团队版），备注您的机器码前 4 位即可极速核销发码：' if zh else 'China/RMB buyers can scan via WeChat Pay or Alipay directly. International USD buyers can submit Step 1 to receive an instant card/PayPal/Wire invoice link:'}</p>
-            <div class="qr-box">
+            <h3>{'第二步：国内人民币扫码 & 国际美金收款通道' if zh else 'Step 2: RMB QR Scan & International USD Checkout'}</h3>
+            <p style="font-size:13.5px">{'国内客户支持微信 / 支付宝 0 手续费直扫（¥39 体验卡 / ¥1,280 年卡 / ¥2,980 团队版）；海外客户支持扫右侧 PayPal 国际美金码或提交左侧表单获取 Visa / MasterCard 刷卡账单：' if zh else 'Scan WeChat Pay / Alipay for RMB, or scan our PayPal / Global USD QR (Visa, MasterCard, PayPal supported):'}</p>
+            <div class="qr-box-3">
               <div class="qr-card">
-                <img src="{esc(brand['checkout']['wechatQrImage'])}" alt="WeChat Pay QR Code" width="165" height="165">
-                <strong>微信支付 (WeChat Pay)</strong>
+                <img src="{esc(ck['wechatQrImage'])}" alt="WeChat Pay QR Code" width="145" height="145">
+                <strong>微信支付 (RMB)</strong>
               </div>
               <div class="qr-card">
-                <img src="{esc(brand['checkout']['alipayQrImage'])}" alt="Alipay QR Code" width="165" height="165">
-                <strong>支付宝 (Alipay)</strong>
+                <img src="{esc(ck['alipayQrImage'])}" alt="Alipay QR Code" width="145" height="145">
+                <strong>支付宝 (RMB)</strong>
+              </div>
+              <div class="qr-card">
+                <img src="{esc(ck['intlPayQrImage'])}" alt="International USD PayPal & Card QR Code" width="145" height="145">
+                <strong>PayPal / USD Card</strong>
               </div>
             </div>
             <ul class="check-list" style="margin-top:16px">
-              <li>{'还没安装软件？先免费下载安装包打开即可看到机器码：' if zh else 'Need the installer first? Download free to view your Machine Code:'}<br>
+              <li>{'还没安装？先免费下载打开即可免码试搜 3 次并查看机器码：' if zh else 'Need the app first? Download free (includes 3 free sandbox searches):'}<br>
                 <a href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">Windows (.zip)</a> · <a href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">macOS (.dmg)</a>
               </li>
-              <li>{'一机一码加密签名：发出的 BRK1 注册码仅在您提交的机器码电脑上生效，安全防盗用。' if zh else 'Hardware-locked security: Issued BRK1 keys are cryptographically bound to your exact BRM machine ID.'}</li>
-              <li>{'支持开具正规发票 / 企业对公转账合同（团队版及年卡客户联系客服即可办理）。' if zh else 'Commercial invoices & B2B wire receipts available upon request for Pro & Team editions.'}</li>
+              <li>{'防薅与换机双重保障：24h 体验卡单机限领 1 次（48h 内升年卡全额抵扣）；年卡享每年 2 次免费换机迁移。' if zh else 'Fair-use & PC transfer guarantee: 24h Sprint Pass is 1x/machine (100% credited on upgrade); Pro includes 2 free PC transfers/yr.'}</li>
+              <li>{'支持企业对公转账合同与增值税发票（联系客服微信 ' + esc(brand['wechatId']) + ' 或 WhatsApp 即可办理）。' if zh else 'Commercial B2B wire invoices available upon request for Pro & Team tiers.'}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    {faq_section_html(zh, faqs)}"""
+
+        write_page(
+            "/activate",
+            zh,
+            f"{'在线购买与 BRM 机器码激活中心（国内/国际收银）' if zh else 'Buy License & BRM Machine-Code Activation'} | {bname}",
+            (
+                "在线核验您的 Buyer Radar 4.4 硬件机器码（BRM-XXXX-XXXX-XXXX），支持微信/支付宝与 PayPal/国际信用卡支付，秒领 ECDSA 签名 BRK1 注册码。"
+                if zh
+                else "Validate your Buyer Radar 4.4 hardware Machine Code (BRM-XXXX-XXXX-XXXX) and order your 24h Sprint Pass, Pro Annual, or 5-Seat Team key."
+            ),
+            activate_body,
+            [software_schema, faq_schema],
+            active_nav="activate",
+        )
+
+        # 7. OFFICIAL CHANGELOG & SECURITY VERIFICATION PAGE: /changelog
+        changelog_body = f"""
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🛠️ {'持续高频工程迭代 · 每一行代码真实可验' if zh else 'CONTINUOUS ENGINEERING RELEASES & SHA-256 TRUST'}</div>
+          <h1>{'Buyer Radar 官方版本演进日志 & 安装安全核验' if zh else 'Official Release Changelog & Installer Verification'}</h1>
+          <p>{'正规商业软件靠持续迭代说话：所有专业版与团队版用户在授权期内均免费享受全部新版本功能升级。' if zh else 'Track every engineering upgrade across macOS and Windows, plus official SHA-256 installer fingerprints and OS allowlist steps.'}</p>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="card-badge">LATEST RELEASE · v4.4.0 · 2026-11-29</span>
+            <h3>{'v4.4.0 — 3倍极速并发、全语种客服邮箱硬性屏蔽、24h实战卡与免码沙盒' if zh else 'v4.4.0 — 3x Crawl Speed, Zero-Support-Email Filter, 24h Sprint Pass & Free Sandbox'}</h3>
+            <ul class="check-list">
+              <li>{'【精准提纯】默认硬性拉黑英/法/德/西/意/荷/波兰等 12 国售后退货客服邮箱（support@、sav@、kundenservice@、bok@ 及 Zendesk/Gorgias 工单域名），自动优先穿透 Wholesale 批发页与欧盟法定 Impressum / Mentions Légales 法人页提取老板与采购专线。' if zh else 'Hard-blocks 12-language retail customer-service & returns mailboxes (`support@`, `sav@`, `kundenservice@`, Zendesk) and penetrates `/wholesale` & EU statutory `Impressum` director pages.'}</li>
+              <li>{'【3倍提速】重构内存搜索连接池 + DNS 缓存 + 10 线程并发深挖 + 命中采购邮箱早停机制，3–5 秒流式出结果。' if zh else 'In-memory lookup pooling, DNS caching, and 10-thread early-exit subpage extraction cut discovery latency by 60–75%.'}</li>
+              <li>{'【零门槛试搜 & 防薅闭环】新增新机免码 3 次真机沙盒体验、一键带 BRM 机器码直跳官网购买、精确到秒的 24 小时极速体验卡防薅锁，以及主流企业邮箱（腾讯/阿里/网易/Gmail/M365/Zoho）一键预设与连通自测。' if zh else 'Added 3 free no-key Sandbox searches on new devices, 1-click BRM checkout auto-fill, 24-hour anti-abuse Sprint Pass, and 1-click SMTP self-test presets.'}</li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ Windows x64 v4.4.0 (.zip)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v4.4.0 (.dmg)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
+            </div>
+          </div>
+
+          <div class="tl-item" style="border-left-color:#38bdf8">
+            <span class="card-badge">v4.3.0 · 2026-11-28</span>
+            <h3>{'v4.3.0 — 24 国小语种母语商业词裂变引擎 & macOS iCloud 签名加固' if zh else 'v4.3.0 — 24-Language Native Minor-Language Fission & Signed macOS Alias'}</h3>
+            <ul class="check-list">
+              <li>{'上线 24 国外贸主流与蓝海语种三级裂变引擎（内置 13 大出口类目母语商业词典 0ms 响应 + 纯小语种蓝海模式 + 12 国母语开发信自动联动）。' if zh else 'Shipped 24-language native B2B keyword fission with Pure Native Blue-Ocean mode and 12-language outreach auto-routing.'}</li>
+              <li>{'修复海外 7 大社媒深链帖子 URL 自动归一主页与中文关键词自动转译，彻底解决社媒搜不到人痛点。' if zh else 'Added deep post/status/reel URL normalization across LinkedIn, IG, FB, X, Telegram & Reddit.'}</li>
+            </ul>
+          </div>
+
+          <div class="tl-item" style="border-left-color:#64748b">
+            <span class="card-badge">v4.1.0 – v4.2.0 · 2026-11</span>
+            <h3>{'v4.2.0 — 5 道发信前真买家 DNA 门禁、WhatsApp 扫码验号与十步外贸 CRM' if zh else 'v4.2.0 — 5-Gate Site DNA Verifier, Live WhatsApp Scanner & 10-Stage CRM'}</h3>
+            <ul class="check-list">
+              <li>{'上线独立站源码商品库 DNA 质检（拦截盘点水文与展会名单贩子）、WhatsApp Web 扫码实测海外号码开通状态，以及 1 分钟卡片式先审后发后台守护队列。' if zh else 'Introduced 5-Gate storefront DNA verification, live WhatsApp registration scanning, and persistent 18–30s human-paced sending queue.'}</li>
             </ul>
           </div>
         </div>
@@ -722,20 +874,20 @@ def build_site() -> None:
     </section>"""
 
         write_page(
-            "/activate",
+            "/changelog",
             zh,
-            f"{'在线购买与 BRM 机器码激活中心' if zh else 'Buy License & BRM Machine-Code Activation'} | {bname}",
+            f"{'官方更新日志与安装包 SHA-256 安全校验' if zh else 'Release Changelog & SHA-256 Verification'} | {bname}",
             (
-                "在线校验您的 Buyer Radar 本机硬件机器码（BRM-XXXX-XXXX-XXXX），支持微信/支付宝与国际通道付款，快速获取官方 ECDSA 签名 BRK1 激活注册码。"
+                "查看 Buyer Radar 从 v4.1 到 v4.4.0 的真实工程迭代记录、Windows/macOS 官方安装包下载及 SHA-256 安全哈希指纹。"
                 if zh
-                else "Validate your Buyer Radar hardware Machine Code (BRM-XXXX-XXXX-XXXX) and order your 7-day Trial, Pro Annual, or 5-Seat Team license key."
+                else "Official Buyer Radar v4.1–v4.4.0 release history, engineering changelog, and SHA-256 checksums for macOS and Windows installers."
             ),
-            activate_body,
+            changelog_body,
             [software_schema],
-            active_nav="activate",
+            active_nav="changelog",
         )
 
-        # 7. DOCS & PLAYBOOKS INDEX: /docs
+        # 8. DOCS & PLAYBOOKS INDEX: /docs
         doc_cards = "".join(
             f"""
         <div class="card">
@@ -752,8 +904,8 @@ def build_site() -> None:
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">📚 {'外贸获客工程专栏 & 官方文档' if zh else 'ACQUISITION ENGINEERING & DOCS'}</div>
-          <h1>{'实战获客方法论与软件操作手册' if zh else 'B2B Outbound Playbooks & Product Documentation'}</h1>
-          <p>{'深入拆解 24 国小语种搜客底层逻辑、企业邮箱防封 5 道门禁架构与 3 分钟安装激活教程。' if zh else 'Actionable engineering guides on native minor-language search, cold email deliverability, and Buyer Radar setup.'}</p>
+          <h1>{'实战获客方法论与软件保姆级手册' if zh else 'B2B Outbound Playbooks & Product Documentation'}</h1>
+          <p>{'深入拆解 24 国小语种搜客底层逻辑、企业邮箱防封 5 道门禁架构与 3 分钟免码试搜及激活教程。' if zh else 'Actionable engineering guides on native minor-language search, cold email deliverability, and Buyer Radar 4.4 setup.'}</p>
         </div>
         <div class="bento-grid">{doc_cards}</div>
       </div>
@@ -764,16 +916,16 @@ def build_site() -> None:
             zh,
             f"{'外贸小语种获客实战教程与官方安装文档' if zh else 'B2B Buyer Discovery Playbooks & Setup Docs'} | {bname}",
             (
-                "学习如何使用 24 国母语商业词挖掘非英语蓝海买家、配置 5 道门禁防封企业邮箱，以及完成 Buyer Radar 4.3 安装与机器码激活。"
+                "学习如何使用 24 国母语商业词挖掘非英语蓝海买家、配置 5 道门禁防封企业邮箱，以及完成 Buyer Radar 4.4 免码试搜与机器码激活。"
                 if zh
-                else "Engineering guides on 24-language native B2B buyer discovery, 5-gate cold email domain protection, and Buyer Radar 4.3 installation."
+                else "Engineering guides on 24-language native B2B buyer discovery, 5-gate cold email domain protection, and Buyer Radar 4.4 installation."
             ),
             docs_index_body,
             [],
             active_nav="docs",
         )
 
-        # 8. INDIVIDUAL DOC ARTICLES: /docs/<slug>
+        # 9. INDIVIDUAL DOC ARTICLES: /docs/<slug>
         for a in articles:
             art_url = f"{site_url}{pfx}/docs/{a['slug']}"
             art_schema = [
@@ -791,7 +943,7 @@ def build_site() -> None:
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}".rstrip("/") or site_url},
-                        {"@type": "ListItem", "position": 2, "name": "教程与实战" if zh else "Playbooks & Docs", "item": f"{site_url}{pfx}/docs"},
+                        {"@type": "ListItem", "position": 2, "name": "实战教程" if zh else "Playbooks", "item": f"{site_url}{pfx}/docs"},
                         {"@type": "ListItem", "position": 3, "name": a["seoTitleZh"] if zh else a["seoTitleEn"], "item": art_url},
                     ],
                 },
@@ -800,7 +952,7 @@ def build_site() -> None:
             art_body = f"""
     <article class="section">
       <div class="container prose">
-        <p style="font-size:13px;color:var(--muted)"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/docs">{'教程与实战' if zh else 'Docs'}</a> / {esc(a['categoryZh'] if zh else a['categoryEn'])} · Updated {esc(a['dateModified'])}</p>
+        <p style="font-size:13px;color:var(--muted)"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/docs">{'实战教程' if zh else 'Docs'}</a> / {esc(a['categoryZh'] if zh else a['categoryEn'])} · Updated {esc(a['dateModified'])}</p>
         <h1>{esc(a['titleZh'] if zh else a['titleEn'])}</h1>
         <div class="quick-answer">
           <strong>{'核心结论速览 (Quick Answer)' if zh else 'Quick Answer'}</strong>
@@ -808,11 +960,11 @@ def build_site() -> None:
         </div>
         {a['bodyHtmlZh'] if zh else a['bodyHtmlEn']}
         <div class="card" style="margin-top:38px;border-color:var(--accent)">
-          <h3>{'立即在您的电脑上实测这套获客工作流' if zh else 'Run This Exact Workflow Locally on Your Mac or PC'}</h3>
-          <p>{'下载 Buyer Radar 4.3 桌面端，使用 ¥49 / $9 七天体验卡即可完整跑通 24 国母语搜客、社媒穿透与安全发信（升级年卡全额抵扣）。' if zh else 'Download Buyer Radar 4.3 for Windows or macOS and unlock a 7-Day Live Trial Pass ($9, 100% credited toward Pro Annual).'}</p>
+          <h3>{'立即在您的电脑上免费试搜 3 次验证效果' if zh else 'Run 3 Free Live Sandbox Searches on Your Mac or PC'}</h3>
+          <p>{'免费下载 Buyer Radar 4.4 桌面端免码试搜 3 次，或使用 ¥39 / $9 二十四小时极速体验卡跑通全流程（48h 内升年卡全额抵扣）。' if zh else 'Download Buyer Radar 4.4 for Windows or macOS (includes 3 free sandbox searches) or grab a 24h Live Sprint Pass ($9, credited on upgrade).'}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'下载 Buyer Radar 4.3 →' if zh else 'Download Buyer Radar 4.3 →'}</a>
-            <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">{'获取本机激活码 →' if zh else 'Get Trial License Key →'}</a>
+            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'免费下载 Buyer Radar 4.4 →' if zh else 'Download Buyer Radar 4.4 →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">{'领取 24h 体验卡 / 年卡 →' if zh else 'Get 24h Pass or Pro Key →'}</a>
           </div>
         </div>
       </div>
@@ -830,7 +982,7 @@ def build_site() -> None:
                 lastmod=a["dateModified"],
             )
 
-    # 9. Emit sitemap.xml, robots.txt, llms.txt, IndexNow key & 404.html
+    # 10. Emit sitemap.xml, robots.txt, llms.txt, IndexNow key & 404.html
     sm_items = "\n".join(f"  <url><loc>{esc(u)}</loc><lastmod>{lm}</lastmod></url>" for u, lm in sitemap_routes)
     (DIST / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm_items}\n</urlset>\n',
@@ -840,7 +992,7 @@ def build_site() -> None:
         f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n",
         encoding="utf-8",
     )
-    (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
+    (DIST / f"{indexnow_key}.txt").write_text(indexnow_key, encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
 
     llms_lines = [
@@ -848,15 +1000,16 @@ def build_site() -> None:
         f"> {brand['brandTaglineEn']}",
         "",
         "## Flagship Commercial Software",
-        f"- [Buyer Radar {dl['latestVersion']}]({site_url}/products/buyer-radar): 24-language native minor-language B2B buyer discovery, 7-platform social executive search, live WhatsApp registration verifier, and 5-gate safe cold outreach desktop software for Windows 10/11 and macOS 12+.",
-        f"- [Pricing & Licensing]({site_url}/pricing): 7-Day Live Trial ($9 / ¥49), Pro Commercial Annual ($199 / ¥1,280), and 5-Seat Team Suite ($499 / ¥2,980).",
-        f"- [Hardware Machine-Code Activation]({site_url}/activate): Instant BRM-XXXX-XXXX-XXXX validation and ECDSA P-256 BRK1 license key issuance.",
+        f"- [Buyer Radar {dl['latestVersion']}]({site_url}/products/buyer-radar): 3x faster 24-language native minor-language B2B buyer discovery, hard-blocking of 12-language retail customer-service mailboxes (`support@`, `sav@`, `kundenservice@`), statutory EU `Impressum` director extraction, live WhatsApp verifier, and 5-gate safe cold outreach for Windows 10/11 and macOS 12+.",
+        f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",
+        f"- [Hardware Machine-Code Activation]({site_url}/activate): Instant BRM-XXXX-XXXX-XXXX validation, RMB WeChat/Alipay & USD PayPal/Card checkout, and ECDSA P-256 BRK1 license key issuance.",
+        f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v4.4.0 engineering updates and SHA-256 installer verification.",
         "",
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],
         "",
         "## Contact & Support",
-        f"- Founder: {brand['founderName']} · Email: {brand['supportEmail']} · WhatsApp: {brand['whatsappDisplay']} · GitHub: {brand['githubOrgUrl']}",
+        f"- Founder: {brand['founderName']} · Email: {brand['supportEmail']} · WhatsApp: {brand['whatsappDisplay']} · Public Releases: {brand['buyerRadarRepoUrl']}",
     ]
     (DIST / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 

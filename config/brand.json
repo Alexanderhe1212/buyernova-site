@@ -9,11 +9,15 @@
   "whatsappDisplay": "+86 172 0711 0964",
   "wechatId": "Hugo_RadarStack",
   "githubOrgUrl": "https://github.com/Alexanderhe1212",
-  "buyerRadarRepoUrl": "https://github.com/Alexanderhe1212/buyer-radar",
+  "buyerRadarRepoUrl": "https://github.com/Alexanderhe1212/buyer-radar-releases",
+  "seo": {
+    "indexNowKey": "a8f4c291d7e04b6392c150e87a3b6d41"
+  },
   "downloads": {
-    "macosDmgUrl": "https://github.com/Alexanderhe1212/buyer-radar/releases/latest/download/Buyer-Radar-macOS.dmg",
-    "windowsZipUrl": "https://github.com/Alexanderhe1212/buyer-radar/releases/latest/download/Buyer-Radar-Windows-x64.zip",
-    "latestVersion": "4.3.0",
+    "macosDmgUrl": "https://github.com/Alexanderhe1212/buyer-radar-releases/releases/latest/download/Buyer-Radar-macOS.dmg",
+    "windowsZipUrl": "https://github.com/Alexanderhe1212/buyer-radar-releases/releases/latest/download/Buyer-Radar-Windows-x64.zip",
+    "checksumsUrl": "https://github.com/Alexanderhe1212/buyer-radar-releases/releases/latest/download/SHA256SUMS.txt",
+    "latestVersion": "4.4.0",
     "releaseDate": "2026-11-29"
   },
   "checkout": {
@@ -21,11 +25,18 @@
     "formspreeEndpoint": "",
     "wechatQrImage": "/assets/pay-wechat-placeholder.svg",
     "alipayQrImage": "/assets/pay-alipay-placeholder.svg",
+    "intlPayQrImage": "/assets/pay-intl-placeholder.svg",
+    "paypalUrls": {
+      "trial": "",
+      "monthly": "",
+      "pro": "",
+      "team": ""
+    },
     "lemonSqueezyUrls": {
       "trial": "",
-      "pro_monthly": "",
-      "pro_annual": "",
-      "team_annual": ""
+      "monthly": "",
+      "pro": "",
+      "team": ""
     }
   }
 }

@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Automated SEO, GEO, Schema.org, Hreflang & Link Gate for RadarStack Software Studio Site."""
+from __future__ import annotations
+
+import json
+import re
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+
+
+class PageInspector(HTMLParser):
+    def __init__(self, html_text: str):
+        super().__init__()
+        self.h1 = 0
+        self.in_title = False
+        self.title = ""
+        self.desc = ""
+        self.robots = []
+        self.canonical = []
+        self.hreflangs: dict[str, str] = {}
+        self.links: list[str] = []
+        self.ld_blocks: list[str] = []
+        self.in_ld = False
+        self.cur_ld = ""
+        self.img_missing_alt: list[str] = []
+        self.feed(html_text)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = {k: (v or "") for k, v in attrs}
+        if tag == "h1":
+            self.h1 += 1
+        elif tag == "title":
+            self.in_title = True
+        elif tag == "meta":
+            name = a.get("name", "").lower()
+            if name == "description":
+                self.desc = a.get("content", "")
+            elif name == "robots":
+                self.robots.append(a.get("content", ""))
+        elif tag == "link":
+            rel = a.get("rel", "").lower()
+            if rel == "canonical":
+                self.canonical.append(a.get("href", ""))
+            elif rel == "alternate" and a.get("hreflang"):
+                self.hreflangs[a["hreflang"]] = a.get("href", "")
+        elif tag == "a" and a.get("href"):
+            self.links.append(a["href"])
+        elif tag == "img" and not a.get("alt", "").strip():
+            self.img_missing_alt.append(a.get("src", ""))
+        elif tag == "script" and a.get("type") == "application/ld+json":
+            self.in_ld = True
+            self.cur_ld = ""
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.title += data
+        if self.in_ld:
+            self.cur_ld += data
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
+        elif tag == "script" and self.in_ld:
+            self.ld_blocks.append(self.cur_ld)
+            self.in_ld = False
+
+
+def main() -> int:
+    brand = json.loads((ROOT / "config/brand.json").read_text(encoding="utf-8"))
+    site_url = brand["siteUrl"].rstrip("/")
+    sm_root = ET.parse(DIST / "sitemap.xml").getroot()
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    urls = [n.findtext("s:loc", "", ns) for n in sm_root.findall("s:url", ns)]
+    lastmods = [n.findtext("s:lastmod", "", ns) for n in sm_root.findall("s:url", ns)]
+    assert len(urls) == 20 and all(lastmods), f"Expected 20 dated sitemap URLs, got {len(urls)}"
+
+    seen_titles = set()
+    seen_descs = set()
+    for u in urls:
+        rel_p = urlsplit(u).path.strip("/")
+        html_file = (DIST / rel_p / "index.html") if rel_p else (DIST / "index.html")
+        assert html_file.is_file(), f"Missing built file for {u}"
+        p = PageInspector(html_file.read_text(encoding="utf-8"))
+        assert p.h1 == 1, f"{u}: expected 1 H1, got {p.h1}"
+        t_clean = p.title.strip()
+        assert 10 <= len(t_clean) < 70, f"{u}: title length {len(t_clean)} outside 10..69 ({t_clean!r})"
+        assert 45 <= len(p.desc.strip()) <= 165, f"{u}: meta description length {len(p.desc.strip())} outside 45..165"
+        assert t_clean not in seen_titles, f"Duplicate title: {t_clean}"
+        assert p.desc not in seen_descs, f"Duplicate description on {u}"
+        seen_titles.add(t_clean)
+        seen_descs.add(p.desc)
+        assert p.canonical == [u], f"{u}: canonical mismatch {p.canonical}"
+        assert not any("noindex" in r for r in p.robots), f"{u}: unexpected noindex"
+        assert {"en", "zh-Hans", "x-default"} <= set(p.hreflangs.keys()), f"{u}: missing hreflang {p.hreflangs}"
+        assert not p.img_missing_alt, f"{u}: images missing alt {p.img_missing_alt}"
+        assert p.ld_blocks, f"{u}: missing Schema.org JSON-LD"
+        for blk in p.ld_blocks:
+            parsed_ld = json.loads(blk)
+            assert "@graph" in parsed_ld, f"{u}: invalid @graph in JSON-LD"
+        for href in p.links:
+            if href.startswith("/") and not href.startswith("//"):
+                clean_target = urlsplit(href).path.strip("/")
+                if clean_target:
+                    assert (DIST / clean_target).exists() or (DIST / f"{clean_target}.html").exists(), f"{u}: broken internal link {href}"
+
+    err_p = PageInspector((DIST / "404.html").read_text(encoding="utf-8"))
+    assert not err_p.canonical and err_p.robots == ["noindex, follow"], "404.html must be noindex without canonical"
+    assert (DIST / "llms.txt").is_file() and (DIST / "robots.txt").is_file(), "Missing llms.txt or robots.txt"
+    assert re.search(r"^Sitemap:\s*" + re.escape(site_url) + r"/sitemap\.xml$", (DIST / "robots.txt").read_text(), re.M)
+    print(f"[OK] Validated all {len(urls)} bilingual pages, Schema.org JSON-LD, hreflang, internal links, llms.txt & 404 gate!")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

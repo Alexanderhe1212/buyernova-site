@@ -1,0 +1,31 @@
+{
+  "brandName": "RadarStack",
+  "brandTaglineEn": "Local-First AI Revenue & Trade Intelligence Software Studio",
+  "brandTaglineZh": "本地优先的 AI 全球获客与外贸自动化软件矩阵",
+  "siteUrl": "https://radarstack.example.com",
+  "founderName": "Hugo He",
+  "supportEmail": "info@mttpackaging.com",
+  "whatsappNumber": "8617207110964",
+  "whatsappDisplay": "+86 172 0711 0964",
+  "wechatId": "Hugo_RadarStack",
+  "githubOrgUrl": "https://github.com/Alexanderhe1212",
+  "buyerRadarRepoUrl": "https://github.com/Alexanderhe1212/buyer-radar",
+  "downloads": {
+    "macosDmgUrl": "https://github.com/Alexanderhe1212/buyer-radar/releases/latest/download/Buyer-Radar-macOS.dmg",
+    "windowsZipUrl": "https://github.com/Alexanderhe1212/buyer-radar/releases/latest/download/Buyer-Radar-Windows-x64.zip",
+    "latestVersion": "4.3.0",
+    "releaseDate": "2026-11-29"
+  },
+  "checkout": {
+    "mode": "zero_cost_hybrid",
+    "formspreeEndpoint": "",
+    "wechatQrImage": "/assets/pay-wechat-placeholder.svg",
+    "alipayQrImage": "/assets/pay-alipay-placeholder.svg",
+    "lemonSqueezyUrls": {
+      "trial": "",
+      "pro_monthly": "",
+      "pro_annual": "",
+      "team_annual": ""
+    }
+  }
+}

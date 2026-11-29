@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""One-Click Multi-Engine URL Submission (IndexNow + Bing + Yandex + Seznam + Naver).
+
+Run after binding your custom domain in `config/brand.json` and deploying to GitHub Pages / Cloudflare Pages:
+    python3 scripts/submit_search_engines.py
+"""
+from __future__ import annotations
+
+import json
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+ENDPOINTS = [
+    "https://api.indexnow.org/indexnow",
+    "https://www.bing.com/indexnow",
+    "https://yandex.com/indexnow",
+    "https://search.seznam.cz/indexnow",
+    "https://searchadvisor.naver.com/indexnow",
+]
+
+
+def main() -> int:
+    brand = json.loads((ROOT / "config/brand.json").read_text(encoding="utf-8"))
+    site_url = brand["siteUrl"].rstrip("/")
+    if "example.com" in site_url:
+        print(f"[SKIP] siteUrl is still placeholder ({site_url}). Update config/brand.json with your real domain first.")
+        return 0
+
+    sm_root = ET.parse(ROOT / "dist/sitemap.xml").getroot()
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    urls = [n.findtext("s:loc", "", ns) for n in sm_root.findall("s:url", ns)]
+    host = urlsplit(site_url).netloc
+    key = brand["seo"]["indexNowKey"]
+    payload = json.dumps({
+        "host": host,
+        "key": key,
+        "keyLocation": f"{site_url}/{key}.txt",
+        "urlList": urls,
+    }).encode("utf-8")
+
+    for ep in ENDPOINTS:
+        req = urllib.request.Request(ep, data=payload, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                print(f"[OK] {ep} -> HTTP {resp.status} ({len(urls)} URLs)")
+        except Exception as exc:
+            print(f"[WARN] {ep} -> {exc}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

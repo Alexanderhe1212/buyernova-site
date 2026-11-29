@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""1-Second Commercial Order Fulfillment & License Generator for Buyer Radar 4.4.
+"""1-Second Commercial Order Fulfillment & License Generator for Buyer Radar 4.5.
 
 Bridges website orders (Hardware Machine Code `BRM-XXXX-XXXX-XXXX` + Plan Tier) directly to
 Buyer Radar's asymmetric ECDSA P-256 master signing key (`~/.config/buyer-radar-master/master_ec_private.pem`),
@@ -64,7 +64,7 @@ def main() -> int:
 
     duration_desc = "24 小时极速体验（单机限领1次 · 48h内升年卡全额抵扣）" if tier == "trial" else f"{days} 天正式商业授权（支持 CSV 全量导出 + 年度换机保护）"
     delivery_receipt = (
-        f"🎉 感谢订购 Buyer Radar 4.4（{label}）！\n"
+        f"🎉 感谢订购 Buyer Radar 4.5（{label}）！\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         f"• 授权客户：{cust}\n"
         f"• 绑定机器码：{issued['machine_id']}（一机一码硬件加密保护）\n"
@@ -74,7 +74,7 @@ def main() -> int:
         f"🔑 您的专属一次性激活注册码（请完整复制粘贴至软件激活框）：\n"
         f"{issued['code']}\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-        f"Thank you for choosing Buyer Radar 4.4! Paste the BRK1 license key above into your app activation screen to unlock immediately."
+        f"Thank you for choosing Buyer Radar 4.5! Paste the BRK1 license key above into your app activation screen to unlock immediately."
     )
 
     copied = copy_to_clipboard(delivery_receipt)

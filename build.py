@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static Bilingual SEO/GEO Website Compiler for RadarStack Software Studio & Buyer Radar 4.4.
+"""Static Bilingual SEO/GEO Website Compiler for RadarStack Software Studio & Buyer Radar 4.5.
 
 Reads `config/brand.json`, `data/products.json`, `data/pricing.json`, and `data/articles.json`
 and emits 22 pre-rendered static HTML5 routes (`dist/`), `sitemap.xml`, `robots.txt`, `llms.txt`,
@@ -219,7 +219,7 @@ def build_site() -> None:
     # ── Shared Components ──
     def workbench_html(zh: bool) -> str:
         return f"""
-    <div class="workbench" aria-label="{'Buyer Radar 4.4 实时仿真工作台' if zh else 'Buyer Radar 4.4 Interactive Preview'}">
+    <div class="workbench" aria-label="{'Buyer Radar 4.5 实时仿真工作台' if zh else 'Buyer Radar 4.5 Interactive Preview'}">
       <div class="wb-top">
         <div class="wb-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i>
           <strong style="font-size:12.5px;margin-left:8px;color:#e2e8f0">Buyer Radar {esc(dl['latestVersion'])} · {'3秒极速流式搜客 + 硬性过滤客服死信箱' if zh else '3x Fast Native Discovery · Zero Support-Desk Junk'}</strong>
@@ -347,8 +347,8 @@ def build_site() -> None:
         if zh:
             return [
                 ("trial", "为什么体验卡设为「24 小时极速卡（¥39）」而不是 7 天免费试用？", "为了保护所有年卡付费老板的商业利益，防止恶意“羊毛党”用脚本挂机 7 天把细分行业的蓝海买家全库搬空。其实您根本不需要先花钱：新电脑打开软件即可免费免码试搜 3 次！开通 24 小时极速卡足够您全速实测全套小语种搜客、WhatsApp 验号与真实发信（每台电脑硬件码限领 1 次，体验期暂锁批量导出报表；48 小时内升级年卡可 100% 全额抵扣 ¥39）。"),
-                ("trial", "新下载打开软件，不买码能先进去看看界面和速度吗？", "完全可以！Buyer Radar 4.4 内置「⚡ 新机免码沙盒模式」，下载打开后点击「免码进工作台试搜 3 次」，无需绑卡、无需注册，直接用您自己的出口产品词真机跑 3 轮 24 国母语检索，亲眼看到挖出来的海外独立站后再决定是否开通。"),
-                ("precision", "软件找客户速度有多快？会不会抓出一堆没用的售后客服邮箱？", "v4.4 引擎采用内存连接池 + 10 线程并发深挖，点击搜索 3–5 秒即流式跳出首批海外买家！更重要的是，系统底层默认硬性拉黑了 12 国 C 端售后退货客服前缀（如 support@、customerservice@、法国 sav@、德国 kundenservice@、西语 atencionalcliente@ 及 Zendesk 工单系统），并自动优先穿透欧盟法定法人公示页（Impressum / Mentions Légales）、Wholesale 批发页与领英老板邮箱，宁缺毋滥。"),
+                ("trial", "新下载打开软件，不买码能先进去看看界面和速度吗？", "完全可以！Buyer Radar 4.5 内置「⚡ 新机免码沙盒模式」，下载打开后点击「免码进工作台试搜 3 次」，无需绑卡、无需注册，直接用您自己的出口产品词真机跑 3 轮 24 国母语检索，亲眼看到挖出来的海外独立站后再决定是否开通。"),
+                ("precision", "软件找客户速度有多快？会不会抓出一堆没用的售后客服邮箱？", "v4.5 引擎采用内存连接池 + 10 线程并发深挖，点击搜索 3–5 秒即流式跳出首批海外买家！更重要的是，系统底层默认硬性拉黑了 12 国 C 端售后退货客服前缀（如 support@、customerservice@、法国 sav@、德国 kundenservice@、西语 atencionalcliente@ 及 Zendesk 工单系统），并自动优先穿透欧盟法定法人公示页（Impressum / Mentions Légales）、Wholesale 批发页与领英老板邮箱，宁缺毋滥。"),
                 ("precision", "我是做冷门工业品 / 机械配件 / 定制包材的，也能搜到精准买家吗？", "非常适合！软件内置包装印刷、五金机械、家居照明、美妆个护、3C电子、服装箱包、汽摩配件、宠物户外 8 大行业模板，同时支持「任意自定义出口品类」——输入您的英文或中文产品词，系统自动生成海外进口批发商、独立品牌商、OEM 贴牌买手搜索胶囊并裂变 24 国母语。"),
                 ("network", "在国内办公室网络环境下能正常使用吗？需要安装 Python 或买昂贵 API 吗？", "Windows 与 Mac 安装包均已内置完整独立运行环境，双击即用，完全不需要装 Python！默认内置免费多引擎聚合检索与离线 12 语种定制模板库；如果您开启海外网络环境或免费注册填入 Serper.dev（官方赠送 2,500 次 Google 实时搜索额度）及 DeepSeek/通义千问密钥（几块钱能写上千封信），速度与个性化程度还将翻倍。"),
                 ("safety", "绑定我们公司自己的腾讯企业邮 / 阿里企业邮 / Gmail 发信安全吗？会不会封号？", "非常安全！与云端群发平台用共享垃圾 IP 连坐封号完全不同，Buyer Radar 通过您自己的企业邮箱客户端协议直发，并强制经过「5 道门禁真买家体检 + DNS MX 邮局核验 + 1 分钟人工卡片快审」，确认后按 18–30 秒随机拟人间隔及首周 100 封/日阶梯养号匀速发出，客户一回信立即自动熔断停发。"),
@@ -359,7 +359,7 @@ def build_site() -> None:
         return [
             ("trial", "Why do you offer a 24-Hour Live Sprint Pass ($9) instead of a 7-day free trial?", "Because Buyer Radar's 10-thread native search engine can discover thousands of niche local buyers quickly, a 7-day unrestricted pass invites automated database scraping abuse. Instead, every new Mac/PC gets **3 free live Sandbox searches with zero payment** right after install, plus an optional 24-Hour Live Sprint Pass ($9, limit 1x per hardware ID, bulk CSV export unlocked on Pro, 100% credited when upgrading to Annual within 48 hours)."),
             ("trial", "Can I test Buyer Radar on my own keywords before entering any payment details?", "Yes! Download the standalone Windows `.zip` or macOS `.dmg`, launch the app, and click **Enter Free Sandbox (3 Live Searches)**. Run real 24-language searches in your exact product niche first."),
-            ("precision", "How fast is buyer discovery, and how do you avoid useless `support@` customer-service emails?", "v4.4 uses an in-memory connection pool and 10-thread extraction to stream verified leads in 3–5 seconds. By default, Gate-2 strictly blocks retail customer-service & returns mailboxes across 12+ languages (`support@`, `customerservice@`, `sav@`, `kundenservice@`, `atencionalcliente@`, Zendesk/Gorgias) and automatically penetrates `/wholesale`, `/b2b`, and statutory European `Impressum / Mentions Légales` pages to capture Managing Director and procurement emails (`einkauf@`, `achats@`, `purchasing@`)."),
+            ("precision", "How fast is buyer discovery, and how do you avoid useless `support@` customer-service emails?", "v4.5 uses an in-memory connection pool and 10-thread extraction to stream verified leads in 3–5 seconds. By default, Gate-2 strictly blocks retail customer-service & returns mailboxes across 12+ languages (`support@`, `customerservice@`, `sav@`, `kundenservice@`, `atencionalcliente@`, Zendesk/Gorgias) and automatically penetrates `/wholesale`, `/b2b`, and statutory European `Impressum / Mentions Légales` pages to capture Managing Director and procurement emails (`einkauf@`, `achats@`, `purchasing@`)."),
             ("precision", "Does it work for industrial hardware, machinery, lighting, textiles, or custom OEM niches?", "Yes. Buyer Radar includes 8 built-in B2B industry templates plus a Custom Vertical Builder that generates buyer-intent search pills and 24-language commercial glossaries for any physical product category."),
             ("network", "Do I need Python, technical skills, or expensive third-party API subscriptions?", "Zero coding or Python install needed. Built-in free multi-engine search and 12-language templates work out of the box, and you can optionally plug in your own Serper.dev (2,500 free Google credits) and OpenAI/DeepSeek/Gemini keys at cost."),
             ("safety", "Will sending cold outreach through Buyer Radar hurt my Google Workspace, Microsoft 365, or corporate SMTP domain?", "Buyer Radar is engineered specifically to protect corporate domains: it blocks listicles, data brokers, dead MX domains, and high-complaint prefixes (`privacy@`, `legal@`, `noreply@`), stages drafts for a 60-second human review, paces delivery with 18–30s random jitter (100→220/day warm-up), and halts follow-ups automatically upon IMAP reply detection."),
@@ -512,7 +512,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">🧩 {'多软件商业矩阵 · 持续上新' if zh else 'MULTI-PRODUCT SOFTWARE STUDIO'}</div>
           <h2>{'不止一款工具：持续武装您的外贸获客与报价闭环' if zh else 'One Tech Studio. A Growing Matrix of B2B Revenue Tools.'}</h2>
-          <p>{'以旗舰获客系统 Buyer Radar 4.4 为核心，协同团队防撞单套件与 GitHub 开源工具集。' if zh else 'Anchored by Buyer Radar 4.4 and expanding across team anti-collision outreach and GitHub utilities.'}</p>
+          <p>{'以旗舰获客系统 Buyer Radar 4.5 为核心，协同团队防撞单套件与 GitHub 开源工具集。' if zh else 'Anchored by Buyer Radar 4.5 and expanding across team anti-collision outreach and GitHub utilities.'}</p>
         </div>
         <div class="bento-grid">{prod_cards}</div>
       </div>
@@ -543,11 +543,11 @@ def build_site() -> None:
         write_page(
             "/",
             zh,
-            f"{bname} | {'24国小语种外贸获客软件 Buyer Radar 4.4 官网' if zh else 'Buyer Radar 4.4 & Local-First AI B2B Sales Tools'}",
+            f"{bname} | {'24国小语种外贸获客软件 Buyer Radar 4.5 官网' if zh else 'Buyer Radar 4.5 & Local-First AI B2B Sales Tools'}",
             (
-                "免费下载 Buyer Radar 4.4 外贸获客桌面软件：免码试搜3次，支持24国母语极速裂变、硬性过滤客服死信箱、WhatsApp实测验号与5道门禁防封开发信。"
+                "免费下载 Buyer Radar 4.5 外贸获客桌面软件：免码试搜3次，支持24国母语极速裂变、硬性过滤客服死信箱、WhatsApp实测验号与5道门禁防封开发信。"
                 if zh
-                else "Official home of Buyer Radar 4.4: 24-language native B2B buyer search, zero-support-email executive penetration, WhatsApp check & safe outreach."
+                else "Official home of Buyer Radar 4.5: 24-language native B2B buyer search, zero-support-email executive penetration, WhatsApp check & safe outreach."
             ),
             home_body,
             [software_schema, faq_schema],
@@ -559,7 +559,7 @@ def build_site() -> None:
     <section class="hero" style="padding-bottom:24px">
       <div class="container">
         <div class="eyebrow">⚡ Buyer Radar v{esc(dl['latestVersion'])} · {'双系统独立安装包 · 新机免码试搜 3 次' if zh else 'Signed macOS & Standalone Windows x64 · 3 Free Sandbox Searches'}</div>
-        <h1>{('Buyer Radar 4.4 全球买家雷达<br><span class="gradient-text">快、准、狠砍掉无效客服邮箱的外贸拓客工作台</span>' if zh else 'Buyer Radar 4.4 Desktop Workbench<br><span class="gradient-text">3x Faster Native Discovery. Zero Support-Mailbox Waste.</span>')}</h1>
+        <h1>{('Buyer Radar 4.5 全球买家雷达<br><span class="gradient-text">快、准、狠砍掉无效客服邮箱的外贸拓客工作台</span>' if zh else 'Buyer Radar 4.5 Desktop Workbench<br><span class="gradient-text">3x Faster Native Discovery. Zero Support-Mailbox Waste.</span>')}</h1>
         <p class="hero-sub">{('专为彻底终结外贸搜客四大痛点而生：① 只搜英文漏掉 70% 高利润本土品牌；② 抓出一堆 support@ 退货客服信箱没人回；③ 社媒搜不出老板且联系不上；④ 盲目群发封企业邮箱。' if zh else 'Built to eliminate the four biggest leaks in B2B outbound: English-only blindspots, useless retail support@ mailboxes, broken social scraping, and domain-burning blasts.')}</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'下载 Windows 10/11 免配置版 (.zip)' if zh else 'Download Windows x64 (.zip)'}</a>
@@ -592,9 +592,9 @@ def build_site() -> None:
             zh,
             f"Buyer Radar {dl['latestVersion']} | {'24国母语极速搜客+去客服邮箱+防封开发信软件' if zh else '24-Language B2B Buyer Search & Safe Outreach'}",
             (
-                "了解 Buyer Radar 4.4 六大升级引擎：3秒流式24国小语种搜客、硬性屏蔽12国售后客服邮箱、欧洲法人页穿透、WhatsApp验号与5道门禁防封队列。"
+                "了解 Buyer Radar 4.5 六大升级引擎：3秒流式24国小语种搜客、硬性屏蔽12国售后客服邮箱、欧洲法人页穿透、WhatsApp验号与5道门禁防封队列。"
                 if zh
-                else "Technical breakdown of Buyer Radar 4.4 for macOS & Windows: 3x faster 24-language search, zero-support-email filter, WhatsApp check & 5-gate outreach."
+                else "Technical breakdown of Buyer Radar 4.5 for macOS & Windows: 3x faster 24-language search, zero-support-email filter, WhatsApp check & 5-gate outreach."
             ),
             radar_body,
             [software_schema],
@@ -618,11 +618,11 @@ def build_site() -> None:
         write_page(
             "/products",
             zh,
-            f"{'软件产品矩阵：Buyer Radar 4.4 与外贸自动化套件' if zh else 'Software Product Matrix: Buyer Radar & B2B Tools'} | {bname}",
+            f"{'软件产品矩阵：Buyer Radar 4.5 与外贸自动化套件' if zh else 'Software Product Matrix: Buyer Radar & B2B Tools'} | {bname}",
             (
-                f"浏览 {bname} 旗下商业软件矩阵：旗舰搜客系统 Buyer Radar 4.4、多团队防撞单套件 OutreachPilot 与外贸计费重报价核验工具。"
+                f"浏览 {bname} 旗下商业软件矩阵：旗舰搜客系统 Buyer Radar 4.5、多团队防撞单套件 OutreachPilot 与外贸计费重报价核验工具。"
                 if zh
-                else f"Explore commercial desktop and workflow tools by {bname}: Buyer Radar 4.4, OutreachPilot Team Guard, and TradeQuote CBM utilities."
+                else f"Explore commercial desktop and workflow tools by {bname}: Buyer Radar 4.5, OutreachPilot Team Guard, and TradeQuote CBM utilities."
             ),
             matrix_body,
             [software_schema],
@@ -668,7 +668,7 @@ def build_site() -> None:
             zh,
             f"{'GitHub 开源生态与官方安全安装包下载中心' if zh else 'GitHub Open-Source Hub & Verified Downloads'} | {bname}",
             (
-                f"免登录高速下载 {bname} 在 GitHub 发布的 Buyer Radar 4.4 Windows/macOS 官方安装包（含 SHA-256 校验）与开源外贸工具集。"
+                f"免登录高速下载 {bname} 在 GitHub 发布的 Buyer Radar 4.5 Windows/macOS 官方安装包（含 SHA-256 校验）与开源外贸工具集。"
                 if zh
                 else f"Download verified macOS and Windows releases with SHA-256 checksums and explore open-source B2B utilities by {bname} on GitHub."
             ),
@@ -707,9 +707,9 @@ def build_site() -> None:
             zh,
             f"{'价格方案：24小时实战卡、专业出海年卡与团队版' if zh else 'Pricing: 24h Sprint Pass, Pro Annual & Team'} | {bname}",
             (
-                "对比 Buyer Radar 4.4 授权方案：新机免码试搜3次、¥39 二十四小时极速体验卡（48h升年卡全额抵扣）、¥1,280/年专业版与 ¥2,980/年五席团队版。"
+                "对比 Buyer Radar 4.5 授权方案：新机免码试搜3次、¥39 二十四小时极速体验卡（48h升年卡全额抵扣）、¥1,280/年专业版与 ¥2,980/年五席团队版。"
                 if zh
-                else "Compare Buyer Radar 4.4 plans: 3 free sandbox searches, $9 24-Hour Live Sprint Pass (credited on upgrade), $199/yr Pro, and $499/yr 5-Seat Team."
+                else "Compare Buyer Radar 4.5 plans: 3 free sandbox searches, $9 24-Hour Live Sprint Pass (credited on upgrade), $199/yr Pro, and $499/yr 5-Seat Team."
             ),
             pricing_body,
             [software_schema, faq_schema],
@@ -818,9 +818,9 @@ def build_site() -> None:
             zh,
             f"{'在线购买与 BRM 机器码激活中心（国内/国际收银）' if zh else 'Buy License & BRM Machine-Code Activation'} | {bname}",
             (
-                "在线核验您的 Buyer Radar 4.4 硬件机器码（BRM-XXXX-XXXX-XXXX），支持微信/支付宝与 PayPal/国际信用卡支付，秒领 ECDSA 签名 BRK1 注册码。"
+                "在线核验您的 Buyer Radar 4.5 硬件机器码（BRM-XXXX-XXXX-XXXX），支持微信/支付宝与 PayPal/国际信用卡支付，秒领 ECDSA 签名 BRK1 注册码。"
                 if zh
-                else "Validate your Buyer Radar 4.4 hardware Machine Code (BRM-XXXX-XXXX-XXXX) and order your 24h Sprint Pass, Pro Annual, or 5-Seat Team key."
+                else "Validate your Buyer Radar 4.5 hardware Machine Code (BRM-XXXX-XXXX-XXXX) and order your 24h Sprint Pass, Pro Annual, or 5-Seat Team key."
             ),
             activate_body,
             [software_schema, faq_schema],
@@ -839,18 +839,28 @@ def build_site() -> None:
 
         <div class="timeline">
           <div class="tl-item">
-            <span class="card-badge">LATEST RELEASE · v4.4.0 · 2026-11-29</span>
+            <span class="card-badge">LATEST RELEASE · v4.5.0 · 2026-11-29</span>
+            <h3>{'v4.5.0 — 全链路外贸防丢 CRM、多邮箱轮换日发 100+、WhatsApp 边看边归档与 AI 客户卡点总览' if zh else 'v4.5.0 — Anti-Loss Export CRM Vault, Multi-Sender Rotation (100+/day), WhatsApp Archiver & AI Deal Briefs'}</h3>
+            <ul class="check-list">
+              <li>{'【防丢统一 CRM 档案库】邮件（支持多品牌/多邮箱归档 + 深度沟通门禁）、WhatsApp（边看边一键保存聊天与图片）、微信与报价/PI/刀模等 12 类外贸全流程文件统一按内容指纹存进保险库，每日自动备份至本机与 iCloud / OneDrive。' if zh else 'Unified local-first CRM vault combining multi-brand IMAP archiving, human-in-the-loop WhatsApp active-chat & image archiving, 12-stage trade file taxonomy (+ custom categories), and daily local + cloud backups.'}</li>
+              <li>{'【日发 100+ 多邮箱轮换 & 3/7/14 天跟进】上线多发件邮箱轮换池、发件域名 SPF/DKIM/DMARC 自动体检、退信/退订自动排除、客户当地工作时间发送，以及 3/7/14 天同线程自动跟进。' if zh else 'Multi-sender SMTP rotation pool, automatic SPF/DKIM/DMARC domain gate, bounce & unsubscribe suppression, recipient business-hours window, and 3/7/14-day threaded follow-ups.'}</li>
+              <li>{'【报价→订单→复购闭环】内置 AI 客户现状与卡点分析卡、外箱 CBM 与计费重算价器、报价单/PI 一键邮件直发、统一版式 CI 商业发票与 PL 装箱单、返单周期预测及 12 个月业务经营报表导出。' if zh else 'AI customer status & blocker briefs, built-in CBM/chargeable-weight margin calculator, 1-click Quote/PI direct email, unified CI/PL export docs, repurchase prediction & 4-CSV business reports.'}</li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ Windows x64 v4.5.0 (.zip)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v4.5.0 (.dmg)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
+            </div>
+          </div>
+
+          <div class="tl-item" style="border-left-color:#38bdf8">
+            <span class="card-badge">v4.4.0 · 2026-11-29</span>
             <h3>{'v4.4.0 — 3倍极速并发、全语种客服邮箱硬性屏蔽、24h实战卡与免码沙盒' if zh else 'v4.4.0 — 3x Crawl Speed, Zero-Support-Email Filter, 24h Sprint Pass & Free Sandbox'}</h3>
             <ul class="check-list">
               <li>{'【精准提纯】默认硬性拉黑英/法/德/西/意/荷/波兰等 12 国售后退货客服邮箱（support@、sav@、kundenservice@、bok@ 及 Zendesk/Gorgias 工单域名），自动优先穿透 Wholesale 批发页与欧盟法定 Impressum / Mentions Légales 法人页提取老板与采购专线。' if zh else 'Hard-blocks 12-language retail customer-service & returns mailboxes (`support@`, `sav@`, `kundenservice@`, Zendesk) and penetrates `/wholesale` & EU statutory `Impressum` director pages.'}</li>
               <li>{'【3倍提速】重构内存搜索连接池 + DNS 缓存 + 10 线程并发深挖 + 命中采购邮箱早停机制，3–5 秒流式出结果。' if zh else 'In-memory lookup pooling, DNS caching, and 10-thread early-exit subpage extraction cut discovery latency by 60–75%.'}</li>
               <li>{'【零门槛试搜 & 防薅闭环】新增新机免码 3 次真机沙盒体验、一键带 BRM 机器码直跳官网购买、精确到秒的 24 小时极速体验卡防薅锁，以及主流企业邮箱（腾讯/阿里/网易/Gmail/M365/Zoho）一键预设与连通自测。' if zh else 'Added 3 free no-key Sandbox searches on new devices, 1-click BRM checkout auto-fill, 24-hour anti-abuse Sprint Pass, and 1-click SMTP self-test presets.'}</li>
             </ul>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ Windows x64 v4.4.0 (.zip)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v4.4.0 (.dmg)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
-            </div>
           </div>
 
           <div class="tl-item" style="border-left-color:#38bdf8">
@@ -878,9 +888,9 @@ def build_site() -> None:
             zh,
             f"{'官方更新日志与安装包 SHA-256 安全校验' if zh else 'Release Changelog & SHA-256 Verification'} | {bname}",
             (
-                "查看 Buyer Radar 从 v4.1 到 v4.4.0 的真实工程迭代记录、Windows/macOS 官方安装包下载及 SHA-256 安全哈希指纹。"
+                "查看 Buyer Radar 从 v4.1 到 v4.5.0 的真实工程迭代记录、Windows/macOS 官方安装包下载及 SHA-256 安全哈希指纹。"
                 if zh
-                else "Official Buyer Radar v4.1–v4.4.0 release history, engineering changelog, and SHA-256 checksums for macOS and Windows installers."
+                else "Official Buyer Radar v4.1–v4.5.0 release history, engineering changelog, and SHA-256 checksums for macOS and Windows installers."
             ),
             changelog_body,
             [software_schema],
@@ -905,7 +915,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">📚 {'外贸获客工程专栏 & 官方文档' if zh else 'ACQUISITION ENGINEERING & DOCS'}</div>
           <h1>{'实战获客方法论与软件保姆级手册' if zh else 'B2B Outbound Playbooks & Product Documentation'}</h1>
-          <p>{'深入拆解 24 国小语种搜客底层逻辑、企业邮箱防封 5 道门禁架构与 3 分钟免码试搜及激活教程。' if zh else 'Actionable engineering guides on native minor-language search, cold email deliverability, and Buyer Radar 4.4 setup.'}</p>
+          <p>{'深入拆解 24 国小语种搜客底层逻辑、企业邮箱防封 5 道门禁架构与 3 分钟免码试搜及激活教程。' if zh else 'Actionable engineering guides on native minor-language search, cold email deliverability, and Buyer Radar 4.5 setup.'}</p>
         </div>
         <div class="bento-grid">{doc_cards}</div>
       </div>
@@ -916,9 +926,9 @@ def build_site() -> None:
             zh,
             f"{'外贸小语种获客实战教程与官方安装文档' if zh else 'B2B Buyer Discovery Playbooks & Setup Docs'} | {bname}",
             (
-                "学习如何使用 24 国母语商业词挖掘非英语蓝海买家、配置 5 道门禁防封企业邮箱，以及完成 Buyer Radar 4.4 免码试搜与机器码激活。"
+                "学习如何使用 24 国母语商业词挖掘非英语蓝海买家、配置 5 道门禁防封企业邮箱，以及完成 Buyer Radar 4.5 免码试搜与机器码激活。"
                 if zh
-                else "Engineering guides on 24-language native B2B buyer discovery, 5-gate cold email domain protection, and Buyer Radar 4.4 installation."
+                else "Engineering guides on 24-language native B2B buyer discovery, 5-gate cold email domain protection, and Buyer Radar 4.5 installation."
             ),
             docs_index_body,
             [],
@@ -961,9 +971,9 @@ def build_site() -> None:
         {a['bodyHtmlZh'] if zh else a['bodyHtmlEn']}
         <div class="card" style="margin-top:38px;border-color:var(--accent)">
           <h3>{'立即在您的电脑上免费试搜 3 次验证效果' if zh else 'Run 3 Free Live Sandbox Searches on Your Mac or PC'}</h3>
-          <p>{'免费下载 Buyer Radar 4.4 桌面端免码试搜 3 次，或使用 ¥39 / $9 二十四小时极速体验卡跑通全流程（48h 内升年卡全额抵扣）。' if zh else 'Download Buyer Radar 4.4 for Windows or macOS (includes 3 free sandbox searches) or grab a 24h Live Sprint Pass ($9, credited on upgrade).'}</p>
+          <p>{'免费下载 Buyer Radar 4.5 桌面端免码试搜 3 次，或使用 ¥39 / $9 二十四小时极速体验卡跑通全流程（48h 内升年卡全额抵扣）。' if zh else 'Download Buyer Radar 4.5 for Windows or macOS (includes 3 free sandbox searches) or grab a 24h Live Sprint Pass ($9, credited on upgrade).'}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'免费下载 Buyer Radar 4.4 →' if zh else 'Download Buyer Radar 4.4 →'}</a>
+            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'免费下载 Buyer Radar 4.5 →' if zh else 'Download Buyer Radar 4.5 →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">{'领取 24h 体验卡 / 年卡 →' if zh else 'Get 24h Pass or Pro Key →'}</a>
           </div>
         </div>
@@ -1003,7 +1013,7 @@ def build_site() -> None:
         f"- [Buyer Radar {dl['latestVersion']}]({site_url}/products/buyer-radar): 3x faster 24-language native minor-language B2B buyer discovery, hard-blocking of 12-language retail customer-service mailboxes (`support@`, `sav@`, `kundenservice@`), statutory EU `Impressum` director extraction, live WhatsApp verifier, and 5-gate safe cold outreach for Windows 10/11 and macOS 12+.",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",
         f"- [Hardware Machine-Code Activation]({site_url}/activate): Instant BRM-XXXX-XXXX-XXXX validation, RMB WeChat/Alipay & USD PayPal/Card checkout, and ECDSA P-256 BRK1 license key issuance.",
-        f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v4.4.0 engineering updates and SHA-256 installer verification.",
+        f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v4.5.0 engineering updates and SHA-256 installer verification.",
         "",
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],

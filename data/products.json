@@ -3,12 +3,15 @@
     "id": "buyer-radar",
     "slug": "buyer-radar",
     "status": "flagship",
-    "version": "4.6.0",
-    "platforms": ["macOS 12+ (Apple Silicon & Intel)", "Windows 10/11 (x64 Standalone)"],
-    "badgeEn": "FLAGSHIP COMMERCIAL · v4.6.0",
-    "badgeZh": "旗舰商用全闭环版 · v4.6.0",
-    "nameEn": "Buyer Radar 4.6",
-    "nameZh": "Buyer Radar 4.6 全球获客与防丢 CRM 系统",
+    "version": "4.6.1",
+    "platforms": [
+      "macOS 12+ (Apple Silicon & Intel)",
+      "Windows 10/11 (x64 Standalone)"
+    ],
+    "badgeEn": "FLAGSHIP COMMERCIAL · v4.6.1",
+    "badgeZh": "旗舰商用全闭环版 · v4.6.1",
+    "nameEn": "BuyerNova 4.6",
+    "nameZh": "BuyerNova 4.6 全球获客与防丢 CRM 系统",
     "pitchEn": "End-to-end local-first B2B export OS: 24-language native discovery with Windows proxy/AliDNS parity, sequential multi-brand sender relay (100+/day per brand), Full-Text Sent Mail Ledger with 1-click CRM 2.0 promotion, unified Email/WhatsApp/WeChat vault, AI deal-blocker briefs & Quote/PI/CI/PL suite.",
     "pitchZh": "从找客户到成交复购的一体化本地桌面外贸系统：24 国母语极速搜客（Windows/macOS 同等深度与速度）、多品牌顺位接力发信池（每品牌日发 100+ 互不串号）、已发邮件总台账与一键转 CRM 2.0、邮件/WhatsApp/微信防丢档案库、AI 卡点分析与报价→PI→CI→PL 统一单据。",
     "highlightsEn": [
@@ -23,8 +26,8 @@
       "双端零断连防卡机：SQLite WAL 并发读写防断连 + Windows 代理/AliDNS/Bing 直抓提速与同步深挖 + BRK1 一步极简激活",
       "全链路防丢 CRM 档案库（多邮箱自动归档 + WhatsApp 边看边存 + 12 场景棘手话术 + CBM 算价与报价/PI/CI/PL 闭环）"
     ],
-    "ctaPrimaryEn": "Explore Buyer Radar 4.6 →",
-    "ctaPrimaryZh": "查看 Buyer Radar 4.6 详情 →",
+    "ctaPrimaryEn": "Explore BuyerNova 4.6 →",
+    "ctaPrimaryZh": "查看 BuyerNova 4.6 详情 →",
     "urlEn": "/products/buyer-radar",
     "urlZh": "/zh/products/buyer-radar",
     "priceFromEn": "$9 (24h Sprint) · $199/yr Pro",
@@ -35,7 +38,10 @@
     "slug": "outreach-pilot",
     "status": "suite",
     "version": "1.4.3",
-    "platforms": ["macOS", "Windows"],
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
     "badgeEn": "MULTI-BRAND SUITE · v1.4.3",
     "badgeZh": "多团队防撞单外联套件 · v1.4.3",
     "nameEn": "OutreachPilot & Team Guard",
@@ -64,7 +70,9 @@
     "slug": "quote-dieline-kit",
     "status": "upcoming",
     "version": "0.9 Beta",
-    "platforms": ["Web + CLI + Desktop"],
+    "platforms": [
+      "Web + CLI + Desktop"
+    ],
     "badgeEn": "LABS & GITHUB · OPEN + PRO",
     "badgeZh": "研发实验室 & GitHub 生态",
     "nameEn": "TradeQuote & CBM Precision Kit",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static Bilingual SEO/GEO Website Compiler for RadarStack Software Studio & Buyer Radar 4.5.
+"""Static Bilingual SEO/GEO Website Compiler for BuyerNova Software Studio & BuyerNova 4.6.
 
 Reads `config/brand.json`, `data/products.json`, `data/pricing.json`, and `data/articles.json`
 and emits 22 pre-rendered static HTML5 routes (`dist/`), `sitemap.xml`, `robots.txt`, `llms.txt`,
@@ -89,7 +89,7 @@ def build_site() -> None:
         nav_items = (
             [
                 ("/zh", "首页", "home"),
-                ("/zh/products/buyer-radar", f"Buyer Radar {dl['latestVersion']}", "radar"),
+                ("/zh/products/buyer-radar", f"BuyerNova {dl['latestVersion']}", "radar"),
                 ("/zh/products", "软件矩阵", "products"),
                 ("/zh/open-source", "GitHub 开源", "oss"),
                 ("/zh/pricing", "价格与算账", "pricing"),
@@ -100,7 +100,7 @@ def build_site() -> None:
             if zh
             else [
                 ("/", "Home", "home"),
-                ("/products/buyer-radar", f"Buyer Radar {dl['latestVersion']}", "radar"),
+                ("/products/buyer-radar", f"BuyerNova {dl['latestVersion']}", "radar"),
                 ("/products", "Software Suite", "products"),
                 ("/open-source", "GitHub Hub", "oss"),
                 ("/pricing", "Pricing", "pricing"),
@@ -135,7 +135,7 @@ def build_site() -> None:
         <div class="footer-col">
           <h4>{'旗舰软件与矩阵' if zh else 'Software Matrix'}</h4>
           <ul>
-            <li><a href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">Buyer Radar {esc(dl['latestVersion'])}</a></li>
+            <li><a href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">BuyerNova {esc(dl['latestVersion'])}</a></li>
             <li><a href="{'/zh/products' if zh else '/products'}">{'全部商业软件矩阵' if zh else 'All Products & Suite'}</a></li>
             <li><a href="{'/zh/open-source' if zh else '/open-source'}">{'GitHub 开源与下载中心' if zh else 'GitHub Open-Source Hub'}</a></li>
             <li><a href="{'/zh/changelog' if zh else '/changelog'}">{'版本迭代日志 (Changelog)' if zh else 'Release Changelog'}</a></li>
@@ -219,10 +219,10 @@ def build_site() -> None:
     # ── Shared Components ──
     def workbench_html(zh: bool) -> str:
         return f"""
-    <div class="workbench" aria-label="{'Buyer Radar 4.5 实时仿真工作台' if zh else 'Buyer Radar 4.5 Interactive Preview'}">
+    <div class="workbench" aria-label="{'BuyerNova 4.6 实时仿真工作台' if zh else 'BuyerNova 4.6 Interactive Preview'}">
       <div class="wb-top">
         <div class="wb-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i>
-          <strong style="font-size:12.5px;margin-left:8px;color:#e2e8f0">Buyer Radar {esc(dl['latestVersion'])} · {'3秒极速流式搜客 + 硬性过滤客服死信箱' if zh else '3x Fast Native Discovery · Zero Support-Desk Junk'}</strong>
+          <strong style="font-size:12.5px;margin-left:8px;color:#e2e8f0">BuyerNova {esc(dl['latestVersion'])} · {'3秒极速流式搜客 + 硬性过滤客服死信箱' if zh else '3x Fast Native Discovery · Zero Support-Desk Junk'}</strong>
         </div>
         <div class="wb-tabs">
           <button type="button" class="wb-tab active" data-wb-tab="fission">{'🌐 24国母语 + 去客服提纯' if zh else '🌐 24-Lang + Zero Support Mail'}</button>
@@ -306,7 +306,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">🎯 {'我们能帮您做什么 · 带来什么真实结果' if zh else 'WHAT WE HELP YOU DO & DELIVER'}</div>
           <h2>{'每天省下 6 小时枯燥手搜，把精力留给报价、打样与收定金' if zh else 'Replace 6 Hours of Manual Scraping with a 15-Minute Daily Revenue Loop'}</h2>
-          <p>{'不是给您一堆没人回的陈旧死名单，而是为您在自己电脑里建一条「每天源源不断产出高毛利精准询盘」的自动化生产线。' if zh else 'Buyer Radar turns cold outbound from a blind volume game into a repeatable, local-first engineering workflow.'}</p>
+          <p>{'不是给您一堆没人回的陈旧死名单，而是为您在自己电脑里建一条「每天源源不断产出高毛利精准询盘」的自动化生产线。' if zh else 'BuyerNova turns cold outbound from a blind volume game into a repeatable, local-first engineering workflow.'}</p>
         </div>
         <div class="step-grid">{cards}</div>
       </div>
@@ -319,14 +319,14 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">💰 {'为何选择我们 · 给外贸老板算一笔实在账' if zh else 'WHY CHOOSE US · THE EXPORTER ROI LEDGER'}</div>
           <h2>{'花传统外贸软件二十分之一的钱，拿下一手高纯度海外买家资产' if zh else '10x Higher Lead Purity at 1/15th the Cost of Legacy Trade SaaS'}</h2>
-          <p>{'全年仅需 ¥1,280（折合每天 ¥3.5 元），哪怕一整年只帮您多成交 1 个海外小试单，利润就足以覆盖十年软件费。' if zh else 'At $199/year ($0.54/day), closing a single sample or trial order pays for Buyer Radar many times over.'}</p>
+          <p>{'全年仅需 ¥1,280（折合每天 ¥3.5 元），哪怕一整年只帮您多成交 1 个海外小试单，利润就足以覆盖十年软件费。' if zh else 'At $199/year ($0.54/day), closing a single sample or trial order pays for BuyerNova many times over.'}</p>
         </div>
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
                 <th>{'核心评估维度' if zh else 'Evaluation Dimension'}</th>
-                <th><strong>Buyer Radar {esc(dl['latestVersion'])} ({esc(bname)})</strong></th>
+                <th><strong>BuyerNova {esc(dl['latestVersion'])} ({esc(bname)})</strong></th>
                 <th>{'多招 1 名初级外贸业务员手搜' if zh else 'Manual Junior SDR Prospecting'}</th>
                 <th>{'传统国内高价外贸 SaaS / 海关库' if zh else 'Legacy Trade SaaS ($2,800–$5,500/yr)'}</th>
               </tr>
@@ -347,22 +347,22 @@ def build_site() -> None:
         if zh:
             return [
                 ("trial", "为什么体验卡设为「24 小时极速卡（¥39）」而不是 7 天免费试用？", "为了保护所有年卡付费老板的商业利益，防止恶意“羊毛党”用脚本挂机 7 天把细分行业的蓝海买家全库搬空。其实您根本不需要先花钱：新电脑打开软件即可免费免码试搜 3 次！开通 24 小时极速卡足够您全速实测全套小语种搜客、WhatsApp 验号与真实发信（每台电脑硬件码限领 1 次，体验期暂锁批量导出报表；48 小时内升级年卡可 100% 全额抵扣 ¥39）。"),
-                ("trial", "新下载打开软件，不买码能先进去看看界面和速度吗？", "完全可以！Buyer Radar 4.5 内置「⚡ 新机免码沙盒模式」，下载打开后点击「免码进工作台试搜 3 次」，无需绑卡、无需注册，直接用您自己的出口产品词真机跑 3 轮 24 国母语检索，亲眼看到挖出来的海外独立站后再决定是否开通。"),
+                ("trial", "新下载打开软件，不买码能先进去看看界面和速度吗？", "完全可以！BuyerNova 4.6 内置「⚡ 新机免码沙盒模式」，下载打开后点击「免码进工作台试搜 3 次」，无需绑卡、无需注册，直接用您自己的出口产品词真机跑 3 轮 24 国母语检索，亲眼看到挖出来的海外独立站后再决定是否开通。"),
                 ("precision", "软件找客户速度有多快？会不会抓出一堆没用的售后客服邮箱？", "v4.5 引擎采用内存连接池 + 10 线程并发深挖，点击搜索 3–5 秒即流式跳出首批海外买家！更重要的是，系统底层默认硬性拉黑了 12 国 C 端售后退货客服前缀（如 support@、customerservice@、法国 sav@、德国 kundenservice@、西语 atencionalcliente@ 及 Zendesk 工单系统），并自动优先穿透欧盟法定法人公示页（Impressum / Mentions Légales）、Wholesale 批发页与领英老板邮箱，宁缺毋滥。"),
                 ("precision", "我是做冷门工业品 / 机械配件 / 定制包材的，也能搜到精准买家吗？", "非常适合！软件内置包装印刷、五金机械、家居照明、美妆个护、3C电子、服装箱包、汽摩配件、宠物户外 8 大行业模板，同时支持「任意自定义出口品类」——输入您的英文或中文产品词，系统自动生成海外进口批发商、独立品牌商、OEM 贴牌买手搜索胶囊并裂变 24 国母语。"),
                 ("network", "在国内办公室网络环境下能正常使用吗？需要安装 Python 或买昂贵 API 吗？", "Windows 与 Mac 安装包均已内置完整独立运行环境，双击即用，完全不需要装 Python！默认内置免费多引擎聚合检索与离线 12 语种定制模板库；如果您开启海外网络环境或免费注册填入 Serper.dev（官方赠送 2,500 次 Google 实时搜索额度）及 DeepSeek/通义千问密钥（几块钱能写上千封信），速度与个性化程度还将翻倍。"),
-                ("safety", "绑定我们公司自己的腾讯企业邮 / 阿里企业邮 / Gmail 发信安全吗？会不会封号？", "非常安全！与云端群发平台用共享垃圾 IP 连坐封号完全不同，Buyer Radar 通过您自己的企业邮箱客户端协议直发，并强制经过「5 道门禁真买家体检 + DNS MX 邮局核验 + 1 分钟人工卡片快审」，确认后按 18–30 秒随机拟人间隔及首周 100 封/日阶梯养号匀速发出，客户一回信立即自动熔断停发。"),
+                ("safety", "绑定我们公司自己的腾讯企业邮 / 阿里企业邮 / Gmail 发信安全吗？会不会封号？", "非常安全！与云端群发平台用共享垃圾 IP 连坐封号完全不同，BuyerNova 通过您自己的企业邮箱客户端协议直发，并强制经过「5 道门禁真买家体检 + DNS MX 邮局核验 + 1 分钟人工卡片快审」，确认后按 18–30 秒随机拟人间隔及首周 100 封/日阶梯养号匀速发出，客户一回信立即自动熔断停发。"),
                 ("safety", "软件是桌面端，我的海外客户名单和邮箱密码安全吗？系统弹窗拦截怎么办？", "100% 物理级私有安全：所有客户库均保存在您本机硬盘 SQLite 数据库中，邮箱授权码使用苹果 macOS 钥匙串（Keychain）或 Windows 系统级 DPAPI 硬件加密，绝不上传任何第三方服务器。新版本独立安装包若首次遇到 Windows SmartScreen 蓝框或 Mac Gatekeeper 提示，点「更多信息→仍要运行」或「右键→打开」即可，更新日志页公开了官方 SHA-256 指纹供随时核验。"),
                 ("license", "「一机一码」如果我重装系统、或者明年换新电脑了怎么办？还要重新买吗？", "绝不需要重新买！我们提供明确的商业换机保障：专业版年卡用户每年享有 **2 次免费换机解绑重签服务**（企业团队版每年享有 **5 次免费换绑名额**，业务员离职换人随时迁移），联系官方微信或 WhatsApp 发送新机器码即可免费换发新码。"),
                 ("license", "支持国内微信/支付宝、对公转账开发票以及海外美金付款吗？后续更新收费吗？", "全部支持！国内客户支持微信/支付宝 0 手续费扫码直付（年卡与团队版支持签合同对公转账及开具正规发票）；海外客户支持 PayPal / Visa / MasterCard 美金结算。有效期内所有 v4.x 新功能迭代均可一键免费升级！"),
             ]
         return [
-            ("trial", "Why do you offer a 24-Hour Live Sprint Pass ($9) instead of a 7-day free trial?", "Because Buyer Radar's 10-thread native search engine can discover thousands of niche local buyers quickly, a 7-day unrestricted pass invites automated database scraping abuse. Instead, every new Mac/PC gets **3 free live Sandbox searches with zero payment** right after install, plus an optional 24-Hour Live Sprint Pass ($9, limit 1x per hardware ID, bulk CSV export unlocked on Pro, 100% credited when upgrading to Annual within 48 hours)."),
-            ("trial", "Can I test Buyer Radar on my own keywords before entering any payment details?", "Yes! Download the standalone Windows `.zip` or macOS `.dmg`, launch the app, and click **Enter Free Sandbox (3 Live Searches)**. Run real 24-language searches in your exact product niche first."),
+            ("trial", "Why do you offer a 24-Hour Live Sprint Pass ($9) instead of a 7-day free trial?", "Because BuyerNova's 10-thread native search engine can discover thousands of niche local buyers quickly, a 7-day unrestricted pass invites automated database scraping abuse. Instead, every new Mac/PC gets **3 free live Sandbox searches with zero payment** right after install, plus an optional 24-Hour Live Sprint Pass ($9, limit 1x per hardware ID, bulk CSV export unlocked on Pro, 100% credited when upgrading to Annual within 48 hours)."),
+            ("trial", "Can I test BuyerNova on my own keywords before entering any payment details?", "Yes! Download the standalone Windows `.zip` or macOS `.dmg`, launch the app, and click **Enter Free Sandbox (3 Live Searches)**. Run real 24-language searches in your exact product niche first."),
             ("precision", "How fast is buyer discovery, and how do you avoid useless `support@` customer-service emails?", "v4.5 uses an in-memory connection pool and 10-thread extraction to stream verified leads in 3–5 seconds. By default, Gate-2 strictly blocks retail customer-service & returns mailboxes across 12+ languages (`support@`, `customerservice@`, `sav@`, `kundenservice@`, `atencionalcliente@`, Zendesk/Gorgias) and automatically penetrates `/wholesale`, `/b2b`, and statutory European `Impressum / Mentions Légales` pages to capture Managing Director and procurement emails (`einkauf@`, `achats@`, `purchasing@`)."),
-            ("precision", "Does it work for industrial hardware, machinery, lighting, textiles, or custom OEM niches?", "Yes. Buyer Radar includes 8 built-in B2B industry templates plus a Custom Vertical Builder that generates buyer-intent search pills and 24-language commercial glossaries for any physical product category."),
+            ("precision", "Does it work for industrial hardware, machinery, lighting, textiles, or custom OEM niches?", "Yes. BuyerNova includes 8 built-in B2B industry templates plus a Custom Vertical Builder that generates buyer-intent search pills and 24-language commercial glossaries for any physical product category."),
             ("network", "Do I need Python, technical skills, or expensive third-party API subscriptions?", "Zero coding or Python install needed. Built-in free multi-engine search and 12-language templates work out of the box, and you can optionally plug in your own Serper.dev (2,500 free Google credits) and OpenAI/DeepSeek/Gemini keys at cost."),
-            ("safety", "Will sending cold outreach through Buyer Radar hurt my Google Workspace, Microsoft 365, or corporate SMTP domain?", "Buyer Radar is engineered specifically to protect corporate domains: it blocks listicles, data brokers, dead MX domains, and high-complaint prefixes (`privacy@`, `legal@`, `noreply@`), stages drafts for a 60-second human review, paces delivery with 18–30s random jitter (100→220/day warm-up), and halts follow-ups automatically upon IMAP reply detection."),
+            ("safety", "Will sending cold outreach through BuyerNova hurt my Google Workspace, Microsoft 365, or corporate SMTP domain?", "BuyerNova is engineered specifically to protect corporate domains: it blocks listicles, data brokers, dead MX domains, and high-complaint prefixes (`privacy@`, `legal@`, `noreply@`), stages drafts for a 60-second human review, paces delivery with 18–30s random jitter (100→220/day warm-up), and halts follow-ups automatically upon IMAP reply detection."),
             ("safety", "Where is my buyer database stored, and why might Windows SmartScreen prompt on new builds?", "100% of your discovered leads stay locally in SQLite on your own machine, and credentials are encrypted via macOS Keychain or Windows DPAPI. Every release is built cleanly via GitHub Actions with public SHA-256 checksums on our Changelog page."),
             ("license", "What happens if I reinstall Windows/macOS or buy a new computer with a hardware-locked license?", "Your investment is fully protected: Pro Annual includes **2 free hardware machine-code transfers per year** (and Enterprise Team includes **5 free seat re-bindings per year** for staff changes). Just message support with your new `BRM` code."),
             ("license", "Which payment methods are supported, and are v4.x updates included?", "We accept International Cards (Visa/MasterCard), PayPal, Wire Transfer (commercial invoice provided), WeChat Pay, and Alipay. All v4.x feature updates are 100% free during your active license term."),
@@ -445,7 +445,7 @@ def build_site() -> None:
         }
         software_schema = {
             "@type": "SoftwareApplication",
-            "name": "Buyer Radar",
+            "name": "BuyerNova",
             "softwareVersion": dl["latestVersion"],
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Windows 10, Windows 11, macOS 12+",
@@ -478,7 +478,7 @@ def build_site() -> None:
         home_body = f"""
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">🚀 {'全新发布 Buyer Radar ' + dl['latestVersion'] + ' · 3倍极速 + 硬性拉黑客服死信箱' if zh else 'NEW RELEASE: Buyer Radar ' + dl['latestVersion'] + ' · 3x Faster & Zero Support-Desk Junk'}</div>
+        <div class="eyebrow">🚀 {'全新发布 BuyerNova ' + dl['latestVersion'] + ' · 3倍极速 + 硬性拉黑客服死信箱' if zh else 'NEW RELEASE: BuyerNova ' + dl['latestVersion'] + ' · 3x Faster & Zero Support-Desk Junk'}</div>
         <h1>{('跳出英语红海内卷，<br><span class="gradient-text">用 24 国母语极速直连海外老板与采购部</span>' if zh else 'Skip Crowded English Keywords.<br><span class="gradient-text">Reach Local B2B Decision-Makers in 24 Languages.</span>')}</h1>
         <p class="hero-sub">{('专为出海工厂、外贸公司与跨境 SOHO 打造的本地优先商业软件矩阵。3–5 秒流式挖掘非英语蓝海独立站，自动砍掉 12 国无效售后客服邮箱，穿透欧洲法人页与 WhatsApp 活号，数据 100% 锁在您自己电脑。' if zh else 'Local-first AI acquisition software studio. Stream non-English local brands in 3–5s, hard-block useless customer-support desks, verify active WhatsApp numbers, and send 5-gate safe outreach from your own Mac or PC.')}</p>
         <div class="hero-ctas">
@@ -512,7 +512,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">🧩 {'多软件商业矩阵 · 持续上新' if zh else 'MULTI-PRODUCT SOFTWARE STUDIO'}</div>
           <h2>{'不止一款工具：持续武装您的外贸获客与报价闭环' if zh else 'One Tech Studio. A Growing Matrix of B2B Revenue Tools.'}</h2>
-          <p>{'以旗舰获客系统 Buyer Radar 4.5 为核心，协同团队防撞单套件与 GitHub 开源工具集。' if zh else 'Anchored by Buyer Radar 4.5 and expanding across team anti-collision outreach and GitHub utilities.'}</p>
+          <p>{'以旗舰获客系统 BuyerNova 4.6 为核心，协同团队防撞单套件与 GitHub 开源工具集。' if zh else 'Anchored by BuyerNova 4.6 and expanding across team anti-collision outreach and GitHub utilities.'}</p>
         </div>
         <div class="bento-grid">{prod_cards}</div>
       </div>
@@ -543,11 +543,11 @@ def build_site() -> None:
         write_page(
             "/",
             zh,
-            f"{bname} | {'24国小语种外贸获客软件 Buyer Radar 4.5 官网' if zh else 'Buyer Radar 4.5 & Local-First AI B2B Sales Tools'}",
+            f"{bname} | {'24国小语种外贸获客软件 BuyerNova 4.6 官网' if zh else 'BuyerNova 4.6 & Local-First AI B2B Sales Tools'}",
             (
-                "免费下载 Buyer Radar 4.5 外贸获客桌面软件：免码试搜3次，支持24国母语极速裂变、硬性过滤客服死信箱、WhatsApp实测验号与5道门禁防封开发信。"
+                "免费下载 BuyerNova 4.6 外贸获客桌面软件：免码试搜3次，支持24国母语极速裂变、硬性过滤客服死信箱、WhatsApp实测验号与5道门禁防封开发信。"
                 if zh
-                else "Official home of Buyer Radar 4.5: 24-language native B2B buyer search, zero-support-email executive penetration, WhatsApp check & safe outreach."
+                else "Official home of BuyerNova 4.6: 24-language native B2B buyer search, zero-support-email executive penetration, WhatsApp check & safe outreach."
             ),
             home_body,
             [software_schema, faq_schema],
@@ -558,8 +558,8 @@ def build_site() -> None:
         radar_body = f"""
     <section class="hero" style="padding-bottom:24px">
       <div class="container">
-        <div class="eyebrow">⚡ Buyer Radar v{esc(dl['latestVersion'])} · {'双系统独立安装包 · 新机免码试搜 3 次' if zh else 'Signed macOS & Standalone Windows x64 · 3 Free Sandbox Searches'}</div>
-        <h1>{('Buyer Radar 4.5 全球买家雷达<br><span class="gradient-text">快、准、狠砍掉无效客服邮箱的外贸拓客工作台</span>' if zh else 'Buyer Radar 4.5 Desktop Workbench<br><span class="gradient-text">3x Faster Native Discovery. Zero Support-Mailbox Waste.</span>')}</h1>
+        <div class="eyebrow">⚡ BuyerNova v{esc(dl['latestVersion'])} · {'双系统独立安装包 · 新机免码试搜 3 次' if zh else 'Signed macOS & Standalone Windows x64 · 3 Free Sandbox Searches'}</div>
+        <h1>{('BuyerNova 4.6 全球买家雷达<br><span class="gradient-text">快、准、狠砍掉无效客服邮箱的外贸拓客工作台</span>' if zh else 'BuyerNova 4.6 Desktop Workbench<br><span class="gradient-text">3x Faster Native Discovery. Zero Support-Mailbox Waste.</span>')}</h1>
         <p class="hero-sub">{('专为彻底终结外贸搜客四大痛点而生：① 只搜英文漏掉 70% 高利润本土品牌；② 抓出一堆 support@ 退货客服信箱没人回；③ 社媒搜不出老板且联系不上；④ 盲目群发封企业邮箱。' if zh else 'Built to eliminate the four biggest leaks in B2B outbound: English-only blindspots, useless retail support@ mailboxes, broken social scraping, and domain-burning blasts.')}</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'下载 Windows 10/11 免配置版 (.zip)' if zh else 'Download Windows x64 (.zip)'}</a>
@@ -590,11 +590,11 @@ def build_site() -> None:
         write_page(
             "/products/buyer-radar",
             zh,
-            f"Buyer Radar {dl['latestVersion']} | {'24国母语极速搜客+去客服邮箱+防封开发信软件' if zh else '24-Language B2B Buyer Search & Safe Outreach'}",
+            f"BuyerNova {dl['latestVersion']} | {'24国母语极速搜客+去客服邮箱+防封开发信软件' if zh else '24-Language B2B Buyer Search & Safe Outreach'}",
             (
-                "了解 Buyer Radar 4.5 六大升级引擎：3秒流式24国小语种搜客、硬性屏蔽12国售后客服邮箱、欧洲法人页穿透、WhatsApp验号与5道门禁防封队列。"
+                "了解 BuyerNova 4.6 六大升级引擎：3秒流式24国小语种搜客、硬性屏蔽12国售后客服邮箱、欧洲法人页穿透、WhatsApp验号与5道门禁防封队列。"
                 if zh
-                else "Technical breakdown of Buyer Radar 4.5 for macOS & Windows: 3x faster 24-language search, zero-support-email filter, WhatsApp check & 5-gate outreach."
+                else "Technical breakdown of BuyerNova 4.6 for macOS & Windows: 3x faster 24-language search, zero-support-email filter, WhatsApp check & 5-gate outreach."
             ),
             radar_body,
             [software_schema],
@@ -618,11 +618,11 @@ def build_site() -> None:
         write_page(
             "/products",
             zh,
-            f"{'软件产品矩阵：Buyer Radar 4.5 与外贸自动化套件' if zh else 'Software Product Matrix: Buyer Radar & B2B Tools'} | {bname}",
+            f"{'软件产品矩阵：BuyerNova 4.6 与外贸自动化套件' if zh else 'Software Product Matrix: BuyerNova & B2B Tools'} | {bname}",
             (
-                f"浏览 {bname} 旗下商业软件矩阵：旗舰搜客系统 Buyer Radar 4.5、多团队防撞单套件 OutreachPilot 与外贸计费重报价核验工具。"
+                f"浏览 {bname} 旗下商业软件矩阵：旗舰搜客系统 BuyerNova 4.6、多团队防撞单套件 OutreachPilot 与外贸计费重报价核验工具。"
                 if zh
-                else f"Explore commercial desktop and workflow tools by {bname}: Buyer Radar 4.5, OutreachPilot Team Guard, and TradeQuote CBM utilities."
+                else f"Explore commercial desktop and workflow tools by {bname}: BuyerNova 4.6, OutreachPilot Team Guard, and TradeQuote CBM utilities."
             ),
             matrix_body,
             [software_schema],
@@ -641,7 +641,7 @@ def build_site() -> None:
         <div class="bento-grid">
           <div class="card">
             <span class="card-badge">PUBLIC RELEASE FEED · v{esc(dl['latestVersion'])}</span>
-            <h3>Buyer Radar Official Installers (Win & macOS)</h3>
+            <h3>BuyerNova Official Installers (Win & macOS)</h3>
             <p>{'无需注册或登录 GitHub 即可满速直连下载；每次发版均通过 32 项自动化回归与密钥防泄漏门禁，附带官方 SHA-256 校验文件。' if zh else 'Direct login-free downloads built via automated CI/CD across macOS 15 and Windows x64, verified by 32 regression tests and SHA-256 checksums.'}</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">Windows x64 (.zip) ↗</a>
@@ -668,7 +668,7 @@ def build_site() -> None:
             zh,
             f"{'GitHub 开源生态与官方安全安装包下载中心' if zh else 'GitHub Open-Source Hub & Verified Downloads'} | {bname}",
             (
-                f"免登录高速下载 {bname} 在 GitHub 发布的 Buyer Radar 4.5 Windows/macOS 官方安装包（含 SHA-256 校验）与开源外贸工具集。"
+                f"免登录高速下载 {bname} 在 GitHub 发布的 BuyerNova 4.6 Windows/macOS 官方安装包（含 SHA-256 校验）与开源外贸工具集。"
                 if zh
                 else f"Download verified macOS and Windows releases with SHA-256 checksums and explore open-source B2B utilities by {bname} on GitHub."
             ),
@@ -707,9 +707,9 @@ def build_site() -> None:
             zh,
             f"{'价格方案：24小时实战卡、专业出海年卡与团队版' if zh else 'Pricing: 24h Sprint Pass, Pro Annual & Team'} | {bname}",
             (
-                "对比 Buyer Radar 4.5 授权方案：新机免码试搜3次、¥39 二十四小时极速体验卡（48h升年卡全额抵扣）、¥1,280/年专业版与 ¥2,980/年五席团队版。"
+                "对比 BuyerNova 4.6 授权方案：新机免码试搜3次、¥39 二十四小时极速体验卡（48h升年卡全额抵扣）、¥1,280/年专业版与 ¥2,980/年五席团队版。"
                 if zh
-                else "Compare Buyer Radar 4.5 plans: 3 free sandbox searches, $9 24-Hour Live Sprint Pass (credited on upgrade), $199/yr Pro, and $499/yr 5-Seat Team."
+                else "Compare BuyerNova 4.6 plans: 3 free sandbox searches, $9 24-Hour Live Sprint Pass (credited on upgrade), $199/yr Pro, and $499/yr 5-Seat Team."
             ),
             pricing_body,
             [software_schema, faq_schema],
@@ -730,7 +730,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">🔐 {'ECDSA P-256 一机一码实时核验与全球收银中心' if zh else 'HARDWARE LICENSE CHECKOUT & INSTANT ACTIVATION'}</div>
           <h1>{'在线购买 & 提交 BRM 机器码获取激活码' if zh else 'Order & Activate Your BRM Machine Code'}</h1>
-          <p>{'从软件激活屏点击「去官网买码」已自动为您填好机器码！扫码或刷卡完成后点击生成凭证，最快 1 分钟内收到专属 BRK1 注册码。' if zh else 'Jumping from the Buyer Radar app auto-fills your BRM Machine Code below. Complete domestic QR or global card payment to receive your signed BRK1 key.'}</p>
+          <p>{'从软件激活屏点击「去官网买码」已自动为您填好机器码！扫码或刷卡完成后点击生成凭证，最快 1 分钟内收到专属 BRK1 注册码。' if zh else 'Jumping from the BuyerNova app auto-fills your BRM Machine Code below. Complete domestic QR or global card payment to receive your signed BRK1 key.'}</p>
         </div>
 
         <div class="checkout-grid">
@@ -818,9 +818,9 @@ def build_site() -> None:
             zh,
             f"{'在线购买与 BRM 机器码激活中心（国内/国际收银）' if zh else 'Buy License & BRM Machine-Code Activation'} | {bname}",
             (
-                "在线核验您的 Buyer Radar 4.5 硬件机器码（BRM-XXXX-XXXX-XXXX），支持微信/支付宝与 PayPal/国际信用卡支付，秒领 ECDSA 签名 BRK1 注册码。"
+                "在线核验您的 BuyerNova 4.6 硬件机器码（BRM-XXXX-XXXX-XXXX），支持微信/支付宝与 PayPal/国际信用卡支付，秒领 ECDSA 签名 BRK1 注册码。"
                 if zh
-                else "Validate your Buyer Radar 4.5 hardware Machine Code (BRM-XXXX-XXXX-XXXX) and order your 24h Sprint Pass, Pro Annual, or 5-Seat Team key."
+                else "Validate your BuyerNova 4.6 hardware Machine Code (BRM-XXXX-XXXX-XXXX) and order your 24h Sprint Pass, Pro Annual, or 5-Seat Team key."
             ),
             activate_body,
             [software_schema, faq_schema],
@@ -833,14 +833,14 @@ def build_site() -> None:
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">🛠️ {'持续高频工程迭代 · 每一行代码真实可验' if zh else 'CONTINUOUS ENGINEERING RELEASES & SHA-256 TRUST'}</div>
-          <h1>{'Buyer Radar 官方版本演进日志 & 安装安全核验' if zh else 'Official Release Changelog & Installer Verification'}</h1>
+          <h1>{'BuyerNova 官方版本演进日志 & 安装安全核验' if zh else 'Official Release Changelog & Installer Verification'}</h1>
           <p>{'正规商业软件靠持续迭代说话：所有专业版与团队版用户在授权期内均免费享受全部新版本功能升级。' if zh else 'Track every engineering upgrade across macOS and Windows, plus official SHA-256 installer fingerprints and OS allowlist steps.'}</p>
         </div>
 
         <div class="timeline">
           <div class="tl-item">
             <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
-            <h3>{'v4.6.0 — 多品牌顺位接力发信池、已发邮件总台账一键转 CRM、极简高转化发信与双端零断连重构' if zh else 'v4.6.0 — Sequential Multi-Brand Sender Relay, Sent Mail Ledger → CRM 2.0, Relaxed Outreach & Cross-Platform Stability'}</h3>
+            <h3>{'v4.6.1 — 多品牌顺位接力发信池、已发邮件总台账一键转 CRM、极简高转化发信与双端零断连重构' if zh else 'v4.6.1 — Sequential Multi-Brand Sender Relay, Sent Mail Ledger → CRM 2.0, Relaxed Outreach & Cross-Platform Stability'}</h3>
             <ul class="check-list">
               <li>{'【多品牌顺位接力发信池】按 #1 → #2 顺位自动接力（例如主品牌发满当日 100 封后自动无缝切换副品牌发件箱与独立签名），后续 3/7/14 天跟进与 CRM 档案严格锁死对应品牌归属，彻底杜绝串号。' if zh else 'Sequential multi-brand sender relay (#1 → #2, 100+/day each with independent signatures) preserving strict brand ownership across 3/7/14-day follow-ups and CRM records.'}</li>
               <li>{'【📬 已发邮件总台账 + 一键转 CRM】随时按品牌、日期、关键词搜索并弹窗查看每封已发邮件的完整正文、主题与客户背调，一键「⭐ 转入 CRM」自动带入全套企业资料与邮件记录。' if zh else 'Full-text Sent Mail Ledger with brand/date/keyword filtering, modal body preview, and 1-click Promote to CRM 2.0 carrying full company intel and email history.'}</li>
@@ -922,9 +922,9 @@ def build_site() -> None:
             zh,
             f"{'官方更新日志与安装包 SHA-256 安全校验' if zh else 'Release Changelog & SHA-256 Verification'} | {bname}",
             (
-                f"查看 Buyer Radar 从 v4.1 到 v{dl['latestVersion']} 的真实工程迭代记录、Windows/macOS 官方安装包下载及 SHA-256 安全哈希指纹。"
+                f"查看 BuyerNova 从 v4.1 到 v{dl['latestVersion']} 的真实工程迭代记录、Windows/macOS 官方安装包下载及 SHA-256 安全哈希指纹。"
                 if zh
-                else f"Official Buyer Radar v4.1–v{dl['latestVersion']} release history, engineering changelog, and SHA-256 checksums for macOS and Windows installers."
+                else f"Official BuyerNova v4.1–v{dl['latestVersion']} release history, engineering changelog, and SHA-256 checksums for macOS and Windows installers."
             ),
             changelog_body,
             [software_schema],
@@ -949,7 +949,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">📚 {'外贸获客工程专栏 & 官方文档' if zh else 'ACQUISITION ENGINEERING & DOCS'}</div>
           <h1>{'实战获客方法论与软件保姆级手册' if zh else 'B2B Outbound Playbooks & Product Documentation'}</h1>
-          <p>{'深入拆解 24 国小语种搜客底层逻辑、企业邮箱防封 5 道门禁架构与 3 分钟免码试搜及激活教程。' if zh else 'Actionable engineering guides on native minor-language search, cold email deliverability, and Buyer Radar 4.5 setup.'}</p>
+          <p>{'深入拆解 24 国小语种搜客底层逻辑、企业邮箱防封 5 道门禁架构与 3 分钟免码试搜及激活教程。' if zh else 'Actionable engineering guides on native minor-language search, cold email deliverability, and BuyerNova 4.6 setup.'}</p>
         </div>
         <div class="bento-grid">{doc_cards}</div>
       </div>
@@ -960,9 +960,9 @@ def build_site() -> None:
             zh,
             f"{'外贸小语种获客实战教程与官方安装文档' if zh else 'B2B Buyer Discovery Playbooks & Setup Docs'} | {bname}",
             (
-                "学习如何使用 24 国母语商业词挖掘非英语蓝海买家、配置 5 道门禁防封企业邮箱，以及完成 Buyer Radar 4.5 免码试搜与机器码激活。"
+                "学习如何使用 24 国母语商业词挖掘非英语蓝海买家、配置 5 道门禁防封企业邮箱，以及完成 BuyerNova 4.6 免码试搜与机器码激活。"
                 if zh
-                else "Engineering guides on 24-language native B2B buyer discovery, 5-gate cold email domain protection, and Buyer Radar 4.5 installation."
+                else "Engineering guides on 24-language native B2B buyer discovery, 5-gate cold email domain protection, and BuyerNova 4.6 installation."
             ),
             docs_index_body,
             [],
@@ -1005,9 +1005,9 @@ def build_site() -> None:
         {a['bodyHtmlZh'] if zh else a['bodyHtmlEn']}
         <div class="card" style="margin-top:38px;border-color:var(--accent)">
           <h3>{'立即在您的电脑上免费试搜 3 次验证效果' if zh else 'Run 3 Free Live Sandbox Searches on Your Mac or PC'}</h3>
-          <p>{'免费下载 Buyer Radar 4.5 桌面端免码试搜 3 次，或使用 ¥39 / $9 二十四小时极速体验卡跑通全流程（48h 内升年卡全额抵扣）。' if zh else 'Download Buyer Radar 4.5 for Windows or macOS (includes 3 free sandbox searches) or grab a 24h Live Sprint Pass ($9, credited on upgrade).'}</p>
+          <p>{'免费下载 BuyerNova 4.6 桌面端免码试搜 3 次，或使用 ¥39 / $9 二十四小时极速体验卡跑通全流程（48h 内升年卡全额抵扣）。' if zh else 'Download BuyerNova 4.6 for Windows or macOS (includes 3 free sandbox searches) or grab a 24h Live Sprint Pass ($9, credited on upgrade).'}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'免费下载 Buyer Radar 4.5 →' if zh else 'Download Buyer Radar 4.5 →'}</a>
+            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 4.6 →' if zh else 'Download BuyerNova 4.6 →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">{'领取 24h 体验卡 / 年卡 →' if zh else 'Get 24h Pass or Pro Key →'}</a>
           </div>
         </div>
@@ -1047,7 +1047,7 @@ def build_site() -> None:
         f"> {brand['brandTaglineEn']}",
         "",
         "## Flagship Commercial Software",
-        f"- [Buyer Radar {dl['latestVersion']}]({site_url}/products/buyer-radar): Local-first B2B export OS with 24-language native buyer discovery, sequential multi-brand sender relay (100+/day each), Full-Text Sent Mail Ledger with 1-click CRM 2.0 promotion, WhatsApp/IMAP anti-loss vault, and Windows/macOS parity.",
+        f"- [BuyerNova {dl['latestVersion']}]({site_url}/products/buyer-radar): Local-first B2B export OS with 24-language native buyer discovery, sequential multi-brand sender relay (100+/day each), Full-Text Sent Mail Ledger with 1-click CRM 2.0 promotion, WhatsApp/IMAP anti-loss vault, and Windows/macOS parity.",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",
         f"- [Hardware Machine-Code Activation]({site_url}/activate): Instant BRM-XXXX-XXXX-XXXX validation, RMB WeChat/Alipay & USD PayPal/Card checkout, and 1-step ECDSA P-256 BRK1 license key activation.",
         f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v{dl['latestVersion']} engineering updates and SHA-256 installer verification.",

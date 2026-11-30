@@ -7,6 +7,7 @@ Run after binding your custom domain in `config/brand.json` and deploying to Git
 from __future__ import annotations
 
 import json
+import os
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -48,6 +49,23 @@ def main() -> int:
                 print(f"[OK] {ep} -> HTTP {resp.status} ({len(urls)} URLs)")
         except Exception as exc:
             print(f"[WARN] {ep} -> {exc}")
+
+    baidu_token = str(os.environ.get("BAIDU_PUSH_TOKEN") or brand.get("seo", {}).get("baiduPushToken") or "").strip()
+    if baidu_token:
+        baidu_url = f"http://data.zz.baidu.com/urls?site={site_url}&token={baidu_token}"
+        b_req = urllib.request.Request(
+            baidu_url,
+            data="\n".join(urls).encode("utf-8"),
+            headers={"Content-Type": "text/plain; charset=utf-8"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(b_req, timeout=15) as resp:
+                print(f"[OK] Baidu API -> HTTP {resp.status} {resp.read().decode('utf-8', 'ignore')[:200]}")
+        except Exception as exc:
+            print(f"[WARN] Baidu API -> {exc}")
+    else:
+        print("[SKIP] Baidu API: set BAIDU_PUSH_TOKEN or config/brand.json seo.baiduPushToken to enable automatic push.")
     return 0
 
 

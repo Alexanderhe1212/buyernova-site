@@ -128,7 +128,7 @@ def build_site() -> None:
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a class="brand-link" href="{'/zh' if zh else '/'}"><span class="brand-mark">R</span><span>{esc(bname)}</span></a>
+          <a class="brand-link" href="{'/zh' if zh else '/'}"><span class="brand-mark">B</span><span>{esc(bname)}</span></a>
           <p style="margin-top:10px">{esc(brand['brandTaglineZh'] if zh else brand['brandTaglineEn'])}</p>
           <p>✉️ <a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a> · 💬 WhatsApp <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">{esc(brand['whatsappDisplay'])}</a></p>
         </div>
@@ -165,6 +165,8 @@ def build_site() -> None:
     </div>
   </footer>"""
 
+        gsc_token = str(brand.get("seo", {}).get("googleSiteVerification") or "").strip()
+        gsc_meta = f'\n  <meta name="google-site-verification" content="{esc(gsc_token)}">' if gsc_token else ""
         doc = f"""<!DOCTYPE html>
 <html lang="{lang_attr}">
 <head>
@@ -172,7 +174,7 @@ def build_site() -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{gsc_meta}
   <link rel="canonical" href="{esc(canon_url)}">
   <link rel="alternate" hreflang="en" href="{esc(en_url)}">
   <link rel="alternate" hreflang="zh-Hans" href="{esc(zh_url)}">
@@ -192,7 +194,7 @@ def build_site() -> None:
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand-link" href="{'/zh' if zh else '/'}"><span class="brand-mark">R</span><span>{esc(bname)}</span></a>
+      <a class="brand-link" href="{'/zh' if zh else '/'}"><span class="brand-mark">B</span><span>{esc(bname)}</span></a>
       <nav class="nav-links" aria-label="Main navigation">{nav_html}</nav>
       <div class="nav-actions">
         <a class="lang-pill" href="{switch_href}">{switch_label}</a>

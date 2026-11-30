@@ -26,8 +26,8 @@
   "checkout": {
     "mode": "zero_cost_hybrid",
     "formspreeEndpoint": "",
-    "wechatQrImage": "/assets/pay-wechat-placeholder.svg",
-    "alipayQrImage": "/assets/pay-alipay-placeholder.svg",
+    "wechatQrImage": "/assets/pay-wechat.jpg",
+    "alipayQrImage": "/assets/pay-alipay.jpg",
     "intlPayQrImage": "/assets/pay-intl-placeholder.svg",
     "paypalUrls": {
       "trial": "",

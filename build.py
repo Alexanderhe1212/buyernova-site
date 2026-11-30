@@ -1038,6 +1038,15 @@ def build_site() -> None:
     )
     (DIST / f"{indexnow_key}.txt").write_text(indexnow_key, encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
+    (DIST / "_headers").write_text(
+        "/*\n"
+        "  X-Content-Type-Options: nosniff\n"
+        "  Referrer-Policy: strict-origin-when-cross-origin\n"
+        "  X-Frame-Options: SAMEORIGIN\n"
+        "/assets/*\n"
+        "  Cache-Control: public, max-age=604800, immutable\n",
+        encoding="utf-8",
+    )
     custom_domain = str(brand.get("customDomain") or "").strip().lower()
     if custom_domain and not custom_domain.endswith("example.com"):
         (DIST / "CNAME").write_text(custom_domain + "\n", encoding="utf-8")

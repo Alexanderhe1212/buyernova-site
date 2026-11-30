@@ -51,6 +51,13 @@ def main() -> int:
             print(f"[WARN] {ep} -> {exc}")
 
     baidu_token = str(os.environ.get("BAIDU_PUSH_TOKEN") or brand.get("seo", {}).get("baiduPushToken") or "").strip()
+    if not baidu_token:
+        env_file = Path.home() / ".config/buyernova/baidu.env"
+        if env_file.is_file():
+            for ln in env_file.read_text(encoding="utf-8").splitlines():
+                if ln.strip().startswith("BAIDU_PUSH_TOKEN="):
+                    baidu_token = ln.split("=", 1)[1].strip()
+                    break
     if baidu_token:
         baidu_url = f"http://data.zz.baidu.com/urls?site={site_url}&token={baidu_token}"
         b_req = urllib.request.Request(

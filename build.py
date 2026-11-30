@@ -839,18 +839,28 @@ def build_site() -> None:
 
         <div class="timeline">
           <div class="tl-item">
-            <span class="card-badge">LATEST RELEASE · v4.5.1 · 2026-11-30</span>
+            <span class="card-badge">LATEST RELEASE · v4.5.2 · 2026-11-30</span>
+            <h3>{'v4.5.2 — 极简 5 步商业 UI 重构、分层防断联提醒、宽松拓客引擎、搜客自动验号与 3 分钟指南' if zh else 'v4.5.2 — Simplified 5-Step Commercial UI, Tiered Anti-Ghosting Reminders, Inline MX Verify & Onboarding Guide'}</h3>
+            <ul class="check-list">
+              <li>{'【商业级极简 5 主导航 + 3 分钟上手指南】将 11 个繁重菜单重构为“1. 找客户 → 2. 发开发信 → 3. 今日防断联提醒 → 4. 客户档案 CRM → 5. 系统设置”清晰闭环，移除底部冗余发件信息，内置交互式新人使用指南。' if zh else 'Refactored 11 menus into a calm 5-step commercial workflow with an interactive 3-minute onboarding guide and clean sidebar.'}</li>
+              <li>{'【自动防断联提醒中心】按客户热度自动扫描全库：红色紧急（报价/样品/PI 超 3 天未动）、橙色重点（意向沟通超 5 天未联）、蓝色温和（老客超 45 天返单唤醒），支持一键跳客户档案、开话术指导、标记已跟进或延后 3 天。' if zh else 'Tiered anti-ghosting reminder engine surfacing urgent quote/PI follow-ups, cooling prospects, and dormant repeat buyers with 1-click snooze/done.'}</li>
+              <li>{'【放宽误杀门禁 + 搜客自动验号】前置屏蔽媒体/榜单/评测站占队列，新增“🟢 宽松拓客（推荐）/ 🎯 严选模式”切换并加入深挖邮箱救援；搜客抓取后自动静默跑 DNS MX 验号打标，外置名单洗号可一键导入客户池。' if zh else 'Upstream media/portal filtering, relaxed vs. strict outreach toggle, inline DNS MX verification on discovery, and 1-click verified-list import.'}</li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ Windows x64 v4.5.2 (.zip)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v4.5.2 (.dmg)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
+            </div>
+          </div>
+
+          <div class="tl-item" style="border-left-color:#38bdf8">
+            <span class="card-badge">v4.5.1 · 2026-11-30</span>
             <h3>{'v4.5.1 — 深度企业画像补齐、首封三端质检优选（邮件/WA/TG）与 12 大外贸棘手话术指导引擎' if zh else 'v4.5.1 — Deep Company Intel Miner, 3-Channel Copy Quality Gate & 12-Scenario Sales Playbook Copilot'}</h3>
             <ul class="check-list">
               <li>{'【深度客户挖掘与完整画像】一键并发深挖官网多子页与商品库，自动补齐公司地址、客单价带（高客单奢品/中高端精品）、在售 SKU、Wholesale/门店 B2B 信号、老板/采购决策人与完整度评分（0–100%）。' if zh else 'Deep company miner probes key subpages + storefront catalogs to extract physical address, retail price tier, real SKUs, B2B/wholesale signals, decision-makers & profile completeness score.'}</li>
               <li>{'【三端高回复首封 + 质检门禁优选】邮件/WhatsApp/Telegram 按买家母语独立生成“痛点切入 + 低阻力提问”话术；内置 8 维文案质检（S/A/B/C）、AI 自动重写与“最优优先发出”排序，严控 C 级套话信流出。' if zh else 'Native-language Email, WhatsApp & Telegram first-touch studio with 8-point S/A/B/C copy auditor, 1-pass AI auto-polish, Gate-4B cliché blocker & best-first send ranking.'}</li>
               <li>{'【12 大外贸棘手话术指导引擎】覆盖嫌贵、低 MOQ、报价失联、要免费样、运费震惊、催定金、账期 OA、延期与客诉等 12 类高频难题：先看懂客户真实心理与避坑点，再一键生成邮件/WhatsApp 回复或 AI 结合客户档案定制。' if zh else '12-scenario export objection & stall copilot: buyer psychology, pitfalls to avoid, 3-step strategy, plus ready-to-send Email/WhatsApp replies with optional CRM-grounded AI customization.'}</li>
             </ul>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ Windows x64 v4.5.1 (.zip)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v4.5.1 (.dmg)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
-            </div>
           </div>
 
           <div class="tl-item" style="border-left-color:#38bdf8">

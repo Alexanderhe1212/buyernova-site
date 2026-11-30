@@ -167,6 +167,28 @@ def build_site() -> None:
 
         gsc_token = str(brand.get("seo", {}).get("googleSiteVerification") or "").strip()
         gsc_meta = f'\n  <meta name="google-site-verification" content="{esc(gsc_token)}">' if gsc_token else ""
+        ga4_id = str(brand.get("seo", {}).get("ga4MeasurementId") or "").strip()
+        clarity_id = str(brand.get("seo", {}).get("clarityProjectId") or "").strip()
+        analytics_tags = ""
+        if ga4_id:
+            analytics_tags += (
+                f'\n  <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga4_id)}"></script>'
+                f'\n  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{esc(ga4_id)}");</script>'
+            )
+        if clarity_id:
+            analytics_tags += (
+                f'\n  <script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};'
+                f't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;'
+                f'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{esc(clarity_id)}");</script>'
+            )
+        analytics_tags += (
+            '\n  <script>(function(){try{if(localStorage.getItem("bn_first_touch"))return;'
+            'var p=new URLSearchParams(location.search),ref=document.referrer||"",src=p.get("utm_source")||"";'
+            'var ai=/chatgpt\\.com|openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com/i;'
+            'var cat=ai.test(src)||ai.test(ref)?"ai_search":(src?"campaign":(ref?"referral":"direct"));'
+            'localStorage.setItem("bn_first_touch",JSON.stringify({cat:cat,utm_source:src,utm_medium:p.get("utm_medium")||"",ref:ref.slice(0,180),entry:location.pathname,ts:new Date().toISOString()}));'
+            '}catch(e){}})();</script>'
+        )
         doc = f"""<!DOCTYPE html>
 <html lang="{lang_attr}">
 <head>
@@ -174,7 +196,7 @@ def build_site() -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{gsc_meta}
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{gsc_meta}{analytics_tags}
   <link rel="canonical" href="{esc(canon_url)}">
   <link rel="alternate" hreflang="en" href="{esc(en_url)}">
   <link rel="alternate" hreflang="zh-Hans" href="{esc(zh_url)}">

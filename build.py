@@ -167,6 +167,9 @@ def build_site() -> None:
 
         gsc_token = str(brand.get("seo", {}).get("googleSiteVerification") or "").strip()
         gsc_meta = f'\n  <meta name="google-site-verification" content="{esc(gsc_token)}">' if gsc_token else ""
+        bing_token = str(brand.get("seo", {}).get("bingSiteVerification") or "").strip()
+        if bing_token:
+            gsc_meta += f'\n  <meta name="msvalidate.01" content="{esc(bing_token)}">'
         ga4_id = str(brand.get("seo", {}).get("ga4MeasurementId") or "").strip()
         clarity_id = str(brand.get("seo", {}).get("clarityProjectId") or "").strip()
         analytics_tags = ""

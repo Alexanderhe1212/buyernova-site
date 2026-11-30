@@ -839,18 +839,32 @@ def build_site() -> None:
 
         <div class="timeline">
           <div class="tl-item">
-            <span class="card-badge">LATEST RELEASE · v4.5.2 · 2026-11-30</span>
+            <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
+            <h3>{'v4.6.0 — 多品牌顺位接力发信池、已发邮件总台账一键转 CRM、极简高转化发信与双端零断连重构' if zh else 'v4.6.0 — Sequential Multi-Brand Sender Relay, Sent Mail Ledger → CRM 2.0, Relaxed Outreach & Cross-Platform Stability'}</h3>
+            <ul class="check-list">
+              <li>{'【多品牌顺位接力发信池】按 #1 → #2 顺位自动接力（例如主品牌发满当日 100 封后自动无缝切换副品牌发件箱与独立签名），后续 3/7/14 天跟进与 CRM 档案严格锁死对应品牌归属，彻底杜绝串号。' if zh else 'Sequential multi-brand sender relay (#1 → #2, 100+/day each with independent signatures) preserving strict brand ownership across 3/7/14-day follow-ups and CRM records.'}</li>
+              <li>{'【📬 已发邮件总台账 + 一键转 CRM】随时按品牌、日期、关键词搜索并弹窗查看每封已发邮件的完整正文、主题与客户背调，一键「⭐ 转入 CRM」自动带入全套企业资料与邮件记录。' if zh else 'Full-text Sent Mail Ledger with brand/date/keyword filtering, modal body preview, and 1-click Promote to CRM 2.0 carrying full company intel and email history.'}</li>
+              <li>{'【极简发信门禁 + 双端防断连与 Windows 同等提速】发信分值放宽至 45 并提供「⚡ 全天即刻匀速发 / 🌍 仅客户当地工作时间发」开关、复合隐私退订邮箱拦截；启用 SQLite WAL + 15 秒锁等待与 3 次防抖重连根治断连；Windows 补齐注册表代理自动读取、AliDNS、Bing 直抓同步深挖、独立 session.lock 与 BRK1 一步极简激活（双端 85/85 自动化测试全绿）。' if zh else 'Relaxed single-score outreach (45), instant vs. business-hours toggle, compound privacy/noreply blocking, SQLite WAL + 3-miss auto-reconnect, Windows Registry proxy/AliDNS/Bing HTML parity, separate session.lock & 1-step BRK1 activation (85/85 dual-OS CI passing).'}</li>
+            </ul>
+            <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
+              Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
+              macOS SHA-256: {esc(dl.get('macosSha256', ''))}
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ Windows x64 v{esc(dl['latestVersion'])} (.zip)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v{esc(dl['latestVersion'])} (.dmg)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
+            </div>
+          </div>
+
+          <div class="tl-item" style="border-left-color:#38bdf8">
+            <span class="card-badge">v4.5.2 · 2026-11-30</span>
             <h3>{'v4.5.2 — 极简 5 步商业 UI 重构、分层防断联提醒、宽松拓客引擎、搜客自动验号与 3 分钟指南' if zh else 'v4.5.2 — Simplified 5-Step Commercial UI, Tiered Anti-Ghosting Reminders, Inline MX Verify & Onboarding Guide'}</h3>
             <ul class="check-list">
               <li>{'【商业级极简 5 主导航 + 3 分钟上手指南】将 11 个繁重菜单重构为“1. 找客户 → 2. 发开发信 → 3. 今日防断联提醒 → 4. 客户档案 CRM → 5. 系统设置”清晰闭环，移除底部冗余发件信息，内置交互式新人使用指南。' if zh else 'Refactored 11 menus into a calm 5-step commercial workflow with an interactive 3-minute onboarding guide and clean sidebar.'}</li>
               <li>{'【自动防断联提醒中心】按客户热度自动扫描全库：红色紧急（报价/样品/PI 超 3 天未动）、橙色重点（意向沟通超 5 天未联）、蓝色温和（老客超 45 天返单唤醒），支持一键跳客户档案、开话术指导、标记已跟进或延后 3 天。' if zh else 'Tiered anti-ghosting reminder engine surfacing urgent quote/PI follow-ups, cooling prospects, and dormant repeat buyers with 1-click snooze/done.'}</li>
               <li>{'【放宽误杀门禁 + 搜客自动验号】前置屏蔽媒体/榜单/评测站占队列，新增“🟢 宽松拓客（推荐）/ 🎯 严选模式”切换并加入深挖邮箱救援；搜客抓取后自动静默跑 DNS MX 验号打标，外置名单洗号可一键导入客户池。' if zh else 'Upstream media/portal filtering, relaxed vs. strict outreach toggle, inline DNS MX verification on discovery, and 1-click verified-list import.'}</li>
             </ul>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ Windows x64 v4.5.2 (.zip)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v4.5.2 (.dmg)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
-            </div>
           </div>
 
           <div class="tl-item" style="border-left-color:#38bdf8">
@@ -908,9 +922,9 @@ def build_site() -> None:
             zh,
             f"{'官方更新日志与安装包 SHA-256 安全校验' if zh else 'Release Changelog & SHA-256 Verification'} | {bname}",
             (
-                "查看 Buyer Radar 从 v4.1 到 v4.5.0 的真实工程迭代记录、Windows/macOS 官方安装包下载及 SHA-256 安全哈希指纹。"
+                f"查看 Buyer Radar 从 v4.1 到 v{dl['latestVersion']} 的真实工程迭代记录、Windows/macOS 官方安装包下载及 SHA-256 安全哈希指纹。"
                 if zh
-                else "Official Buyer Radar v4.1–v4.5.0 release history, engineering changelog, and SHA-256 checksums for macOS and Windows installers."
+                else f"Official Buyer Radar v4.1–v{dl['latestVersion']} release history, engineering changelog, and SHA-256 checksums for macOS and Windows installers."
             ),
             changelog_body,
             [software_schema],
@@ -1024,16 +1038,19 @@ def build_site() -> None:
     )
     (DIST / f"{indexnow_key}.txt").write_text(indexnow_key, encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
+    custom_domain = str(brand.get("customDomain") or "").strip().lower()
+    if custom_domain and not custom_domain.endswith("example.com"):
+        (DIST / "CNAME").write_text(custom_domain + "\n", encoding="utf-8")
 
     llms_lines = [
         f"# {bname}",
         f"> {brand['brandTaglineEn']}",
         "",
         "## Flagship Commercial Software",
-        f"- [Buyer Radar {dl['latestVersion']}]({site_url}/products/buyer-radar): 3x faster 24-language native minor-language B2B buyer discovery, hard-blocking of 12-language retail customer-service mailboxes (`support@`, `sav@`, `kundenservice@`), statutory EU `Impressum` director extraction, live WhatsApp verifier, and 5-gate safe cold outreach for Windows 10/11 and macOS 12+.",
+        f"- [Buyer Radar {dl['latestVersion']}]({site_url}/products/buyer-radar): Local-first B2B export OS with 24-language native buyer discovery, sequential multi-brand sender relay (100+/day each), Full-Text Sent Mail Ledger with 1-click CRM 2.0 promotion, WhatsApp/IMAP anti-loss vault, and Windows/macOS parity.",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",
-        f"- [Hardware Machine-Code Activation]({site_url}/activate): Instant BRM-XXXX-XXXX-XXXX validation, RMB WeChat/Alipay & USD PayPal/Card checkout, and ECDSA P-256 BRK1 license key issuance.",
-        f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v4.5.0 engineering updates and SHA-256 installer verification.",
+        f"- [Hardware Machine-Code Activation]({site_url}/activate): Instant BRM-XXXX-XXXX-XXXX validation, RMB WeChat/Alipay & USD PayPal/Card checkout, and 1-step ECDSA P-256 BRK1 license key activation.",
+        f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v{dl['latestVersion']} engineering updates and SHA-256 installer verification.",
         "",
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],

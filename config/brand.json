@@ -20,8 +20,8 @@
     "checksumsUrl": "https://github.com/Alexanderhe1212/buyer-radar-releases/releases/latest/download/SHA256SUMS.txt",
     "latestVersion": "4.6.1",
     "releaseDate": "2026-11-30",
-    "macosSha256": "9992d9127f8f36cadfbaf4e5a4a8b2b7679ee290a68fab691bb22b60c9acacd7",
-    "windowsSha256": "837b36d4da6d3a02af65ebad109dcf412a000642022356ebeeecee8f0aeec4a4"
+    "macosSha256": "8af557b741b8e37c625def8dbbca69d277aeee192c7a392cbaa35d97aa55dba5",
+    "windowsSha256": "3ae0f77648e85b72bda4c61d6f31d469d6be4d66f9cf653976ab1d5e49cf6b29"
   },
   "checkout": {
     "mode": "zero_cost_hybrid",

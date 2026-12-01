@@ -96,6 +96,7 @@ def build_site() -> None:
                 ("/zh/activate", "购买与激活", "activate"),
                 ("/zh/changelog", "更新日志", "changelog"),
                 ("/zh/docs", "实战教程", "docs"),
+                ("/zh/contact", "企业咨询", "contact"),
             ]
             if zh
             else [
@@ -107,6 +108,7 @@ def build_site() -> None:
                 ("/activate", "Buy & Activate", "activate"),
                 ("/changelog", "Changelog", "changelog"),
                 ("/docs", "Playbooks", "docs"),
+                ("/contact", "Contact", "contact"),
             ]
         )
 
@@ -212,9 +214,12 @@ def build_site() -> None:
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{esc(canon_url)}">
+  <meta property="og:image" content="{esc(site_url)}/assets/og-cover.svg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
+  <meta name="twitter:image" content="{esc(site_url)}/assets/og-cover.svg">
+  <link rel="alternate" type="application/rss+xml" title="{esc(bname)} Playbooks RSS" href="{esc(site_url)}/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">{json.dumps(schema_doc, ensure_ascii=False)}</script>
@@ -723,7 +728,7 @@ def build_site() -> None:
         <div class="bento-grid">
           <div class="card">
             <span class="card-badge">PUBLIC RELEASE FEED · v{esc(dl['latestVersion'])}</span>
-            <h3>BuyerNova Official Installers (Win & macOS)</h3>
+            <h2>BuyerNova Official Installers (Win &amp; macOS)</h2>
             <p>{'无需注册或登录 GitHub 即可满速直连下载；每次发版均通过 32 项自动化回归与密钥防泄漏门禁，附带官方 SHA-256 校验文件。' if zh else 'Direct login-free downloads built via automated CI/CD across macOS 15 and Windows x64, verified by 32 regression tests and SHA-256 checksums.'}</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">Windows x64 (.zip) ↗</a>
@@ -733,7 +738,7 @@ def build_site() -> None:
           </div>
           <div class="card">
             <span class="card-badge">OPEN-SOURCE ECOSYSTEM</span>
-            <h3>{'面向全球开发者的开源引流组件计划' if zh else 'Open-Source Trade & AI Engineering Kits'}</h3>
+            <h2>{'面向全球开发者的开源引流组件计划' if zh else 'Open-Source Trade & AI Engineering Kits'}</h2>
             <ul class="check-list">
               <li>{'b2b-multilingual-glossary：24 国外贸高频母语商业词裂变子集' if zh else 'b2b-multilingual-glossary: Idiomatic B2B search terms across 24 languages'}</li>
               <li>{'storefront-dna-check：识别真独立站买家 vs 媒体盘点水文检测器' if zh else 'storefront-dna-check: Detect real e-commerce/B2B sites vs. listicle blogs'}</li>
@@ -817,7 +822,7 @@ def build_site() -> None:
 
         <div class="checkout-grid">
           <div class="card">
-            <h3>{'第一步：核验本机 BRM 机器码并选择授权档位' if zh else 'Step 1: Verify BRM Machine Code & Select Plan'}</h3>
+            <h2>{'第一步：核验本机 BRM 机器码并选择授权档位' if zh else 'Step 1: Verify BRM Machine Code & Select Plan'}</h2>
             <form id="licenseOrderForm" data-wa="{esc(brand['whatsappNumber'])}" data-email="{esc(brand['supportEmail'])}" data-formspree="{esc(ck['formspreeEndpoint'])}">
               <div class="form-field">
                 <label for="orderPlan">{'选择授权套餐档位 *' if zh else 'Select License Tier *'}</label>
@@ -866,7 +871,7 @@ def build_site() -> None:
           </div>
 
           <div class="card">
-            <h3>{'第二步：国内人民币扫码 & 国际美金收款通道' if zh else 'Step 2: RMB QR Scan & International USD Checkout'}</h3>
+            <h2>{'第二步：国内人民币扫码 & 国际美金收款通道' if zh else 'Step 2: RMB QR Scan & International USD Checkout'}</h2>
             <p style="font-size:13.5px">{'国内客户支持微信 / 支付宝 0 手续费直扫（¥39 体验卡 / ¥1,280 年卡 / ¥2,980 团队版）；海外客户支持扫右侧 PayPal 国际美金码或提交左侧表单获取 Visa / MasterCard 刷卡账单：' if zh else 'Scan WeChat Pay / Alipay for RMB, or scan our PayPal / Global USD QR (Visa, MasterCard, PayPal supported):'}</p>
             <div class="qr-box-3">
               <div class="qr-card">
@@ -1051,6 +1056,77 @@ def build_site() -> None:
             active_nav="docs",
         )
 
+        # 8B. CONTACT, TEAM DEMO & ENTERPRISE INQUIRY PAGE: /contact
+        contact_body = f"""
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">💬 {'企业团队版演示 · 对公发票 · 1 对 1 选型顾问' if zh else 'TEAM DEMO · INVOICES · DIRECT FOUNDER SUPPORT'}</div>
+          <h1>{'联系 BuyerNova：预约演示、企业采购与定制咨询' if zh else 'Contact BuyerNova: Team Demos, Invoices & Setup Help'}</h1>
+          <p>{'无论您是外贸 SOHO、多业务员工厂，还是需要为您的行业定制小语种搜客词库，提交下方需求表，创始人团队将在工作时间快速响应。' if zh else 'Whether you are a solo exporter or a multi-rep factory team, send your workflow requirements below for direct founder guidance, team licensing, or invoice setup.'}</p>
+        </div>
+        <div class="grid-2" style="gap:24px;align-items:start">
+          <div class="card">
+            <h2>{'在线提交询盘 / 预约演示（附来源自动归因）' if zh else 'Send an Inquiry / Request a Live Demo'}</h2>
+            <form id="bnContactForm" action="https://formspree.io/f/xyeyzwpw" method="POST" style="display:grid;gap:12px;margin-top:12px">
+              <input type="hidden" name="source_site" value="{esc(site_url)}">
+              <input type="hidden" name="page_lang" value="{'zh' if zh else 'en'}">
+              <input type="hidden" name="first_touch_attribution" id="bnAttrField" value="">
+              <label style="font-size:13px">{'您的称呼与公司名称' if zh else 'Your Name & Company'}
+                <input name="name" required placeholder="{'例如：张总 · 常州XX包装厂' if zh else 'e.g. Alex Chen · BrightPack Co.'}" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#0b1120;color:#fff">
+              </label>
+              <label style="font-size:13px">{'联系邮箱 / 微信 / WhatsApp' if zh else 'Work Email / WhatsApp / WeChat'}
+                <input name="email" required placeholder="{'name@company.com / WhatsApp' if zh else 'name@company.com / +1...'}" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#0b1120;color:#fff">
+              </label>
+              <label style="font-size:13px">{'意向方案' if zh else 'Interested Plan'}
+                <select name="plan" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#0b1120;color:#fff">
+                  <option value="24h Sprint Pass">{'24h 极速实战体验卡（¥39 / $9）' if zh else '24h Live Sprint Pass ($9)'}</option>
+                  <option value="Pro Annual">{'专业商用年卡（¥1,280 / $199/年）' if zh else 'Pro Commercial Annual ($199/yr)'}</option>
+                  <option value="5-Seat Team Suite">{'5 席企业团队版 + 对公发票（¥2,980 / $499/年）' if zh else '5-Seat Team Suite + Invoice ($499/yr)'}</option>
+                  <option value="Custom Industry Setup">{'行业专属词库 & 团队培训咨询' if zh else 'Custom Industry Keyword Setup & Demo'}</option>
+                </select>
+              </label>
+              <label style="font-size:13px">{'您的主营出口产品与痛点' if zh else 'Your Export Products & Main Challenge'}
+                <textarea name="message" rows="4" required placeholder="{'例如：我们做定制包装盒/五金/美妆，想开发欧洲中小独立品牌，目前缺客户邮箱和CRM跟进…' if zh else 'Tell us what you export, target countries, team size, and whether you run Windows or macOS...'}" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#0b1120;color:#fff"></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit">{'立即发送咨询 →' if zh else 'Send Inquiry →'}</button>
+              <p id="bnContactMsg" style="font-size:13px;color:#5eead4;margin:0"></p>
+            </form>
+            <script>(function(){{try{{var el=document.getElementById('bnAttrField');if(el)el.value=localStorage.getItem('bn_first_touch')||'';var f=document.getElementById('bnContactForm');if(f)f.addEventListener('submit',async function(e){{e.preventDefault();var msg=document.getElementById('bnContactMsg');msg.textContent='{'正在提交…' if zh else 'Sending…'}';try{{var r=await fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{'Accept':'application/json'}}}});if(r.ok){{msg.textContent='{'✓ 已收到您的咨询！我们会在工作时间尽快联系您，也可直接加微信/WhatsApp 秒速沟通。' if zh else '✓ Inquiry received! We will reply shortly, or reach us faster on WhatsApp.'}';f.reset();}}else{{msg.textContent='{'提交失败，请直接发邮件至 info@mttpackaging.com 或联系微信/WhatsApp。' if zh else 'Submission error—please email info@mttpackaging.com or message us on WhatsApp.'}';}}}}catch(err){{msg.textContent='{'网络异常，请直接联系微信或 WhatsApp。' if zh else 'Network error—please reach us on WhatsApp or email.'}';}}}});}}catch(e){{}}}})();</script>
+          </div>
+          <div class="card">
+            <h2>{'最快人工直连通道 & 免费试搜' if zh else 'Direct Channels & Free Sandbox'}</h2>
+            <ul class="check-list" style="margin:12px 0 16px">
+              <li><strong>{'官方微信' if zh else 'WeChat'}</strong>: <code>{esc(brand['wechatId'])}</code></li>
+              <li><strong>WhatsApp</strong>: <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">{esc(brand['whatsappDisplay'])}</a></li>
+              <li><strong>Email</strong>: <a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a></li>
+              <li><strong>GitHub Releases</strong>: <a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">Alexanderhe1212/buyer-radar-releases ↗</a></li>
+            </ul>
+            <p style="font-size:13px;color:var(--muted)">{'建议先下载安装包直接免码试搜 3 次（Windows 10/11 & macOS 12+），亲眼验证搜客与深挖效果后再预约或购买。' if zh else 'Tip: Download the installer first and run 3 free live sandbox searches on your own export keywords before booking a team demo.'}</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+              <a class="btn btn-secondary btn-sm" href="{pfx}/products/buyer-radar">{'下载免码试搜 3 次 →' if zh else 'Download (3 Free Searches) →'}</a>
+              <a class="btn btn-secondary btn-sm" href="{pfx}/activate">{'在线购买 & 激活 →' if zh else 'Buy & Activate →'}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+        write_page(
+            "/contact",
+            zh,
+            f"{'联系我们 · 预约演示与企业团队版咨询' if zh else 'Contact & Team Demo Request'} | {bname}",
+            (
+                "联系 BuyerNova 获取 5 席企业团队版演示、对公发票、行业专属小语种词库配置及安装技术支持。"
+                if zh
+                else "Contact BuyerNova for 5-seat team demos, corporate invoices, custom B2B keyword setups, and macOS/Windows support."
+            ),
+            contact_body,
+            [software_schema],
+            active_nav="contact",
+            lastmod="2026-12-01",
+        )
+
         # 9. INDIVIDUAL DOC ARTICLES: /docs/<slug>
         for a in articles:
             art_url = f"{site_url}{pfx}/docs/{a['slug']}"
@@ -1086,7 +1162,7 @@ def build_site() -> None:
         </div>
         {a['bodyHtmlZh'] if zh else a['bodyHtmlEn']}
         <div class="card" style="margin-top:38px;border-color:var(--accent)">
-          <h3>{'立即在您的电脑上免费试搜 3 次验证效果' if zh else 'Run 3 Free Live Sandbox Searches on Your Mac or PC'}</h3>
+          <h2>{'立即在您的电脑上免费试搜 3 次验证效果' if zh else 'Run 3 Free Live Sandbox Searches on Your Mac or PC'}</h2>
           <p>{'免费下载 BuyerNova 4.6 桌面端免码试搜 3 次，或使用 ¥39 / $9 二十四小时极速体验卡跑通全流程（48h 内升年卡全额抵扣）。' if zh else 'Download BuyerNova 4.6 for Windows or macOS (includes 3 free sandbox searches) or grab a 24h Live Sprint Pass ($9, credited on upgrade).'}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 4.6 →' if zh else 'Download BuyerNova 4.6 →'}</a>
@@ -1115,7 +1191,26 @@ def build_site() -> None:
         encoding="utf-8",
     )
     (DIST / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n",
+        f"User-agent: *\nAllow: /\n\n"
+        f"User-agent: GPTBot\nAllow: /\n\n"
+        f"User-agent: OAI-SearchBot\nAllow: /\n\n"
+        f"User-agent: ChatGPT-User\nAllow: /\n\n"
+        f"User-agent: PerplexityBot\nAllow: /\n\n"
+        f"User-agent: ClaudeBot\nAllow: /\n\n"
+        f"User-agent: Google-Extended\nAllow: /\n\n"
+        f"Sitemap: {site_url}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    rss_items = "\n".join(
+        f"  <item><title>{esc(a['titleEn'])}</title><link>{esc(site_url)}/docs/{esc(a['slug'])}</link>"
+        f"<guid>{esc(site_url)}/docs/{esc(a['slug'])}</guid><pubDate>{esc(a['dateModified'])}T00:00:00Z</pubDate>"
+        f"<description>{esc(a['summaryEn'])}</description></item>"
+        for a in articles
+    )
+    (DIST / "feed.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n'
+        f'  <title>{esc(bname)} Engineering Playbooks</title>\n  <link>{esc(site_url)}</link>\n'
+        f'  <description>{esc(brand["brandTaglineEn"])}</description>\n{rss_items}\n</channel>\n</rss>\n',
         encoding="utf-8",
     )
     (DIST / f"{indexnow_key}.txt").write_text(indexnow_key, encoding="utf-8")

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html as h
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -70,6 +71,17 @@ def build_site() -> None:
         return clean, zh
 
     sitemap_routes: list[tuple[str, str]] = []
+    search_index_docs: list[dict] = []
+
+    def html_to_clean_text(raw_html: str) -> str:
+        s = re.sub(r"<(script|style|svg)[^>]*>.*?</\1>", " ", raw_html, flags=re.S | re.I)
+        s = re.sub(r"</(p|div|section|article|li|tr|h[1-6]|blockquote)>", "\n", s, flags=re.I)
+        s = re.sub(r"<br\s*/?>", "\n", s, flags=re.I)
+        s = re.sub(r"<[^>]+>", " ", s)
+        s = h.unescape(s)
+        lines = [re.sub(r"\s+", " ", line).strip() for line in s.splitlines()]
+        text = "\n".join(l for l in lines if l)
+        return text[:4500]
 
     def write_page(
         en_path: str,
@@ -87,6 +99,15 @@ def build_site() -> None:
         en_url = f"{site_url}{p_en}" if p_en != "/" else site_url
         zh_url = f"{site_url}{p_zh}"
         sitemap_routes.append((canon_url, lastmod))
+        search_index_docs.append({
+            "url": canon_url,
+            "path": cur_path,
+            "lang": "zh-Hans" if zh else "en",
+            "title": title,
+            "description": description,
+            "lastmod": lastmod,
+            "content": html_to_clean_text(body_html),
+        })
 
         lang_attr = "zh-Hans" if zh else "en"
         switch_href = p_en if zh else p_zh
@@ -216,6 +237,10 @@ def build_site() -> None:
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{gsc_meta}{analytics_tags}
+  <meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.">
+  <meta name="agent:endpoint" content="{esc(site_url)}/.well-known/search?q={{query}}">
+  <meta name="agent:method" content="GET">
+  <meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">
   <link rel="canonical" href="{esc(canon_url)}">
   <link rel="alternate" hreflang="en" href="{esc(en_url)}">
   <link rel="alternate" hreflang="zh-Hans" href="{esc(zh_url)}">
@@ -1253,10 +1278,17 @@ def build_site() -> None:
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],
         "",
+        "## Agent Search API (Search for Agents)",
+        f"- Endpoint: `{site_url}/.well-known/search?q={{query}}` (supports `GET` and HTTP `QUERY` with `text/plain` or `application/json`; returns ranked Markdown passages).",
+        "",
         "## Contact & Support",
         f"- Founder: {brand['founderName']} · Email: {brand['supportEmail']} · WhatsApp: {brand['whatsappDisplay']} · Public Releases: {brand['buyerRadarRepoUrl']}",
     ]
     (DIST / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
+    (DIST / "search-index.json").write_text(
+        json.dumps({"site": site_url, "brand": bname, "docs": search_index_docs}, ensure_ascii=False),
+        encoding="utf-8",
+    )
 
     (DIST / "404.html").write_text(
         f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page Not Found | {esc(bname)}</title><meta name="robots" content="noindex, follow"><link rel="stylesheet" href="/assets/styles.css"></head><body><main class="section container" style="text-align:center"><h1>404 — Page Not Found</h1><p style="color:var(--muted)">The page you requested does not exist.</p><div class="hero-ctas"><a class="btn btn-primary" href="/">English Home →</a><a class="btn btn-secondary" href="/zh">中文首页 →</a></div></main></body></html>""",

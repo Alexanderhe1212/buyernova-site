@@ -1209,7 +1209,8 @@ def build_site() -> None:
       </div>
     </article>"""
 
-            seo_t = f"{a['seoTitleZh'] if zh else a['seoTitleEn']} | {bname}"
+            raw_seo_t = (a["seoTitleZh"] if zh else a["seoTitleEn"]).strip()
+            seo_t = raw_seo_t if bname.lower() in raw_seo_t.lower() else f"{raw_seo_t} | {bname}"
             write_page(
                 f"/docs/{a['slug']}",
                 zh,

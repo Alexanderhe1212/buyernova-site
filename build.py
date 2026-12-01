@@ -115,26 +115,18 @@ def build_site() -> None:
 
         nav_items = (
             [
-                ("/zh", "首页", "home"),
                 ("/zh/products/buyer-radar", f"BuyerNova {dl['latestVersion']}", "radar"),
-                ("/zh/products", "软件矩阵", "products"),
-                ("/zh/open-source", "GitHub 开源", "oss"),
-                ("/zh/pricing", "价格与算账", "pricing"),
-                ("/zh/activate", "购买与激活", "activate"),
-                ("/zh/changelog", "更新日志", "changelog"),
+                ("/zh/pricing", "价格与授权", "pricing"),
                 ("/zh/docs", "实战教程", "docs"),
-                ("/zh/contact", "企业咨询", "contact"),
+                ("/zh/open-source", "开源中心", "oss"),
+                ("/zh/contact", "联系演示", "contact"),
             ]
             if zh
             else [
-                ("/", "Home", "home"),
                 ("/products/buyer-radar", f"BuyerNova {dl['latestVersion']}", "radar"),
-                ("/products", "Software Suite", "products"),
-                ("/open-source", "GitHub Hub", "oss"),
                 ("/pricing", "Pricing", "pricing"),
-                ("/activate", "Buy & Activate", "activate"),
-                ("/changelog", "Changelog", "changelog"),
                 ("/docs", "Playbooks", "docs"),
+                ("/open-source", "Open Source", "oss"),
                 ("/contact", "Contact", "contact"),
             ]
         )
@@ -194,7 +186,7 @@ def build_site() -> None:
       </div>
       <div style="border-top:1px solid rgba(148,163,184,0.14);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
         <span>© 2026 {esc(bname)}. {'本地 SQLite 私有架构 · 一机一码 ECDSA 数字签名 · 年卡免费换机保障。' if zh else 'Local-First Privacy Architecture · ECDSA Hardware Licensing.'}</span>
-        <span><a href="{switch_href}">{switch_label}</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
+        <span><a href="{switch_href}">{switch_label}</a> · <a href="{'/zh/privacy' if zh else '/privacy'}">{'隐私政策' if zh else 'Privacy'}</a> · <a href="{'/zh/terms' if zh else '/terms'}">{'授权条款' if zh else 'Terms'}</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
       </div>
     </div>
   </footer>"""
@@ -250,11 +242,13 @@ def build_site() -> None:
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{esc(canon_url)}">
-  <meta property="og:image" content="{esc(site_url)}/assets/og-cover.svg">
+  <meta property="og:image" content="{esc(site_url)}/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
-  <meta name="twitter:image" content="{esc(site_url)}/assets/og-cover.svg">
+  <meta name="twitter:image" content="{esc(site_url)}/assets/og-cover.png">
   <link rel="alternate" type="application/rss+xml" title="{esc(bname)} Playbooks RSS" href="{esc(site_url)}/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/styles.css">
@@ -268,8 +262,10 @@ def build_site() -> None:
       <div class="nav-actions">
         <a class="lang-pill" href="{switch_href}">{switch_label}</a>
         <a class="btn btn-primary btn-sm" href="{cta_top_href}">{cta_top_txt}</a>
+        <button type="button" class="nav-burger" aria-label="Toggle menu" onclick="document.getElementById('bn-mobile-nav').classList.toggle('open')">☰</button>
       </div>
     </div>
+    <nav id="bn-mobile-nav" class="mobile-nav-drawer" aria-label="Mobile navigation">{nav_html}<a href="{cta_top_href}" style="color:var(--accent);font-weight:700">{cta_top_txt}</a></nav>
   </header>
   <main id="main-content">
 {body_html}
@@ -552,16 +548,31 @@ def build_site() -> None:
         <div class="eyebrow">🚀 {'全新发布 BuyerNova ' + dl['latestVersion'] + ' · 3倍极速 + 硬性拉黑客服死信箱' if zh else 'NEW RELEASE: BuyerNova ' + dl['latestVersion'] + ' · 3x Faster & Zero Support-Desk Junk'}</div>
         <h1>{('跳出英语红海内卷，<br><span class="gradient-text">用 24 国母语极速直连海外老板与采购部</span>' if zh else 'Skip Crowded English Keywords.<br><span class="gradient-text">Reach Local B2B Decision-Makers in 24 Languages.</span>')}</h1>
         <p class="hero-sub">{('专为出海工厂、外贸公司与跨境 SOHO 打造的本地优先商业软件矩阵。3–5 秒流式挖掘非英语蓝海独立站，自动砍掉 12 国无效售后客服邮箱，穿透欧洲法人页与 WhatsApp 活号，数据 100% 锁在您自己电脑。' if zh else 'Local-first AI acquisition software studio. Stream non-English local brands in 3–5s, hard-block useless customer-support desks, verify active WhatsApp numbers, and send 5-gate safe outreach from your own Mac or PC.')}</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'免费下载 Windows 独立版（含3次免码试搜）' if zh else 'Download Windows x64 (3 Free Searches)'}</a>
-          <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'免费下载 macOS 签名版 (.dmg)' if zh else 'Download macOS (.dmg)'}</a>
+        <div class="hero-ctas" id="bn-hero-ctas">
+          <a id="bn-cta-win" class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'免费下载 Windows 独立版（含3次免码试搜）' if zh else 'Download Windows x64 (3 Free Searches)'}</a>
+          <a id="bn-cta-mac" class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'免费下载 macOS 签名版 (.dmg)' if zh else 'Download macOS (.dmg)'}</a>
           <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 / $9 领 24h 极速实战卡' if zh else 'Get 24h Sprint Pass ($9)'}</a>
         </div>
+        <script>(function(){{try{{if(/Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent)){{var w=document.getElementById('bn-cta-win'),m=document.getElementById('bn-cta-mac'),p=document.getElementById('bn-hero-ctas');if(w&&m&&p){{m.className='btn btn-primary';w.className='btn btn-secondary';p.insertBefore(m,w);}}}}}}catch(e){{}}}})();</script>
         <div class="hero-meta">
           <span>✓ {'新机免码免费试搜 3 次' if zh else '3 Free Sandbox Searches (No Card)'}</span>
           <span>✓ {'硬性屏蔽 12 国售后客服邮箱' if zh else 'Zero Retail Support-Mailbox Junk'}</span>
           <span>✓ {'年卡享每年 2 次免费换机迁移' if zh else '2x/Year Free PC License Transfer'}</span>
           <span>✓ {'客户库 100% 本地硬盘私有' if zh else '100% Local SQLite Privacy'}</span>
+        </div>
+
+        <div class="app-showcase">
+          <div class="shot-tabs" role="tablist" aria-label="{'BuyerNova 真实界面预览' if zh else 'BuyerNova Live Interface Preview'}">
+            <button type="button" class="shot-tab active" onclick="bnSwitchShot(this,'/assets/screenshots/app-crm.jpg')">{'📊 CRM 4.0 客户总览' if zh else '📊 CRM 4.0 Pipeline'}</button>
+            <button type="button" class="shot-tab" onclick="bnSwitchShot(this,'/assets/screenshots/app-customer.jpg')">{'👤 360° 客户档案与双渠道回信' if zh else '👤 360° Buyer Profile & Reply'}</button>
+            <button type="button" class="shot-tab" onclick="bnSwitchShot(this,'/assets/screenshots/app-business.jpg')">{'📄 商务报价与 PI 中心' if zh else '📄 Quote & PI Center'}</button>
+            <button type="button" class="shot-tab" onclick="bnSwitchShot(this,'/assets/screenshots/app-deliverability.jpg')">{'🛡️ 5 道门禁发信风控台' if zh else '🛡️ 5-Gate Deliverability Guard'}</button>
+          </div>
+          <div class="mac-window">
+            <div class="mac-bar"><span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span><span class="mac-title">BuyerNova {esc(dl['latestVersion'])} — {'本地私有外贸获客与 CRM 桌面端实机截图' if zh else 'Local-First B2B Export Discovery & CRM Desktop App'}</span></div>
+            <img id="bn-showcase-img" src="/assets/screenshots/app-crm.jpg" alt="{'BuyerNova 4.6 桌面端 CRM 4.0 与外贸获客真实界面截图' if zh else 'BuyerNova 4.6 desktop app real interface screenshot showing local CRM and buyer discovery'}" width="1280" height="800" fetchpriority="high" decoding="async">
+          </div>
+          <script>function bnSwitchShot(btn,src){{var img=document.getElementById('bn-showcase-img');if(img)img.src=src;btn.parentNode.querySelectorAll('.shot-tab').forEach(function(b){{b.classList.remove('active')}});btn.classList.add('active');}}</script>
         </div>
 
         <div class="trust-strip">
@@ -1234,6 +1245,57 @@ def build_site() -> None:
                 lastmod=a["dateModified"],
             )
 
+        # 9b. LEGAL & TRUST PAGES: /privacy & /terms
+        privacy_body = f"""
+    <section class="section">
+      <div class="container prose">
+        <h1>{'隐私政策与本地数据私有承诺' if zh else 'Privacy Policy & Local-First Data Commitment'}</h1>
+        <p style="color:var(--muted)">{'最后更新：2026-12-01 · 适用于 buyernova.com 与 BuyerNova 桌面端软件' if zh else 'Last updated: 2026-12-01 · Applies to buyernova.com and BuyerNova Desktop Software'}</p>
+        <div class="quick-answer">
+          <strong>{'核心承诺' if zh else 'Core Privacy Guarantee'}</strong>
+          <p style="margin:0">{'BuyerNova 桌面端采用 100% 本地 SQLite 私有架构。您的客户名单、邮箱 SMTP 密码、报价单、开发信正文与 WhatsApp 聊天记录全部保存在您自己的 Mac/Windows 电脑硬盘上，绝不上传至 BuyerNova 云端服务器。' if zh else 'BuyerNova Desktop runs on a 100% local-first SQLite architecture. Your buyer lists, SMTP credentials, quotes, email drafts, and WhatsApp history stay strictly on your own Mac or Windows machine and are never uploaded to BuyerNova servers.'}</p>
+        </div>
+        <h2>{'1. 网站收集的信息' if zh else '1. Information Collected on buyernova.com'}</h2>
+        <p>{'仅在您主动提交授权激活申请、机器码（BRM）或企业咨询表单时，我们才会记录您填写的联系方式与订单凭证，用于签发 ECDSA 授权码与售后换机支持。' if zh else 'We only collect contact details, order receipts, and hardware machine codes (BRM) that you voluntarily submit for license issuance, invoicing, or technical support.'}</p>
+        <h2>{'2. 桌面软件本地运行原则' if zh else '2. Desktop App Local Execution'}</h2>
+        <p>{'您的所有开发信通过您自己的企业邮箱 SMTP 直发；客户档案、跟进提醒与邮件记录均本地落盘，卸载软件或删除本地数据库文件即彻底清除。' if zh else 'All outreach emails are sent directly through your own company SMTP mailbox. All CRM records and logs reside locally on your disk and remain 100% under your control.'}</p>
+        <h2>{'3. 联系我们' if zh else '3. Contact'}</h2>
+        <p>{'如对数据隐私有任何疑问，请联系 ' if zh else 'For privacy inquiries, contact '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a>.</p>
+      </div>
+    </section>"""
+        write_page(
+            "/privacy",
+            zh,
+            f"{'隐私政策与本地数据承诺' if zh else 'Privacy Policy'} | {bname}",
+            "BuyerNova 桌面端 100% 本地 SQLite 数据私有架构说明与网站隐私政策，客户名单、邮箱密码与报价记录绝不上传云端。" if zh else "BuyerNova privacy policy and 100% local-first SQLite desktop data commitment: buyer lists, SMTP credentials, and quotes stay on your device.",
+            privacy_body,
+            [],
+            lastmod="2026-12-01",
+        )
+
+        terms_body = f"""
+    <section class="section">
+      <div class="container prose">
+        <h1>{'商业授权、换机与退款条款' if zh else 'Licensing, Transfer & Refund Terms'}</h1>
+        <p style="color:var(--muted)">{'最后更新：2026-12-01 · BuyerNova Software Studio' if zh else 'Last updated: 2026-12-01 · BuyerNova Software Studio'}</p>
+        <h2>{'1. 硬件绑定与免费换机' if zh else '1. Hardware Licensing & Free PC Transfers'}</h2>
+        <p>{'BuyerNova 采用一机一码 ECDSA P-256 离线数字签名授权。商业年卡用户在有效期内享有每年 2 次免费更换电脑/重装系统迁移服务，联系客服提供原订单号与新机器码即可 10 分钟内完成换发。' if zh else 'BuyerNova uses ECDSA P-256 hardware-bound license keys. Annual Pro & Team license holders receive 2 free machine transfers per year for hardware upgrades or OS reinstalls.'}</p>
+        <h2>{'2. 体验卡抵扣与退款政策' if zh else '2. Sprint Pass Credit & Refund Policy'}</h2>
+        <p>{'每台新设备提供 3 次免码免费试搜，且提供 24 小时极速体验卡（¥39 / $9），48 小时内升级商业年卡全额抵扣。数字授权码签发后即刻生效，如因软件技术故障导致在兼容系统（Windows 10/11 或 macOS 12+）上无法正常运行且 48 小时内无法远程解决，支持全额退款。' if zh else 'Every new device includes 3 free sandbox searches, plus an optional 24-Hour Sprint Pass ($9) credited in full toward an Annual Pro upgrade within 48 hours. If BuyerNova fails to run on a supported Windows 10/11 or macOS 12+ system and cannot be resolved by support within 48 hours, we issue a full refund.'}</p>
+        <h2>{'3. 合规使用' if zh else '3. Acceptable B2B Use'}</h2>
+        <p>{'软件仅限合法 B2B 商业调研与合规企业联络使用，请遵守目标国家反垃圾邮件法规（如 CAN-SPAM / GDPR B2B 合法利益条款）并妥善配置企业邮箱 SPF/DKIM/DMARC。' if zh else 'BuyerNova is intended strictly for legitimate B2B buyer research and compliant business outreach in accordance with CAN-SPAM and applicable regional regulations.'}</p>
+      </div>
+    </section>"""
+        write_page(
+            "/terms",
+            zh,
+            f"{'商业授权与退款条款' if zh else 'Licensing & Refund Terms'} | {bname}",
+            "BuyerNova 一机一码 ECDSA 数字签名授权、商业年卡每年 2 次免费换机迁移、24 小时体验卡全额抵扣与技术故障退款保障条款。" if zh else "BuyerNova hardware licensing, 2x/year free PC transfers, 24-hour Sprint Pass upgrade credit, and full refund guarantee terms.",
+            terms_body,
+            [],
+            lastmod="2026-12-01",
+        )
+
     # 10. Emit sitemap.xml, robots.txt, llms.txt, IndexNow key & 404.html
     sm_items = "\n".join(f"  <url><loc>{esc(u)}</loc><lastmod>{lm}</lastmod></url>" for u, lm in sitemap_routes)
     (DIST / "sitemap.xml").write_text(
@@ -1267,9 +1329,11 @@ def build_site() -> None:
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
     (DIST / "_headers").write_text(
         "/*\n"
+        "  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n"
         "  X-Content-Type-Options: nosniff\n"
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  X-Frame-Options: SAMEORIGIN\n"
+        "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
         "/assets/*\n"
         "  Cache-Control: public, max-age=604800, immutable\n",
         encoding="utf-8",

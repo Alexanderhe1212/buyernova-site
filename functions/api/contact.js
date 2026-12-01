@@ -1,18 +1,60 @@
 /**
- * Cloudflare Pages Function: POST /api/contact
- * Native zero-cost inquiry & license order capture for https://buyernova.com
+ * Cloudflare Pages Function: /api/contact
+ * - POST: Captures website inquiries & BRM license orders into BUYERNOVA_LEADS KV
+ * - GET:  Authenticated pull bridge for Hugo's local BuyerNova CRM auto-sync daemon
  */
 
 function corsHeaders() {
   return {
     "Access-Control-Allow-Origin": "https://buyernova.com",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Accept",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Accept, X-BuyerNova-Sync-Token",
   };
 }
 
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: corsHeaders() });
+}
+
+export async function onRequestGet(context) {
+  const { request, env } = context;
+  const expected = (env?.SYNC_TOKEN || "").trim();
+  const supplied = (request.headers.get("X-BuyerNova-Sync-Token") || "").trim();
+  if (!expected || supplied.length < 16 || supplied !== expected) {
+    return new Response(JSON.stringify({ ok: false, error: "Unauthorized" }), {
+      status: 401,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  if (!env?.BUYERNOVA_LEADS) {
+    return new Response(JSON.stringify({ ok: true, items: [], kv_bound: false }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  const url = new URL(request.url);
+  const ackRaw = url.searchParams.get("ack") || "";
+  if (ackRaw) {
+    for (const k of ackRaw.split(",").map((s) => s.trim()).filter((s) => s.startsWith("lead:"))) {
+      await env.BUYERNOVA_LEADS.delete(k);
+    }
+    return new Response(JSON.stringify({ ok: true, acked: true }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  const listed = await env.BUYERNOVA_LEADS.list({ prefix: "lead:", limit: 50 });
+  const items = [];
+  for (const keyObj of listed.keys || []) {
+    const val = await env.BUYERNOVA_LEADS.get(keyObj.name, "json");
+    if (val) {
+      items.push({ kv_key: keyObj.name, ...val });
+    }
+  }
+  return new Response(JSON.stringify({ ok: true, kv_bound: true, items }), {
+    status: 200,
+    headers: { "Content-Type": "application/json" },
+  });
 }
 
 export async function onRequestPost(context) {
@@ -65,7 +107,11 @@ export async function onRequestPost(context) {
 
   console.log("[BUYERNOVA_INQUIRY]", JSON.stringify(record));
 
-  // Optional upstream webhook / Formspree relay (non-blocking best effort)
+  if (env?.BUYERNOVA_LEADS) {
+    const kvKey = `lead:${now.toISOString()}:${ticketId}`;
+    await env.BUYERNOVA_LEADS.put(kvKey, JSON.stringify(record), { expirationTtl: 60 * 60 * 24 * 90 });
+  }
+
   const relayUrl = env?.INQUIRY_WEBHOOK_URL || env?.FORMSPREE_URL || "";
   if (relayUrl) {
     context.waitUntil(

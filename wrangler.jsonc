@@ -2,5 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "buyernova",
   "compatibility_date": "2026-11-27",
-  "pages_build_output_dir": "dist"
+  "pages_build_output_dir": "dist",
+  "kv_namespaces": [
+    {
+      "binding": "BUYERNOVA_LEADS",
+      "id": "9ab3b7851504443594b2cced15f6900e"
+    }
+  ]
 }

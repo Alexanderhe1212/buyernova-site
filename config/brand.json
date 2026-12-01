@@ -5,7 +5,7 @@
   "siteUrl": "https://buyernova.com",
   "customDomain": "buyernova.com",
   "founderName": "Hugo He",
-  "supportEmail": "info@mttpackaging.com",
+  "supportEmail": "",
   "whatsappNumber": "8617207110964",
   "whatsappDisplay": "+86 172 0711 0964",
   "wechatId": "Hugo_BuyerNova",
@@ -30,7 +30,7 @@
   },
   "checkout": {
     "mode": "zero_cost_hybrid",
-    "formspreeEndpoint": "",
+    "formspreeEndpoint": "/api/contact",
     "wechatQrImage": "/assets/pay-wechat.jpg",
     "alipayQrImage": "/assets/pay-alipay.jpg",
     "intlPayQrImage": "/assets/pay-intl-placeholder.svg",

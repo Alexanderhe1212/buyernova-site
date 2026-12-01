@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """Static Bilingual SEO/GEO Website Compiler for BuyerNova Software Studio & BuyerNova 4.6.
 
 Reads `config/brand.json`, `data/products.json`, `data/pricing.json`, and `data/articles.json`
@@ -42,21 +43,26 @@ def build_site() -> None:
     DIST.mkdir(parents=True)
     shutil.copytree(ROOT / "public/assets", DIST / "assets")
 
+    contact_pt = {
+        "@type": "ContactPoint",
+        "contactType": "sales and license support",
+        "telephone": brand["whatsappDisplay"],
+        "url": f"{site_url}/contact",
+        "availableLanguage": ["English", "Chinese"],
+    }
+    if brand.get("supportEmail"):
+        contact_pt["email"] = brand["supportEmail"]
+
     org_schema = {
         "@type": "Organization",
         "@id": f"{site_url}/#organization",
         "name": bname,
         "url": site_url,
-        "email": brand["supportEmail"],
         "sameAs": [brand["githubOrgUrl"], brand["buyerRadarRepoUrl"]],
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "sales and license support",
-            "email": brand["supportEmail"],
-            "telephone": brand["whatsappDisplay"],
-            "availableLanguage": ["English", "Chinese"],
-        },
+        "contactPoint": contact_pt,
     }
+    if brand.get("supportEmail"):
+        org_schema["email"] = brand["supportEmail"]
 
     def pair_paths(en_path: str) -> tuple[str, str]:
         clean = "/" + en_path.strip("/") if en_path.strip("/") else "/"
@@ -125,6 +131,11 @@ def build_site() -> None:
             "@graph": [org_schema, *extra_graph],
         }
 
+        support_contact_html = (
+            f'✉️ <a href="mailto:{esc(brand["supportEmail"])}">{esc(brand["supportEmail"])}</a>'
+            if brand.get("supportEmail")
+            else f'🎫 <a href="{"/zh/contact" if zh else "/contact"}">{"在线工单 / 预约演示" if zh else "Online Ticket & Demo"}</a>'
+        )
         footer_html = f"""
   <footer class="site-footer">
     <div class="container">
@@ -132,7 +143,7 @@ def build_site() -> None:
         <div class="footer-col">
           <a class="brand-link" href="{'/zh' if zh else '/'}"><span class="brand-mark">B</span><span>{esc(bname)}</span></a>
           <p style="margin-top:10px">{esc(brand['brandTaglineZh'] if zh else brand['brandTaglineEn'])}</p>
-          <p>✉️ <a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a> · 💬 WhatsApp <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">{esc(brand['whatsappDisplay'])}</a></p>
+          <p>{support_contact_html} · 💬 WhatsApp <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">{esc(brand['whatsappDisplay'])}</a></p>
         </div>
         <div class="footer-col">
           <h4>{'旗舰软件与矩阵' if zh else 'Software Matrix'}</h4>
@@ -1068,12 +1079,13 @@ def build_site() -> None:
         <div class="grid-2" style="gap:24px;align-items:start">
           <div class="card">
             <h2>{'在线提交询盘 / 预约演示（附来源自动归因）' if zh else 'Send an Inquiry / Request a Live Demo'}</h2>
-            <form id="bnContactForm" action="https://formspree.io/f/xyeyzwpw" method="POST" style="display:grid;gap:12px;margin-top:12px">
+            <form id="bnContactForm" action="/api/contact" method="POST" style="display:grid;gap:12px;margin-top:12px">
+              <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
               <input type="hidden" name="source_site" value="{esc(site_url)}">
               <input type="hidden" name="page_lang" value="{'zh' if zh else 'en'}">
               <input type="hidden" name="first_touch_attribution" id="bnAttrField" value="">
               <label style="font-size:13px">{'您的称呼与公司名称' if zh else 'Your Name & Company'}
-                <input name="name" required placeholder="{'例如：张总 · 常州XX包装厂' if zh else 'e.g. Alex Chen · BrightPack Co.'}" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#0b1120;color:#fff">
+                <input name="name" required placeholder="{'例如：陈经理 · 外贸出口事业部' if zh else 'e.g. Alex Chen · Global Export Co.'}" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#0b1120;color:#fff">
               </label>
               <label style="font-size:13px">{'联系邮箱 / 微信 / WhatsApp' if zh else 'Work Email / WhatsApp / WeChat'}
                 <input name="email" required placeholder="{'name@company.com / WhatsApp' if zh else 'name@company.com / +1...'}" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#0b1120;color:#fff">
@@ -1087,19 +1099,19 @@ def build_site() -> None:
                 </select>
               </label>
               <label style="font-size:13px">{'您的主营出口产品与痛点' if zh else 'Your Export Products & Main Challenge'}
-                <textarea name="message" rows="4" required placeholder="{'例如：我们做定制包装盒/五金/美妆，想开发欧洲中小独立品牌，目前缺客户邮箱和CRM跟进…' if zh else 'Tell us what you export, target countries, team size, and whether you run Windows or macOS...'}" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#0b1120;color:#fff"></textarea>
+                <textarea name="message" rows="4" required placeholder="{'例如：我们做工业五金/家居/美妆出口，想开发欧洲中小独立品牌，目前缺客户邮箱和CRM跟进…' if zh else 'Tell us what you export, target countries, team size, and whether you run Windows or macOS...'}" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#0b1120;color:#fff"></textarea>
               </label>
               <button class="btn btn-primary" type="submit">{'立即发送咨询 →' if zh else 'Send Inquiry →'}</button>
               <p id="bnContactMsg" style="font-size:13px;color:#5eead4;margin:0"></p>
             </form>
-            <script>(function(){{try{{var el=document.getElementById('bnAttrField');if(el)el.value=localStorage.getItem('bn_first_touch')||'';var f=document.getElementById('bnContactForm');if(f)f.addEventListener('submit',async function(e){{e.preventDefault();var msg=document.getElementById('bnContactMsg');msg.textContent='{'正在提交…' if zh else 'Sending…'}';try{{var r=await fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{'Accept':'application/json'}}}});if(r.ok){{msg.textContent='{'✓ 已收到您的咨询！我们会在工作时间尽快联系您，也可直接加微信/WhatsApp 秒速沟通。' if zh else '✓ Inquiry received! We will reply shortly, or reach us faster on WhatsApp.'}';f.reset();}}else{{msg.textContent='{'提交失败，请直接发邮件至 info@mttpackaging.com 或联系微信/WhatsApp。' if zh else 'Submission error—please email info@mttpackaging.com or message us on WhatsApp.'}';}}}}catch(err){{msg.textContent='{'网络异常，请直接联系微信或 WhatsApp。' if zh else 'Network error—please reach us on WhatsApp or email.'}';}}}});}}catch(e){{}}}})();</script>
+            <script>(function(){{try{{var el=document.getElementById('bnAttrField');if(el)el.value=localStorage.getItem('bn_first_touch')||'';var f=document.getElementById('bnContactForm');if(f)f.addEventListener('submit',async function(e){{e.preventDefault();var msg=document.getElementById('bnContactMsg');var fd=new FormData(f);var obj={{}};fd.forEach(function(v,k){{obj[k]=v;}});msg.textContent='{'正在提交…' if zh else 'Sending…'}';var fallbackWa='https://wa.me/{esc(brand['whatsappNumber'])}?text='+encodeURIComponent('[BuyerNova Inquiry] '+(obj.name||'')+' | '+(obj.email||'')+' | '+(obj.plan||'')+' | '+(obj.message||''));try{{var r=await fetch(f.action,{{method:'POST',body:JSON.stringify(obj),headers:{{'Content-Type':'application/json','Accept':'application/json'}}}});var j=await r.json().catch(function(){{return {{}};}});if(r.ok&&j.ok){{msg.innerHTML='{'✓ 已收到您的工单（编号 ' if zh else '✓ Ticket received (ID '}'+ (j.id||'OK') + '{'）！顾问将尽快联系您，也可点击 ' if zh else ')! For instant response, click '}<a href="'+(j.wa_url||fallbackWa)+'" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline">WhatsApp {'秒速直连 ↗' if zh else 'Fast-Track ↗'}</a>';f.reset();}}else{{msg.innerHTML='{'请点击通过 ' if zh else 'Click here via '}<a href="'+fallbackWa+'" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline">WhatsApp {'一键直达顾问 ↗' if zh else 'Direct Support ↗'}</a>{' 或添加官方微信：' + esc(brand['wechatId']) if zh else ' or WeChat: ' + esc(brand['wechatId'])}';}}}}catch(err){{msg.innerHTML='{'请点击通过 ' if zh else 'Click here via '}<a href="'+fallbackWa+'" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline">WhatsApp {'一键直达顾问 ↗' if zh else 'Direct Support ↗'}</a>{' 或添加官方微信：' + esc(brand['wechatId']) if zh else ' or WeChat: ' + esc(brand['wechatId'])}';}}}});}}catch(e){{}}}})();</script>
           </div>
           <div class="card">
             <h2>{'最快人工直连通道 & 免费试搜' if zh else 'Direct Channels & Free Sandbox'}</h2>
             <ul class="check-list" style="margin:12px 0 16px">
               <li><strong>{'官方微信' if zh else 'WeChat'}</strong>: <code>{esc(brand['wechatId'])}</code></li>
               <li><strong>WhatsApp</strong>: <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">{esc(brand['whatsappDisplay'])}</a></li>
-              <li><strong>Email</strong>: <a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a></li>
+              <li><strong>GitHub Issues</strong>: <a href="{esc(brand['buyerRadarRepoUrl'])}/issues" target="_blank" rel="noopener">{'提交技术支持工单 ↗' if zh else 'Technical Support & Feedback ↗'}</a></li>
               <li><strong>GitHub Releases</strong>: <a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">Alexanderhe1212/buyer-radar-releases ↗</a></li>
             </ul>
             <p style="font-size:13px;color:var(--muted)">{'建议先下载安装包直接免码试搜 3 次（Windows 10/11 & macOS 12+），亲眼验证搜客与深挖效果后再预约或购买。' if zh else 'Tip: Download the installer first and run 3 free live sandbox searches on your own export keywords before booking a team demo.'}</p>

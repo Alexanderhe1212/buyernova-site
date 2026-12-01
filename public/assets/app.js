@@ -220,8 +220,8 @@
       const stamp = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
 
       const summary = isZh
-        ? `【Buyer Radar 4.4 官方注册码签发申请】\n套餐档位：${plan}\n本机机器码：${mid}\n客户/企业：${company}\n接收邮箱/微信：${email}\n支付渠道与单号后四位：${payRef || '待扫码/国际卡付确认'}\n提交时间：${stamp}`
-        : `[Buyer Radar 4.4 Official License Request]\nPlan: ${plan}\nHardware Machine Code: ${mid}\nCompany / Name: ${company}\nDelivery Email: ${email}\nPayment Method / Ref: ${payRef || 'Request International Card / PayPal Link'}\nSubmitted: ${stamp}`;
+        ? `【BuyerNova 4.6.1 官方注册码签发申请】\n套餐档位：${plan}\n本机机器码：${mid}\n客户/企业：${company}\n接收邮箱/微信：${email}\n支付渠道与单号后四位：${payRef || '待扫码/国际卡付确认'}\n提交时间：${stamp}`
+        : `[BuyerNova 4.6.1 Official License Request]\nPlan: ${plan}\nHardware Machine Code: ${mid}\nCompany / Name: ${company}\nDelivery Contact: ${email}\nPayment Method / Ref: ${payRef || 'Request International Card / PayPal Link'}\nSubmitted: ${stamp}`;
 
       if (packetOut && packetBox) {
         packetOut.value = summary;
@@ -229,15 +229,19 @@
       }
 
       const waNum = orderForm.getAttribute('data-wa') || '8617207110964';
-      const supMail = orderForm.getAttribute('data-email') || 'info@mttpackaging.com';
+      const supMail = (orderForm.getAttribute('data-email') || '').trim();
       if (waBtn) {
         waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(summary)}`;
       }
       if (mailBtn) {
-        mailBtn.href = `mailto:${supMail}?subject=${encodeURIComponent('Buyer Radar License Order - ' + mid)}&body=${encodeURIComponent(summary)}`;
+        if (supMail) {
+          mailBtn.href = `mailto:${supMail}?subject=${encodeURIComponent('BuyerNova License Order - ' + mid)}&body=${encodeURIComponent(summary)}`;
+        } else {
+          mailBtn.style.display = 'none';
+        }
       }
 
-      const endpoint = orderForm.getAttribute('data-formspree');
+      const endpoint = orderForm.getAttribute('data-formspree') || '/api/contact';
       if (endpoint) {
         try {
           await fetch(endpoint, {

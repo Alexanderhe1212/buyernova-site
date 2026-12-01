@@ -534,6 +534,58 @@ def build_site() -> None:
       </div>
     </section>
 
+    <section class="section" style="padding-top:18px;padding-bottom:18px">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🖥️ {'真实界面架构展示 · GitHub 透明发布 · 免费先试后买' if zh else 'REAL SOFTWARE TOUR · PUBLIC GITHUB RELEASES · TRY BEFORE YOU PAY'}</div>
+          <h2>{'眼见为实：BuyerNova 4.6 四大核心工作台与 4 步上手流程' if zh else 'Inside BuyerNova 4.6: 4 Core Workspaces & 4-Step Setup'}</h2>
+          <p>{'无需听空洞宣传——官方安装包公开托管于 GitHub（附 SHA-256 哈希校验），新机免费免码试搜 3 次，24 小时全速实战体验卡 48 小时内升年卡 100% 抵扣。' if zh else 'No black-box claims—every macOS & Windows installer is publicly verifiable on GitHub with SHA-256 checksums. Start with 3 free no-card sandbox searches or a 24-hour full-speed pass (100% credited on upgrade).'}</p>
+        </div>
+        <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:24px">
+          <div class="card">
+            <span class="card-badge">01 · {'24 国中小品牌搜客台' if zh else '24-LANG SMB DISCOVERY'}</span>
+            <svg viewBox="0 0 320 120" width="100%" style="margin:10px 0;border-radius:8px;background:#0b1120;border:1px solid rgba(148,163,184,0.2)" role="img" aria-label="24-Language SMB Discovery UI Preview">
+              <rect x="10" y="10" width="300" height="22" rx="5" fill="#172033"/><text x="18" y="25" fill="#5eead4" font-size="10" font-weight="700">indie perfume studio · FR / UK / US / AU</text>
+              <rect x="10" y="40" width="300" height="20" rx="4" fill="#0f2928"/><text x="18" y="54" fill="#e2e8f0" font-size="9.5">Maison Atelier (FR) · bonjour@ · MX ✓ · 86pts</text>
+              <rect x="10" y="66" width="300" height="20" rx="4" fill="#0f2928"/><text x="18" y="80" fill="#e2e8f0" font-size="9.5">Botanical Apothecary (UK) · founder@ · MX ✓ · 82pts</text>
+              <rect x="10" y="92" width="300" height="18" rx="4" fill="#1e1b2e"/><text x="18" y="104" fill="#fca5a5" font-size="9">support@ / gdpr@ / media blogs — Auto Blocked</text>
+            </svg>
+            <p style="font-size:13px;color:var(--muted)">{'直达 1–30 人海外独立站创始人与采购箱，自动静默 DNS MX 验号，前置踢除新闻/客服/法务雷区。' if zh else 'Reaches 1–30 person DTC founders directly with inline DNS MX checks and automatic media/support filtering.'}</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">02 · {'多品牌顺位接力 & 已发总台账' if zh else 'MULTI-BRAND RELAY & LEDGER'}</span>
+            <svg viewBox="0 0 320 120" width="100%" style="margin:10px 0;border-radius:8px;background:#0b1120;border:1px solid rgba(148,163,184,0.2)" role="img" aria-label="Multi-Brand Relay and Sent Mail Ledger UI Preview">
+              <rect x="10" y="10" width="144" height="30" rx="5" fill="#0f2928" stroke="#14b8a6"/><text x="18" y="29" fill="#5eead4" font-size="10" font-weight="700">#1 Brand A · 100/100</text>
+              <rect x="166" y="10" width="144" height="30" rx="5" fill="#172033" stroke="#38bdf8"/><text x="174" y="29" fill="#7dd3fc" font-size="10" font-weight="700">#2 Brand B · Auto Relay</text>
+              <rect x="10" y="48" width="300" height="26" rx="4" fill="#172033"/><text x="18" y="65" fill="#e2e8f0" font-size="9.5">📬 Sent Mail Ledger · Full Body Preview · ⭐ 1-Click CRM</text>
+              <rect x="10" y="82" width="300" height="26" rx="4" fill="#172033"/><text x="18" y="99" fill="#94a3b8" font-size="9.5">⚡ Instant Paced / 🌍 Local 08:30–17:30 · 3/7/14d Follow-Up</text>
+            </svg>
+            <p style="font-size:13px;color:var(--muted)">{'#1 品牌发满日限自动切 #2 品牌独立签名，每封已发正文随时可查、一键转入 CRM 2.0。' if zh else 'Priority #1→#2 brand handoff with strict signature isolation, searchable Sent Mail Ledger & 1-click CRM promotion.'}</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">03 · {'防丢外贸 CRM & WhatsApp 归档' if zh else 'ANTI-LOSS CRM & WHATSAPP'}</span>
+            <svg viewBox="0 0 320 120" width="100%" style="margin:10px 0;border-radius:8px;background:#0b1120;border:1px solid rgba(148,163,184,0.2)" role="img" aria-label="Anti-Loss Export CRM and WhatsApp Archiver Preview">
+              <rect x="10" y="10" width="94" height="44" rx="5" fill="#1e293b"/><text x="18" y="28" fill="#fca5a5" font-size="9.5" font-weight="700">🔴 Quote >3d</text><text x="18" y="44" fill="#cbd5e1" font-size="9">Follow-up Alert</text>
+              <rect x="113" y="10" width="94" height="44" rx="5" fill="#1e293b"/><text x="121" y="28" fill="#fdba74" font-size="9.5" font-weight="700">🟠 Active >5d</text><text x="121" y="44" fill="#cbd5e1" font-size="9">12-Playbook AI</text>
+              <rect x="216" y="10" width="94" height="44" rx="5" fill="#1e293b"/><text x="224" y="28" fill="#93c5fd" font-size="9.5" font-weight="700">🔵 Repeat >45d</text><text x="224" y="44" fill="#cbd5e1" font-size="9">Reorder Wakeup</text>
+              <rect x="10" y="64" width="300" height="44" rx="5" fill="#0f2928"/><text x="18" y="83" fill="#5eead4" font-size="9.5" font-weight="700">Multi-IMAP + WhatsApp 1-Click Save + 12-Type File Vault</text><text x="18" y="99" fill="#cbd5e1" font-size="9">CBM Margin Quoting · Direct Quote / PI / CI / PL · Daily Backup</text>
+            </svg>
+            <p style="font-size:13px;color:var(--muted)">{'邮件、WhatsApp 聊天与图片、刀模报价单全自动按客户归档，红橙蓝防断联提醒绝不丢单。' if zh else 'Unifies multi-mailbox IMAP, WhatsApp chat/image archiving, 12-stage files, CBM quoting & tiered follow-up alerts.'}</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">04 · {'GitHub 公开透明 & 4 步极速上手' if zh else 'GITHUB TRANSPARENCY & 4-STEP SETUP'}</span>
+            <ul class="check-list" style="margin:8px 0 12px;font-size:13px">
+              <li>{'① GitHub 公开库免登录下载安装包 + 核对 SHA-256 指纹' if zh else '1. Download verified Mac/Win installers from public GitHub Releases'}</li>
+              <li>{'② 零门槛免费免码试搜 3 次，或 ¥39/$9 跑满 24h 全速实战' if zh else '2. Run 3 free no-card sandbox searches or 24h full-speed pass'}</li>
+              <li>{'③ 一键预设企业邮箱（腾讯/阿里/Gmail/Outlook）发测试信' if zh else '3. Connect corporate SMTP (1-click presets) & send self-test'}</li>
+              <li>{'④ 100% 本地 SQLite WAL 私有存储 + 每日自动双备份' if zh else '4. 100% local SQLite WAL storage + daily local/cloud backup'}</li>
+            </ul>
+            <a class="btn btn-secondary btn-sm" href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">🐙 {'查看 GitHub 公开下载与校验库 ↗' if zh else 'Inspect Public GitHub Releases ↗'}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     {daily_workflow_html(zh)}
     {why_choose_roi_html(zh)}
 

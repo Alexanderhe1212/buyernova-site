@@ -1188,6 +1188,11 @@ def build_site() -> None:
                 },
             ]
 
+            share_takeaway = (
+                f"{a['titleZh']} — {a['summaryZh']} ({art_url})"
+                if zh
+                else f"{a['titleEn']} — {a['summaryEn']} ({art_url})"
+            )
             art_body = f"""
     <article class="section">
       <div class="container prose">
@@ -1198,7 +1203,14 @@ def build_site() -> None:
           <p style="margin:0">{esc(a['quickAnswerZh'] if zh else a['quickAnswerEn'])}</p>
         </div>
         {a['bodyHtmlZh'] if zh else a['bodyHtmlEn']}
-        <div class="card" style="margin-top:38px;border-color:var(--accent)">
+        <div class="card" style="margin-top:32px;background:rgba(15,23,42,0.45);border-color:rgba(148,163,184,0.25)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <strong style="font-size:14px;color:var(--accent)">{'💬 一句话转发给团队 / 老板' if zh else '💬 1-Sentence Takeaway — Share with Your Team'}</strong>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText(this.dataset.copy).then(()=>{{var b=this;b.textContent=b.dataset.done;setTimeout(()=>b.textContent=b.dataset.lbl,2000)}})" data-copy="{esc(share_takeaway)}" data-lbl="{'📋 复制发给同事' if zh else '📋 Copy 1-Line Summary'}" data-done="{'✅ 已复制' if zh else '✅ Copied'}">{'📋 复制发给同事' if zh else '📋 Copy 1-Line Summary'}</button>
+          </div>
+          <p style="margin:10px 0 0;font-size:14px;color:var(--muted)">{esc(a['summaryZh'] if zh else a['summaryEn'])}</p>
+        </div>
+        <div class="card" style="margin-top:20px;border-color:var(--accent)">
           <h2>{'立即在您的电脑上免费试搜 3 次验证效果' if zh else 'Run 3 Free Live Sandbox Searches on Your Mac or PC'}</h2>
           <p>{'免费下载 BuyerNova 4.6 桌面端免码试搜 3 次，或使用 ¥39 / $9 二十四小时极速体验卡跑通全流程（48h 内升年卡全额抵扣）。' if zh else 'Download BuyerNova 4.6 for Windows or macOS (includes 3 free sandbox searches) or grab a 24h Live Sprint Pass ($9, credited on upgrade).'}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">

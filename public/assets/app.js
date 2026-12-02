@@ -1,6 +1,239 @@
-/* Interactive Simulator, Pricing Switcher, FAQ Filter & Hardware Machine-Code Checkout */
+/* BuyerNova — Golden 8 GPU Motion, Simulator, Pricing Switcher & Hardware Machine-Code Checkout */
 (function () {
   const isZh = document.documentElement.lang.startsWith('zh');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── GOLDEN 8 KINETIC INTERACTIONS (Lightweight GPU-only, ~2.5KB) ── */
+  const scrollBar = document.getElementById('bnScrollBar');
+  const floatDock = document.getElementById('bnFloatDock');
+  const hw3d = document.getElementById('bnHw3d');
+  const chipL = document.getElementById('bnChipL');
+  const chipR = document.getElementById('bnChipR');
+
+  function onScroll() {
+    const y = window.scrollY;
+    const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (scrollBar) scrollBar.style.width = Math.min(100, (y / docH) * 100) + '%';
+    if (floatDock) floatDock.classList.toggle('show', y > 420);
+    if (hw3d && !reducedMotion) {
+      const rect = hw3d.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, 1 - (rect.top - 110) / 520));
+      hw3d.style.transform = `rotateX(${((1 - p) * 14).toFixed(2)}deg) scale(${(0.93 + p * 0.07).toFixed(3)})`;
+      hw3d.style.setProperty('--sheen', `${(-100 + p * 200).toFixed(1)}%`);
+      if (chipL) chipL.style.transform = `translateY(${((0.5 - p) * 48).toFixed(1)}px)`;
+      if (chipR) chipR.style.transform = `translateY(${((p - 0.5) * 48).toFixed(1)}px)`;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Stage Screenshot Tabs */
+  document.querySelectorAll('[data-stage-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const img = document.getElementById('bnHwImg');
+      const label = document.getElementById('bnHwLabel');
+      const src = btn.getAttribute('data-stage-src');
+      const txt = btn.getAttribute('data-stage-label');
+      document.querySelectorAll('[data-stage-src]').forEach((b) => b.classList.toggle('active', b === btn));
+      if (img && src) {
+        img.style.opacity = '0.25';
+        setTimeout(() => {
+          img.src = src;
+          if (label && txt) label.textContent = txt;
+          img.style.opacity = '1';
+        }, 130);
+      }
+    });
+  });
+
+  /* Live Event Ticker */
+  const liveTicker = document.getElementById('bnLiveTicker');
+  if (liveTicker && !reducedMotion) {
+    const events = isZh
+      ? [
+          '🇩🇪 einkauf@alpenkerze.de · MX 邮局核验通过 → 已入本地 CRM',
+          '🛡️ recht@fair-und-ehrlich.com · 欧盟法务雷区 → 自动拦截跳过',
+          '🇫🇷 achats@maison-grasse.fr · 品牌采购专线 → 已生成法语报价草稿',
+          '🔒 vault.sqlite · 100% 本地硬盘存储 · 0 云端上传'
+        ]
+      : [
+          '🇩🇪 einkauf@alpenkerze.de · MX Verified → Added to Local CRM',
+          '🛡️ recht@fair-und-ehrlich.com · EU Legal Trap → Blocked Automatically',
+          '🇫🇷 achats@maison-grasse.fr · Procurement Verified → Draft Ready',
+          '🔒 vault.sqlite · 100% Local SQLite Storage · 0 Cloud Uploads'
+        ];
+    let evIdx = 0;
+    setInterval(() => {
+      evIdx = (evIdx + 1) % events.length;
+      liveTicker.style.opacity = '0';
+      liveTicker.style.transform = 'translateY(5px)';
+      setTimeout(() => {
+        liveTicker.textContent = events[evIdx];
+        liveTicker.style.opacity = '1';
+        liveTicker.style.transform = 'translateY(0)';
+      }, 240);
+    }, 3400);
+  }
+
+  /* Auto-Advancing 3-Step Workflow Theatre */
+  const wfSteps = Array.from(document.querySelectorAll('[data-wf-idx]'));
+  const wfImg = document.getElementById('bnWfImg');
+  if (wfSteps.length && wfImg) {
+    let wfIdx = 0;
+    let wfTimer = null;
+    function pickWf(idx) {
+      wfIdx = idx % wfSteps.length;
+      wfSteps.forEach((s, i) => {
+        s.classList.remove('active');
+        void s.offsetWidth;
+        if (i === wfIdx) s.classList.add('active');
+      });
+      const nextSrc = wfSteps[wfIdx].getAttribute('data-wf-src');
+      if (nextSrc) {
+        wfImg.style.opacity = '0.25';
+        wfImg.style.transform = 'scale(0.985)';
+        setTimeout(() => {
+          wfImg.src = nextSrc;
+          wfImg.style.opacity = '1';
+          wfImg.style.transform = 'scale(1)';
+        }, 150);
+      }
+      if (!reducedMotion) {
+        clearInterval(wfTimer);
+        wfTimer = setInterval(() => pickWf(wfIdx + 1), 4500);
+      }
+    }
+    wfSteps.forEach((s) => s.addEventListener('click', () => pickWf(parseInt(s.getAttribute('data-wf-idx'), 10) || 0)));
+    if (!reducedMotion) wfTimer = setInterval(() => pickWf(wfIdx + 1), 4500);
+  }
+
+  /* Before/After Drag-to-Compare Slider */
+  const baShell = document.getElementById('bnBaShell');
+  const baNew = document.getElementById('bnBaNew');
+  const baHandle = document.getElementById('bnBaHandle');
+  if (baShell && baNew && baHandle) {
+    let dragging = false;
+    function moveBA(clientX) {
+      const r = baShell.getBoundingClientRect();
+      const pct = Math.max(8, Math.min(92, ((clientX - r.left) / Math.max(1, r.width)) * 100));
+      baNew.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      baHandle.style.left = pct + '%';
+    }
+    baShell.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      moveBA(e.clientX);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (dragging) moveBA(e.clientX);
+    });
+    window.addEventListener('pointerup', () => {
+      dragging = false;
+    });
+  }
+
+  /* Magnetic Hover & 3D Tilt Bento Cards */
+  if (!reducedMotion && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.magnetic').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * 0.18).toFixed(1)}px)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+      });
+    });
+
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty('--gx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--gy', `${e.clientY - r.top}px`);
+        card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* Scroll Reveal + Animated Counters */
+  const revealEls = document.querySelectorAll('.reveal');
+  if (revealEls.length) {
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            entry.target.querySelectorAll('.count').forEach((c) => {
+              if (c.dataset.done) return;
+              c.dataset.done = '1';
+              const target = parseInt(c.dataset.to, 10) || 0;
+              const start = performance.now();
+              function tick(now) {
+                const t = Math.min(1, (now - start) / 850);
+                c.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+                if (t < 1) requestAnimationFrame(tick);
+              }
+              requestAnimationFrame(tick);
+            });
+          });
+        },
+        { threshold: 0.14 }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('in'));
+      document.querySelectorAll('.count').forEach((c) => {
+        c.textContent = c.dataset.to || c.textContent;
+      });
+    }
+  }
+
+  /* Interactive ROI Cost-Savings Slider */
+  const seatSlider = document.getElementById('bnSeatSlider');
+  if (seatSlider) {
+    const seatCount = document.getElementById('bnSeatCount');
+    const roiSave = document.getElementById('bnRoiSave');
+    const roiDetail = document.getElementById('bnRoiDetail');
+    function updateROI() {
+      const s = parseInt(seatSlider.value, 10) || 1;
+      if (isZh) {
+        const cloud = s * 9800;
+        const bn = s === 1 ? 1280 : s <= 5 ? 3280 : 6560;
+        const save = cloud - bn;
+        if (seatCount) seatCount.textContent = `${s} 个外贸席位`;
+        if (roiSave) roiSave.textContent = `¥${save.toLocaleString()} / 年`;
+        if (roiDetail) roiDetail.textContent = `传统云端外贸 SaaS 约 ¥${cloud.toLocaleString()}/年 vs. BuyerNova ¥${bn.toLocaleString()}/年`;
+      } else {
+        const cloud = s * 999;
+        const bn = s === 1 ? 199 : s <= 5 ? 499 : 998;
+        const save = cloud - bn;
+        if (seatCount) seatCount.textContent = s === 1 ? '1 Seat' : `${s} Seats`;
+        if (roiSave) roiSave.textContent = `$${save.toLocaleString()} / yr`;
+        if (roiDetail) roiDetail.textContent = `Cloud SaaS ~$${cloud.toLocaleString()}/yr vs. BuyerNova $${bn.toLocaleString()}/yr`;
+      }
+    }
+    seatSlider.addEventListener('input', updateROI);
+    updateROI();
+  }
+
+  /* Titanium Pricing Spotlight Switcher */
+  document.querySelectorAll('[data-spot-price]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-spot-price]').forEach((b) => b.classList.toggle('active', b === btn));
+      const p = document.getElementById('bnSpotPrice');
+      const n = document.getElementById('bnSpotName');
+      const d = document.getElementById('bnSpotDesc');
+      const cta = document.getElementById('bnSpotCta');
+      if (p) p.textContent = btn.getAttribute('data-spot-price') || '';
+      if (n) n.textContent = btn.getAttribute('data-spot-name') || '';
+      if (d) d.textContent = btn.getAttribute('data-spot-desc') || '';
+      if (cta && btn.getAttribute('data-spot-href')) cta.href = btn.getAttribute('data-spot-href');
+    });
+  });
 
   /* 1. Workbench Simulator Tabs & Live Minor-Language Fission Demo */
   document.querySelectorAll('[data-wb-tab]').forEach((btn) => {
@@ -21,9 +254,9 @@
         ['UAE [AR]', 'عطور علامة تجارية متجر']
       ],
       rows: [
-        ['🇫🇷 France', 'Fragonard Parfumeur', 'fragonard.com', 'achats@fragonard.com (已滤除 sav@)', 'AI 94 pts · 法人页穿透'],
-        ['🇫🇷 France', 'Maison Mathilde M', 'mathilde-m.com', 'export@mathilde-m.com', 'AI 91 pts · 批发部直邮'],
-        ['🇩🇪 Germany', 'Candelae Manufaktur', 'candelae.de', 'einkauf@candelae.de (已滤除 kundenservice@)', 'AI 90 pts · Impressum'],
+        ['🇫🇷 France', 'Fragonard Parfumeur', 'fragonard.com', 'achats@fragonard.com (blocked sav@)', 'AI 94 pts · Impressum'],
+        ['🇫🇷 France', 'Maison Mathilde M', 'mathilde-m.com', 'export@mathilde-m.com', 'AI 91 pts · Wholesale'],
+        ['🇩🇪 Germany', 'Candelae Manufaktur', 'candelae.de', 'einkauf@candelae.de (blocked kundenservice@)', 'AI 90 pts · Impressum'],
         ['🇮🇹 Italy', 'Profumi Artigianali Milano', 'profumimilano.it', 'acquisti@profumimilano.it', 'AI 88 pts · Native IT']
       ]
     },
@@ -37,8 +270,8 @@
       ],
       rows: [
         ['🇩🇪 Germany', 'Südmetall Beschläge GmbH', 'suedmetall.com', 'einkauf@suedmetall.com', 'AI 93 pts · Impressum'],
-        ['🇪🇸 Spain', 'Ferretería Industrial Iberia', 'ferreteriaiberia.es', 'compras@ferreteriaiberia.es', 'AI 90 pts · 采购专线'],
-        ['🇵🇱 Poland', 'Technika Narzędzia Sp. z o.o.', 'technika-narzedzia.pl', 'zakupy@technika-narzedzia.pl (已滤除 bok@)', 'AI 87 pts · Native PL']
+        ['🇪🇸 Spain', 'Ferretería Industrial Iberia', 'ferreteriaiberia.es', 'compras@ferreteriaiberia.es', 'AI 90 pts · Procurement'],
+        ['🇵🇱 Poland', 'Technika Narzędzia Sp. z o.o.', 'technika-narzedzia.pl', 'zakupy@technika-narzedzia.pl (blocked bok@)', 'AI 87 pts · Native PL']
       ]
     },
     lighting: {
@@ -50,7 +283,7 @@
       ],
       rows: [
         ['🇮🇹 Italy', 'Luce & Design Venezia', 'lucedesign.it', 'acquisti@lucedesign.it', 'AI 92 pts · Native IT'],
-        ['🇳🇱 Netherlands', 'Noordlicht Interieur BV', 'noordlicht.nl', 'inkoop@noordlicht.nl (已滤除 klantenservice@)', 'AI 89 pts · Native NL'],
+        ['🇳🇱 Netherlands', 'Noordlicht Interieur BV', 'noordlicht.nl', 'inkoop@noordlicht.nl (blocked klantenservice@)', 'AI 89 pts · Native NL'],
         ['🇫🇷 France', 'Atelier Lumière Lyon', 'atelierlumiere.fr', 'direction@atelierlumiere.fr', 'AI 88 pts · Mentions Légales']
       ]
     }
@@ -181,8 +414,8 @@
     if (!formatted) {
       midStatus.className = 'mid-status';
       midStatus.textContent = isZh
-        ? '打开 Buyer Radar 软件，点击复制屏幕上的 17 位机器码（或直接在软件激活屏点「去官网买码」自动带入）'
-        : 'Open Buyer Radar on your Mac/PC and paste the 17-character code (e.g. BRM-8F2A-49C1-E07B)';
+        ? '打开 BuyerNova 软件，点击复制屏幕上的 17 位机器码（或直接在软件激活屏点「去官网买码」自动带入）'
+        : 'Open BuyerNova on your Mac/PC and paste the 17-character code (e.g. BRM-8F2A-49C1-E07B)';
       return false;
     }
     if (MID_RE.test(formatted)) {
@@ -220,15 +453,15 @@
       const stamp = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
 
       const summary = isZh
-        ? `【BuyerNova 4.6.1 官方注册码签发申请】\n套餐档位：${plan}\n本机机器码：${mid}\n客户/企业：${company}\n接收邮箱/微信：${email}\n支付渠道与单号后四位：${payRef || '待扫码/国际卡付确认'}\n提交时间：${stamp}`
-        : `[BuyerNova 4.6.1 Official License Request]\nPlan: ${plan}\nHardware Machine Code: ${mid}\nCompany / Name: ${company}\nDelivery Contact: ${email}\nPayment Method / Ref: ${payRef || 'Request International Card / PayPal Link'}\nSubmitted: ${stamp}`;
+        ? `【BuyerNova 官方注册码签发申请】\n套餐档位：${plan}\n本机机器码：${mid}\n客户/企业：${company}\n接收邮箱/微信：${email}\n支付渠道与单号后四位：${payRef || '待扫码/国际卡付确认'}\n提交时间：${stamp}`
+        : `[BuyerNova Official License Request]\nPlan: ${plan}\nHardware Machine Code: ${mid}\nCompany / Name: ${company}\nDelivery Contact: ${email}\nPayment Method / Ref: ${payRef || 'Request International Card / PayPal Link'}\nSubmitted: ${stamp}`;
 
       if (packetOut && packetBox) {
         packetOut.value = summary;
         packetBox.style.display = 'block';
       }
 
-      const waNum = orderForm.getAttribute('data-wa') || '8617207110964';
+      const waNum = orderForm.getAttribute('data-wa') || '17207110964';
       const supMail = (orderForm.getAttribute('data-email') || '').trim();
       if (waBtn) {
         waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(summary)}`;

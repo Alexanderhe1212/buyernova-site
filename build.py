@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Static Bilingual SEO/GEO Website Compiler for BuyerNova Software Studio & BuyerNova 4.6.
+"""Static Bilingual SEO/GEO Website Compiler for BuyerNova Software Studio & BuyerNova.
 
 Reads `config/brand.json`, `data/products.json`, `data/pricing.json`, and `data/articles.json`
 and emits 22 pre-rendered static HTML5 routes (`dist/`), `sitemap.xml`, `robots.txt`, `llms.txt`,
@@ -43,6 +43,13 @@ def build_site() -> None:
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
     shutil.copytree(ROOT / "public/assets", DIST / "assets")
+    import hashlib
+    asset_v = {
+        name: hashlib.sha256((ROOT / "public/assets" / name).read_bytes()).hexdigest()[:10]
+        for name in ("styles.css", "app.js")
+    }
+    css_href = f"/assets/styles.css?v={asset_v['styles.css']}"
+    js_src = f"/assets/app.js?v={asset_v['app.js']}"
 
     contact_pt = {
         "@type": "ContactPoint",
@@ -91,23 +98,26 @@ def build_site() -> None:
         body_html: str,
         extra_graph: list[dict],
         active_nav: str = "",
-        lastmod: str = "2026-11-29",
+        lastmod: str = "2026-12-02",
+        indexable: bool = True,
     ) -> None:
         p_en, p_zh = pair_paths(en_path)
         cur_path = p_zh if zh else p_en
         canon_url = f"{site_url}{cur_path}" if cur_path != "/" else site_url
         en_url = f"{site_url}{p_en}" if p_en != "/" else site_url
         zh_url = f"{site_url}{p_zh}"
-        sitemap_routes.append((canon_url, lastmod))
-        search_index_docs.append({
-            "url": canon_url,
-            "path": cur_path,
-            "lang": "zh-Hans" if zh else "en",
-            "title": title,
-            "description": description,
-            "lastmod": lastmod,
-            "content": html_to_clean_text(body_html),
-        })
+        if indexable:
+            sitemap_routes.append((canon_url, lastmod))
+        if indexable:
+            search_index_docs.append({
+                "url": canon_url,
+                "path": cur_path,
+                "lang": "zh-Hans" if zh else "en",
+                "title": title,
+                "description": description,
+                "lastmod": lastmod,
+                "content": html_to_clean_text(body_html),
+            })
 
         lang_attr = "zh-Hans" if zh else "en"
         switch_href = p_en if zh else p_zh
@@ -115,7 +125,7 @@ def build_site() -> None:
 
         nav_items = (
             [
-                ("/zh/products/buyer-radar", f"BuyerNova {dl['latestVersion']}", "radar"),
+                ("/zh/products/buyer-radar", "下载软件", "radar"),
                 ("/zh/pricing", "价格与授权", "pricing"),
                 ("/zh/docs", "实战教程", "docs"),
                 ("/zh/open-source", "开源中心", "oss"),
@@ -123,7 +133,7 @@ def build_site() -> None:
             ]
             if zh
             else [
-                ("/products/buyer-radar", f"BuyerNova {dl['latestVersion']}", "radar"),
+                ("/products/buyer-radar", "Download", "radar"),
                 ("/pricing", "Pricing", "pricing"),
                 ("/docs", "Playbooks", "docs"),
                 ("/open-source", "Open Source", "oss"),
@@ -159,16 +169,16 @@ def build_site() -> None:
           <p>{support_contact_html} · 💬 WhatsApp <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">{esc(brand['whatsappDisplay'])}</a></p>
         </div>
         <div class="footer-col">
-          <h4>{'旗舰软件与矩阵' if zh else 'Software Matrix'}</h4>
+          <p class="footer-h">{'旗舰软件与矩阵' if zh else 'Software Matrix'}</p>
           <ul>
-            <li><a href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">BuyerNova {esc(dl['latestVersion'])}</a></li>
+            <li><a href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">{'下载 BuyerNova' if zh else 'Download BuyerNova'}</a></li>
             <li><a href="{'/zh/products' if zh else '/products'}">{'全部商业软件矩阵' if zh else 'All Products & Suite'}</a></li>
             <li><a href="{'/zh/open-source' if zh else '/open-source'}">{'GitHub 开源与下载中心' if zh else 'GitHub Open-Source Hub'}</a></li>
             <li><a href="{'/zh/changelog' if zh else '/changelog'}">{'版本迭代日志 (Changelog)' if zh else 'Release Changelog'}</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>{'商业授权与保障' if zh else 'Licensing & Trust'}</h4>
+          <p class="footer-h">{'商业授权与保障' if zh else 'Licensing & Trust'}</p>
           <ul>
             <li><a href="{'/zh/pricing' if zh else '/pricing'}">{'版本对比与24h体验卡' if zh else 'Pricing & 24h Sprint Pass'}</a></li>
             <li><a href="{'/zh/activate' if zh else '/activate'}">{'提交 BRM 机器码领码' if zh else 'BRM Machine-Code Activation'}</a></li>
@@ -176,10 +186,10 @@ def build_site() -> None:
           </ul>
         </div>
         <div class="footer-col">
-          <h4>{'外贸获客工程专栏' if zh else 'Growth Playbooks'}</h4>
+          <p class="footer-h">{'外贸获客工程专栏' if zh else 'Growth Playbooks'}</p>
           <ul>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
-            <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5道门禁企业邮防封指南' if zh else '5-Gate Cold Email Safety'}</a></li>
+            <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
             <li><a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">GitHub Releases ↗</a></li>
           </ul>
         </div>
@@ -221,6 +231,7 @@ def build_site() -> None:
             'localStorage.setItem("bn_first_touch",JSON.stringify({cat:cat,utm_source:src,utm_medium:p.get("utm_medium")||"",ref:ref.slice(0,180),entry:location.pathname,ts:new Date().toISOString()}));'
             '}catch(e){}})();</script>'
         )
+        robots_meta = "index, follow, max-image-preview:large, max-snippet:-1" if indexable else "noindex, follow"
         doc = f"""<!DOCTYPE html>
 <html lang="{lang_attr}">
 <head>
@@ -228,7 +239,7 @@ def build_site() -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{gsc_meta}{analytics_tags}
+  <meta name="robots" content="{robots_meta}">{gsc_meta}{analytics_tags}
   <meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.">
   <meta name="agent:endpoint" content="{esc(site_url)}/.well-known/search?q={{query}}">
   <meta name="agent:method" content="GET">
@@ -251,7 +262,7 @@ def build_site() -> None:
   <meta name="twitter:image" content="{esc(site_url)}/assets/og-cover.png">
   <link rel="alternate" type="application/rss+xml" title="{esc(bname)} Playbooks RSS" href="{esc(site_url)}/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="{css_href}">
   <script type="application/ld+json">{json.dumps(schema_doc, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -278,7 +289,7 @@ def build_site() -> None:
     <a class="dock-btn" href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">WhatsApp</a>
     <a class="dock-btn primary" href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">{'免费下载 →' if zh else 'Free Download →'}</a>
   </div>
-  <script src="/assets/app.js" defer></script>
+  <script src="{js_src}" defer></script>
 </body>
 </html>
 """
@@ -293,15 +304,15 @@ def build_site() -> None:
     # ── Shared Components ──
     def workbench_html(zh: bool) -> str:
         return f"""
-    <div class="workbench" aria-label="{'BuyerNova 4.6 实时仿真工作台' if zh else 'BuyerNova 4.6 Interactive Preview'}">
+    <div class="workbench" aria-label="{'BuyerNova 交互演示（示例数据）' if zh else 'BuyerNova interactive preview (sample data)'}">
       <div class="wb-top">
         <div class="wb-dots"><i style="background:#FF5F56"></i><i style="background:#FFBD2E"></i><i style="background:#27C93F"></i>
-          <strong style="font-size:12.5px;margin-left:8px;color:var(--ink)">BuyerNova {esc(dl['latestVersion'])} · {'3秒极速流式搜客 + 硬性过滤客服死信箱' if zh else '3x Fast Native Discovery · Zero Support-Desk Junk'}</strong>
+          <strong style="font-size:12.5px;margin-left:8px;color:var(--ink)">BuyerNova · {'交互演示 · 以下公司均为虚构示例' if zh else 'Interactive demo · all companies below are fictional'}</strong>
         </div>
         <div class="wb-tabs">
-          <button type="button" class="wb-tab active" data-wb-tab="fission">{'🌐 24国母语 + 去客服提纯' if zh else '🌐 24-Lang + Zero Support Mail'}</button>
-          <button type="button" class="wb-tab" data-wb-tab="social">{'📱 7大社媒 + WhatsApp验号' if zh else '📱 Social & WhatsApp Scanner'}</button>
-          <button type="button" class="wb-tab" data-wb-tab="queue">{'🛡️ 5道门禁先审后发' if zh else '🛡️ 5-Gate Review Queue'}</button>
+          <button type="button" class="wb-tab active" data-wb-tab="fission">{'🌐 24 国母语研究' if zh else '🌐 24-language research'}</button>
+          <button type="button" class="wb-tab" data-wb-tab="social">{'📱 社媒主页归一' if zh else '📱 Social profile matching'}</button>
+          <button type="button" class="wb-tab" data-wb-tab="queue">{'🛡️ 5 道门禁先审后发' if zh else '🛡️ 5-gate review queue'}</button>
         </div>
       </div>
       <div class="wb-body">
@@ -313,41 +324,41 @@ def build_site() -> None:
               <option value="hardware">{'五金工具 / 建筑门窗配件' if zh else 'Hardware Tools & Architectural Fittings'}</option>
               <option value="lighting">{'家居灯饰 / 室内装饰品牌' if zh else 'Home Lighting & Interior Decor Brands'}</option>
             </select>
-            <span style="font-size:12px;color:var(--muted)">{'✓ 已开启：自动拉黑 support@/sav@/kundenservice@ 售后邮箱' if zh else '✓ Active: Hard-blocks retail support@ / sav@ / kundenservice@'}</span>
+            <span style="font-size:12px;color:var(--muted)">{'✓ 已开启：跳过 support@/sav@/kundenservice@ 等售后客服邮箱' if zh else '✓ Active: skips retail support@ / sav@ / kundenservice@ inboxes'}</span>
           </div>
           <div id="simPills" class="pill-row"></div>
           <div class="table-scroll">
             <table class="demo-table">
-              <thead><tr><th>{'目标市场' if zh else 'Market'}</th><th>{'清洗后真实品牌名' if zh else 'Verified Brand'}</th><th>{'独立站域名' if zh else 'Official Domain'}</th><th>{'穿透提取的采购/高管邮箱' if zh else 'Procurement / Exec Mailbox'}</th><th>{'核验来源' if zh else 'Verification'}</th></tr></thead>
+              <thead><tr><th>{'目标市场' if zh else 'Market'}</th><th>{'品牌（虚构示例）' if zh else 'Brand (fictional)'}</th><th>{'独立站域名' if zh else 'Official Domain'}</th><th>{'官网公开的商务邮箱' if zh else 'Published business inbox'}</th><th>{'核验来源' if zh else 'Verification'}</th></tr></thead>
               <tbody id="simTableBody"></tbody>
             </table>
           </div>
         </div>
         <div class="wb-panel" data-wb-panel="social">
-          <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-2)">{'深层帖子 URL 自动归一主页 + 当地母语高管头衔注入 + WhatsApp Web 扫码实测海外手机是否开通（自动剔除 +86 国内同行）：' if zh else 'Deep post/reel URL normalization + native executive role titles + live WhatsApp registration verification (auto-excludes +86):'}</p>
+          <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-2)">{'把社媒帖子链接归一到品牌主页，再找到对应的官网（示例数据均为虚构）：' if zh else 'Turns social post links into the brand profile and its official website (sample data is fictional):'}</p>
           <div class="table-scroll">
             <table class="demo-table">
-              <thead><tr><th>{'渠道' if zh else 'Channel'}</th><th>{'高管 / 品牌主页' if zh else 'Decision-Maker / Profile'}</th><th>{'反查关联官网' if zh else 'Resolved Website'}</th><th>{'WhatsApp / 邮局实测' if zh else 'Live Verification'}</th></tr></thead>
+              <thead><tr><th>{'渠道' if zh else 'Channel'}</th><th>{'高管 / 品牌主页' if zh else 'Decision-Maker / Profile'}</th><th>{'反查关联官网' if zh else 'Resolved Website'}</th><th>{'官网信息' if zh else 'Website check'}</th></tr></thead>
               <tbody>
-                <tr><td>LinkedIn [FR]</td><td><strong>Fondatrice · Maison Candela Paris</strong></td><td><code>maisoncandela.fr</code></td><td><span class="pill">✓ 已开通 WhatsApp (+33 6...)</span></td></tr>
-                <tr><td>LinkedIn [DE]</td><td><strong>Einkaufsleiter · DuftManufaktur GmbH</strong></td><td><code>duftmanufaktur.de</code></td><td><span class="pill">✓ 采购专线 einkauf@ 存活</span></td></tr>
-                <tr><td>Instagram</td><td><strong>@atelier_profumi_milano (42K Followers)</strong></td><td><code>atelierprofumi.it</code></td><td><span class="pill">✓ 已开通 WhatsApp (+39 3...)</span></td></tr>
+                <tr><td>LinkedIn [FR]</td><td><strong>Maison Verveine (example)</strong></td><td><code>verveine.example</code></td><td><span class="pill">✓ Wholesale page found</span></td></tr>
+                <tr><td>LinkedIn [DE]</td><td><strong>Kerzenhaus Nord GmbH (example)</strong></td><td><code>kerzenhaus.example</code></td><td><span class="pill">✓ Impressum page found</span></td></tr>
+                <tr><td>Instagram</td><td><strong>@profumi_esempio (example)</strong></td><td><code>profumi.example</code></td><td><span class="pill">✓ Contact page found</span></td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <div class="wb-panel" data-wb-panel="queue">
-          <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-2)">{'自动拦截盘点水文、卖参展名单中介与 C 端客服工单信箱，结合贵司名片生成 12 国母语定制草稿，1 分钟人工快审后后台按 18–30 秒间隔匀速发出：' if zh else 'Blocks listicles, data brokers, and Zendesk/Gorgias retail support mailboxes. Review AI-tailored native drafts in 60 seconds, then dispatch safely at 18–30s intervals:'}</p>
+          <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-2)">{'跳过盘点文章、名单中介和售后客服信箱，按贵司资料生成母语草稿，由您逐封审核后再按 18–30 秒间隔发出（示例数据为虚构）：' if zh else 'Skips listicles, list brokers and retail support inboxes, drafts in the buyer’s language from your company profile, and sends only after you review each draft (sample data is fictional):'}</p>
           <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
             <div class="card" style="padding:16px">
-              <span class="card-badge">🇫🇷 French Auto-Draft · 直发采购部 achats@</span>
-              <h4 style="margin:0 0 6px;color:var(--ink)">Maison Esteban (esteban.fr)</h4>
-              <p style="font-size:12.5px;margin:0">"Bonjour l'équipe Esteban, En découvrant vos collections, nous vérifions systématiquement les tolérances et prototypes physiques avant série..."</p>
+              <span class="card-badge">🇫🇷 French draft · achats@ (example)</span>
+              <h4 style="margin:0 0 6px;color:var(--ink)">Maison Lavande (lavande.example)</h4>
+              <p style="font-size:12.5px;margin:0">"Bonjour l'équipe Lavande, En découvrant vos collections, nous vérifions systématiquement les tolérances et prototypes physiques avant série..."</p>
             </div>
             <div class="card" style="padding:16px;border-color:rgba(217,119,6,0.35)">
-              <span class="card-badge" style="color:#B45309;background:rgba(245,158,11,0.14)">🛡️ 已自动拦截客服工单与中介</span>
-              <h4 style="margin:0 0 6px;color:var(--ink)">kundenservice@brand.de / visitorslist.com</h4>
-              <p style="font-size:12.5px;margin:0">{'识别为「C端退换货客服台」与「展会名单贩子」，已自动跳过并转向穿透德国 Impressum 法人公示页提取总经理邮箱。' if zh else 'Rejected C-end retail support desk & list broker — automatically rerouted to statutory Impressum page to extract Managing Director email.'}</p>
+              <span class="card-badge" style="color:#B45309;background:rgba(245,158,11,0.14)">🛡️ 已跳过客服信箱与名单中介</span>
+              <h4 style="margin:0 0 6px;color:var(--ink)">kundenservice@shop.example / list-broker.example</h4>
+              <p style="font-size:12.5px;margin:0">{'识别为售后客服台和名单中介，已跳过；改为查看该公司官网公开的 Impressum 页面中的商务联系方式。' if zh else 'Recognised as a retail support desk and a list broker, so both are skipped. The company’s own published Impressum page is checked for its business contact instead.'}</p>
             </div>
           </div>
         </div>
@@ -357,17 +368,17 @@ def build_site() -> None:
     def daily_workflow_html(zh: bool) -> str:
         steps = (
             [
-                ("STEP 01 · 早上 9:00（3分钟定蓝海）", "输入 1 个产品词，裂变 24 国本土母语", "告别全中国同行扎堆搜同一批英文词！自动切换法/德/意/西/荷/波兰/阿联酋/日韩地道行业词，10 线程并发在 3–5 秒内流式抓出从不用英语建站的高利润本土品牌与批发商。"),
-                ("STEP 02 · 上午 9:15（去客服精准提纯）", "硬性砍掉客服邮箱，直挖老板与采购部", "自动拉黑 support@ / sav@ / kundenservice@ 等 12 国售后退货客服台与 Zendesk 工单域名；优先穿透欧盟法定法人页（Impressum / Mentions Légales）、Wholesale 批发页与领英高管。"),
-                ("STEP 03 · 上午 10:00（多维交叉验真）", "WhatsApp 扫码验活号 + 5 道门禁体检", "扫码实测海外手机号是否已注册开通 WhatsApp（严格过滤全部 +86 国内同行），同时核验独立站商品库 DNA 与 DNS MX 邮局存活率，把退信率压到最低。"),
-                ("STEP 04 · 下午 2:00（1分钟拍板成交）", "卡片审阅母语开发信，关窗后台匀速发", "系统按贵司真实产品与优势写好 12 国母语开发信摆在审阅台，您花 1 分钟扫一眼点确认，关掉网页后台按 18–30 秒拟人间隔匀速发出，客户一回信立即自动停发提醒接单！"),
+                ("STEP 01 · 选市场", "输入 1 个产品词，生成 24 国母语搜索词", "同行大多只用英文词搜索。软件按法/德/意/西/荷/波兰/阿拉伯/日韩等语言生成地道的行业搜索词，帮您研究不做英文官网的本土品牌和批发商。"),
+                ("STEP 02 · 看官网", "跳过售后客服邮箱，找到官网公开的商务联系方式", "自动跳过 support@ / sav@ / kundenservice@ 等 12 种语言的售后客服信箱和 Zendesk 工单域名，优先查看批发页（Wholesale）和欧盟企业依法公开的 Impressum / Mentions Légales 页面。"),
+                ("STEP 03 · 发信前核验", "5 道门禁 + DNS MX 核验", "核对对方官网是否真的在卖相关产品，并检查邮箱域名的 MX 记录，减少退信，保护您自己的发件域名。"),
+                ("STEP 04 · 审核后发送", "逐封审核母语草稿，按保守节奏发出", "系统按贵司真实产品写好母语草稿，您审核确认后才会发出，每天 30 封起步、每周 +10，间隔 18–30 秒；客户一回信就自动停止跟进。"),
             ]
             if zh
             else [
-                ("STEP 01 · 3-Second Native Fission", "Skip Crowded English Red-Ocean Keywords", "Type one product keyword and instantly fan out across 24 idiomatic native languages (French, German, Italian, Spanish, Polish, Arabic, Japanese) with 10-thread streaming speed."),
-                ("STEP 02 · Zero Support-Desk Junk", "Penetrate Procurement & Statutory Director Pages", "Automatically blocks retail customer-service desks (`support@`, `sav@`, `kundenservice@`, Zendesk/Gorgias) and prioritizes `/wholesale`, `/b2b`, and statutory EU `Impressum` director pages."),
-                ("STEP 03 · Live Multi-Channel Check", "Verify WhatsApp Accounts & DNS MX Records", "Batch-check whether overseas mobile numbers have active WhatsApp accounts (excluding +86 peers) and validate live MX mail exchangers before staging any outreach."),
-                ("STEP 04 · 60-Second Human Review", "Approve Tailored Drafts & Let the Daemon Send", "Review concise 12-language drafts tailored to your own factory profile in 1 minute. Our local background queue dispatches at 18–30s human intervals and auto-stops on reply."),
+                ("STEP 01 · Pick markets", "Search in the buyer's own language", "Type one product keyword and get idiomatic search terms in 24 languages (French, German, Italian, Spanish, Polish, Arabic, Japanese and more) to research local brands that never publish English pages."),
+                ("STEP 02 · Read the website", "Skip support desks, find the published business contact", "Skips retail customer-service inboxes (support@, sav@, kundenservice@, Zendesk/Gorgias) and checks the company's /wholesale, /b2b and legally required EU Impressum pages for its published business contact."),
+                ("STEP 03 · Check before sending", "5 gates + DNS MX verification", "Confirms the website really sells related products and that the email domain has working MX records, so fewer emails bounce and your own domain stays healthy."),
+                ("STEP 04 · Review, then send", "Approve each draft, send at a conservative pace", "Review drafts written from your own factory profile. Nothing is sent until you approve it; sending starts at 30/day (+10/week) with 18–30s gaps and stops automatically when the buyer replies."),
             ]
         )
         cards = "".join(
@@ -378,9 +389,9 @@ def build_site() -> None:
     <section class="section" style="padding-top:24px">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">🎯 {'我们能帮您做什么 · 带来什么真实结果' if zh else 'WHAT WE HELP YOU DO & DELIVER'}</div>
-          <h2>{'每天省下 6 小时枯燥手搜，把精力留给报价、打样与收定金' if zh else 'Replace 6 Hours of Manual Scraping with a 15-Minute Daily Revenue Loop'}</h2>
-          <p>{'不是给您一堆没人回的陈旧死名单，而是为您在自己电脑里建一条「每天源源不断产出高毛利精准询盘」的自动化生产线。' if zh else 'BuyerNova turns cold outbound from a blind volume game into a repeatable, local-first engineering workflow.'}</p>
+          <div class="eyebrow">🎯 {'我们能帮您做什么' if zh else 'WHAT BUYERNOVA HELPS YOU DO'}</div>
+          <h2>{'少花时间手动搜索，把精力留给报价、打样与收定金' if zh else 'Spend less time on manual research and more on quotes and samples'}</h2>
+          <p>{'不卖名单。BuyerNova 帮您研究公开的企业官网，把客户、邮件和报价管在自己电脑里。' if zh else 'BuyerNova sells no contact lists. It helps you research public company websites and keeps buyers, emails and quotes on your own computer.'}</p>
         </div>
         <div class="step-grid">{cards}</div>
       </div>
@@ -391,26 +402,26 @@ def build_site() -> None:
     <section class="section" style="padding-top:16px">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">💰 {'为何选择我们 · 给外贸老板算一笔实在账' if zh else 'WHY CHOOSE US · THE EXPORTER ROI LEDGER'}</div>
-          <h2>{'花传统外贸软件二十分之一的钱，拿下一手高纯度海外买家资产' if zh else '10x Higher Lead Purity at 1/15th the Cost of Legacy Trade SaaS'}</h2>
-          <p>{'全年仅需 ¥1,280（折合每天 ¥3.5 元），哪怕一整年只帮您多成交 1 个海外小试单，利润就足以覆盖十年软件费。' if zh else 'At $199/year ($0.54/day), closing a single sample or trial order pays for BuyerNova many times over.'}</p>
+          <div class="eyebrow">💰 {'为何选择我们 · 对比三种做法' if zh else 'WHY CHOOSE US · THREE WAYS COMPARED'}</div>
+          <h2>{'一年 ¥1,280，买家研究和客户档案都留在自己电脑里' if zh else 'Buyer research and CRM on your own computer for $199 a year'}</h2>
+          <p>{'年卡 ¥1,280（约每天 ¥3.5）。下表对比三种常见做法，第三列价格为常见区间，具体以各厂商报价为准。' if zh else 'Pro is $199/year (about $0.54/day). The table compares three common approaches; third-column prices are typical ranges, check each vendor for current pricing.'}</p>
         </div>
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
                 <th>{'核心评估维度' if zh else 'Evaluation Dimension'}</th>
-                <th><strong>BuyerNova {esc(dl['latestVersion'])} ({esc(bname)})</strong></th>
+                <th><strong>{esc(bname)}</strong></th>
                 <th>{'多招 1 名初级外贸业务员手搜' if zh else 'Manual Junior SDR Prospecting'}</th>
-                <th>{'传统国内高价外贸 SaaS / 海关库' if zh else 'Legacy Trade SaaS ($2,800–$5,500/yr)'}</th>
+                <th>{'传统国内高价外贸 SaaS / 海关库' if zh else 'Trade data SaaS'}</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>{'非英语本土高利润买家' if zh else 'Non-English Local Brands'}</strong></td><td>✅ <strong>{'24 国母语裂变，直挖同行搜不到的本土品牌' if zh else '24 Native Languages (FR/DE/IT/ES/PL/AR/JP)'}</strong></td><td>❌ {'只会搜英文词，扎堆抢红海低价单' if zh else 'English-only queries; misses 70% of EU/LatAm'}</td><td>❌ {'共享滞后报关单，500 家国内工厂同时压价' if zh else 'Shared historical customs data pitched by 500+ peers'}</td></tr>
-              <tr><td><strong>{'邮箱精准度（去客服化）' if zh else 'Email Purity (No Support Desks)'}</strong></td><td>✅ <strong>{'硬性拉黑 12 国售后客服台，穿透法人页与采购部' if zh else 'Hard-blocks support@/sav@; penetrates Impressum & B2B'}</strong></td><td>⚠️ {'分不清售后与采购，大量发进退货客服台石沉大海' if zh else 'Wastes hours emailing retail Zendesk support desks'}</td><td>❌ {'充斥离职员工死信箱与通用客服信箱，退信率极高' if zh else 'Stale scraped lists with high hard-bounce rates'}</td></tr>
-              <tr><td><strong>{'搜客速度与先审安全感' if zh else 'Speed & Anti-Ban Safety'}</strong></td><td>✅ <strong>{'3–5 秒极速流式出词 + 5 道门禁 1 分钟先审后发' if zh else '3–5s 10-thread crawl + 5-Gate 1-min review queue'}</strong></td><td>❌ {'每天手动点开几十个网页复制粘贴，枯燥易漏' if zh else '20–30 manual leads/day; slow copy-pasting'}</td><td>❌ {'云端共享发信池极易连坐进垃圾箱甚至封企业邮' if zh else 'Shared cloud IP blasts risk domain blacklisting'}</td></tr>
-              <tr><td><strong>{'客户资产归属与防流失' if zh else 'Data Ownership & Retention'}</strong></td><td>✅ <strong>{'100% 存老板自己电脑硬盘，员工离职带不走' if zh else '100% Local SQLite on Your Mac/PC — Yours Forever'}</strong></td><td>⚠️ {'散落在个人表格里，人员流动极易流失撞单' if zh else 'Scattered spreadsheets; high turnover leakage'}</td><td>❌ {'锁在平台云端，明年不交两三万续费全部清零' if zh else 'Locked in vendor cloud; lost if you cancel'}</td></tr>
-              <tr><td><strong>{'每年硬性资金投入' if zh else 'Annual Investment'}</strong></td><td>🔥 <strong>{'¥1,280 / 年（体验卡 ¥39 先验货）' if zh else '$199 / year ($9 24h Sprint Pass)'}</strong></td><td>❌ {'¥70,000 – ¥100,000+ / 年（底薪+社保+工位）' if zh else '$36,000+ / year salary & overhead'}</td><td>❌ {'¥19,800 – ¥39,800 / 年（长约捆绑销售）' if zh else '$2,800 – $5,500 / year mandatory contract'}</td></tr>
+              <tr><td><strong>{'非英语本土高利润买家' if zh else 'Non-English Local Brands'}</strong></td><td>✅ <strong>{'24 国母语搜索词，研究不做英文站的本土品牌' if zh else '24 native languages (FR/DE/IT/ES/PL/AR/JP)'}</strong></td><td>❌ {'只会搜英文词，扎堆抢红海低价单' if zh else 'English-only queries miss many local brands'}</td><td>❌ {'共享的历史报关数据，同行都在用' if zh else 'Shared historical customs data many competitors also use'}</td></tr>
+              <tr><td><strong>{'邮箱精准度（去客服化）' if zh else 'Email Purity (No Support Desks)'}</strong></td><td>✅ <strong>{'跳过 12 种语言的售后客服信箱，查看官网公开的商务联系方式' if zh else 'Skips support@/sav@; checks Impressum & B2B pages'}</strong></td><td>⚠️ {'分不清售后与采购，大量发进退货客服台石沉大海' if zh else 'Wastes hours emailing retail Zendesk support desks'}</td><td>❌ {'充斥离职员工死信箱与通用客服信箱，退信率极高' if zh else 'Old contact lists with high bounce rates'}</td></tr>
+              <tr><td><strong>{'发信前审核与域名保护' if zh else 'Review & Domain Protection'}</strong></td><td>✅ <strong>{'5 道门禁 + 人工逐封审核 + 每天 30 封起步' if zh else '5-gate checks, human review, 30/day start'}</strong></td><td>❌ {'每天手动点开几十个网页复制粘贴，枯燥易漏' if zh else 'Slow manual copy-pasting'}</td><td>❌ {'云端共享发信池极易连坐进垃圾箱甚至封企业邮' if zh else 'Shared sending IPs can hurt domain reputation'}</td></tr>
+              <tr><td><strong>{'客户资产归属与防流失' if zh else 'Data Ownership & Retention'}</strong></td><td>✅ <strong>{'存在自己电脑的本地数据库里，员工离职带不走' if zh else 'Local SQLite on your own Mac/PC'}</strong></td><td>⚠️ {'散落在个人表格里，人员流动极易流失撞单' if zh else 'Scattered spreadsheets; high turnover leakage'}</td><td>❌ {'锁在平台云端，明年不交两三万续费全部清零' if zh else 'Locked in vendor cloud; lost if you cancel'}</td></tr>
+              <tr><td><strong>{'每年硬性资金投入' if zh else 'Annual Investment'}</strong></td><td>🔥 <strong>{'¥1,280 / 年（体验卡 ¥39 先验货）' if zh else '$199 / year ($9 24h Sprint Pass)'}</strong></td><td>❌ {'一名业务员的工资和社保' if zh else 'A full salary and overhead'}</td><td>❌ {'常见为每年数千至数万元' if zh else 'Often several thousand USD a year'}</td></tr>
             </tbody>
           </table>
         </div>
@@ -420,40 +431,40 @@ def build_site() -> None:
     def full_faq_data(zh: bool) -> list[tuple[str, str, str]]:
         if zh:
             return [
-                ("trial", "为什么体验卡设为「24 小时极速卡（¥39）」而不是 7 天免费试用？", "为了保护所有年卡付费老板的商业利益，防止恶意“羊毛党”用脚本挂机 7 天把细分行业的蓝海买家全库搬空。其实您根本不需要先花钱：新电脑打开软件即可免费免码试搜 3 次！开通 24 小时极速卡足够您全速实测全套小语种搜客、WhatsApp 验号与真实发信（每台电脑硬件码限领 1 次，体验期暂锁批量导出报表；48 小时内升级年卡可 100% 全额抵扣 ¥39）。"),
-                ("trial", "新下载打开软件，不买码能先进去看看界面和速度吗？", "完全可以！BuyerNova 4.6 内置「⚡ 新机免码沙盒模式」，下载打开后点击「免码进工作台试搜 3 次」，无需绑卡、无需注册，直接用您自己的出口产品词真机跑 3 轮 24 国母语检索，亲眼看到挖出来的海外独立站后再决定是否开通。"),
-                ("precision", "软件找客户速度有多快？会不会抓出一堆没用的售后客服邮箱？", "v4.5 引擎采用内存连接池 + 10 线程并发深挖，点击搜索 3–5 秒即流式跳出首批海外买家！更重要的是，系统底层默认硬性拉黑了 12 国 C 端售后退货客服前缀（如 support@、customerservice@、法国 sav@、德国 kundenservice@、西语 atencionalcliente@ 及 Zendesk 工单系统），并自动优先穿透欧盟法定法人公示页（Impressum / Mentions Légales）、Wholesale 批发页与领英老板邮箱，宁缺毋滥。"),
+                ("trial", "为什么体验卡设为「24 小时极速卡（¥39）」而不是 7 天免费试用？", "7 天无限制试用容易被脚本滥用。其实您根本不需要先花钱：新电脑打开软件即可免费免码试搜 3 次！开通 24 小时极速卡足够您实测小语种研究、CRM 与真实发信（每台电脑硬件码限领 1 次，体验期暂锁批量导出报表；48 小时内升级年卡可 100% 全额抵扣 ¥39）。"),
+                ("trial", "新下载打开软件，不买码能先进去看看界面和速度吗？", "完全可以！BuyerNova 内置「⚡ 新机免码沙盒模式」，下载打开后点击「免码进工作台试搜 3 次」，无需绑卡、无需注册，直接用您自己的出口产品词真机跑 3 轮 24 国母语检索，亲眼看到挖出来的海外独立站后再决定是否开通。"),
+                ("precision", "会不会找出一堆没用的售后客服邮箱？", "不会。系统默认跳过 12 种语言的售后客服信箱前缀（如 support@、customerservice@、法国 sav@、德国 kundenservice@、西语 atencionalcliente@ 及 Zendesk 工单系统），优先查看企业官网的批发页（Wholesale）和欧盟企业依法公开的 Impressum / Mentions Légales 页面。找不到合适的商务联系方式时，宁可留空，也不乱填。"),
                 ("precision", "我是做冷门工业品 / 机械配件 / 定制包材的，也能搜到精准买家吗？", "非常适合！软件内置包装印刷、五金机械、家居照明、美妆个护、3C电子、服装箱包、汽摩配件、宠物户外 8 大行业模板，同时支持「任意自定义出口品类」——输入您的英文或中文产品词，系统自动生成海外进口批发商、独立品牌商、OEM 贴牌买手搜索胶囊并裂变 24 国母语。"),
-                ("network", "在国内办公室网络环境下能正常使用吗？需要安装 Python 或买昂贵 API 吗？", "Windows 与 Mac 安装包均已内置完整独立运行环境，双击即用，完全不需要装 Python！默认内置免费多引擎聚合检索与离线 12 语种定制模板库；如果您开启海外网络环境或免费注册填入 Serper.dev（官方赠送 2,500 次 Google 实时搜索额度）及 DeepSeek/通义千问密钥（几块钱能写上千封信），速度与个性化程度还将翻倍。"),
-                ("safety", "绑定我们公司自己的腾讯企业邮 / 阿里企业邮 / Gmail 发信安全吗？会不会封号？", "非常安全！与云端共享 IP 通道完全不同，BuyerNova 通过您自己的企业邮箱客户端协议合规 1 对 1 联络，并强制经过「5 道门禁邮箱验真 + DNS MX 邮局核验 + 人工卡片快审」，确认后按自然随机间隔及每日 30 封起步（每周稳步 +10）保守阶梯养号发出，客户一回信立即自动停止跟进。"),
-                ("safety", "软件是桌面端，我的海外客户名单和邮箱密码安全吗？系统弹窗拦截怎么办？", "100% 物理级私有安全：所有客户库均保存在您本机硬盘 SQLite 数据库中，邮箱授权码使用苹果 macOS 钥匙串（Keychain）或 Windows 系统级 DPAPI 硬件加密，绝不上传任何第三方服务器。新版本独立安装包若首次遇到 Windows SmartScreen 蓝框或 Mac Gatekeeper 提示，点「更多信息→仍要运行」或「右键→打开」即可，更新日志页公开了官方 SHA-256 指纹供随时核验。"),
-                ("license", "「一机一码」如果我重装系统、或者明年换新电脑了怎么办？还要重新买吗？", "绝不需要重新买！我们提供明确的商业换机保障：专业版年卡用户每年享有 **2 次免费换机解绑重签服务**（企业团队版每年享有 **5 次免费换绑名额**，业务员离职换人随时迁移），联系官方微信或 WhatsApp 发送新机器码即可免费换发新码。"),
-                ("license", "支持国内微信/支付宝、对公转账开发票以及海外美金付款吗？后续更新收费吗？", "全部支持！国内客户支持微信/支付宝 0 手续费扫码直付（年卡与团队版支持签合同对公转账及开具正规发票）；海外客户支持 PayPal / Visa / MasterCard 美金结算。有效期内所有 v4.x 新功能迭代均可一键免费升级！"),
+                ("network", "在国内办公室网络环境下能正常使用吗？需要安装 Python 或买昂贵 API 吗？", "Windows 安装包已内置运行环境，解压即用；Mac 版使用系统自带的 Python 3，新电脑首次打开时 macOS 可能提示安装「命令行开发者工具」，点安装即可。默认内置免费多引擎聚合检索与离线 12 语种定制模板库；如果您开启海外网络环境或免费注册填入 Serper.dev（官方赠送 2,500 次 Google 实时搜索额度）及 DeepSeek/通义千问密钥（几块钱能写上千封信），搜索覆盖面和写信个性化程度会更好。"),
+                ("safety", "绑定我们公司自己的腾讯企业邮 / 阿里企业邮 / Gmail 发信，会不会伤害发件域名？", "与云端共享 IP 通道不同，BuyerNova 通过您自己的企业邮箱客户端协议合规 1 对 1 联络，并强制经过「5 道门禁邮箱验真 + DNS MX 邮局核验 + 人工卡片快审」，确认后按自然随机间隔及每日 30 封起步（每周稳步 +10）保守阶梯养号发出，客户一回信立即自动停止跟进。"),
+                ("safety", "软件是桌面端，我的海外客户名单和邮箱密码安全吗？系统弹窗拦截怎么办？", "所有客户库均保存在您本机硬盘 SQLite 数据库中，邮箱授权码使用苹果 macOS 钥匙串（Keychain）或 Windows 系统级 DPAPI 硬件加密，绝不上传任何第三方服务器。新版本独立安装包若首次遇到 Windows SmartScreen 蓝框或 Mac Gatekeeper 提示，点「更多信息→仍要运行」或「右键→打开」即可，更新日志页公开了官方 SHA-256 指纹供随时核验。"),
+                ("license", "「一机一码」如果我重装系统、或者明年换新电脑了怎么办？还要重新买吗？", "绝不需要重新买！我们提供明确的商业换机保障：专业版年卡用户每年享有 2 次免费换机解绑重签服务（企业团队版每年享有 5 次免费换绑名额，业务员离职换人随时迁移），联系官方微信或 WhatsApp 发送新机器码即可免费换发新码。"),
+                ("license", "支持哪些付款方式？后续更新收费吗？", "目前支持微信支付和支付宝扫码付款，付款后由我们人工签发注册码；海外信用卡 / PayPal 在线付款正在开通中。暂不提供对公转账和发票。授权有效期内的 4.x 版本更新免费。"),
             ]
         return [
-            ("trial", "Why do you offer a 24-Hour Live Sprint Pass ($9) instead of a 7-day free trial?", "Because BuyerNova's 10-thread native search engine can discover thousands of niche local buyers quickly, a 7-day unrestricted pass invites automated database scraping abuse. Instead, every new Mac/PC gets **3 free live Sandbox searches with zero payment** right after install, plus an optional 24-Hour Live Sprint Pass ($9, limit 1x per hardware ID, bulk CSV export unlocked on Pro, 100% credited when upgrading to Annual within 48 hours)."),
-            ("trial", "Can I test BuyerNova on my own keywords before entering any payment details?", "Yes! Download the standalone Windows `.zip` or macOS `.dmg`, launch the app, and click **Enter Free Sandbox (3 Live Searches)**. Run real 24-language searches in your exact product niche first."),
-            ("precision", "How fast is buyer discovery, and how do you avoid useless `support@` customer-service emails?", "v4.5 uses an in-memory connection pool and 10-thread extraction to stream verified leads in 3–5 seconds. By default, Gate-2 strictly blocks retail customer-service & returns mailboxes across 12+ languages (`support@`, `customerservice@`, `sav@`, `kundenservice@`, `atencionalcliente@`, Zendesk/Gorgias) and automatically penetrates `/wholesale`, `/b2b`, and statutory European `Impressum / Mentions Légales` pages to capture Managing Director and procurement emails (`einkauf@`, `achats@`, `purchasing@`)."),
+            ("trial", "Why do you offer a 24-Hour Live Sprint Pass ($9) instead of a 7-day free trial?", "A 7-day unrestricted trial is easy to abuse with scripts. Instead, every new Mac/PC gets <strong>3 free live sandbox searches with no payment</strong> right after install, plus an optional 24-Hour Live Sprint Pass ($9, limit 1x per hardware ID, bulk CSV export unlocked on Pro, 100% credited when upgrading to Annual within 48 hours)."),
+            ("trial", "Can I test BuyerNova on my own keywords before entering any payment details?", "Yes! Download the standalone Windows `.zip` or macOS `.dmg`, launch the app, and click <strong>Enter Free Sandbox (3 Live Searches)</strong>. Run real 24-language searches in your exact product niche first."),
+            ("precision", "How do you avoid useless support@ customer-service emails?", "By default, Gate 2 skips retail customer-service and returns inboxes in 12+ languages (support@, customerservice@, sav@, kundenservice@, atencionalcliente@, Zendesk/Gorgias) and checks the company's /wholesale, /b2b and legally required EU Impressum / Mentions Légales pages for the business contact the company publishes itself (for example einkauf@, achats@, purchasing@). If no suitable published contact exists, the field stays empty."),
             ("precision", "Does it work for industrial hardware, machinery, lighting, textiles, or custom OEM niches?", "Yes. BuyerNova includes 8 built-in B2B industry templates plus a Custom Vertical Builder that generates buyer-intent search pills and 24-language commercial glossaries for any physical product category."),
-            ("network", "Do I need Python, technical skills, or expensive third-party API subscriptions?", "Zero coding or Python install needed. Built-in free multi-engine search and 12-language templates work out of the box, and you can optionally plug in your own Serper.dev (2,500 free Google credits) and OpenAI/DeepSeek/Gemini keys at cost."),
+            ("network", "Do I need Python, technical skills, or expensive third-party API subscriptions?", "No coding needed. The Windows build bundles its runtime. The macOS build uses the system Python 3, so a brand-new Mac may ask once to install Apple's Command Line Tools. Built-in free multi-engine search and 12-language templates work out of the box, and you can optionally plug in your own Serper.dev (2,500 free Google credits) and OpenAI/DeepSeek/Gemini keys at cost."),
             ("safety", "Will sending B2B outreach through BuyerNova hurt my Google Workspace, Microsoft 365, or corporate SMTP domain?", "BuyerNova is engineered specifically to protect corporate domains: it blocks listicles, data brokers, dead MX domains, and high-complaint legal/privacy prefixes (`privacy@`, `legal@`, `recht@`, `noreply@`), stages drafts for human review, paces delivery conservatively (starting at 30 emails/day, +10/week ramp with natural jitter), and halts follow-ups automatically upon IMAP reply detection."),
-            ("safety", "Where is my buyer database stored, and why might Windows SmartScreen prompt on new builds?", "100% of your discovered leads stay locally in SQLite on your own machine, and credentials are encrypted via macOS Keychain or Windows DPAPI. Every release is built cleanly via GitHub Actions with public SHA-256 checksums on our Changelog page."),
-            ("license", "What happens if I reinstall Windows/macOS or buy a new computer with a hardware-locked license?", "Your investment is fully protected: Pro Annual includes **2 free hardware machine-code transfers per year** (and Enterprise Team includes **5 free seat re-bindings per year** for staff changes). Just message support with your new `BRM` code."),
-            ("license", "Which payment methods are supported, and are v4.x updates included?", "We accept International Cards (Visa/MasterCard), PayPal, Wire Transfer (commercial invoice provided), WeChat Pay, and Alipay. All v4.x feature updates are 100% free during your active license term."),
+            ("safety", "Where is my buyer database stored, and why might Windows SmartScreen prompt on new builds?", "Your buyer records stay locally in SQLite on your own machine, and credentials are encrypted via macOS Keychain or Windows DPAPI. Every release is built cleanly via GitHub Actions with public SHA-256 checksums on our Changelog page."),
+            ("license", "What happens if I reinstall Windows/macOS or buy a new computer with a hardware-locked license?", "Your investment is fully protected: Pro Annual includes 2 free hardware machine-code transfers per year (and Enterprise Team includes 5 free seat re-bindings per year for staff changes). Just message support with your new `BRM` code."),
+            ("license", "Which payment methods are supported, and are updates included?", "WeChat Pay and Alipay are available now, with the license issued by our team after payment. International card / PayPal checkout is being enabled. We do not issue invoices or accept wire transfers yet. All 4.x updates are free during your license term."),
         ]
 
     def faq_section_html(zh: bool, faqs: list[tuple[str, str, str]]) -> str:
         tabs = (
-            [("all", "全部问题"), ("trial", "免码试搜与24h体验卡"), ("precision", "搜客速度与去客服精准度"), ("safety", "防封号与本地安全"), ("license", "换机保障·付款·发票")]
+            [("all", "全部问题"), ("trial", "免码试搜与24h体验卡"), ("precision", "找准商务联系人"), ("safety", "域名保护与本地安全"), ("license", "换机保障·付款")]
             if zh
-            else [("all", "All Questions"), ("trial", "Sandbox & 24h Pass"), ("precision", "Speed & Zero-Support Purity"), ("safety", "Deliverability & Privacy"), ("license", "PC Transfer & Billing")]
+            else [("all", "All Questions"), ("trial", "Sandbox & 24h Pass"), ("precision", "Finding the Right Contact"), ("safety", "Deliverability & Privacy"), ("license", "PC Transfer & Billing")]
         )
         tab_btns = "".join(
             f'<button type="button" class="faq-tab-btn {"active" if k == "all" else ""}" data-faq-cat="{k}">{esc(lbl)}</button>'
             for k, lbl in tabs
         )
         items_html = "".join(
-            f'<details class="faq-item" data-faq-item="{cat}"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            f'<details class="faq-item" data-faq-item="{cat}"><summary>{esc(q)}</summary><p>{esc(a).replace("&lt;strong&gt;", "<strong>").replace("&lt;/strong&gt;", "</strong>")}</p></details>'
             for cat, q, a in faqs
         )
         return f"""
@@ -461,7 +472,7 @@ def build_site() -> None:
       <div class="container prose" style="max-width:900px">
         <div class="section-head" style="margin-bottom:24px">
           <div class="eyebrow">❓ {'购买与激活前必读 · 透明答疑' if zh else 'FREQUENTLY ASKED QUESTIONS'}</div>
-          <h2>{'把您担心的效果、防封、换机与安全问题一次讲透' if zh else 'Clear Answers on Precision, Anti-Ban Safety & License Transfers'}</h2>
+          <h2>{'效果、域名安全、换机与付款问题一次讲清' if zh else 'Clear Answers on Accuracy, Domain Safety & License Transfers'}</h2>
         </div>
         <div class="faq-tabs">{tab_btns}</div>
         {items_html}
@@ -475,7 +486,7 @@ def build_site() -> None:
             feats = "".join(f"<li>{esc(f)}</li>" for f in (p["featuresZh"] if zh else p["featuresEn"]))
             pop_cls = " featured" if p["popular"] else ""
             badge = (
-                f'<span class="card-badge">{"🔥 88% 外贸工厂与 SOHO 首选" if zh else "🔥 MOST POPULAR FOR EXPORTERS"}</span>'
+                f'<span class="card-badge">{"🔥 主推方案" if zh else "🔥 RECOMMENDED"}</span>'
                 if p["popular"]
                 else f'<span class="card-badge">{esc(p["code"])}</span>'
             )
@@ -552,19 +563,19 @@ def build_site() -> None:
         home_body = f"""
     <section class="hero">
       <div class="container">
-        <div class="k-badge"><span class="pulse-ring"></span>BuyerNova {esc(dl['latestVersion'])} · {'原生 macOS & Windows · 100% 本地 SQLite 私有库' if zh else 'Native macOS & Windows · 100% Local SQLite'}</div>
+        <div class="k-badge"><span class="pulse-ring"></span>BuyerNova {esc(dl['latestVersion'])} · {'macOS & Windows 桌面端 · 数据存在本机' if zh else 'macOS & Windows desktop · data stays on your machine'}</div>
         <h1>
           {('外贸买家研究与 CRM，' if zh else 'Export intelligence,')}<br>
           <span class="slot-window">
             <span class="slot-roller">
               <span>{'纯粹归你所有。' if zh else 'purely yours.'}</span>
-              <span>{'前置验真防退信。' if zh else 'zero bounces.'}</span>
-              <span>{'本地私有零泄露。' if zh else '100% private.'}</span>
+              <span>{'发信前先验证。' if zh else 'verified first.'}</span>
+              <span>{'数据留在本机。' if zh else 'on your machine.'}</span>
               <span>{'24 国母语直连。' if zh else '24 languages.'}</span>
             </span>
           </span>
         </h1>
-        <p class="hero-sub">{('用 24 国母语精准研究海外 B2B 品牌买家，发信前自动完成 DNS MX 验真与欧盟法务雷区拦截，在同一款极简流畅的桌面端中统一管理报价、PI 与 WhatsApp 跟进。' if zh else 'Research international B2B buyers in 24 languages, verify DNS MX before sending, and run your entire quote & WhatsApp export CRM from one extraordinarily calm desktop app.')}</p>
+        <p class="hero-sub">{('用 24 国母语研究海外 B2B 买家的公开官网，发信前先做 DNS MX 核验并跳过法务/隐私信箱，在同一个桌面软件里管理报价、PI 和 WhatsApp 跟进。' if zh else 'Research overseas B2B buyers’ public websites in 24 languages, check DNS MX before sending, and manage quotes, PIs and WhatsApp follow-ups in one desktop app.')}</p>
         <div class="hero-ctas" id="bn-hero-ctas">
           <div class="shimmer-wrap magnetic" id="bn-cta-primary-wrap">
             <a id="bn-cta-win" class="btn btn-primary btn-lg" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'免费下载 Windows 版（含3次试搜）→' if zh else 'Download Windows Free (3 Searches) →'}</a>
@@ -575,25 +586,25 @@ def build_site() -> None:
         <script>(function(){{try{{if(/Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent)){{var w=document.getElementById('bn-cta-win'),m=document.getElementById('bn-cta-mac'),wrap=document.getElementById('bn-cta-primary-wrap'),p=document.getElementById('bn-hero-ctas');if(w&&m&&wrap&&p){{m.className='btn btn-primary btn-lg';w.className='btn btn-secondary btn-lg magnetic';wrap.appendChild(m);p.insertBefore(w,wrap.nextSibling);}}}}}}catch(e){{}}}})();</script>
         <div class="hero-meta">
           <span>✓ {'新机免码免费试搜 3 次' if zh else '3 Free Sandbox Searches (No Card)'}</span>
-          <span>✓ {'自动屏蔽 12 国售后客服与法务雷区' if zh else 'Blocks EU Legal Traps & Support Desks'}</span>
+          <span>✓ {'跳过售后客服与法务信箱' if zh else 'Skips support & legal inboxes'}</span>
           <span>✓ {'30封/天保守阶梯养号保护域名' if zh else '30/Day Conservative Domain Ramp'}</span>
-          <span>✓ {'100% 本地 SQLite 硬盘存储' if zh else '100% Local SQLite Privacy'}</span>
+          <span>✓ {'本地 SQLite 存储' if zh else 'Local SQLite storage'}</span>
         </div>
         <div>
-          <div class="live-ticker" id="bnLiveTicker">{'🇩🇪 einkauf@alpenkerze.de · MX 邮局核验通过 → 已入本地 CRM' if zh else '🇩🇪 einkauf@alpenkerze.de · MX Verified → Added to Local CRM'}</div>
+          <div class="live-ticker" id="bnLiveTicker">{'示例：🇩🇪 einkauf@kerzenhaus.example · MX 核验通过 → 已入本地 CRM' if zh else 'Example: 🇩🇪 einkauf@kerzenhaus.example · MX verified → added to local CRM'}</div>
         </div>
       </div>
     </section>
 
     <section class="stage-3d-outer container" id="stage">
       <div class="stage-tabs" role="tablist" aria-label="{'BuyerNova 真实界面预览' if zh else 'BuyerNova Live Interface Preview'}">
-        <button type="button" class="s-tab active" data-stage-src="/assets/screenshots/app-crm.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'CRM 4.0 客户跟进总览' if zh else 'CRM 4.0 Pipeline'}">{'CRM 4.0 总览' if zh else 'CRM 4.0'}</button>
-        <button type="button" class="s-tab" data-stage-src="/assets/screenshots/app-customer.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'360° 客户档案与双渠道回信' if zh else '360° Buyer Drawer'}">{'360° 档案' if zh else '360° Profile'}</button>
-        <button type="button" class="s-tab" data-stage-src="/assets/screenshots/app-business.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'商务报价与 PI 中心' if zh else 'Quotes & PI Center'}">{'报价与 PI' if zh else 'Quotes & PI'}</button>
-        <button type="button" class="s-tab" data-stage-src="/assets/screenshots/app-deliverability.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'5 道门禁发信风控台' if zh else '5-Gate MX Deliverability Guard'}">{'MX 防退信风控' if zh else 'MX Guard'}</button>
+        <button type="button" role="tab" aria-selected="true" class="s-tab active" data-stage-src="/assets/screenshots/app-crm.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'CRM 4.0 客户跟进总览' if zh else 'CRM 4.0 Pipeline'}">{'CRM 4.0 总览' if zh else 'CRM 4.0'}</button>
+        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-customer.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'360° 客户档案与双渠道回信' if zh else '360° Buyer Drawer'}">{'360° 档案' if zh else '360° Profile'}</button>
+        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-business.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'商务报价与 PI 中心' if zh else 'Quotes & PI Center'}">{'报价与 PI' if zh else 'Quotes & PI'}</button>
+        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-deliverability.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'5 道门禁发信风控台' if zh else '5-Gate MX Deliverability Guard'}">{'MX 防退信风控' if zh else 'MX Guard'}</button>
       </div>
-      <div class="float-chip chip-left" id="bnChipL"><span class="chip-pill">VERIFIED MX</span><span>{'自动拦截欧盟法务雷区' if zh else 'EU legal traps blocked'}</span></div>
-      <div class="float-chip chip-right" id="bnChipR"><span class="chip-pill">100% LOCAL</span><span>{'SQLite 客户库锁在本机硬盘' if zh else 'SQLite vault on disk'}</span></div>
+      <div class="float-chip chip-left" id="bnChipL"><span class="chip-pill">VERIFIED MX</span><span>{'跳过法务/隐私信箱' if zh else 'Legal inboxes skipped'}</span></div>
+      <div class="float-chip chip-right" id="bnChipR"><span class="chip-pill">LOCAL</span><span>{'SQLite 客户库锁在本机硬盘' if zh else 'SQLite vault on disk'}</span></div>
       <div class="hardware-3d" id="bnHw3d">
         <div class="hw-bar">
           <div class="hw-dots"><i style="background:#FF5F56"></i><i style="background:#FFBD2E"></i><i style="background:#27C93F"></i></div>
@@ -606,7 +617,7 @@ def build_site() -> None:
 
     <div class="marquee-wrap" aria-hidden="true">
       <div class="marquee-track">
-        <span class="m-pill">🇩🇪 Deutsch · Impressum Penetration</span>
+        <span class="m-pill">🇩🇪 Deutsch · Impressum</span>
         <span class="m-pill">🇫🇷 Français · Mentions Légales</span>
         <span class="m-pill">🇪🇸 Español · B2B Brands</span>
         <span class="m-pill">🇮🇹 Italiano · Packaging &amp; Beauty</span>
@@ -614,8 +625,8 @@ def build_site() -> None:
         <span class="m-pill">🇯🇵 日本語 · OEM Buyers</span>
         <span class="m-pill">🇰🇷 한국어 · Cosmetic Brands</span>
         <span class="m-pill">🛡️ Pre-Send MX Verification</span>
-        <span class="m-pill">🔒 100% Local SQLite Privacy</span>
-        <span class="m-pill">🇩🇪 Deutsch · Impressum Penetration</span>
+        <span class="m-pill">🔒 Local SQLite Privacy</span>
+        <span class="m-pill">🇩🇪 Deutsch · Impressum</span>
         <span class="m-pill">🇫🇷 Français · Mentions Légales</span>
         <span class="m-pill">🇪🇸 Español · B2B Brands</span>
         <span class="m-pill">🇮🇹 Italiano · Packaging &amp; Beauty</span>
@@ -623,7 +634,7 @@ def build_site() -> None:
         <span class="m-pill">🇯🇵 日本語 · OEM Buyers</span>
         <span class="m-pill">🇰🇷 한국어 · Cosmetic Brands</span>
         <span class="m-pill">🛡️ Pre-Send MX Verification</span>
-        <span class="m-pill">🔒 100% Local SQLite Privacy</span>
+        <span class="m-pill">🔒 Local SQLite Privacy</span>
       </div>
     </div>
 
@@ -637,18 +648,18 @@ def build_site() -> None:
         <div class="theatre-grid">
           <div class="step-cards">
             <div class="wf-step active" data-wf-idx="0" data-wf-src="/assets/screenshots/app-deliverability.jpg">
-              <h4>01 · {'发信前严格 MX 验真与雷区拦截' if zh else 'Pre-Send Email Verification'}</h4>
-              <p>{'入库与发送前自动拦截 recht@、datenschutz@、失效 MX 域名及 C 端售后客服台，配合 30封/天保守起步阶梯，守护企业邮域名信誉。' if zh else 'Blocks recht@, datenschutz@, dead MX domains, and retail support desks before leads ever enter your list, paired with a conservative 30/day starting ramp.'}</p>
+              <h3>01 · {'发信前 MX 核验，跳过法务信箱' if zh else 'Pre-Send Email Verification'}</h3>
+              <p>{'入库与发送前跳过 recht@、datenschutz@、失效 MX 域名及售后客服信箱，配合每天 30 封起步的保守节奏，保护企业邮域名信誉。' if zh else 'Skips recht@, datenschutz@, dead MX domains and retail support inboxes before anything reaches your list, with a conservative 30/day starting pace.'}</p>
               <div class="wf-progress"></div>
             </div>
             <div class="wf-step" data-wf-idx="1" data-wf-src="/assets/screenshots/app-customer.jpg">
-              <h4>02 · {'360° 客户抽屉：邮件 + WhatsApp 同屏跟进' if zh else '360° Email & WhatsApp Drawer'}</h4>
+              <h3>02 · {'360° 客户抽屉：邮件 + WhatsApp 同屏跟进' if zh else '360° Email & WhatsApp Drawer'}</h3>
               <p>{'带品牌独立签名直接回复客户，同屏归档 WhatsApp 聊天记录与图纸，并自动提醒超时未复的热门报价单。' if zh else 'Reply directly with synced brand signatures, track WhatsApp chats alongside quotes, and catch forgotten buyer replies before deals go cold.'}</p>
               <div class="wf-progress"></div>
             </div>
             <div class="wf-step" data-wf-idx="2" data-wf-src="/assets/screenshots/app-business.jpg">
-              <h4>03 · {'报价、PI 发票与本地 SQLite 私有库' if zh else 'Quotes, PI & Local SQLite Vault'}</h4>
-              <p>{'一键生成专业外贸报价单与形式发票（PI），全部客户资产与 SMTP 凭证 100% 加密留在您的 Mac 或 Windows 硬盘中。' if zh else 'Generate proforma invoices and keep your entire export pipeline 100% privately stored on your own Mac or Windows machine.'}</p>
+              <h3>03 · {'报价、PI 与本地 SQLite 私有库' if zh else 'Quotes, PI & Local SQLite Vault'}</h3>
+              <p>{'一键生成外贸报价单与形式发票（PI），客户资料保存在本机，邮箱密码由系统钥匙串加密保存。' if zh else 'Generate quotes and proforma invoices. Customer records stay on your own Mac or PC, and mailbox passwords are kept in the system keychain.'}</p>
               <div class="wf-progress"></div>
             </div>
           </div>
@@ -668,21 +679,21 @@ def build_site() -> None:
         </div>
         <div class="ba-shell" id="bnBaShell">
           <div class="ba-layer ba-old">
-            <span class="ba-tag" style="color:#F87171;">{'传统云端外贸 SAAS（高年费 · 数据在别人服务器）' if zh else 'LEGACY CLOUD SAAS (APOLLO / CLOUD TOOLS)'}</span>
-            <h3>{'高退信风险 · 云端锁死 · ¥19,800+/年' if zh else 'High bounce risk. Cloud lock-in. $1,200+/yr.'}</h3>
+            <span class="ba-tag" style="color:#F87171;">{'云端外贸 SaaS（按席位年费 · 数据在服务商服务器）' if zh else 'CLOUD PROSPECTING SAAS'}</span>
+            <h3>{'按席位收费 · 数据在云端' if zh else 'Per-seat pricing. Data in the cloud.'}</h3>
             <ul class="ba-list" style="color:#CBD5E1;">
-              <li>✕ {'陈旧名单直撞 recht@ 与失效邮局，极易拉黑企业域名' if zh else 'Stale lists hit recht@ & dead MX domains'}</li>
+              <li>✕ {'旧名单容易撞上 recht@ 和失效邮局，伤害企业域名' if zh else 'Old lists can hit recht@ & dead MX domains'}</li>
               <li>✕ {'苦心积累的客户报价与联系记录全在第三方云服务器' if zh else 'Your buyer quotes sit on third-party cloud servers'}</li>
-              <li>✕ {'单一英文库漏掉 70% 欧洲与小语种高毛利本土品牌' if zh else 'English-only databases miss 70% of EU local brands'}</li>
+              <li>✕ {'英文为主的数据库容易漏掉小语种本土品牌' if zh else 'English-first databases miss many local brands'}</li>
             </ul>
           </div>
           <div class="ba-layer ba-new" id="bnBaNew">
             <span class="ba-tag" style="color:#0A7B68;">BUYERNOVA {esc(dl['latestVersion'])} · {'本地优先外贸工作台' if zh else 'LOCAL-FIRST EXPORT OS'}</span>
-            <h3>{'零云端泄露 · MX 前置验真 · ¥1,280/年' if zh else 'Zero cloud risk. Verified MX. $199/year.'}</h3>
+            <h3>{'数据在本机 · 发信前 MX 核验 · ¥1,280/年' if zh else 'Data on your machine. MX checked. $199/year.'}</h3>
             <ul class="ba-list" style="color:#374151;">
-              <li>✓ {'入库与发信前严格核验 DNS MX 与欧盟法务雷区拦截' if zh else 'Pre-send MX & EU legal-trap filter before queuing'}</li>
-              <li>✓ {'100% 本地 SQLite 数据库永远留在您自己的 Mac / Windows 硬盘' if zh else '100% local SQLite vault stays strictly on your Mac / PC'}</li>
-              <li>✓ {'24 国母语精准研究 + 邮件 & WhatsApp 一体化 CRM' if zh else '24-language native discovery + unified Email & WhatsApp CRM'}</li>
+              <li>✓ {'入库与发信前核验 DNS MX，跳过法务信箱' if zh else 'Pre-send MX check, legal inboxes skipped'}</li>
+              <li>✓ {'本地 SQLite 数据库留在您自己的 Mac / Windows 硬盘' if zh else 'Local SQLite vault stays on your Mac / PC'}</li>
+              <li>✓ {'24 国母语精准研究 + 邮件 & WhatsApp 一体化 CRM' if zh else '24-language research + unified Email & WhatsApp CRM'}</li>
             </ul>
           </div>
           <div class="ba-handle" id="bnBaHandle"><div class="ba-knob">↔</div></div>
@@ -694,9 +705,9 @@ def build_site() -> None:
       <div class="container">
         <div class="bento-12">
           <div class="tilt-card c-7 reveal">
-            <div class="big-num"><span class="count" data-to="100">100</span>%</div>
-            <h3>{'本地 SQLite 私有安全，零云端托管风险。' if zh else 'Local SQLite Privacy. Zero Cloud Risk.'}</h3>
-            <p>{'您的海外买家名单、报价单、形式发票、企业邮箱凭证与 WhatsApp 跟进记录全部物理保存在本机硬盘，绝不上传第三方服务器。' if zh else 'Your buyer lists, quotes, proforma invoices, SMTP credentials, and WhatsApp follow-ups never leave your computer.'}</p>
+            <div class="big-num">{'本机' if zh else 'Local'}</div>
+            <h3>{'本地 SQLite 存储，不托管在我们的服务器。' if zh else 'Local SQLite storage, not hosted by us.'}</h3>
+            <p>{'买家档案、报价单、形式发票、邮箱凭证与 WhatsApp 跟进记录保存在本机硬盘，不上传到 BuyerNova 服务器。' if zh else 'Buyer records, quotes, proforma invoices, SMTP credentials and WhatsApp follow-ups are stored on your computer, not on BuyerNova servers.'}</p>
           </div>
           <div class="tilt-card c-5 reveal">
             <div class="big-num"><span class="count" data-to="30">30</span>{'/天' if zh else '/day'}</div>
@@ -706,7 +717,7 @@ def build_site() -> None:
           <div class="tilt-card c-5 reveal">
             <div class="big-num"><span class="count" data-to="24">24</span> {'语种' if zh else 'Langs'}</div>
             <h3>{'24 国本土母语精准发现。' if zh else 'Native-Language Discovery.'}</h3>
-            <p>{'跳出英文红海内卷，用德/法/意/西/荷/日/韩等母语直连欧洲及全球本土品牌商与进口批发商。' if zh else 'Reach European, Japanese, and global local brand owners in their own language instead of crowded English directories.'}</p>
+            <p>{'用德/法/意/西/荷/日/韩等母语研究欧洲及全球的本土品牌商与进口批发商。' if zh else 'Research European, Japanese and other local brands in their own language instead of crowded English directories.'}</p>
           </div>
           <div class="tilt-card c-7 reveal">
             <div class="big-num"><span class="count" data-to="360">360</span>° CRM</div>
@@ -720,7 +731,7 @@ def build_site() -> None:
             <div class="p-switch">
               <button type="button" class="p-opt" data-spot-price="{'¥39' if zh else '$9'}" data-spot-name="{'24小时极速实战体验卡' if zh else '24-Hour Live Sprint Pass'}" data-spot-desc="{'每台机器限领1次 · 48小时内升级年卡 100% 全额抵扣' if zh else 'Credited 100% toward Annual Pro within 48h · 1x per machine'}" data-spot-href="{pfx}/activate?plan=trial">{'24h 体验卡' if zh else '24h Sprint'}</button>
               <button type="button" class="p-opt active" data-spot-price="{'¥1,280' if zh else '$199'}" data-spot-name="{'专业商用年卡（最受欢迎）' if zh else 'Pro Commercial Annual'}" data-spot-desc="{'1台 Mac 或 Windows 电脑 · 每年享 2 次免费换机重签 · 含全部 4.x 更新' if zh else '1 Mac or Windows machine · 2 free PC transfers/year · All 4.x updates'}" data-spot-href="{pfx}/activate?plan=pro">{'专业年卡' if zh else 'Annual Pro'}</button>
-              <button type="button" class="p-opt" data-spot-price="{'¥2,980' if zh else '$499'}" data-spot-name="{'5席位企业团队版' if zh else '5-Seat Export Team Suite'}" data-spot-desc="{'5 套硬件授权码 · 每年 5 次免费换绑 · 支持对公合同与发票' if zh else '5 hardware keys · 5 free transfers/year · Priority team onboarding'}" data-spot-href="{pfx}/activate?plan=team">{'5席团队版' if zh else '5-Seat Team'}</button>
+              <button type="button" class="p-opt" data-spot-price="{'¥2,980' if zh else '$499'}" data-spot-name="{'5席位企业团队版' if zh else '5-Seat Export Team Suite'}" data-spot-desc="{'5 套硬件授权码 · 每年 5 次免费换绑' if zh else '5 hardware keys · 5 free transfers/year · Priority team onboarding'}" data-spot-href="{pfx}/activate?plan=team">{'5席团队版' if zh else '5-Seat Team'}</button>
             </div>
             <div class="p-price" id="bnSpotPrice">{'¥1,280' if zh else '$199'}</div>
             <h3 id="bnSpotName" style="font-size:22px;margin:0 0 8px;color:#FFFFFF">{'专业商用年卡（最受欢迎）' if zh else 'Pro Commercial Annual'}</h3>
@@ -744,8 +755,8 @@ def build_site() -> None:
           </div>
           <div class="roi-save-box">
             <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">{'相比传统云端外贸 SaaS 预计每年节省' if zh else 'Estimated Annual Savings vs. Cloud SaaS'}</div>
-            <div class="roi-save-num" id="bnRoiSave">{'¥26,120 / 年' if zh else '$2,498 / yr'}</div>
-            <div id="bnRoiDetail" style="font-size:12.5px;color:var(--ink-2);margin-top:8px;">{'传统云端外贸 SaaS 约 ¥29,400/年 vs. BuyerNova ¥3,280/年' if zh else 'Cloud SaaS ~$2,997/yr vs. BuyerNova $499/yr'}</div>
+            <div class="roi-save-num" id="bnRoiSave">{'¥26,420 / 年' if zh else '$2,498 / yr'}</div>
+            <div id="bnRoiDetail" style="font-size:12.5px;color:var(--ink-2);margin-top:8px;">{'按云端软件每席位约 ¥9,800/年估算：¥29,400/年 vs. BuyerNova ¥2,980/年' if zh else 'Assuming ~$999/seat/yr for cloud tools: $2,997/yr vs. BuyerNova $499/yr'}</div>
           </div>
         </div>
       </div>
@@ -754,14 +765,14 @@ def build_site() -> None:
     <section class="section reveal" id="trust">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">🔐 {'可核验的安全透明 · 零风险先试后买' if zh else 'VERIFIABLE SECURITY & ZERO-RISK GUARANTEE'}</div>
+          <div class="eyebrow">🔐 {'可核验的安全透明 · 先试后买' if zh else 'VERIFIABLE SECURITY · TRY BEFORE YOU BUY'}</div>
           <h2>{'不用盲信宣传，每一项安全与效果承诺都可以自己验证。' if zh else 'Built for verifiable trust—not black-box promises.'}</h2>
           <p>{'安装外贸软件前，您最关心的无非三件事：客户数据安全吗？会不会伤企业邮域名？付款后有没有真人兜底？以下全部公开可查。' if zh else 'Before installing any desktop CRM on your work machine, you deserve transparent architecture, clean installers, and real human accountability.'}</p>
         </div>
         <div class="trust-grid">
           <div class="trust-card">
             <div class="trust-icon">🗄️</div>
-            <h3>{'100% 本地 SQLite 可自查' if zh else 'Inspectable Local SQLite Vault'}</h3>
+            <h3>{'本地 SQLite 可自查' if zh else 'Inspectable Local SQLite Vault'}</h3>
             <p>{'您的所有买家线索、报价单、PI 与邮箱配置均保存在本机硬盘，断网可查、随时可导出 CSV，绝不上传任何第三方云端数据库。' if zh else 'Every buyer record, quote, proforma invoice, and mailbox setting stays strictly on your Mac or Windows disk. Export to CSV anytime—zero cloud lock-in.'}</p>
             <span class="trust-proof">✓ WAL Local DB · Keychain / DPAPI</span>
           </div>
@@ -774,7 +785,7 @@ def build_site() -> None:
           <div class="trust-card">
             <div class="trust-icon">🛡️</div>
             <h3>{'5 道门禁 + 30/天保守养号' if zh else '5-Gate Domain Safety Architecture'}</h3>
-            <p>{'前置拦截欧盟法务雷区（recht@/datenschutz@）与失效 MX 域名，默认 30 封/天阶梯起步，客户回信即停，专为长期守护企业域名设计。' if zh else 'Blocks EU legal traps (recht@, datenschutz@) and dead MX domains before queuing, starts at 30/day (+10/week), and halts automatically on reply.'}</p>
+            <p>{'发信前跳过法务信箱（recht@/datenschutz@）与失效 MX 域名，默认每天 30 封起步，客户回信即停，为长期保护企业域名设计。' if zh else 'Skips legal inboxes (recht@, datenschutz@) and dead MX domains before queuing, starts at 30/day (+10/week), and stops automatically on reply.'}</p>
             <span class="trust-proof">✓ ECDSA P-256 · Pre-Send MX Guard</span>
           </div>
         </div>
@@ -783,7 +794,7 @@ def build_site() -> None:
           <div>
             <span class="card-badge" style="margin-bottom:8px">{'外贸人做给外贸人 · 创始人直连承诺' if zh else "FOUNDER'S NOTE · BUILT BY AN EXPORTER"}</span>
             <h3 style="margin:0;font-size:22px;color:var(--ink)">{'我们自己每天也在用 BuyerNova 开发真实海外 B2B 客户。' if zh else 'We run our own export pipeline on BuyerNova every single day.'}</h3>
-            <p class="founder-quote">{'BuyerNova 不是外包公司画出来的 PPT 概念，而是源于我们自己在出口一线踩过的所有坑：英文红海卷不动、云端名单高退信伤企业邮、报价和 WhatsApp 散落在各处导致丢单。因此我们坚持「先免费免码试搜 3 次、24 小时体验卡可全额抵扣、工作日 4 小时内真人直连支持」，让您亲眼看到效果再决定。' if zh else 'BuyerNova was born out of real export frustrations—crowded English directories, bounce-heavy cloud lists that damage corporate domains, and scattered quotes across email and WhatsApp. Every safeguard in v4.7 is battle-tested in our own daily operations, backed by direct human support rather than outsourced bots.'}</p>
+            <p class="founder-quote">{'BuyerNova 不是外包公司画出来的 PPT 概念，而是源于我们自己在出口一线踩过的所有坑：英文红海卷不动、云端名单高退信伤企业邮、报价和 WhatsApp 散落在各处导致丢单。因此我们坚持「先免费免码试搜 3 次、24 小时体验卡可全额抵扣、工作日 4 小时内真人直连支持」，让您亲眼看到效果再决定。' if zh else 'BuyerNova came out of our own export work: crowded English directories, bounce-heavy lists that hurt company domains, and quotes scattered across email and WhatsApp. We use these safeguards in our own daily outreach, and support is answered by the people who build it.'}</p>
             <div class="founder-meta">
               <div class="founder-avatar">BN</div>
               <div>
@@ -807,7 +818,7 @@ def build_site() -> None:
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">🧩 {'多软件商业矩阵 · 持续上新' if zh else 'MULTI-PRODUCT SOFTWARE STUDIO'}</div>
-          <h2>{'不止一款工具：持续武装您的外贸获客与报价闭环' if zh else 'One Tech Studio. A Growing Matrix of B2B Revenue Tools.'}</h2>
+          <h2>{'BuyerNova 与配套工具' if zh else 'BuyerNova and Related Tools'}</h2>
           <p>{'以旗舰获客与外贸 CRM 系统 BuyerNova 为核心，协同团队防撞单套件与 GitHub 开源工具集。' if zh else 'Anchored by BuyerNova and expanding across team anti-collision outreach and GitHub utilities.'}</p>
         </div>
         <div class="bento-grid">{prod_cards}</div>
@@ -817,7 +828,7 @@ def build_site() -> None:
     <section class="section" style="padding-top:10px" id="pricing">
       <div class="container">
         <div class="section-head">
-          <h2>{'透明诚意的商业授权定价' if zh else 'Transparent, Anti-Bloat Hardware Licensing'}</h2>
+          <h2>{'透明的商业授权定价' if zh else 'Transparent Hardware Licensing'}</h2>
           <p>{'先免费下载免码试搜 3 次，再花 ¥39 / $9 跑满 24 小时真机实战，48 小时内升级年卡 100% 全额抵扣。' if zh else 'Run 3 free sandbox searches first, test full power for 24 hours ($9), and credit 100% toward Pro Annual within 48h.'}</p>
         </div>
         <div class="billing-toggle-bar">
@@ -839,11 +850,11 @@ def build_site() -> None:
         write_page(
             "/",
             zh,
-            f"{bname} | {'24国小语种外贸获客软件 BuyerNova 4.6 官网' if zh else 'BuyerNova 4.6 & Local-First AI B2B Sales Tools'}",
+            f"{bname} | {'外贸买家研究与 CRM 桌面软件官网' if zh else 'B2B Buyer Research & Export CRM for Mac and Windows'}",
             (
-                "免费下载 BuyerNova 4.6 外贸获客桌面软件：免码试搜3次，支持24国母语极速裂变、硬性过滤客服死信箱、WhatsApp实测验号与5道门禁防封开发信。"
+                "免费下载 BuyerNova 外贸买家研究与 CRM 桌面软件：免码试搜 3 次，24 国母语研究海外买家官网，发信前 MX 核验，邮件、WhatsApp 与报价单统一管理。"
                 if zh
-                else "Official home of BuyerNova 4.6: 24-language native B2B buyer search, zero-support-email executive penetration, WhatsApp check & safe outreach."
+                else "Desktop software for export factories: research B2B buyers' public websites in 24 languages, check email domains before sending, and manage quotes locally."
             ),
             home_body,
             [software_schema, faq_schema],
@@ -854,12 +865,12 @@ def build_site() -> None:
         radar_body = f"""
     <section class="hero" style="padding-bottom:24px">
       <div class="container">
-        <div class="eyebrow">⚡ BuyerNova v{esc(dl['latestVersion'])} · {'双系统独立安装包 · 新机免码试搜 3 次' if zh else 'Signed macOS & Standalone Windows x64 · 3 Free Sandbox Searches'}</div>
-        <h1>{('BuyerNova 4.6 全球买家雷达<br><span class="gradient-text">快、准、狠砍掉无效客服邮箱的外贸拓客工作台</span>' if zh else 'BuyerNova 4.6 Desktop Workbench<br><span class="gradient-text">3x Faster Native Discovery. Zero Support-Mailbox Waste.</span>')}</h1>
-        <p class="hero-sub">{('专为彻底终结外贸买家研究与跟进四大痛点而生：① 只搜英文漏掉大量本土品牌；② 抓出一堆 support@ 退货客服信箱没人回；③ 客户资料分散在表格与聊天记录里易流失；④ 缺乏邮箱验真导致高退信伤域名。' if zh else 'Built to solve the four biggest bottlenecks in B2B export research and CRM: English-only blindspots, useless retail support@ mailboxes, fragmented spreadsheets, and unverified bounce-prone emails.')}</p>
+        <div class="eyebrow">⚡ BuyerNova v{esc(dl['latestVersion'])} · {'macOS 与 Windows 安装包 · 新机免码试搜 3 次' if zh else 'macOS & Windows x64 · 3 Free Sandbox Searches'}</div>
+        <h1>{('BuyerNova 外贸买家研究与 CRM<br><span class="gradient-text">用母语研究海外买家，在本机管理跟进</span>' if zh else 'BuyerNova Desktop<br><span class="gradient-text">Native-language buyer research and an export CRM on your own computer.</span>')}</h1>
+        <p class="hero-sub">{('解决外贸买家研究与跟进的四个常见问题：① 只搜英文漏掉大量本土品牌；② 找到的多是 support@ 售后客服信箱，没人回；③ 客户资料分散在表格与聊天记录里容易流失；④ 发信前不核验邮箱，退信伤域名。' if zh else 'Built to solve the four biggest bottlenecks in B2B export research and CRM: English-only blindspots, useless retail support@ mailboxes, fragmented spreadsheets, and unverified bounce-prone emails.')}</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'下载 Windows 10/11 免配置版 (.zip)' if zh else 'Download Windows x64 (.zip)'}</a>
-          <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 签名安装镜像 (.dmg)' if zh else 'Download macOS (.dmg)'}</a>
+          <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 安装镜像 (.dmg)' if zh else 'Download macOS (.dmg)'}</a>
           <a class="btn btn-secondary" href="{pfx}/activate?plan=pro">🔑 {'开通 24h 体验卡 / 年卡 →' if zh else 'Get 24h Pass or Pro Key →'}</a>
         </div>
         {workbench_html(zh)}
@@ -869,15 +880,15 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>{'六大商用核心引擎（v4.4 全面提速提纯）' if zh else 'Six Production-Grade Engines Inside v4.4'}</h2>
+          <h2>{'六大核心功能' if zh else 'Six Core Features'}</h2>
         </div>
         <div class="bento-grid">
-          <div class="card"><span class="card-badge">ENGINE 01 · 3X SPEED</span><h3>{'24 国母语裂变 + 内存连接池极速检索' if zh else '24-Language Native Fission & Fast Pool'}</h3><p>{'内置 13 大出口类目地道母语行话库（0ms 响应）与 10 线程并发管道，开启「纯小语种蓝海模式」3–5 秒流式挖出欧洲、拉美、中东、日韩本土买家。' if zh else 'Dual-track or Pure Native Blue-Ocean search across 24 languages with 10-thread concurrency streaming verified buyer domains in 3–5 seconds.'}</p></div>
-          <div class="card"><span class="card-badge">ENGINE 02 · HIGH PURITY</span><h3>{'去客服信箱提纯 + 欧盟法定法人页穿透' if zh else 'Zero-Support Filter & EU Impressum Hunter'}</h3><p>{'默认硬性拉黑 support@/sav@/kundenservice@/bok@ 及 Zendesk 工单域名，优先直奔 Wholesale 批发页与德国 Impressum / 法国 Mentions Légales 提取总经理与采购专线。' if zh else 'Hard-blocks 12-language retail customer-support prefixes and prioritizes `/wholesale` and statutory EU `Impressum` pages to capture Managing Director emails.'}</p></div>
-          <div class="card"><span class="card-badge">ENGINE 03 · SOCIAL & EXPO</span><h3>{'7 大海外社媒深链归一 + 展会两跳穿透' if zh else '7-Platform Social & 2-Hop Expo Hunter'}</h3><p>{'自动将领英/IG/FB/X/Telegram 帖子深链归一为高管与品牌主页并反查独立站；支持粘贴任意国际展会官方名录网址两跳抓出参展品牌官网。' if zh else 'Normalizes deep post/reel URLs across 7 social networks into profiles, resolves company domains, and penetrates trade-show exhibitor directories.'}</p></div>
-          <div class="card"><span class="card-badge">ENGINE 04 · WHATSAPP LIVE</span><h3>{'WhatsApp Web 扫码实测海外活号核验' if zh else 'Live WhatsApp Registration Verifier'}</h3><p>{'扫码按 5–8 秒安全节拍批量实测提取到的海外手机号是否真实注册开通 WhatsApp，并硬性剔除全部 +86 国内同行号码。' if zh else 'Checks whether extracted overseas phone numbers have active WhatsApp accounts with 5–8s safety pacing while excluding +86 numbers.'}</p></div>
-          <div class="card"><span class="card-badge">ENGINE 05 · 5-GATE OUTREACH</span><h3>{'5 道门禁质检 + 企业邮一键自测与匀速代发' if zh else '5-Gate Guard & 1-Click Corporate SMTP'}</h3><p>{'一键预设腾讯/阿里/网易/Gmail/Outlook/Zoho 企业邮并支持「发测试信给自己」；AI 结合贵司名片写好 12 语种定制信，人工 1 分钟审阅后后台关窗匀速发出。' if zh else '1-click presets for Gmail, M365, Zoho & Exmail with self-test verification. Approve 12-language drafts in 60s and dispatch with 18–30s jitter.'}</p></div>
-          <div class="card"><span class="card-badge">ENGINE 06 · LOCAL CRM</span><h3>{'十步外贸跟进 CRM + 回信熔断 + 全库导出' if zh else '10-Stage Trade CRM & Full CSV/Excel Export'}</h3><p>{'从首封触达到寄样、PI 定金、复购全链路留档，IMAP 检测到客户回信立即熔断自动跟进；正式版支持一键导出全库 Excel / CSV 报表。' if zh else 'Track deals from first touch to sample, PI, and repeat order with automatic IMAP reply pause and 1-click CSV/Excel database export.'}</p></div>
+          <div class="card"><span class="card-badge">01 · 24 LANGUAGES</span><h3>{'24 国母语搜索词' if zh else '24-Language Native Search Terms'}</h3><p>{'内置 13 个出口类目的母语行业词库，可选「英语 + 母语」双轨或纯小语种模式，研究欧洲、拉美、中东、日韩的本土买家官网。' if zh else 'Built-in native-language glossaries for 13 export categories. Search in English plus the local language, or the local language only, to research buyers in Europe, LatAm, the Middle East, Japan and Korea.'}</p></div>
+          <div class="card"><span class="card-badge">02 · RIGHT CONTACT</span><h3>{'跳过客服信箱，找官网公开的商务联系方式' if zh else 'Skip Support Desks, Find the Published Contact'}</h3><p>{'默认跳过 support@/sav@/kundenservice@/bok@ 及 Zendesk 工单域名，优先查看批发页与欧盟企业依法公开的 Impressum / Mentions Légales 页面。' if zh else 'Skips retail support inboxes in 12 languages and checks /wholesale pages and legally required EU Impressum pages for the business contact a company publishes.'}</p></div>
+          <div class="card"><span class="card-badge">03 · SOCIAL & EXPO</span><h3>{'社媒链接归一 + 展会名录研究' if zh else 'Social Links & Trade-Show Directories'}</h3><p>{'把领英/IG/FB/X/Telegram 帖子链接归一为品牌主页并找到对应官网；粘贴展会官方参展商名录网址，研究参展品牌的官网。' if zh else 'Turns post links from 7 social networks into the brand profile and its website, and helps you research exhibitors from an official trade-show directory.'}</p></div>
+          <div class="card"><span class="card-badge">04 · WHATSAPP CRM</span><h3>{'WhatsApp 聊天归档进客户档案' if zh else 'WhatsApp Chats in the Buyer Record'}</h3><p>{'在独立的 WhatsApp Web 窗口里打开客户聊天，一键把文字和图片存进对应客户档案，跟邮件、报价放在一起。' if zh else 'Open a buyer chat in a separate WhatsApp Web window and save its text and images into that buyer’s record, next to emails and quotes.'}</p></div>
+          <div class="card"><span class="card-badge">05 · 5-GATE OUTREACH</span><h3>{'5 道门禁质检 + 企业邮一键自测与匀速代发' if zh else '5-Gate Guard & 1-Click Corporate SMTP'}</h3><p>{'一键预设腾讯/阿里/网易/Gmail/Outlook/Zoho 企业邮并支持「发测试信给自己」；AI 结合贵司资料写好 12 语种草稿，您审核后按 18–30 秒间隔发出。' if zh else '1-click presets for Gmail, M365, Zoho & Exmail with a self-test email. Review 12-language drafts and send approved ones with 18–30s gaps.'}</p></div>
+          <div class="card"><span class="card-badge">06 · LOCAL CRM</span><h3>{'十步外贸跟进 CRM + 回信自动停发 + 导出' if zh else '10-Stage Trade CRM & CSV/Excel Export'}</h3><p>{'从首封触达到寄样、PI 定金、复购全链路留档，IMAP 检测到客户回信立即熔断自动跟进；正式版可把自己的客户档案导出为 Excel / CSV。' if zh else 'Track deals from first touch to sample, PI and repeat order, pause follow-ups automatically on IMAP reply, and export your own records to CSV/Excel.'}</p></div>
         </div>
       </div>
     </section>
@@ -886,11 +897,11 @@ def build_site() -> None:
         write_page(
             "/products/buyer-radar",
             zh,
-            f"BuyerNova {dl['latestVersion']} | {'24国母语极速搜客+去客服邮箱+防封开发信软件' if zh else '24-Language B2B Buyer Search & Safe Outreach'}",
+            f"{'BuyerNova 下载：外贸买家研究与 CRM 桌面软件' if zh else 'BuyerNova Download: B2B Buyer Research & Export CRM'}",
             (
-                "了解 BuyerNova 4.6 六大升级引擎：3秒流式24国小语种搜客、硬性屏蔽12国售后客服邮箱、欧洲法人页穿透、WhatsApp验号与5道门禁防封队列。"
+                "下载 BuyerNova（macOS / Windows）：24 国母语买家研究、跳过售后客服信箱、发信前 MX 核验与人工审核、WhatsApp 聊天归档和外贸 CRM。"
                 if zh
-                else "Technical breakdown of BuyerNova 4.6 for macOS & Windows: 3x faster 24-language search, zero-support-email filter, WhatsApp check & 5-gate outreach."
+                else "Download BuyerNova for macOS and Windows: 24-language buyer research, support-inbox filtering, pre-send MX checks, WhatsApp archiving and an export CRM."
             ),
             radar_body,
             [software_schema],
@@ -914,11 +925,11 @@ def build_site() -> None:
         write_page(
             "/products",
             zh,
-            f"{'软件产品矩阵：BuyerNova 4.6 与外贸自动化套件' if zh else 'Software Product Matrix: BuyerNova & B2B Tools'} | {bname}",
+            f"{'软件产品：BuyerNova 与配套工具' if zh else 'Products: BuyerNova & Related Tools'} | {bname}",
             (
-                f"浏览 {bname} 旗下商业软件矩阵：旗舰搜客系统 BuyerNova 4.6、多团队防撞单套件 OutreachPilot 与外贸计费重报价核验工具。"
+                f"浏览 {bname} 的软件：外贸买家研究与 CRM 桌面软件 BuyerNova、团队防撞单功能 OutreachPilot 与计费重报价工具。"
                 if zh
-                else f"Explore commercial desktop and workflow tools by {bname}: BuyerNova 4.6, OutreachPilot Team Guard, and TradeQuote CBM utilities."
+                else f"Desktop tools by {bname}: BuyerNova buyer research and export CRM, OutreachPilot team guard, and TradeQuote CBM utilities."
             ),
             matrix_body,
             [software_schema],
@@ -938,7 +949,7 @@ def build_site() -> None:
           <div class="card">
             <span class="card-badge">PUBLIC RELEASE FEED · v{esc(dl['latestVersion'])}</span>
             <h2>BuyerNova Official Installers (Win &amp; macOS)</h2>
-            <p>{'无需注册或登录 GitHub 即可满速直连下载；每次发版均通过 32 项自动化回归与密钥防泄漏门禁，附带官方 SHA-256 校验文件。' if zh else 'Direct login-free downloads built via automated CI/CD across macOS 15 and Windows x64, verified by 32 regression tests and SHA-256 checksums.'}</p>
+            <p>{'无需注册或登录 GitHub 即可下载；每次发版都经过自动化回归测试与密钥防泄漏检查，并附带 SHA-256 校验文件。' if zh else 'Login-free downloads built by automated CI for macOS and Windows x64, with automated regression tests and SHA-256 checksums.'}</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">Windows x64 (.zip) ↗</a>
               <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">macOS (.dmg) ↗</a>
@@ -964,7 +975,7 @@ def build_site() -> None:
             zh,
             f"{'GitHub 开源生态与官方安全安装包下载中心' if zh else 'GitHub Open-Source Hub & Verified Downloads'} | {bname}",
             (
-                f"免登录高速下载 {bname} 在 GitHub 发布的 BuyerNova 4.6 Windows/macOS 官方安装包（含 SHA-256 校验）与开源外贸工具集。"
+                f"免登录下载 {bname} 在 GitHub 发布的 Windows/macOS 官方安装包（含 SHA-256 校验）与开源外贸工具计划。"
                 if zh
                 else f"Download verified macOS and Windows releases with SHA-256 checksums and explore open-source B2B utilities by {bname} on GitHub."
             ),
@@ -978,9 +989,9 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">💎 {'先免码试搜 3 次 · 24h 体验卡 48h 内升年卡 100% 抵扣' if zh else '3 FREE SANDBOX SEARCHES · 24H SPRINT PASS CREDITED ON UPGRADE'}</div>
-          <h1>{'诚意透明、防薅保真的商业授权方案' if zh else 'Simple Licensing That Pays for Itself on Order #1'}</h1>
-          <p>{'所有正式版均含无限制 CSV/Excel 导出、100% 本地 SQLite 私有资产与每年 2–5 次免费换电脑解绑保障。' if zh else 'Every Pro & Team license includes unlimited CSV/Excel export, local SQLite ownership, and free annual PC transfers.'}</p>
+          <div class="eyebrow">💎 {'先免码试搜 3 次 · 再选 24h 体验卡或年卡' if zh else '3 FREE SANDBOX SEARCHES · THEN A 24H PASS OR ANNUAL PLAN'}</div>
+          <h1>{'诚意透明、防薅保真的商业授权方案' if zh else 'Simple Licensing for BuyerNova'}</h1>
+          <p>{'所有正式版都可导出自己的客户档案（CSV/Excel），数据存本机，并含每年 2–5 次免费换电脑。' if zh else 'Every Pro & Team license lets you export your own records to CSV/Excel, keeps data on your machine, and includes free annual PC transfers.'}</p>
         </div>
         <div class="billing-toggle-bar">
           <div class="seg-group">
@@ -1003,9 +1014,9 @@ def build_site() -> None:
             zh,
             f"{'价格方案：24小时实战卡、专业出海年卡与团队版' if zh else 'Pricing: 24h Sprint Pass, Pro Annual & Team'} | {bname}",
             (
-                "对比 BuyerNova 4.6 授权方案：新机免码试搜3次、¥39 二十四小时极速体验卡（48h升年卡全额抵扣）、¥1,280/年专业版与 ¥2,980/年五席团队版。"
+                "对比 BuyerNova 授权方案：新机免码试搜3次、¥39 二十四小时极速体验卡（48h升年卡全额抵扣）、¥1,280/年专业版与 ¥2,980/年五席团队版。"
                 if zh
-                else "Compare BuyerNova 4.6 plans: 3 free sandbox searches, $9 24-Hour Live Sprint Pass (credited on upgrade), $199/yr Pro, and $499/yr 5-Seat Team."
+                else "Compare BuyerNova plans: 3 free sandbox searches, $9 24-Hour Live Sprint Pass (credited on upgrade), $199/yr Pro, and $499/yr 5-Seat Team."
             ),
             pricing_body,
             [software_schema, faq_schema],
@@ -1019,13 +1030,22 @@ def build_site() -> None:
         pay_pro = pp.get("pro") or ""
         pay_team = pp.get("team") or ""
 
+        intl_img = str(ck.get("intlPayQrImage") or "")
+        intl_qr_html = (
+            f'''              <div class="qr-card">
+                <img src="{esc(intl_img)}" alt="International USD PayPal & Card QR Code" width="145" height="145">
+                <strong>PayPal / USD Card</strong>
+              </div>'''
+            if intl_img and "placeholder" not in intl_img
+            else ""
+        )
         activate_body = f"""
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">🔐 {'ECDSA P-256 一机一码实时核验与全球收银中心' if zh else 'HARDWARE LICENSE CHECKOUT & INSTANT ACTIVATION'}</div>
+          <div class="eyebrow">🔐 {'一机一码授权 · 购买与激活' if zh else 'HARDWARE LICENSE CHECKOUT & ACTIVATION'}</div>
           <h1>{'在线购买 & 提交 BRM 机器码获取激活码' if zh else 'Order & Activate Your BRM Machine Code'}</h1>
-          <p>{'从软件激活屏点击「去官网买码」已自动为您填好机器码！扫码或刷卡完成后点击生成凭证，最快 1 分钟内收到专属 BRK1 注册码。' if zh else 'Jumping from the BuyerNova app auto-fills your BRM Machine Code below. Complete domestic QR or global card payment to receive your signed BRK1 key.'}</p>
+          <p>{'从软件激活页点击「去官网买码」会自动填好机器码。扫码付款后点击生成凭证发给我们，我们会人工签发 BRK1 注册码。' if zh else 'Opening this page from the BuyerNova app fills in your BRM machine code. After paying, send us the order packet and we will issue your signed BRK1 key.'}</p>
         </div>
 
         <div class="checkout-grid">
@@ -1036,9 +1056,9 @@ def build_site() -> None:
                 <label for="orderPlan">{'选择授权套餐档位 *' if zh else 'Select License Tier *'}</label>
                 <select id="orderPlan" name="plan" required>
                   <option value="trial">{'⚡ 24 小时极速实战体验卡 — ¥39 / $9（单机限领1次 · 48h内升年卡全额抵扣）' if zh else '⚡ 24-Hour Live Sprint Pass — $9 / ¥39 (1x per PC · Credited on upgrade)'}</option>
-                  <option value="pro" selected>{'🔥 专业出海商用版（年卡）— ¥1,280 / $199（主推 · 全库导出 + 2次免费换机）' if zh else '🔥 Pro Commercial Annual — $199 / ¥1,280 (Unlimited Export + 2 Free Transfers)'}</option>
-                  <option value="monthly">{'专业出海版（月卡 30天）— ¥199 / $29（含全库导出）' if zh else 'Pro Monthly (30 Days) — $29 / ¥199'}</option>
-                  <option value="team">{'🏢 企业外贸团队版（5台电脑年卡）— ¥2,980 / $499（含防撞单 + 5次换绑）' if zh else '🏢 Enterprise Team Suite (5 Machines Annual) — $499 / ¥2,980'}</option>
+                  <option value="pro" selected>{'🔥 专业出海商用版（年卡）— ¥1,280 / $199（含导出 + 2 次免费换机）' if zh else '🔥 Pro Commercial Annual — $199 / ¥1,280 (CSV export + 2 free transfers)'}</option>
+                  <option value="monthly">{'专业出海版（月卡 30天）— ¥199 / $29（含导出）' if zh else 'Pro Monthly (30 Days) — $29 / ¥199'}</option>
+                  <option value="team">{'🏢 企业外贸团队版（5台电脑年卡）— ¥2,980 / $499（含 5 次换绑）' if zh else '🏢 Enterprise Team Suite (5 Machines Annual) — $499 / ¥2,980'}</option>
                 </select>
               </div>
               <div class="form-field">
@@ -1055,8 +1075,8 @@ def build_site() -> None:
                 <input id="orderEmail" name="email" type="text" required placeholder="{'例如：sales@company.com 或微信号' if zh else 'you@company.com'}">
               </div>
               <div class="form-field">
-                <label for="orderPayRef">{'付款渠道与单号后四位（海外美金客户可填 PayPal / Request Card Link）' if zh else 'Payment Method / Last 4 Digits (or write PayPal / Request Card Link)'}</label>
-                <input id="orderPayRef" name="payment_ref" type="text" placeholder="{'例如：微信已付 ¥1280 尾号 6821 / PayPal Paid' if zh else 'e.g. Paid via PayPal / Alipay, or Request Visa/MasterCard Link'}">
+                <label for="orderPayRef">{'付款渠道与单号后四位' if zh else 'Payment method / last 4 digits of the payment reference'}</label>
+                <input id="orderPayRef" name="payment_ref" type="text" placeholder="{'例如：微信已付 ¥1280 尾号 6821' if zh else 'e.g. Alipay, ref ending 6821'}">
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
                 <button type="button" id="btnOnlineCheckout" class="btn btn-primary" style="display:none;width:100%">
@@ -1083,8 +1103,8 @@ def build_site() -> None:
           </div>
 
           <div class="card">
-            <h2>{'第二步：国内人民币扫码 & 国际美金收款通道' if zh else 'Step 2: RMB QR Scan & International USD Checkout'}</h2>
-            <p style="font-size:13.5px">{'国内客户支持微信 / 支付宝 0 手续费直扫（¥39 体验卡 / ¥1,280 年卡 / ¥2,980 团队版）；海外客户支持扫右侧 PayPal 国际美金码或提交左侧表单获取 Visa / MasterCard 刷卡账单：' if zh else 'Scan WeChat Pay / Alipay for RMB, or scan our PayPal / Global USD QR (Visa, MasterCard, PayPal supported):'}</p>
+            <h2>{'第二步：扫码付款' if zh else 'Step 2: Pay by QR Code'}</h2>
+            <p style="font-size:13.5px">{'支持微信 / 支付宝扫码付款（¥39 体验卡 / ¥1,280 年卡 / ¥2,980 团队版）。海外信用卡 / PayPal 在线付款正在开通中，开通后会显示在左侧按钮。' if zh else 'Pay in RMB with WeChat Pay or Alipay. International card / PayPal checkout is being enabled; once live, the online payment button appears on the left.'}</p>
             <div class="qr-box-3">
               <div class="qr-card">
                 <img src="{esc(ck['wechatQrImage'])}" alt="WeChat Pay QR Code" width="145" height="145">
@@ -1094,18 +1114,14 @@ def build_site() -> None:
                 <img src="{esc(ck['alipayQrImage'])}" alt="Alipay QR Code" width="145" height="145">
                 <strong>支付宝 (RMB)</strong>
               </div>
-              <div class="qr-card">
-                <img src="{esc(ck['intlPayQrImage'])}" alt="International USD PayPal & Card QR Code" width="145" height="145">
-                <strong>PayPal / USD Card</strong>
-              </div>
+{intl_qr_html}
             </div>
             <ul class="check-list" style="margin-top:16px">
               <li>{'还没安装？先免费下载打开即可免码试搜 3 次并查看机器码：' if zh else 'Need the app first? Download free (includes 3 free sandbox searches):'}<br>
                 <a href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">Windows (.zip)</a> · <a href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">macOS (.dmg)</a>
               </li>
-              <li>{'防薅与换机双重保障：24h 体验卡单机限领 1 次（48h 内升年卡全额抵扣）；年卡享每年 2 次免费换机迁移。' if zh else 'Fair-use & PC transfer guarantee: 24h Sprint Pass is 1x/machine (100% credited on upgrade); Pro includes 2 free PC transfers/yr.'}</li>
-              <li>{'支持企业对公转账合同与增值税发票（联系客服微信 ' + esc(brand['wechatId']) + ' 或 WhatsApp 即可办理）。' if zh else 'Commercial B2B wire invoices available upon request for Pro & Team tiers.'}</li>
-            </ul>
+              <li>{'24h 体验卡每台电脑限领 1 次（48h 内升年卡全额抵扣）；年卡每年含 2 次免费换机迁移。' if zh else 'The 24h Sprint Pass is limited to 1 per machine (credited in full on upgrade within 48h); Pro includes 2 free PC transfers per year.'}</li>
+                          </ul>
           </div>
         </div>
       </div>
@@ -1117,9 +1133,9 @@ def build_site() -> None:
             zh,
             f"{'在线购买与 BRM 机器码激活中心（国内/国际收银）' if zh else 'Buy License & BRM Machine-Code Activation'} | {bname}",
             (
-                "在线核验您的 BuyerNova 4.6 硬件机器码（BRM-XXXX-XXXX-XXXX），支持微信/支付宝与 PayPal/国际信用卡支付，秒领 ECDSA 签名 BRK1 注册码。"
+                "在线核验您的 BuyerNova 硬件机器码（BRM-XXXX-XXXX-XXXX），微信/支付宝扫码付款后领取 ECDSA 签名的 BRK1 注册码。"
                 if zh
-                else "Validate your BuyerNova 4.6 hardware Machine Code (BRM-XXXX-XXXX-XXXX) and order your 24h Sprint Pass, Pro Annual, or 5-Seat Team key."
+                else "Validate your BuyerNova hardware Machine Code (BRM-XXXX-XXXX-XXXX) and order your 24h Sprint Pass, Pro Annual, or 5-Seat Team key."
             ),
             activate_body,
             [software_schema, faq_schema],
@@ -1188,10 +1204,10 @@ def build_site() -> None:
 
           <div class="tl-item" style="border-left-color:#38bdf8">
             <span class="card-badge">v4.4.0 · 2026-11-29</span>
-            <h3>{'v4.4.0 — 3倍极速并发、全语种客服邮箱硬性屏蔽、24h实战卡与免码沙盒' if zh else 'v4.4.0 — 3x Crawl Speed, Zero-Support-Email Filter, 24h Sprint Pass & Free Sandbox'}</h3>
+            <h3>{'v4.4.0 — 并发提速、多语种客服邮箱屏蔽、24h实战卡与免码沙盒' if zh else 'v4.4.0 — Faster Search, Support-Inbox Filter, 24h Sprint Pass & Free Sandbox'}</h3>
             <ul class="check-list">
               <li>{'【精准提纯】默认硬性拉黑英/法/德/西/意/荷/波兰等 12 国售后退货客服邮箱（support@、sav@、kundenservice@、bok@ 及 Zendesk/Gorgias 工单域名），自动优先穿透 Wholesale 批发页与欧盟法定 Impressum / Mentions Légales 法人页提取老板与采购专线。' if zh else 'Hard-blocks 12-language retail customer-service & returns mailboxes (`support@`, `sav@`, `kundenservice@`, Zendesk) and penetrates `/wholesale` & EU statutory `Impressum` director pages.'}</li>
-              <li>{'【3倍提速】重构内存搜索连接池 + DNS 缓存 + 10 线程并发深挖 + 命中采购邮箱早停机制，3–5 秒流式出结果。' if zh else 'In-memory lookup pooling, DNS caching, and 10-thread early-exit subpage extraction cut discovery latency by 60–75%.'}</li>
+              <li>{'【3倍提速】重构内存搜索连接池 + DNS 缓存 + 10 线程并发深挖 + 命中采购邮箱早停机制，3–5 秒流式出结果。' if zh else 'In-memory lookup pooling, DNS caching, and parallel subpage requests make discovery faster.'}</li>
               <li>{'【零门槛试搜 & 防薅闭环】新增新机免码 3 次真机沙盒体验、一键带 BRM 机器码直跳官网购买、精确到秒的 24 小时极速体验卡防薅锁，以及主流企业邮箱（腾讯/阿里/网易/Gmail/M365/Zoho）一键预设与连通自测。' if zh else 'Added 3 free no-key Sandbox searches on new devices, 1-click BRM checkout auto-fill, 24-hour anti-abuse Sprint Pass, and 1-click SMTP self-test presets.'}</li>
             </ul>
           </div>
@@ -1207,9 +1223,9 @@ def build_site() -> None:
 
           <div class="tl-item" style="border-left-color:#64748b">
             <span class="card-badge">v4.1.0 – v4.2.0 · 2026-11</span>
-            <h3>{'v4.2.0 — 5 道发信前真买家 DNA 门禁、WhatsApp 扫码验号与十步外贸 CRM' if zh else 'v4.2.0 — 5-Gate Site DNA Verifier, Live WhatsApp Scanner & 10-Stage CRM'}</h3>
+            <h3>{'v4.2.0 — 5 道发信前真买家 DNA 门禁、WhatsApp 扫码验号与十步外贸 CRM' if zh else 'v4.2.0 — 5-Gate Site Checks, WhatsApp Number Check & 10-Stage CRM'}</h3>
             <ul class="check-list">
-              <li>{'上线独立站源码商品库 DNA 质检（拦截盘点水文与展会名单贩子）、WhatsApp Web 扫码实测海外号码开通状态，以及 1 分钟卡片式先审后发后台守护队列。' if zh else 'Introduced 5-Gate storefront DNA verification, live WhatsApp registration scanning, and persistent 18–30s human-paced sending queue.'}</li>
+              <li>{'上线独立站源码商品库 DNA 质检（拦截盘点水文与展会名单贩子）、WhatsApp Web 扫码实测海外号码开通状态，以及 1 分钟卡片式先审后发后台守护队列。' if zh else 'Introduced 5-gate storefront checks, WhatsApp number checks, and a persistent sending queue with 18–30s gaps.'}</li>
             </ul>
           </div>
         </div>
@@ -1248,7 +1264,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">📚 {'外贸获客工程专栏 & 官方文档' if zh else 'ACQUISITION ENGINEERING & DOCS'}</div>
           <h1>{'实战获客方法论与软件保姆级手册' if zh else 'B2B Outbound Playbooks & Product Documentation'}</h1>
-          <p>{'深入拆解 24 国小语种搜客底层逻辑、企业邮箱防封 5 道门禁架构与 3 分钟免码试搜及激活教程。' if zh else 'Actionable engineering guides on native minor-language search, cold email deliverability, and BuyerNova 4.6 setup.'}</p>
+          <p>{'讲清楚 24 国小语种买家研究方法、保护企业邮箱域名信誉的 5 道门禁，以及免码试搜和激活教程。' if zh else 'Practical guides on native-language buyer research, email deliverability, and BuyerNova setup.'}</p>
         </div>
         <div class="bento-grid">{doc_cards}</div>
       </div>
@@ -1259,9 +1275,9 @@ def build_site() -> None:
             zh,
             f"{'外贸小语种获客实战教程与官方安装文档' if zh else 'B2B Buyer Discovery Playbooks & Setup Docs'} | {bname}",
             (
-                "学习如何使用 24 国母语商业词挖掘非英语蓝海买家、配置 5 道门禁防封企业邮箱，以及完成 BuyerNova 4.6 免码试搜与机器码激活。"
+                "学习如何用 24 国母语研究非英语市场的买家、用 5 道门禁保护企业邮箱域名信誉，以及完成 BuyerNova 免码试搜与机器码激活。"
                 if zh
-                else "Engineering guides on 24-language native B2B buyer discovery, 5-gate cold email domain protection, and BuyerNova 4.6 installation."
+                else "Guides on 24-language B2B buyer research, protecting your email domain with 5 pre-send gates, and installing BuyerNova."
             ),
             docs_index_body,
             [],
@@ -1273,9 +1289,9 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">💬 {'企业团队版演示 · 对公发票 · 1 对 1 选型顾问' if zh else 'TEAM DEMO · INVOICES · DIRECT FOUNDER SUPPORT'}</div>
-          <h1>{'联系 BuyerNova：预约演示、企业采购与定制咨询' if zh else 'Contact BuyerNova: Team Demos, Invoices & Setup Help'}</h1>
-          <p>{'无论您是外贸 SOHO、多业务员工厂，还是需要为您的行业定制小语种搜客词库，提交下方需求表，创始人团队将在工作时间快速响应。' if zh else 'Whether you are a solo exporter or a multi-rep factory team, send your workflow requirements below for direct founder guidance, team licensing, or invoice setup.'}</p>
+          <div class="eyebrow">💬 {'企业团队版演示 · 1 对 1 选型咨询' if zh else 'TEAM DEMO · DIRECT FOUNDER SUPPORT'}</div>
+          <h1>{'联系 BuyerNova：预约演示、企业采购与定制咨询' if zh else 'Contact BuyerNova: Team Demos & Setup Help'}</h1>
+          <p>{'无论您是外贸 SOHO、多业务员工厂，还是需要为您的行业定制小语种搜客词库，提交下方需求表，创始人团队将在工作时间快速响应。' if zh else 'Whether you are a solo exporter or a multi-rep factory team, send your workflow requirements below for direct founder guidance or team licensing.'}</p>
         </div>
         <div class="grid-2" style="gap:24px;align-items:start">
           <div class="card">
@@ -1295,7 +1311,7 @@ def build_site() -> None:
                 <select name="plan" style="width:100%;margin-top:5px;padding:10px 12px;border-radius:10px;border:1px solid rgba(11,13,18,0.18);background:#FFFFFF;color:var(--ink)">
                   <option value="24h Sprint Pass">{'24h 极速实战体验卡（¥39 / $9）' if zh else '24h Live Sprint Pass ($9)'}</option>
                   <option value="Pro Annual">{'专业商用年卡（¥1,280 / $199/年）' if zh else 'Pro Commercial Annual ($199/yr)'}</option>
-                  <option value="5-Seat Team Suite">{'5 席企业团队版 + 对公发票（¥2,980 / $499/年）' if zh else '5-Seat Team Suite + Invoice ($499/yr)'}</option>
+                  <option value="5-Seat Team Suite">{'5 席企业团队版（¥2,980 / $499/年）' if zh else '5-Seat Team Suite ($499/yr)'}</option>
                   <option value="Custom Industry Setup">{'行业专属词库 & 团队培训咨询' if zh else 'Custom Industry Keyword Setup & Demo'}</option>
                 </select>
               </label>
@@ -1315,7 +1331,7 @@ def build_site() -> None:
               <li><strong>GitHub Issues</strong>: <a href="{esc(brand['buyerRadarRepoUrl'])}/issues" target="_blank" rel="noopener">{'提交技术支持工单 ↗' if zh else 'Technical Support & Feedback ↗'}</a></li>
               <li><strong>GitHub Releases</strong>: <a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">Alexanderhe1212/buyer-radar-releases ↗</a></li>
             </ul>
-            <p style="font-size:13px;color:var(--muted)">{'建议先下载安装包直接免码试搜 3 次（Windows 10/11 & macOS 12+），亲眼验证搜客与深挖效果后再预约或购买。' if zh else 'Tip: Download the installer first and run 3 free live sandbox searches on your own export keywords before booking a team demo.'}</p>
+            <p style="font-size:13px;color:var(--muted)">{'建议先下载安装包直接免码试搜 3 次（Windows 10/11 & macOS 12+），亲眼看到研究效果后再预约或购买。' if zh else 'Tip: Download the installer first and run 3 free live sandbox searches on your own export keywords before booking a team demo.'}</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
               <a class="btn btn-secondary btn-sm" href="{pfx}/products/buyer-radar">{'下载免码试搜 3 次 →' if zh else 'Download (3 Free Searches) →'}</a>
               <a class="btn btn-secondary btn-sm" href="{pfx}/activate">{'在线购买 & 激活 →' if zh else 'Buy & Activate →'}</a>
@@ -1330,14 +1346,14 @@ def build_site() -> None:
             zh,
             f"{'联系我们 · 预约演示与企业团队版咨询' if zh else 'Contact & Team Demo Request'} | {bname}",
             (
-                "联系 BuyerNova 获取 5 席企业团队版演示、对公发票、行业专属小语种词库配置及安装技术支持。"
+                "联系 BuyerNova 获取 5 席企业团队版演示、行业专属小语种词库配置及安装技术支持。"
                 if zh
-                else "Contact BuyerNova for 5-seat team demos, corporate invoices, custom B2B keyword setups, and macOS/Windows support."
+                else "Contact BuyerNova for 5-seat team demos, custom B2B keyword setup, and macOS/Windows support."
             ),
             contact_body,
             [software_schema],
             active_nav="contact",
-            lastmod="2026-12-01",
+            lastmod="2026-12-02",
         )
 
         # 9. INDIVIDUAL DOC ARTICLES: /docs/<slug>
@@ -1364,6 +1380,14 @@ def build_site() -> None:
                 },
             ]
 
+            same_cat = [x for x in articles if x["slug"] != a["slug"] and x["categoryEn"] == a["categoryEn"]]
+            others = [x for x in articles if x["slug"] != a["slug"] and x not in same_cat]
+            others.sort(key=lambda x: x["dateModified"], reverse=True)
+            related = (same_cat + others)[:3]
+            related_html = "".join(
+                f'<li><a href="{pfx}/docs/{esc(x["slug"])}">{esc(x["titleZh"] if zh else x["titleEn"])}</a></li>'
+                for x in related
+            )
             share_takeaway = (
                 f"{a['titleZh']} — {a['summaryZh']} ({art_url})"
                 if zh
@@ -1379,7 +1403,11 @@ def build_site() -> None:
           <p style="margin:0">{esc(a['quickAnswerZh'] if zh else a['quickAnswerEn'])}</p>
         </div>
         {a['bodyHtmlZh'] if zh else a['bodyHtmlEn']}
-        <div class="card" style="margin-top:32px;background:rgba(15,23,42,0.45);border-color:rgba(148,163,184,0.25)">
+        <nav class="card related-docs" style="margin-top:32px" aria-label="{'相关文章' if zh else 'Related playbooks'}">
+          <h2 style="font-size:18px;margin:0 0 10px">{'相关文章' if zh else 'Related Playbooks'}</h2>
+          <ul class="check-list" style="margin:0">{related_html}</ul>
+        </nav>
+        <div class="card" style="margin-top:20px;background:rgba(15,23,42,0.45);border-color:rgba(148,163,184,0.25)">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
             <strong style="font-size:14px;color:var(--accent)">{'💬 一句话转发给团队 / 老板' if zh else '💬 1-Sentence Takeaway — Share with Your Team'}</strong>
             <button type="button" class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText(this.dataset.copy).then(()=>{{var b=this;b.textContent=b.dataset.done;setTimeout(()=>b.textContent=b.dataset.lbl,2000)}})" data-copy="{esc(share_takeaway)}" data-lbl="{'📋 复制发给同事' if zh else '📋 Copy 1-Line Summary'}" data-done="{'✅ 已复制' if zh else '✅ Copied'}">{'📋 复制发给同事' if zh else '📋 Copy 1-Line Summary'}</button>
@@ -1388,9 +1416,9 @@ def build_site() -> None:
         </div>
         <div class="card" style="margin-top:20px;border-color:var(--accent)">
           <h2>{'立即在您的电脑上免费试搜 3 次验证效果' if zh else 'Run 3 Free Live Sandbox Searches on Your Mac or PC'}</h2>
-          <p>{'免费下载 BuyerNova 4.6 桌面端免码试搜 3 次，或使用 ¥39 / $9 二十四小时极速体验卡跑通全流程（48h 内升年卡全额抵扣）。' if zh else 'Download BuyerNova 4.6 for Windows or macOS (includes 3 free sandbox searches) or grab a 24h Live Sprint Pass ($9, credited on upgrade).'}</p>
+          <p>{'免费下载 BuyerNova 桌面端免码试搜 3 次，或使用 ¥39 / $9 二十四小时极速体验卡跑通全流程（48h 内升年卡全额抵扣）。' if zh else 'Download BuyerNova for Windows or macOS (includes 3 free sandbox searches) or grab a 24h Live Sprint Pass ($9, credited on upgrade).'}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 4.6 →' if zh else 'Download BuyerNova 4.6 →'}</a>
+            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova →' if zh else 'Download BuyerNova →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">{'领取 24h 体验卡 / 年卡 →' if zh else 'Get 24h Pass or Pro Key →'}</a>
           </div>
         </div>
@@ -1415,15 +1443,15 @@ def build_site() -> None:
     <section class="section">
       <div class="container prose">
         <h1>{'隐私政策与本地数据私有承诺' if zh else 'Privacy Policy & Local-First Data Commitment'}</h1>
-        <p style="color:var(--muted)">{'最后更新：2026-12-01 · 适用于 buyernova.com 与 BuyerNova 桌面端软件' if zh else 'Last updated: 2026-12-01 · Applies to buyernova.com and BuyerNova Desktop Software'}</p>
+        <p style="color:var(--muted)">{'最后更新：2026-12-02 · 适用于 buyernova.com 与 BuyerNova 桌面端软件' if zh else 'Last updated: 2026-12-02 · Applies to buyernova.com and BuyerNova Desktop Software'}</p>
         <div class="quick-answer">
           <strong>{'核心承诺' if zh else 'Core Privacy Guarantee'}</strong>
-          <p style="margin:0">{'BuyerNova 桌面端采用 100% 本地 SQLite 私有架构。您的客户名单、邮箱 SMTP 密码、报价单、开发信正文与 WhatsApp 聊天记录全部保存在您自己的 Mac/Windows 电脑硬盘上，绝不上传至 BuyerNova 云端服务器。' if zh else 'BuyerNova Desktop runs on a 100% local-first SQLite architecture. Your buyer lists, SMTP credentials, quotes, email drafts, and WhatsApp history stay strictly on your own Mac or Windows machine and are never uploaded to BuyerNova servers.'}</p>
+          <p style="margin:0">{'BuyerNova 桌面端采用本地 SQLite 架构。您的客户名单、邮箱 SMTP 密码、报价单、开发信正文与 WhatsApp 聊天记录全部保存在您自己的 Mac/Windows 电脑硬盘上，绝不上传至 BuyerNova 云端服务器。' if zh else 'BuyerNova Desktop runs on a local-first SQLite architecture. Your buyer lists, SMTP credentials, quotes, email drafts, and WhatsApp history stay strictly on your own Mac or Windows machine and are never uploaded to BuyerNova servers.'}</p>
         </div>
         <h2>{'1. 网站收集的信息' if zh else '1. Information Collected on buyernova.com'}</h2>
-        <p>{'仅在您主动提交授权激活申请、机器码（BRM）或企业咨询表单时，我们才会记录您填写的联系方式与订单凭证，用于签发 ECDSA 授权码与售后换机支持。' if zh else 'We only collect contact details, order receipts, and hardware machine codes (BRM) that you voluntarily submit for license issuance, invoicing, or technical support.'}</p>
+        <p>{'仅在您主动提交授权激活申请、机器码（BRM）或企业咨询表单时，我们才会记录您填写的联系方式与订单凭证，用于签发 ECDSA 授权码与售后换机支持。海外在线刷卡由支付服务商 Creem（作为 Merchant of Record）处理，我们只收到订单邮箱和机器码，不接触您的银行卡信息。' if zh else 'We only collect contact details, order receipts, and hardware machine codes (BRM) that you voluntarily submit for license issuance or technical support. Online card payments are processed by our payment provider Creem, which acts as Merchant of Record; we receive the order email and machine code, not your card details.'}</p>
         <h2>{'2. 桌面软件本地运行原则' if zh else '2. Desktop App Local Execution'}</h2>
-        <p>{'您的所有开发信通过您自己的企业邮箱 SMTP 直发；客户档案、跟进提醒与邮件记录均本地落盘，卸载软件或删除本地数据库文件即彻底清除。' if zh else 'All outreach emails are sent directly through your own company SMTP mailbox. All CRM records and logs reside locally on your disk and remain 100% under your control.'}</p>
+        <p>{'您的所有开发信通过您自己的企业邮箱 SMTP 直发；客户档案、跟进提醒与邮件记录均本地落盘，卸载软件或删除本地数据库文件即彻底清除。网站不使用广告追踪；如启用 Google Analytics 4 / Microsoft Clarity，仅用于统计页面访问和按钮点击。' if zh else 'All outreach emails are sent directly through your own company SMTP mailbox. All CRM records and logs reside locally on your disk and remain under your control. The website does not use advertising trackers; if analytics (Google Analytics 4 / Microsoft Clarity) are enabled, they measure page visits and button clicks only.'}</p>
         <h2>{'3. 联系我们' if zh else '3. Contact'}</h2>
         <p>{'如对数据隐私有任何疑问，请联系 ' if zh else 'For privacy inquiries, contact '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a>.</p>
       </div>
@@ -1432,33 +1460,40 @@ def build_site() -> None:
             "/privacy",
             zh,
             f"{'隐私政策与本地数据承诺' if zh else 'Privacy Policy'} | {bname}",
-            "BuyerNova 桌面端 100% 本地 SQLite 数据私有架构说明与网站隐私政策，客户名单、邮箱密码与报价记录绝不上传云端。" if zh else "BuyerNova privacy policy and 100% local-first SQLite desktop data commitment: buyer lists, SMTP credentials, and quotes stay on your device.",
+            "BuyerNova 桌面端本地 SQLite 数据架构说明与网站隐私政策：客户档案、邮箱密码与报价记录保存在您的电脑上。" if zh else "BuyerNova privacy policy and local-first SQLite data commitment: buyer records, SMTP credentials, and quotes stay on your device.",
             privacy_body,
             [],
-            lastmod="2026-12-01",
+            lastmod="2026-12-02",
         )
 
         terms_body = f"""
     <section class="section">
       <div class="container prose">
         <h1>{'商业授权、换机与退款条款' if zh else 'Licensing, Transfer & Refund Terms'}</h1>
-        <p style="color:var(--muted)">{'最后更新：2026-12-01 · BuyerNova Software Studio' if zh else 'Last updated: 2026-12-01 · BuyerNova Software Studio'}</p>
+        <p style="color:var(--muted)">{'最后更新：2026-12-02 · BuyerNova Software Studio' if zh else 'Last updated: 2026-12-02 · BuyerNova Software Studio'}</p>
         <h2>{'1. 硬件绑定与免费换机' if zh else '1. Hardware Licensing & Free PC Transfers'}</h2>
         <p>{'BuyerNova 采用一机一码 ECDSA P-256 离线数字签名授权。商业年卡用户在有效期内享有每年 2 次免费更换电脑/重装系统迁移服务，联系客服提供原订单号与新机器码即可 10 分钟内完成换发。' if zh else 'BuyerNova uses ECDSA P-256 hardware-bound license keys. Annual Pro & Team license holders receive 2 free machine transfers per year for hardware upgrades or OS reinstalls.'}</p>
         <h2>{'2. 体验卡抵扣与退款政策' if zh else '2. Sprint Pass Credit & Refund Policy'}</h2>
         <p>{'每台新设备提供 3 次免码免费试搜，且提供 24 小时极速体验卡（¥39 / $9），48 小时内升级商业年卡全额抵扣。数字授权码签发后即刻生效，如因软件技术故障导致在兼容系统（Windows 10/11 或 macOS 12+）上无法正常运行且 48 小时内无法远程解决，支持全额退款。' if zh else 'Every new device includes 3 free sandbox searches, plus an optional 24-Hour Sprint Pass ($9) credited in full toward an Annual Pro upgrade within 48 hours. If BuyerNova fails to run on a supported Windows 10/11 or macOS 12+ system and cannot be resolved by support within 48 hours, we issue a full refund.'}</p>
         <h2>{'3. 合规使用' if zh else '3. Acceptable B2B Use'}</h2>
-        <p>{'软件仅限合法 B2B 商业调研与合规企业联络使用，请遵守目标国家反垃圾邮件法规（如 CAN-SPAM / GDPR B2B 合法利益条款）并妥善配置企业邮箱 SPF/DKIM/DMARC。' if zh else 'BuyerNova is intended strictly for legitimate B2B buyer research and compliant business outreach in accordance with CAN-SPAM and applicable regional regulations.'}</p>
+        <p>{'软件仅限合法的 B2B 商业调研与企业联络使用。使用者需自行遵守所在国家和收件人所在国家的法规（如欧盟/英国 GDPR 与 PECR、美国 CAN-SPAM、加拿大 CASL），并：' if zh else 'BuyerNova is for legitimate B2B buyer research and business correspondence only. You are responsible for complying with the laws of your country and your recipients’ countries (for example EU/UK GDPR and PECR, US CAN-SPAM, Canada CASL), and you agree to:'}</p>
+        <ul>
+          <li>{'只联系与您业务相关的企业公开商务地址，不向个人私人邮箱发送营销邮件；' if zh else 'contact only published business addresses of companies relevant to your products, not private personal addresses;'}</li>
+          <li>{'每封邮件写明您的真实公司身份，并提供退订方式，收到退订立即停止联系；' if zh else 'identify your real company in every email, include a way to opt out, and stop contacting anyone who opts out;'}</li>
+          <li>{'不出售、出租或公开通过软件整理的联系人数据；' if zh else 'not sell, rent or publish contact data organised with the software;'}</li>
+          <li>{'正确配置企业邮箱的 SPF / DKIM / DMARC，不规避软件内置的发送上限。' if zh else 'configure SPF / DKIM / DMARC for your domain and not bypass the built-in sending limits.'}</li>
+        </ul>
+        <p>{'违反以上条款发送垃圾邮件的授权，我们可以停用且不退款。' if zh else 'We may revoke, without refund, licenses used to send spam in breach of these terms.'}</p>
       </div>
     </section>"""
         write_page(
             "/terms",
             zh,
             f"{'商业授权与退款条款' if zh else 'Licensing & Refund Terms'} | {bname}",
-            "BuyerNova 一机一码 ECDSA 数字签名授权、商业年卡每年 2 次免费换机迁移、24 小时体验卡全额抵扣与技术故障退款保障条款。" if zh else "BuyerNova hardware licensing, 2x/year free PC transfers, 24-hour Sprint Pass upgrade credit, and full refund guarantee terms.",
+            "BuyerNova 一机一码 ECDSA 数字签名授权、商业年卡每年 2 次免费换机迁移、24 小时体验卡全额抵扣与技术故障退款保障条款。" if zh else "BuyerNova hardware licensing, 2x/year free PC transfers, 24-hour Sprint Pass upgrade credit, refund terms, and acceptable B2B use.",
             terms_body,
             [],
-            lastmod="2026-12-01",
+            lastmod="2026-12-02",
         )
 
     for zh in (False, True):
@@ -1492,6 +1527,7 @@ def build_site() -> None:
             success_body,
             [],
             lastmod="2026-12-02",
+            indexable=False,
         )
 
         # 9d. Refund policy (/refund) — required by payment providers
@@ -1579,9 +1615,9 @@ def build_site() -> None:
         f"> {brand['brandTaglineEn']}",
         "",
         "## Flagship Commercial Software",
-        f"- [BuyerNova {dl['latestVersion']}]({site_url}/products/buyer-radar): Local-first B2B buyer research & export CRM desktop software with multilingual public discovery, pre-send email syntax/MX verification, conservative multi-brand 1-to-1 outreach (30/day start, +10/week), Full-Text Sent Mail Ledger, and Windows/macOS parity.",
+        f"- [BuyerNova (latest {dl['latestVersion']})]({site_url}/products/buyer-radar): Local-first B2B buyer research & export CRM desktop software with multilingual public discovery, pre-send email syntax/MX verification, conservative multi-brand 1-to-1 outreach (30/day start, +10/week), Full-Text Sent Mail Ledger, and Windows/macOS parity.",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",
-        f"- [Hardware Machine-Code Activation]({site_url}/activate): Instant BRM-XXXX-XXXX-XXXX validation, RMB WeChat/Alipay & USD PayPal/Card checkout, and 1-step ECDSA P-256 BRK1 license key activation.",
+        f"- [Hardware Machine-Code Activation]({site_url}/activate): BRM-XXXX-XXXX-XXXX validation, RMB WeChat Pay/Alipay payment (international card checkout being enabled), and ECDSA P-256 BRK1 license key activation.",
         f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v{dl['latestVersion']} engineering updates and SHA-256 installer verification.",
         "",
         "## Technical Playbooks & Documentation",
@@ -1600,7 +1636,7 @@ def build_site() -> None:
     )
 
     (DIST / "404.html").write_text(
-        f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page Not Found | {esc(bname)}</title><meta name="robots" content="noindex, follow"><link rel="stylesheet" href="/assets/styles.css"></head><body><main class="section container" style="text-align:center"><h1>404 — Page Not Found</h1><p style="color:var(--muted)">The page you requested does not exist.</p><div class="hero-ctas"><a class="btn btn-primary" href="/">English Home →</a><a class="btn btn-secondary" href="/zh">中文首页 →</a></div></main></body></html>""",
+        f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page Not Found | {esc(bname)}</title><meta name="robots" content="noindex, follow"><link rel="stylesheet" href="{css_href}"></head><body><main class="section container" style="text-align:center"><h1>404 — Page Not Found</h1><p style="color:var(--muted)">The page you requested does not exist.</p><div class="hero-ctas"><a class="btn btn-primary" href="/">English Home →</a><a class="btn btn-secondary" href="/zh">中文首页 →</a></div></main></body></html>""",
         encoding="utf-8",
     )
 

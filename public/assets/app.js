@@ -51,16 +51,16 @@
   if (liveTicker && !reducedMotion) {
     const events = isZh
       ? [
-          '🇩🇪 einkauf@alpenkerze.de · MX 邮局核验通过 → 已入本地 CRM',
-          '🛡️ recht@fair-und-ehrlich.com · 欧盟法务雷区 → 自动拦截跳过',
-          '🇫🇷 achats@maison-grasse.fr · 品牌采购专线 → 已生成法语报价草稿',
-          '🔒 vault.sqlite · 100% 本地硬盘存储 · 0 云端上传'
+          '示例：🇩🇪 einkauf@kerzenhaus.example · MX 核验通过 → 已入本地 CRM',
+          '示例：🛡 recht@shop.example · 法务信箱 → 已跳过',
+          '示例：🇫🇷 achats@lavande.example · 官网公开的采购邮箱 → 法语草稿待审核',
+          '🔒 vault.sqlite · 本地硬盘存储'
         ]
       : [
-          '🇩🇪 einkauf@alpenkerze.de · MX Verified → Added to Local CRM',
-          '🛡️ recht@fair-und-ehrlich.com · EU Legal Trap → Blocked Automatically',
-          '🇫🇷 achats@maison-grasse.fr · Procurement Verified → Draft Ready',
-          '🔒 vault.sqlite · 100% Local SQLite Storage · 0 Cloud Uploads'
+          'Example: 🇩🇪 einkauf@kerzenhaus.example · MX verified → added to local CRM',
+          'Example: 🛡 recht@shop.example · legal inbox → skipped',
+          'Example: 🇫🇷 achats@lavande.example · published buying inbox → draft awaiting review',
+          '🔒 vault.sqlite · stored on your own disk'
         ];
     let evIdx = 0;
     setInterval(() => {
@@ -202,18 +202,18 @@
       const s = parseInt(seatSlider.value, 10) || 1;
       if (isZh) {
         const cloud = s * 9800;
-        const bn = s === 1 ? 1280 : s <= 5 ? 3280 : 6560;
+        const bn = Math.min(s * 1280, Math.ceil(s / 5) * 2980);
         const save = cloud - bn;
         if (seatCount) seatCount.textContent = `${s} 个外贸席位`;
         if (roiSave) roiSave.textContent = `¥${save.toLocaleString()} / 年`;
-        if (roiDetail) roiDetail.textContent = `传统云端外贸 SaaS 约 ¥${cloud.toLocaleString()}/年 vs. BuyerNova ¥${bn.toLocaleString()}/年`;
+        if (roiDetail) roiDetail.textContent = `按云端软件每席位约 ¥9,800/年估算：¥${cloud.toLocaleString()}/年 vs. BuyerNova ¥${bn.toLocaleString()}/年`;
       } else {
         const cloud = s * 999;
-        const bn = s === 1 ? 199 : s <= 5 ? 499 : 998;
+        const bn = Math.min(s * 199, Math.ceil(s / 5) * 499);
         const save = cloud - bn;
         if (seatCount) seatCount.textContent = s === 1 ? '1 Seat' : `${s} Seats`;
         if (roiSave) roiSave.textContent = `$${save.toLocaleString()} / yr`;
-        if (roiDetail) roiDetail.textContent = `Cloud SaaS ~$${cloud.toLocaleString()}/yr vs. BuyerNova $${bn.toLocaleString()}/yr`;
+        if (roiDetail) roiDetail.textContent = `Assuming ~$999/seat/yr for cloud tools: $${cloud.toLocaleString()}/yr vs. BuyerNova $${bn.toLocaleString()}/yr`;
       }
     }
     seatSlider.addEventListener('input', updateROI);
@@ -254,10 +254,10 @@
         ['UAE [AR]', 'عطور علامة تجارية متجر']
       ],
       rows: [
-        ['🇫🇷 France', 'Fragonard Parfumeur', 'fragonard.com', 'achats@fragonard.com (blocked sav@)', 'AI 94 pts · Impressum'],
-        ['🇫🇷 France', 'Maison Mathilde M', 'mathilde-m.com', 'export@mathilde-m.com', 'AI 91 pts · Wholesale'],
-        ['🇩🇪 Germany', 'Candelae Manufaktur', 'candelae.de', 'einkauf@candelae.de (blocked kundenservice@)', 'AI 90 pts · Impressum'],
-        ['🇮🇹 Italy', 'Profumi Artigianali Milano', 'profumimilano.it', 'acquisti@profumimilano.it', 'AI 88 pts · Native IT']
+        ['🇫🇷 France', 'Parfums Lavande (example)', 'lavande.example', 'achats@lavande.example (skipped sav@)', 'Fit 94 · Mentions Légales'],
+        ['🇫🇷 France', 'Maison Verveine (example)', 'verveine.example', 'export@verveine.example', 'Fit 91 · Wholesale page'],
+        ['🇩🇪 Germany', 'Kerzenhaus Nord (example)', 'kerzenhaus.example', 'einkauf@kerzenhaus.example (skipped kundenservice@)', 'Fit 90 · Impressum'],
+        ['🇮🇹 Italy', 'Profumi Esempio (example)', 'profumi.example', 'acquisti@profumi.example', 'Fit 88 · Native IT']
       ]
     },
     hardware: {
@@ -269,9 +269,9 @@
         ['Brazil [PT]', 'ferramentas ferragens atacado']
       ],
       rows: [
-        ['🇩🇪 Germany', 'Südmetall Beschläge GmbH', 'suedmetall.com', 'einkauf@suedmetall.com', 'AI 93 pts · Impressum'],
-        ['🇪🇸 Spain', 'Ferretería Industrial Iberia', 'ferreteriaiberia.es', 'compras@ferreteriaiberia.es', 'AI 90 pts · Procurement'],
-        ['🇵🇱 Poland', 'Technika Narzędzia Sp. z o.o.', 'technika-narzedzia.pl', 'zakupy@technika-narzedzia.pl (blocked bok@)', 'AI 87 pts · Native PL']
+        ['🇩🇪 Germany', 'Beschlag Muster GmbH (example)', 'beschlag.example', 'einkauf@beschlag.example', 'Fit 93 · Impressum'],
+        ['🇪🇸 Spain', 'Ferretería Ejemplo (example)', 'ferreteria.example', 'compras@ferreteria.example', 'Fit 90 · Contact page'],
+        ['🇵🇱 Poland', 'Narzędzia Przykład (example)', 'narzedzia.example', 'zakupy@narzedzia.example (skipped bok@)', 'Fit 87 · Native PL']
       ]
     },
     lighting: {
@@ -282,9 +282,9 @@
         ['Netherlands [NL]', 'verlichting designlampen groothandel']
       ],
       rows: [
-        ['🇮🇹 Italy', 'Luce & Design Venezia', 'lucedesign.it', 'acquisti@lucedesign.it', 'AI 92 pts · Native IT'],
-        ['🇳🇱 Netherlands', 'Noordlicht Interieur BV', 'noordlicht.nl', 'inkoop@noordlicht.nl (blocked klantenservice@)', 'AI 89 pts · Native NL'],
-        ['🇫🇷 France', 'Atelier Lumière Lyon', 'atelierlumiere.fr', 'direction@atelierlumiere.fr', 'AI 88 pts · Mentions Légales']
+        ['🇮🇹 Italy', 'Luce Esempio (example)', 'luce.example', 'acquisti@luce.example', 'Fit 92 · Native IT'],
+        ['🇳🇱 Netherlands', 'Licht Voorbeeld BV (example)', 'licht.example', 'inkoop@licht.example (skipped klantenservice@)', 'Fit 89 · Native NL'],
+        ['🇫🇷 France', 'Atelier Lumière (example)', 'lumiere.example', 'contact@lumiere.example', 'Fit 88 · Mentions Légales']
       ]
     }
   };

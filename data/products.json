@@ -8,26 +8,26 @@
       "macOS 12+ (Apple Silicon & Intel)",
       "Windows 10/11 (x64 Standalone)"
     ],
-    "badgeEn": "FLAGSHIP COMMERCIAL · v4.6.1",
-    "badgeZh": "旗舰商用全闭环版 · v4.6.1",
-    "nameEn": "BuyerNova 4.6",
-    "nameZh": "BuyerNova 4.6 全球获客与防丢 CRM 系统",
+    "badgeEn": "FLAGSHIP · DESKTOP",
+    "badgeZh": "旗舰桌面软件",
+    "nameEn": "BuyerNova",
+    "nameZh": "BuyerNova 外贸买家研究与 CRM",
     "pitchEn": "End-to-end local-first B2B buyer research & export CRM desktop suite: multilingual public buyer discovery, email syntax/MX verification, conservative multi-brand 1-to-1 outreach (30/day start, +10/week), Full-Text Sent Mail Ledger with 1-click CRM promotion, unified Email/WhatsApp vault & Quote/PI/CI/PL workflow.",
-    "pitchZh": "从找客户到成交复购的一体化本地桌面外贸系统：24 国母语极速搜客（Windows/macOS 同等深度与速度）、多品牌顺位接力发信池（每品牌日发 100+ 互不串号）、已发邮件总台账与一键转 CRM 2.0、邮件/WhatsApp/微信防丢档案库、AI 卡点分析与报价→PI→CI→PL 统一单据。",
+    "pitchZh": "从研究买家到成交复购的本地桌面外贸软件：24 国母语研究海外买家官网（Windows/macOS 同等功能）、多品牌独立发件箱（每个邮箱每日 30 封起步、每周 +10，互不串签名）、已发邮件总台账与一键转 CRM、邮件/WhatsApp/微信客户档案库，以及报价→PI→CI→PL 统一单据。",
     "highlightsEn": [
       "Multi-Brand Sender Isolation (30/day conservative start, +10/week) + Full-Text Sent Mail Ledger with 1-Click Promote to CRM",
       "Relaxed Single-Score Outreach + Instant / Recipient Business-Hours Toggle + 3/7/14-Day Threaded Follow-Ups & Compound Privacy Blocker",
       "Cross-Platform Rock-Solid Runtime: SQLite WAL Anti-Disconnect + Windows Registry Proxy / AliDNS / Bing HTML Parity + 1-Step BRK1 Activation",
-      "Unified Anti-Loss CRM Vault (Multi-Mailbox IMAP + WhatsApp Archiver + 12-Scenario Sales Playbook + CBM Calculator + Quote/PI/CI/PL)"
+      "Unified Anti-Loss CRM Vault (Multi-Mailbox IMAP + WhatsApp Chat Archiving + 12-Scenario Sales Playbook + CBM Calculator + Quote/PI/CI/PL)"
     ],
     "highlightsZh": [
-      "多品牌顺位接力发信池（#1 发满日限自动接力 #2，跟进与 CRM 严锁品牌）+ 已发邮件总台账随时查正文与一键转入 CRM",
+      "多品牌独立发件箱（#1 发满当日上限后由 #2 接力，跟进与 CRM 严锁品牌）+ 已发邮件总台账随时查正文与一键转入 CRM",
       "极简高转化发信：单分值放宽门禁 + 全天即刻/客户当地工作时间一键切换 + 3/7/14 天同线程跟进与复合隐私退订拦截",
-      "双端零断连防卡机：SQLite WAL 并发读写防断连 + Windows 代理/AliDNS/Bing 直抓提速与同步深挖 + BRK1 一步极简激活",
+      "双端稳定运行：SQLite WAL 防断连 + Windows 代理/AliDNS/Bing 直连适配 + BRK1 一步激活",
       "全链路防丢 CRM 档案库（多邮箱自动归档 + WhatsApp 边看边存 + 12 场景棘手话术 + CBM 算价与报价/PI/CI/PL 闭环）"
     ],
-    "ctaPrimaryEn": "Explore BuyerNova 4.6 →",
-    "ctaPrimaryZh": "查看 BuyerNova 4.6 详情 →",
+    "ctaPrimaryEn": "Explore BuyerNova →",
+    "ctaPrimaryZh": "查看 BuyerNova 详情 →",
     "urlEn": "/products/buyer-radar",
     "urlZh": "/zh/products/buyer-radar",
     "priceFromEn": "$9 (24h Sprint) · $199/yr Pro",

@@ -461,7 +461,7 @@
         packetBox.style.display = 'block';
       }
 
-      const waNum = orderForm.getAttribute('data-wa') || '17207110964';
+      const waNum = orderForm.getAttribute('data-wa') || '8617207110964';
       const supMail = (orderForm.getAttribute('data-email') || '').trim();
       if (waBtn) {
         waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(summary)}`;

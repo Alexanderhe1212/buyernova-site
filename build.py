@@ -169,10 +169,10 @@ def build_site() -> None:
           <p>{support_contact_html} · 💬 WhatsApp <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">{esc(brand['whatsappDisplay'])}</a></p>
         </div>
         <div class="footer-col">
-          <p class="footer-h">{'旗舰软件与矩阵' if zh else 'Software Matrix'}</p>
+          <p class="footer-h">{'软件' if zh else 'Software'}</p>
           <ul>
             <li><a href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">{'下载 BuyerNova' if zh else 'Download BuyerNova'}</a></li>
-            <li><a href="{'/zh/products' if zh else '/products'}">{'全部商业软件矩阵' if zh else 'All Products & Suite'}</a></li>
+            <li><a href="{'/zh/products' if zh else '/products'}">{'产品介绍' if zh else 'Product Overview'}</a></li>
             <li><a href="{'/zh/open-source' if zh else '/open-source'}">{'GitHub 开源与下载中心' if zh else 'GitHub Open-Source Hub'}</a></li>
             <li><a href="{'/zh/changelog' if zh else '/changelog'}">{'版本迭代日志 (Changelog)' if zh else 'Release Changelog'}</a></li>
           </ul>
@@ -794,12 +794,12 @@ def build_site() -> None:
           <div>
             <span class="card-badge" style="margin-bottom:8px">{'外贸人做给外贸人 · 创始人直连承诺' if zh else "FOUNDER'S NOTE · BUILT BY AN EXPORTER"}</span>
             <h3 style="margin:0;font-size:22px;color:var(--ink)">{'我们自己每天也在用 BuyerNova 开发真实海外 B2B 客户。' if zh else 'We run our own export pipeline on BuyerNova every single day.'}</h3>
-            <p class="founder-quote">{'BuyerNova 不是外包公司画出来的 PPT 概念，而是源于我们自己在出口一线踩过的所有坑：英文红海卷不动、云端名单高退信伤企业邮、报价和 WhatsApp 散落在各处导致丢单。因此我们坚持「先免费免码试搜 3 次、24 小时体验卡可全额抵扣、工作日 4 小时内真人直连支持」，让您亲眼看到效果再决定。' if zh else 'BuyerNova came out of our own export work: crowded English directories, bounce-heavy lists that hurt company domains, and quotes scattered across email and WhatsApp. We use these safeguards in our own daily outreach, and support is answered by the people who build it.'}</p>
+            <p class="founder-quote">{'BuyerNova 不是外包公司画出来的 PPT 概念，而是源于我们自己在出口一线踩过的所有坑：英文红海卷不动、云端名单高退信伤企业邮、报价和 WhatsApp 散落在各处导致丢单。因此我们坚持「先免费免码试搜 3 次、24 小时体验卡可全额抵扣、1 个工作日内真人回复」，让您亲眼看到效果再决定。' if zh else 'BuyerNova came out of our own export work: crowded English directories, bounce-heavy lists that hurt company domains, and quotes scattered across email and WhatsApp. We use these safeguards in our own daily outreach, and support is answered by the people who build it.'}</p>
             <div class="founder-meta">
               <div class="founder-avatar">BN</div>
               <div>
                 <strong style="display:block;font-size:14px;color:var(--ink)">{'BuyerNova 创始人工程团队' if zh else 'BuyerNova Founder & Engineering Team'}</strong>
-                <span style="font-size:12.5px;color:var(--muted)">{'工作日 4 小时内响应 · ' if zh else 'Direct human response within 4 business hours · '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a> · <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">WhatsApp</a></span>
+                <span style="font-size:12.5px;color:var(--muted)">{'1 个工作日内回复 · ' if zh else 'Human reply within 1 business day · '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a> · <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">WhatsApp</a></span>
               </div>
             </div>
           </div>
@@ -814,16 +814,6 @@ def build_site() -> None:
       </div>
     </section>
 
-    <section class="section" style="padding-top:16px">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">🧩 {'多软件商业矩阵 · 持续上新' if zh else 'MULTI-PRODUCT SOFTWARE STUDIO'}</div>
-          <h2>{'BuyerNova 与配套工具' if zh else 'BuyerNova and Related Tools'}</h2>
-          <p>{'以旗舰获客与外贸 CRM 系统 BuyerNova 为核心，协同团队防撞单套件与 GitHub 开源工具集。' if zh else 'Anchored by BuyerNova and expanding across team anti-collision outreach and GitHub utilities.'}</p>
-        </div>
-        <div class="bento-grid">{prod_cards}</div>
-      </div>
-    </section>
 
     <section class="section" style="padding-top:10px" id="pricing">
       <div class="container">
@@ -913,9 +903,9 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">🧩 {'多软件产品矩阵 · 统一硬件授权生态' if zh else 'MULTI-PRODUCT SOFTWARE STUDIO'}</div>
-          <h1>{'我们的商业软件与外贸自动化矩阵' if zh else 'Commercial Software & Trade Automation Matrix'}</h1>
-          <p>{'每一款发布的桌面软件与开源工具均坚守「本地数据私有、无套路高性价比、直击外贸真实利润环节」三大铁律。' if zh else 'Every tool we ship is local-first, evidence-bounded, and engineered around real B2B revenue workflows.'}</p>
+          <div class="eyebrow">🧩 {'产品' if zh else 'PRODUCT'}</div>
+          <h1>{'BuyerNova：外贸买家研究与 CRM 桌面软件' if zh else 'BuyerNova: B2B Buyer Research & Export CRM'}</h1>
+          <p>{'目前我们只提供一款软件 BuyerNova：数据存在本机，按电脑授权，Mac 与 Windows 通用。' if zh else 'BuyerNova is our only product: local-first, licensed per machine, for Mac and Windows.'}</p>
         </div>
         <div class="bento-grid">{prod_cards}</div>
       </div>
@@ -927,9 +917,9 @@ def build_site() -> None:
             zh,
             f"{'软件产品：BuyerNova 与配套工具' if zh else 'Products: BuyerNova & Related Tools'} | {bname}",
             (
-                f"浏览 {bname} 的软件：外贸买家研究与 CRM 桌面软件 BuyerNova、团队防撞单功能 OutreachPilot 与计费重报价工具。"
+                f"{bname} 是一款外贸买家研究与 CRM 桌面软件，支持 macOS 与 Windows，提供 24 小时体验卡、专业年卡和 5 席团队版。"
                 if zh
-                else f"Desktop tools by {bname}: BuyerNova buyer research and export CRM, OutreachPilot team guard, and TradeQuote CBM utilities."
+                else f"{bname} is B2B buyer research and export CRM desktop software for macOS and Windows, with a 24-hour pass, Pro annual and 5-seat team plans."
             ),
             matrix_body,
             [software_schema],
@@ -1474,7 +1464,7 @@ def build_site() -> None:
         <h2>{'1. 硬件绑定与免费换机' if zh else '1. Hardware Licensing & Free PC Transfers'}</h2>
         <p>{'BuyerNova 采用一机一码 ECDSA P-256 离线数字签名授权。商业年卡用户在有效期内享有每年 2 次免费更换电脑/重装系统迁移服务，联系客服提供原订单号与新机器码即可 10 分钟内完成换发。' if zh else 'BuyerNova uses ECDSA P-256 hardware-bound license keys. Annual Pro & Team license holders receive 2 free machine transfers per year for hardware upgrades or OS reinstalls.'}</p>
         <h2>{'2. 体验卡抵扣与退款政策' if zh else '2. Sprint Pass Credit & Refund Policy'}</h2>
-        <p>{'每台新设备提供 3 次免码免费试搜，且提供 24 小时极速体验卡（¥39 / $9），48 小时内升级商业年卡全额抵扣。数字授权码签发后即刻生效，如因软件技术故障导致在兼容系统（Windows 10/11 或 macOS 12+）上无法正常运行且 48 小时内无法远程解决，支持全额退款。' if zh else 'Every new device includes 3 free sandbox searches, plus an optional 24-Hour Sprint Pass ($9) credited in full toward an Annual Pro upgrade within 48 hours. If BuyerNova fails to run on a supported Windows 10/11 or macOS 12+ system and cannot be resolved by support within 48 hours, we issue a full refund.'}</p>
+        <p>{'每台新设备提供 3 次免码免费试搜，且提供 24 小时极速体验卡（¥39 / $9），48 小时内升级商业年卡可全额抵扣（升级时联系客服，提供体验卡订单号即可）。数字授权码签发后即刻生效，如因软件技术故障导致在兼容系统（Windows 10/11 或 macOS 12+）上无法正常运行且 48 小时内无法远程解决，支持全额退款。' if zh else 'Every new device includes 3 free sandbox searches, plus an optional 24-Hour Sprint Pass ($9) credited in full toward an Annual Pro upgrade within 48 hours (contact support with your Sprint Pass order when upgrading). If BuyerNova fails to run on a supported Windows 10/11 or macOS 12+ system and cannot be resolved by support within 48 hours, we issue a full refund.'}</p>
         <h2>{'3. 合规使用' if zh else '3. Acceptable B2B Use'}</h2>
         <p>{'软件仅限合法的 B2B 商业调研与企业联络使用。使用者需自行遵守所在国家和收件人所在国家的法规（如欧盟/英国 GDPR 与 PECR、美国 CAN-SPAM、加拿大 CASL），并：' if zh else 'BuyerNova is for legitimate B2B buyer research and business correspondence only. You are responsible for complying with the laws of your country and your recipients’ countries (for example EU/UK GDPR and PECR, US CAN-SPAM, Canada CASL), and you agree to:'}</p>
         <ul>

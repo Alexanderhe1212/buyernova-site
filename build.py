@@ -751,6 +751,58 @@ def build_site() -> None:
       </div>
     </section>
 
+    <section class="section reveal" id="trust">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🔐 {'可核验的安全透明 · 零风险先试后买' if zh else 'VERIFIABLE SECURITY & ZERO-RISK GUARANTEE'}</div>
+          <h2>{'不用盲信宣传，每一项安全与效果承诺都可以自己验证。' if zh else 'Built for verifiable trust—not black-box promises.'}</h2>
+          <p>{'安装外贸软件前，您最关心的无非三件事：客户数据安全吗？会不会伤企业邮域名？付款后有没有真人兜底？以下全部公开可查。' if zh else 'Before installing any desktop CRM on your work machine, you deserve transparent architecture, clean installers, and real human accountability.'}</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-icon">🗄️</div>
+            <h3>{'100% 本地 SQLite 可自查' if zh else 'Inspectable Local SQLite Vault'}</h3>
+            <p>{'您的所有买家线索、报价单、PI 与邮箱配置均保存在本机硬盘，断网可查、随时可导出 CSV，绝不上传任何第三方云端数据库。' if zh else 'Every buyer record, quote, proforma invoice, and mailbox setting stays strictly on your Mac or Windows disk. Export to CSV anytime—zero cloud lock-in.'}</p>
+            <span class="trust-proof">✓ WAL Local DB · Keychain / DPAPI</span>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon">🐙</div>
+            <h3>{'GitHub 公开构建 + SHA-256 校验' if zh else 'Public GitHub Releases & SHA-256'}</h3>
+            <p>{'官方 Mac/Windows 安装包托管在公开 GitHub Releases，附完整版本迭代日志与 SHA-256 哈希指纹，拒绝来路不明的私发压缩包。' if zh else 'Official macOS & Windows installers are published openly on GitHub Releases with transparent changelogs and verifiable SHA-256 checksums.'}</p>
+            <a class="trust-proof" href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">↗ {'核验 GitHub Releases 与哈希' if zh else 'Inspect Public Releases ↗'}</a>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon">🛡️</div>
+            <h3>{'5 道门禁 + 30/天保守养号' if zh else '5-Gate Domain Safety Architecture'}</h3>
+            <p>{'前置拦截欧盟法务雷区（recht@/datenschutz@）与失效 MX 域名，默认 30 封/天阶梯起步，客户回信即停，专为长期守护企业域名设计。' if zh else 'Blocks EU legal traps (recht@, datenschutz@) and dead MX domains before queuing, starts at 30/day (+10/week), and halts automatically on reply.'}</p>
+            <span class="trust-proof">✓ ECDSA P-256 · Pre-Send MX Guard</span>
+          </div>
+        </div>
+
+        <div class="founder-note">
+          <div>
+            <span class="card-badge" style="margin-bottom:8px">{'外贸人做给外贸人 · 创始人直连承诺' if zh else "FOUNDER'S NOTE · BUILT BY AN EXPORTER"}</span>
+            <h3 style="margin:0;font-size:22px;color:var(--ink)">{'我们自己每天也在用 BuyerNova 开发真实海外 B2B 客户。' if zh else 'We run our own export pipeline on BuyerNova every single day.'}</h3>
+            <p class="founder-quote">{'BuyerNova 不是外包公司画出来的 PPT 概念，而是源于我们自己在出口一线踩过的所有坑：英文红海卷不动、云端名单高退信伤企业邮、报价和 WhatsApp 散落在各处导致丢单。因此我们坚持「先免费免码试搜 3 次、24 小时体验卡可全额抵扣、工作日 4 小时内真人直连支持」，让您亲眼看到效果再决定。' if zh else 'BuyerNova was born out of real export frustrations—crowded English directories, bounce-heavy cloud lists that damage corporate domains, and scattered quotes across email and WhatsApp. Every safeguard in v4.7 is battle-tested in our own daily operations, backed by direct human support rather than outsourced bots.'}</p>
+            <div class="founder-meta">
+              <div class="founder-avatar">BN</div>
+              <div>
+                <strong style="display:block;font-size:14px;color:var(--ink)">{'BuyerNova 创始人工程团队' if zh else 'BuyerNova Founder & Engineering Team'}</strong>
+                <span style="font-size:12.5px;color:var(--muted)">{'工作日 4 小时内响应 · ' if zh else 'Direct human response within 4 business hours · '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a> · <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">WhatsApp</a></span>
+              </div>
+            </div>
+          </div>
+          <div class="guarantee-stack">
+            <strong style="font-size:14px;color:var(--ink);margin-bottom:4px">{'零风险试错与售后保障' if zh else 'Zero-Risk Buyer Protection'}</strong>
+            <div class="g-row"><span class="g-check">✓</span><span>{'新机免绑卡免费试搜 3 次，先验货再付费' if zh else '3 free live sandbox searches with zero card required'}</span></div>
+            <div class="g-row"><span class="g-check">✓</span><span>{'¥39 / $9 24h 体验卡 48 小时内升年卡 100% 抵扣' if zh else '$9 24h Sprint Pass credited 100% toward Annual Pro within 48h'}</span></div>
+            <div class="g-row"><span class="g-check">✓</span><span>{'年卡含每年 2 次免费换机迁移（团队版 5 次/年）' if zh else '2 free PC license transfers/year on Pro (5/year on Team)'}</span></div>
+            <div class="g-row"><span class="g-check">✓</span><span>{'公开透明的 ' if zh else 'Clear, transparent '}<a href="{pfx}/refund">{'退款与售后政策 →' if zh else 'Refund Policy →'}</a></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" style="padding-top:16px">
       <div class="container">
         <div class="section-head">

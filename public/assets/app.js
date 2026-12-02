@@ -266,4 +266,110 @@
       } catch {}
     });
   }
+
+  /* 6. Online checkout (Creem): pay by card / PayPal, license is issued automatically by the webhook */
+  const onlineBtn = document.getElementById('btnOnlineCheckout');
+  const onlineMsg = document.getElementById('onlineCheckoutMsg');
+  let onlinePlans = [];
+  function syncOnlineBtn() {
+    if (!onlineBtn || !planSel) return;
+    onlineBtn.style.display = onlinePlans.includes(planSel.value) ? 'inline-flex' : 'none';
+  }
+  if (onlineBtn && planSel) {
+    fetch('/api/checkout', { headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : { plans: [] }))
+      .then((d) => {
+        onlinePlans = Array.isArray(d.plans) ? d.plans : [];
+        syncOnlineBtn();
+      })
+      .catch(() => {});
+    planSel.addEventListener('change', syncOnlineBtn);
+    onlineBtn.addEventListener('click', async () => {
+      if (!checkMid()) {
+        midInput.focus();
+        return;
+      }
+      onlineBtn.disabled = true;
+      if (onlineMsg) {
+        onlineMsg.className = 'mid-status';
+        onlineMsg.textContent = isZh ? '正在打开安全支付页面…' : 'Opening secure checkout…';
+      }
+      try {
+        const r = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            plan: planSel.value,
+            mid: midInput.value.trim(),
+            email: (document.getElementById('orderEmail') || {}).value || '',
+            company: (document.getElementById('orderCompany') || {}).value || '',
+            lang: isZh ? 'zh' : 'en'
+          })
+        });
+        const d = await r.json();
+        if (!r.ok || !d.checkout_url) throw new Error(d.error || 'checkout failed');
+        window.location.href = d.checkout_url;
+      } catch (err) {
+        if (onlineMsg) {
+          onlineMsg.className = 'mid-status err';
+          onlineMsg.textContent = (isZh ? '⚠️ 暂时无法在线支付：' : '⚠️ Online payment unavailable: ') + err.message;
+        }
+        onlineBtn.disabled = false;
+      }
+    });
+  }
+
+  /* 7. Payment success page: poll for the auto-issued BRK1 code */
+  const successBox = document.getElementById('orderSuccess');
+  if (successBox) {
+    const statusEl = document.getElementById('orderStatusText');
+    const codeBox = document.getElementById('orderCodeBox');
+    const codeEl = document.getElementById('orderCode');
+    const copyCode = document.getElementById('btnCopyCode');
+    let tries = 0;
+    const poll = async () => {
+      tries += 1;
+      try {
+        const r = await fetch('/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ query: window.location.search })
+        });
+        const d = await r.json();
+        if (r.ok && d.status === 'issued' && d.code) {
+          codeEl.value = d.code;
+          codeBox.style.display = 'block';
+          statusEl.className = 'mid-status ok';
+          statusEl.textContent = isZh
+            ? `✓ 注册码已签发（机器码 ${d.mid}，到期 ${String(d.exp || '').slice(0, 10)}）`
+            : `✓ License issued (machine ${d.mid}, valid until ${String(d.exp || '').slice(0, 10)})`;
+          return;
+        }
+        if (r.ok && d.status === 'manual') {
+          statusEl.className = 'mid-status err';
+          statusEl.textContent = isZh ? '付款已收到，但需要人工签发注册码，请联系我们。' : 'Payment received; this order needs a manual license. Please contact us.';
+          return;
+        }
+        if (!r.ok) {
+          statusEl.className = 'mid-status err';
+          statusEl.textContent = (isZh ? '无法读取订单：' : 'Cannot read this order: ') + (d.error || r.status);
+          return;
+        }
+      } catch {}
+      if (tries < 40) setTimeout(poll, 3000);
+      else {
+        statusEl.className = 'mid-status err';
+        statusEl.textContent = isZh ? '签发时间比预期长，请联系我们人工补发。' : 'This is taking longer than expected. Please contact us.';
+      }
+    };
+    poll();
+    if (copyCode) {
+      copyCode.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(codeEl.value);
+          copyCode.textContent = isZh ? '✓ 已复制' : '✓ Copied';
+        } catch {}
+      });
+    }
+  }
 })();

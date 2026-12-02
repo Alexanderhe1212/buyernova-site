@@ -12,10 +12,10 @@
     "badgeZh": "旗舰商用全闭环版 · v4.6.1",
     "nameEn": "BuyerNova 4.6",
     "nameZh": "BuyerNova 4.6 全球获客与防丢 CRM 系统",
-    "pitchEn": "End-to-end local-first B2B export OS: 24-language native discovery with Windows proxy/AliDNS parity, sequential multi-brand sender relay (100+/day per brand), Full-Text Sent Mail Ledger with 1-click CRM 2.0 promotion, unified Email/WhatsApp/WeChat vault, AI deal-blocker briefs & Quote/PI/CI/PL suite.",
+    "pitchEn": "End-to-end local-first B2B buyer research & export CRM desktop suite: multilingual public buyer discovery, email syntax/MX verification, conservative multi-brand 1-to-1 outreach (30/day start, +10/week), Full-Text Sent Mail Ledger with 1-click CRM promotion, unified Email/WhatsApp vault & Quote/PI/CI/PL workflow.",
     "pitchZh": "从找客户到成交复购的一体化本地桌面外贸系统：24 国母语极速搜客（Windows/macOS 同等深度与速度）、多品牌顺位接力发信池（每品牌日发 100+ 互不串号）、已发邮件总台账与一键转 CRM 2.0、邮件/WhatsApp/微信防丢档案库、AI 卡点分析与报价→PI→CI→PL 统一单据。",
     "highlightsEn": [
-      "Sequential Multi-Brand Sender Relay (#1 → #2, 100+/day each) + Full-Text Sent Mail Ledger with 1-Click Promote to CRM 2.0",
+      "Multi-Brand Sender Isolation (30/day conservative start, +10/week) + Full-Text Sent Mail Ledger with 1-Click Promote to CRM",
       "Relaxed Single-Score Outreach + Instant / Recipient Business-Hours Toggle + 3/7/14-Day Threaded Follow-Ups & Compound Privacy Blocker",
       "Cross-Platform Rock-Solid Runtime: SQLite WAL Anti-Disconnect + Windows Registry Proxy / AliDNS / Bing HTML Parity + 1-Step BRK1 Activation",
       "Unified Anti-Loss CRM Vault (Multi-Mailbox IMAP + WhatsApp Archiver + 12-Scenario Sales Playbook + CBM Calculator + Quote/PI/CI/PL)"

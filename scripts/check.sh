@@ -5,5 +5,6 @@ cd "$(dirname "$0")/.."
 python3 build.py
 python3 scripts/validate_site.py
 node --test tests/license.test.mjs tests/canonical-host.test.mjs
-for f in functions/api/*.js functions/api/*/*.js lib/*.js public/assets/app.js; do node --check "$f"; done
+find functions lib -name "*.js" -print0 | xargs -0 -n1 node --check
+node --check public/assets/app.js
 echo "✅ All checks passed. Safe to push."

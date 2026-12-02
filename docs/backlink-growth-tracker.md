@@ -14,3 +14,5 @@
 
 ### 2026-12-01 (20:30 Evening Linkable Asset Update)
 - **New Bilingual Linkable Asset Published**: `https://buyernova.com/docs/email-whatsapp-unified-b2b-export-crm-guide` & `https://buyernova.com/zh/docs/email-whatsapp-unified-b2b-export-crm-guide` (with inline SVG omnichannel identity-binding architecture diagram + 4-alert anti-ghosting framework) — ready as technical documentation reference for AlternativeTo / SaaSHub / IndieHackers / GitHub Discussions white-hat profiles.
+
+- **2026-12-02 (Morning)**: Published bilingual deliverability playbook `https://buyernova.com/docs/b2b-cold-email-verification-zero-bounce-mx-smtp-guide` & `/zh/docs/b2b-cold-email-verification-zero-bounce-mx-smtp-guide` (with inline 3-gate verification SVG) — ready for white-hat B2B email deliverability communities & GitHub release cross-links.

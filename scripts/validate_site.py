@@ -78,8 +78,13 @@ def main() -> int:
     urls = [n.findtext("s:loc", "", ns) for n in sm_root.findall("s:url", ns)]
     lastmods = [n.findtext("s:lastmod", "", ns) for n in sm_root.findall("s:url", ns)]
     articles = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
-    expected_urls = 26 + 2 * len(articles)
+    # 12 bilingual static route pairs (payment success page is noindex and excluded) + articles
+    expected_urls = 24 + 2 * len(articles)
     assert len(urls) == expected_urls and all(lastmods), f"Expected {expected_urls} dated sitemap URLs, got {len(urls)}"
+    for success_path in ("activate/success", "zh/activate/success"):
+        sp = PageInspector((DIST / success_path / "index.html").read_text(encoding="utf-8"))
+        assert sp.robots == ["noindex, follow"], f"/{success_path} must be noindex"
+        assert f"{site_url}/{success_path}" not in urls, f"/{success_path} must not be in sitemap"
 
     seen_titles = set()
     seen_descs = set()

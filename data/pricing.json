@@ -14,22 +14,22 @@
     "priceCnyMonthly": 39,
     "priceCnyAnnual": 39,
     "billingNoteEn": "Exact 24-hour hardware pass (limit 1x per machine) · 100% credited if you upgrade within 48h",
-    "billingNoteZh": "精确 24 小时真机实战（每台电脑终身限领 1 次防薅）· 48h 内升年卡全额抵扣 ¥39",
-    "descEn": "Verify BuyerNova 4.6 speed and decision-maker precision on your exact product keywords before buying an annual license.",
-    "descZh": "装在自己电脑上用您的真实产品词狂测 24 小时，亲眼验证 3 秒流式搜客速度与纯采购/老板邮箱纯度（不含任何客服死信箱）。",
+    "billingNoteZh": "精确 24 小时真机实战（每台电脑限领 1 次）· 48h 内升年卡全额抵扣 ¥39",
+    "descEn": "Test BuyerNova on your own product keywords for 24 hours before buying an annual license.",
+    "descZh": "装在自己电脑上，用您的真实产品词实测 24 小时，看看找到的海外买家官网和商务联系方式是否符合预期。",
     "featuresEn": [
-      "Exact 24-Hour Hardware Pass (1x Lifetime Limit per BRM ID)",
-      "Full 24-Language Minor-Language Buyer Fission & 3x Fast Crawl",
-      "Strict Zero-Support-Email Filter (Penetrates Impressum & B2B Desks)",
-      "7-Platform Social & WhatsApp Check + Up to 25 Live Test Emails",
-      "Bulk CSV/Excel Export Unlocked Upon Upgrading to Pro/Team"
+      "Exact 24-Hour Hardware Pass (1 per BRM machine ID)",
+      "Full 24-Language Native Buyer Research",
+      "Support-Inbox Filter (checks Impressum & B2B pages)",
+      "Social Profile Matching + Up to 25 Live Test Emails",
+      "CSV/Excel Export Unlocked on Pro/Team"
     ],
     "featuresZh": [
       "精确 24 小时真机实战授权（单台设备硬件码限领 1 次）",
-      "完整开放 24 国母语裂变引擎与 10 线程极速并发深挖",
-      "自动硬性剔除 12 国售后客服邮箱，直挖法人/采购总监邮箱",
-      "开放 7 大社媒穿透、WhatsApp 验号与 25 封真实发信测试",
-      "防搬库保护：批量导出 CSV/Excel 报表在升级正式版后即刻解锁"
+      "完整开放 24 国母语买家研究",
+      "自动跳过 12 种语言的售后客服信箱，查看官网公开的商务联系方式",
+      "社媒主页归一 + 最多 25 封真实发信测试",
+      "CSV/Excel 导出在升级正式版后解锁"
     ]
   },
   {
@@ -47,24 +47,24 @@
     "priceCnyMonthly": 199,
     "priceCnyAnnual": 1280,
     "billingNoteEn": "Billed $199/year (just $0.54/day · save 43%) · Includes 2x/yr free PC transfer",
-    "billingNoteZh": "年付仅 ¥1,280/年（折合 ¥3.5/天，不到业务员一天底薪零头）· 含全年免费更新",
-    "descEn": "Built for export factories, trading companies, and B2B founders running daily global buyer acquisition.",
-    "descZh": "专为外贸工厂老板、跨境品牌与外贸 SOHO 打造：全年无限次挖掘全球高毛利本土买家，成交 1 个小试单即回本十倍。",
+    "billingNoteZh": "年付 ¥1,280/年（约 ¥3.5/天）· 含全年免费更新",
+    "descEn": "For export factories, trading companies and B2B founders who research overseas buyers every day.",
+    "descZh": "适合外贸工厂、跨境品牌与外贸 SOHO：全年不限次数研究海外本土买家，并在本机管理客户跟进。",
     "featuresEn": [
-      "1 Hardware License + Unlimited CSV/Excel Full Lead Export",
-      "Unlimited 24-Language Global, Map & Trade-Show Searches",
-      "EU Statutory Impressum / Mentions Légales Executive Penetration",
-      "Live WhatsApp Registration Scanner (Auto-Excludes +86)",
-      "5-Gate Pre-Send Guard + Conservative Warm-Up (30/day start, +10/week)",
+      "1 Hardware License + CSV/Excel Export of Your Own Records",
+      "Unlimited 24-Language Website, Map & Trade-Show Research",
+      "Checks EU Impressum / Mentions Légales Pages for Published Contacts",
+      "WhatsApp Chat Archiving into Buyer Records",
+      "5-Gate Pre-Send Checks + Conservative Ramp (30/day start, +10/week)",
       "Includes 2 Free Machine Re-Bindings/Year + 12-Month Updates"
     ],
     "featuresZh": [
-      "1 台主控电脑全年授权 + 解锁无限制一键导出 Excel / CSV 全库报表",
-      "不限次数 24 国小语种搜客、海外地图商圈与全球展会两跳挖掘",
-      "内置欧洲法定法人页穿透 + 去客服邮箱提纯，直达老板与采购部",
-      "解锁 WhatsApp Web 扫码实测海外号码开通核验（严格剔除 +86）",
-      "5 道门禁邮箱验真 + 合规阶梯养号（每日 30 封起步，每周稳步 +10）",
-      "尊享每年 2 次重装/换新电脑免费迁移机器码 + 12 个月免费热更新"
+      "1 台电脑全年授权 + 可把自己的客户档案导出为 Excel / CSV",
+      "不限次数 24 国小语种官网、海外地图与展会名录研究",
+      "查看欧盟企业依法公开的 Impressum / Mentions Légales 页面中的商务联系方式",
+      "WhatsApp 聊天记录一键归档进客户档案",
+      "5 道发信前门禁 + 保守发送节奏（每日 30 封起步，每周 +10）",
+      "每年 2 次重装/换新电脑免费迁移机器码 + 12 个月免费更新"
     ]
   },
   {
@@ -82,22 +82,22 @@
     "priceCnyMonthly": 450,
     "priceCnyAnnual": 2980,
     "billingNoteEn": "Billed $499/year for up to 5 separate Windows/Mac machines ($99/seat/yr)",
-    "billingNoteZh": "¥2,980/年可激活 5 台业务员电脑（单席位仅 ¥596/年，不到传统软件零头）",
-    "descEn": "Equip your entire export sales department with anti-collision root-domain locks, custom industry glossaries, and 500/day caps.",
-    "descZh": "一次采购武装整个外贸业务部：每人独立电脑独立企业邮，根域名防撞单锁定，员工离职客户资产 100% 留存公司。",
+    "billingNoteZh": "¥2,980/年可激活 5 台业务员电脑（单席位约 ¥596/年）",
+    "descEn": "For export sales teams: separate machines and mailboxes per rep, root-domain locks against double-pitching, and custom industry glossaries.",
+    "descZh": "适合外贸业务团队：每人独立电脑独立企业邮，根域名防撞单锁定，员工离职客户档案留在公司。",
     "featuresEn": [
       "Up to 5 Independent Hardware Machine-Code Licenses (Win/Mac)",
-      "Includes OutreachPilot Root-Domain Anti-Collision Guard",
-      "Up to 500 Emails/Day Warm-Up Ceiling Across Multi-SMTP",
+      "Root-Domain Lock So Two Reps Don't Pitch the Same Buyer",
+      "Same Conservative Ramp on Every Seat (30/day start, +10/week)",
       "Custom Industry 24-Language Buyer Glossary Setup Included",
       "Up to 5 Free Seat Re-Bindings/Year (Rep Turnover Protection)"
     ],
     "featuresZh": [
       "包含 5 个独立硬件机器码授权名额（Windows / Mac 混装通用）",
-      "包含 OutreachPilot 团队根域名防撞单系统，杜绝多业务员抢同一客户",
-      "单机支持高达 500 封/日阶梯发信上限 + 一键配置腾讯/阿里/Gmail 企业邮",
-      "1对1协助定制贵司专属细分品类的 24 国小语种母语商业词库",
-      "支持员工离职/换电脑每年最多 5 次免费换绑机器码 + 支持对公与开票"
+      "根域名防撞单锁定，避免多个业务员重复开发同一客户",
+      "每台电脑都按保守节奏发信（每日 30 封起步，每周 +10）+ 一键配置腾讯/阿里/Gmail 企业邮",
+      "1 对 1 协助定制贵司细分品类的 24 国小语种母语商业词库",
+      "员工离职/换电脑每年最多 5 次免费换绑机器码"
     ]
   }
 ]

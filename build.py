@@ -186,7 +186,7 @@ def build_site() -> None:
       </div>
       <div style="border-top:1px solid rgba(148,163,184,0.14);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
         <span>© 2026 {esc(bname)}. {'本地 SQLite 私有架构 · 一机一码 ECDSA 数字签名 · 年卡免费换机保障。' if zh else 'Local-First Privacy Architecture · ECDSA Hardware Licensing.'}</span>
-        <span><a href="{switch_href}">{switch_label}</a> · <a href="{'/zh/privacy' if zh else '/privacy'}">{'隐私政策' if zh else 'Privacy'}</a> · <a href="{'/zh/terms' if zh else '/terms'}">{'授权条款' if zh else 'Terms'}</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
+        <span><a href="{switch_href}">{switch_label}</a> · <a href="{'/zh/privacy' if zh else '/privacy'}">{'隐私政策' if zh else 'Privacy'}</a> · <a href="{'/zh/terms' if zh else '/terms'}">{'授权条款' if zh else 'Terms'}</a> · <a href="{'/zh/refund' if zh else '/refund'}">{'退款政策' if zh else 'Refunds'}</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
       </div>
     </div>
   </footer>"""
@@ -852,11 +852,10 @@ def build_site() -> None:
 
         # 6. CHECKOUT & MACHINE-CODE ACTIVATION CENTER: /activate
         pp = ck.get("paypalUrls", {})
-        ls = ck.get("lemonSqueezyUrls", {})
-        pay_trial = ls.get("trial") or pp.get("trial") or ""
-        pay_monthly = ls.get("monthly") or pp.get("monthly") or ""
-        pay_pro = ls.get("pro") or pp.get("pro") or ""
-        pay_team = ls.get("team") or pp.get("team") or ""
+        pay_trial = pp.get("trial") or ""
+        pay_monthly = pp.get("monthly") or ""
+        pay_pro = pp.get("pro") or ""
+        pay_team = pp.get("team") or ""
 
         activate_body = f"""
     <section class="section">
@@ -898,11 +897,15 @@ def build_site() -> None:
                 <input id="orderPayRef" name="payment_ref" type="text" placeholder="{'例如：微信已付 ¥1280 尾号 6821 / PayPal Paid' if zh else 'e.g. Paid via PayPal / Alipay, or Request Visa/MasterCard Link'}">
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" id="btnOnlineCheckout" class="btn btn-primary" style="display:none;width:100%">
+                  💳 {'在线刷卡 / PayPal 支付，付款后自动发码 →' if zh else 'Pay online (card / PayPal) — license issued automatically →'}
+                </button>
+                <div id="onlineCheckoutMsg" class="mid-status" style="width:100%"></div>
                 <a id="btnDirectIntlCheckout" class="btn btn-secondary" style="display:none;width:100%" href="#" target="_blank" rel="noopener"
                    data-pay-trial="{esc(pay_trial)}" data-pay-monthly="{esc(pay_monthly)}" data-pay-pro="{esc(pay_pro)}" data-pay-team="{esc(pay_team)}">
                   💳 {'使用国际信用卡 / PayPal 在线支付 ↗' if zh else 'Pay Online via Card / PayPal / Apple Pay ↗'}
                 </a>
-                <button type="submit" class="btn btn-primary" style="width:100%">{'✅ 核验机器码并生成领码订单凭证 →' if zh else '✅ Validate Machine Code & Generate Order Packet →'}</button>
+                <button type="submit" class="btn btn-secondary" style="width:100%">{'已扫码付款？核验机器码并生成领码凭证 →' if zh else 'Paid by QR / transfer? Validate & generate order packet →'}</button>
               </div>
             </form>
 
@@ -1294,6 +1297,73 @@ def build_site() -> None:
             terms_body,
             [],
             lastmod="2026-12-01",
+        )
+
+    for zh in (False, True):
+        pfx = "/zh" if zh else ""
+        support = esc(brand.get("supportEmail") or "")
+        contact_line = (f'<a href="mailto:{support}">{support}</a>' if support else f'<a href="{pfx}/contact">{"联系我们" if zh else "contact us"}</a>')
+
+        # 9c. Payment success → shows the auto-issued BRK1 code (/activate/success)
+        success_body = f"""
+    <section class="section">
+      <div class="container prose" id="orderSuccess" data-zh="{'1' if zh else '0'}">
+        <h1>{'付款成功，正在为您签发注册码…' if zh else 'Payment received — issuing your license…'}</h1>
+        <p id="orderStatusText" class="mid-status">{'通常 5–30 秒内完成，请不要关闭本页。' if zh else 'This usually takes 5–30 seconds. Please keep this page open.'}</p>
+        <div id="orderCodeBox" style="display:none">
+          <label for="orderCode">{'您的 BRK1 注册码（只能在付款时填写的这台电脑上激活）' if zh else 'Your BRK1 license code (activates only on the machine code you entered)'}</label>
+          <textarea id="orderCode" rows="5" readonly style="width:100%;font-family:monospace;font-size:12.5px"></textarea>
+          <button type="button" id="btnCopyCode" class="btn btn-primary btn-sm">📋 {'复制注册码' if zh else 'Copy code'}</button>
+          <ol style="margin-top:14px">
+            <li>{'打开 BuyerNova 软件，在激活页粘贴注册码并点「激活」。' if zh else 'Open BuyerNova and paste the code on the activation screen.'}</li>
+            <li>{'请把注册码保存好；付款收据也会发到您的邮箱。' if zh else 'Keep this code safe; your payment receipt is also sent to your email.'}</li>
+          </ol>
+        </div>
+        <p style="margin-top:18px;color:var(--muted)">{'超过 2 分钟仍未显示？请带上付款邮箱或订单号联系 ' if zh else 'Nothing after 2 minutes? Contact '}{contact_line}{'，我们会人工补发。' if zh else ' with your payment email or order ID and we will issue it manually.'}</p>
+      </div>
+    </section>"""
+        write_page(
+            "/activate/success",
+            zh,
+            f"{'付款成功 · 获取注册码' if zh else 'Payment successful · Your license'} | {bname}",
+            "BuyerNova 在线付款成功页：付款后自动为您填写的电脑机器码签发一机一码 BRK1 注册码，复制后在软件激活页粘贴即可使用。" if zh else "BuyerNova payment success page: your hardware-bound BRK1 license code is signed automatically for the machine code you entered at checkout.",
+            success_body,
+            [],
+            lastmod="2026-12-02",
+        )
+
+        # 9d. Refund policy (/refund) — required by payment providers
+        refund_body = f"""
+    <section class="section">
+      <div class="container prose">
+        <h1>{'退款政策' if zh else 'Refund Policy'}</h1>
+        <p style="color:var(--muted)">{'最后更新：2026-12-02' if zh else 'Last updated: 2026-12-02'}</p>
+        <h2>{'1. 先免费试用' if zh else '1. Try before you buy'}</h2>
+        <p>{'每台电脑可免费试搜 3 次。购买前请先确认软件能在您的电脑上正常运行。' if zh else 'Every computer gets 3 free searches so you can confirm BuyerNova runs on your machine before paying.'}</p>
+        <h2>{'2. 可以退款的情况' if zh else '2. When we refund'}</h2>
+        <ul>
+          <li>{'购买后 7 天内，软件因技术故障无法在 Windows 10/11 或 macOS 12 及以上正常使用，且我们 48 小时内未能远程解决：全额退款。' if zh else 'Within 7 days of purchase, if BuyerNova cannot run on Windows 10/11 or macOS 12+ because of a technical fault we cannot fix within 48 hours: full refund.'}</li>
+          <li>{'重复付款或误购同一套餐：退还多付的部分。' if zh else 'Duplicate or accidental purchase of the same plan: the extra payment is refunded.'}</li>
+          <li>{'月卡、年卡购买后 7 天内且注册码尚未激活：全额退款。' if zh else 'Monthly or annual plans within 7 days of purchase whose code has not been activated: full refund.'}</li>
+        </ul>
+        <h2>{'3. 不退款的情况' if zh else '3. When we do not refund'}</h2>
+        <ul>
+          <li>{'24 小时体验卡激活后（体验卡本身用于试用；48 小时内升级年卡可全额抵扣）。' if zh else 'An activated 24-hour pass (it is the trial itself; it is credited in full if you upgrade within 48 hours).'}</li>
+          <li>{'已激活并正常使用超过 7 天的授权。' if zh else 'Licenses activated and working for more than 7 days.'}</li>
+          <li>{'违反授权条款（例如用于群发垃圾邮件）而被停用的授权。' if zh else 'Licenses revoked for breaching the terms (for example, spam).'}</li>
+        </ul>
+        <h2>{'4. 如何申请' if zh else '4. How to request a refund'}</h2>
+        <p>{'请带上付款邮箱、订单号和机器码联系 ' if zh else 'Contact '}{contact_line}{'。海外刷卡订单由支付服务商 Creem 原路退回，通常 5–10 个工作日到账；退款后对应注册码会被远程停用。' if zh else ' with your payment email, order ID and machine code. Card / PayPal orders are refunded by our payment provider Creem to the original method, usually within 5–10 business days. The license is deactivated after the refund.'}</p>
+      </div>
+    </section>"""
+        write_page(
+            "/refund",
+            zh,
+            f"{'退款政策' if zh else 'Refund Policy'} | {bname}",
+            "BuyerNova 软件授权退款政策：7 天内技术故障无法使用全额退款、未激活的月卡年卡可退、重复付款退还，以及申请退款的方式。" if zh else "BuyerNova refund policy: full refund within 7 days for unresolved technical faults or unactivated plans, duplicate payments returned, and how to request it.",
+            refund_body,
+            [],
+            lastmod="2026-12-02",
         )
 
     # 10. Emit sitemap.xml, robots.txt, llms.txt, IndexNow key & 404.html

@@ -25,16 +25,11 @@
     "wechatQrImage": "/assets/wechat-pay.png",
     "alipayQrImage": "/assets/alipay.png",
     "intlPayQrImage": "/assets/intl-pay.png",
-    "lemonSqueezyUrls": {
-      "trial": "https://...（可选：海外 $9 24h体验卡刷卡链接）",
-      "monthly": "https://...（可选：海外 $29 月卡刷卡链接）",
-      "pro": "https://...（可选：海外 $199 年卡刷卡链接）",
-      "team": "https://...（可选：海外 $499 团队版刷卡链接）"
-    }
+    "onlineProvider": "creem"
   }
 }
 ```
-> 注：只要填入了 `lemonSqueezyUrls` 或 `paypalUrls` 中的任一链接，`/activate` 结账页就会自动点亮 **「💳 使用国际信用卡 / PayPal 在线支付」** 按钮；未填时默认使用右侧收款码 + 订单凭证闭环。
+> 注：海外在线刷卡 / PayPal 走 Creem，付款后自动签发注册码，设置方法见 [`tools/README-payments.md`](tools/README-payments.md)（Lemon Squeezy 已于 2026-11-16 停止接受新商家，不再使用）。未配置 Creem 时，`/activate` 默认使用收款码 + 订单凭证闭环。
 
 ### 第 3 步：一键重编译并全站校验（< 1 秒完成）
 双击桌面的 **`打开软件独立站预览.command`**，或在终端执行：

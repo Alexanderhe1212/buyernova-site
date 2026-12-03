@@ -578,6 +578,11 @@
             : `✓ License issued (machine ${d.mid}, valid until ${String(d.exp || '').slice(0, 10)})`;
           return;
         }
+        if (r.ok && d.status === 'refunded') {
+          statusEl.className = 'mid-status err';
+          statusEl.textContent = isZh ? '这笔订单已退款，注册码已停用。' : 'This order was refunded and its license is no longer valid.';
+          return;
+        }
         if (r.ok && d.status === 'manual') {
           statusEl.className = 'mid-status err';
           statusEl.textContent = isZh ? '付款已收到，但需要人工签发注册码，请联系我们。' : 'Payment received; this order needs a manual license. Please contact us.';

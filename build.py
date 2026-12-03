@@ -404,7 +404,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">💰 {'为何选择我们 · 对比三种做法' if zh else 'WHY CHOOSE US · THREE WAYS COMPARED'}</div>
           <h2>{'一年 ¥1,280，买家研究和客户档案都留在自己电脑里' if zh else 'Buyer research and CRM on your own computer for $199 a year'}</h2>
-          <p>{'年卡 ¥1,280（约每天 ¥3.5）。下表对比三种常见做法，第三列价格为常见区间，具体以各厂商报价为准。' if zh else 'Pro is $199/year (about $0.54/day). The table compares three common approaches; third-column prices are typical ranges, check each vendor for current pricing.'}</p>
+          <p>{'年卡 ¥1,280/年。下表对比三种常见做法，第三列价格为常见区间，具体以各厂商报价为准。' if zh else 'Pro is $199/year. The table compares three common approaches; third-column prices are typical ranges, check each vendor for current pricing.'}</p>
         </div>
         <div class="table-scroll">
           <table>
@@ -434,7 +434,7 @@ def build_site() -> None:
                 ("trial", "为什么体验卡设为「24 小时极速卡（¥39）」而不是 7 天免费试用？", "7 天无限制试用容易被脚本滥用。其实您根本不需要先花钱：新电脑打开软件即可免费免码试搜 3 次！开通 24 小时极速卡足够您实测小语种研究、CRM 与真实发信（每台电脑硬件码限领 1 次，体验期暂锁批量导出报表；48 小时内升级年卡可 100% 全额抵扣 ¥39）。"),
                 ("trial", "新下载打开软件，不买码能先进去看看界面和速度吗？", "完全可以！BuyerNova 内置「⚡ 新机免码沙盒模式」，下载打开后点击「免码进工作台试搜 3 次」，无需绑卡、无需注册，直接用您自己的出口产品词真机跑 3 轮 24 国母语检索，亲眼看到挖出来的海外独立站后再决定是否开通。"),
                 ("precision", "会不会找出一堆没用的售后客服邮箱？", "不会。系统默认跳过 12 种语言的售后客服信箱前缀（如 support@、customerservice@、法国 sav@、德国 kundenservice@、西语 atencionalcliente@ 及 Zendesk 工单系统），优先查看企业官网的批发页（Wholesale）和欧盟企业依法公开的 Impressum / Mentions Légales 页面。找不到合适的商务联系方式时，宁可留空，也不乱填。"),
-                ("precision", "我是做冷门工业品 / 机械配件 / 定制包材的，也能搜到精准买家吗？", "非常适合！软件内置包装印刷、五金机械、家居照明、美妆个护、3C电子、服装箱包、汽摩配件、宠物户外 8 大行业模板，同时支持「任意自定义出口品类」——输入您的英文或中文产品词，系统自动生成海外进口批发商、独立品牌商、OEM 贴牌买手搜索胶囊并裂变 24 国母语。"),
+                ("precision", "我是做冷门工业品 / 机械配件 / 定制包材的，也能搜到精准买家吗？", "非常适合！软件内置包装印刷、五金机械、家居照明、美妆个护、3C电子、服装箱包、汽摩配件、宠物户外 8 大行业模板，同时支持「任意自定义出口品类」：输入您的英文或中文产品词，系统自动生成海外进口批发商、独立品牌商、OEM 贴牌买手搜索胶囊并裂变 24 国母语。"),
                 ("network", "在国内办公室网络环境下能正常使用吗？需要安装 Python 或买昂贵 API 吗？", "Windows 与 Mac 安装包（4.7.0 起）都已内置运行环境，不需要另外安装 Python。默认内置免费多引擎聚合检索与离线 12 语种定制模板库；如果您开启海外网络环境或免费注册填入 Serper.dev（官方赠送 2,500 次 Google 实时搜索额度）及 DeepSeek/通义千问密钥（几块钱能写上千封信），搜索覆盖面和写信个性化程度会更好。"),
                 ("safety", "绑定我们公司自己的腾讯企业邮 / 阿里企业邮 / Gmail 发信，会不会伤害发件域名？", "与云端共享 IP 通道不同，BuyerNova 通过您自己的企业邮箱客户端协议合规 1 对 1 联络，并强制经过「5 道门禁邮箱验真 + DNS MX 邮局核验 + 人工卡片快审」，确认后按自然随机间隔及每日 30 封起步（每周稳步 +10）保守阶梯养号发出，客户一回信立即自动停止跟进。"),
                 ("safety", "软件是桌面端，我的海外客户名单和邮箱密码安全吗？系统弹窗拦截怎么办？", "所有客户库均保存在您本机硬盘 SQLite 数据库中，邮箱授权码使用苹果 macOS 钥匙串（Keychain）或 Windows 系统级 DPAPI 硬件加密，绝不上传任何第三方服务器。新版本独立安装包若首次遇到 Windows SmartScreen 蓝框或 Mac Gatekeeper 提示，点「更多信息→仍要运行」或「右键→打开」即可，更新日志页公开了官方 SHA-256 指纹供随时核验。"),
@@ -878,7 +878,7 @@ def build_site() -> None:
           <div class="card"><span class="card-badge">03 · SOCIAL & EXPO</span><h3>{'社媒链接归一 + 展会名录研究' if zh else 'Social Links & Trade-Show Directories'}</h3><p>{'把领英/IG/FB/X/Telegram 帖子链接归一为品牌主页并找到对应官网；粘贴展会官方参展商名录网址，研究参展品牌的官网。' if zh else 'Turns post links from 7 social networks into the brand profile and its website, and helps you research exhibitors from an official trade-show directory.'}</p></div>
           <div class="card"><span class="card-badge">04 · WHATSAPP CRM</span><h3>{'WhatsApp 聊天归档进客户档案' if zh else 'WhatsApp Chats in the Buyer Record'}</h3><p>{'在独立的 WhatsApp Web 窗口里打开客户聊天，一键把文字和图片存进对应客户档案，跟邮件、报价放在一起。' if zh else 'Open a buyer chat in a separate WhatsApp Web window and save its text and images into that buyer’s record, next to emails and quotes.'}</p></div>
           <div class="card"><span class="card-badge">05 · 5-GATE OUTREACH</span><h3>{'5 道门禁质检 + 企业邮一键自测与匀速代发' if zh else '5-Gate Guard & 1-Click Corporate SMTP'}</h3><p>{'一键预设腾讯/阿里/网易/Gmail/Outlook/Zoho 企业邮并支持「发测试信给自己」；AI 结合贵司资料写好 12 语种草稿，您审核后按 18–30 秒间隔发出。' if zh else '1-click presets for Gmail, M365, Zoho & Exmail with a self-test email. Review 12-language drafts and send approved ones with 18–30s gaps.'}</p></div>
-          <div class="card"><span class="card-badge">06 · LOCAL CRM</span><h3>{'十步外贸跟进 CRM + 回信自动停发 + 导出' if zh else '10-Stage Trade CRM & CSV/Excel Export'}</h3><p>{'从首封触达到寄样、PI 定金、复购全链路留档，IMAP 检测到客户回信立即熔断自动跟进；正式版可把自己的客户档案导出为 Excel / CSV。' if zh else 'Track deals from first touch to sample, PI and repeat order, pause follow-ups automatically on IMAP reply, and export your own records to CSV/Excel.'}</p></div>
+          <div class="card"><span class="card-badge">06 · LOCAL CRM</span><h3>{'十步外贸跟进 CRM + 回信自动停发 + 导出' if zh else '10-Stage Trade CRM & CSV/Excel Export'}</h3><p>{'从首封触达到寄样、PI 定金、复购全程留档，IMAP 检测到客户回信立即熔断自动跟进；正式版可把自己的客户档案导出为 Excel / CSV。' if zh else 'Track deals from first touch to sample, PI and repeat order, pause follow-ups automatically on IMAP reply, and export your own records to CSV/Excel.'}</p></div>
         </div>
       </div>
     </section>
@@ -1196,7 +1196,7 @@ def build_site() -> None:
 
           <div class="tl-item" style="border-left-color:#38bdf8">
             <span class="card-badge">v4.5.0 · 2026-11-29</span>
-            <h3>{'v4.5.0 — 全链路外贸防丢 CRM、多品牌邮箱隔离、WhatsApp 归档与 AI 客户卡点总览' if zh else 'v4.5.0 — Anti-Loss Export CRM Vault, Multi-Brand Sender Isolation, WhatsApp Archiver & AI Deal Briefs'}</h3>
+            <h3>{'v4.5.0 — 外贸防丢 CRM、多品牌邮箱隔离、WhatsApp 归档与 AI 客户卡点总览' if zh else 'v4.5.0 — Anti-Loss Export CRM Vault, Multi-Brand Sender Isolation, WhatsApp Archiver & AI Deal Briefs'}</h3>
             <ul class="check-list">
               <li>{'【防丢统一 CRM 档案库】邮件（支持多品牌/多邮箱归档 + 深度沟通门禁）、WhatsApp（边看边一键保存聊天与图片）、微信与报价/PI/刀模等 12 类外贸全流程文件统一按内容指纹存进保险库，每日自动备份至本机与 iCloud / OneDrive。' if zh else 'Unified local-first CRM vault combining multi-brand IMAP archiving, human-in-the-loop WhatsApp active-chat & image archiving, 12-stage trade file taxonomy (+ custom categories), and daily local + cloud backups.'}</li>
               <li>{'【日发 100+ 多邮箱轮换 & 3/7/14 天跟进】上线多发件邮箱轮换池、发件域名 SPF/DKIM/DMARC 自动体检、退信/退订自动排除、客户当地工作时间发送，以及 3/7/14 天同线程自动跟进。' if zh else 'Multi-sender SMTP rotation pool, automatic SPF/DKIM/DMARC domain gate, bounce & unsubscribe suppression, recipient business-hours window, and 3/7/14-day threaded follow-ups.'}</li>
@@ -1411,7 +1411,7 @@ def build_site() -> None:
         </nav>
         <div class="card" style="margin-top:20px;background:rgba(15,23,42,0.45);border-color:rgba(148,163,184,0.25)">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-            <strong style="font-size:14px;color:var(--accent)">{'💬 一句话转发给团队 / 老板' if zh else '💬 1-Sentence Takeaway — Share with Your Team'}</strong>
+            <strong style="font-size:14px;color:var(--accent)">{'💬 一句话转发给团队 / 老板' if zh else '💬 1-Sentence Takeaway: Share with Your Team'}</strong>
             <button type="button" class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText(this.dataset.copy).then(()=>{{var b=this;b.textContent=b.dataset.done;setTimeout(()=>b.textContent=b.dataset.lbl,2000)}})" data-copy="{esc(share_takeaway)}" data-lbl="{'📋 复制发给同事' if zh else '📋 Copy 1-Line Summary'}" data-done="{'✅ 已复制' if zh else '✅ Copied'}">{'📋 复制发给同事' if zh else '📋 Copy 1-Line Summary'}</button>
           </div>
           <p style="margin:10px 0 0;font-size:14px;color:var(--muted)">{esc(a['summaryZh'] if zh else a['summaryEn'])}</p>

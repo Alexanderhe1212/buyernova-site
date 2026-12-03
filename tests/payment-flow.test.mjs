@@ -98,3 +98,52 @@ test('trial: one per machine is recorded', async () => {
   await postWebhook(e, event('BRM-AAAA-BBBB-CCCC', 'trial', 'ch_t'));
   assert.ok(await e.BUYERNOVA_LEADS.get('trial:BRM-AAAA-BBBB-CCCC'));
 });
+
+// ---- Refunds ----
+const refundEvent = ({ id = 'ref_1', checkout = 'ch_1', status = 'refunded', refunded = 900, paid = 900 } = {}) => JSON.stringify({
+  id: 'evt_r', eventType: 'refund.created',
+  object: { id, object: 'refund', status: 'succeeded', refund_amount: refunded, refund_currency: 'USD',
+    transaction: { id: 'tran_1', amount_paid: paid, status, refunded_amount: refunded, order: 'ord_1' },
+    checkout: { id: checkout }, order: { id: 'ord_1' }, customer: { email: 'a@b.co' } },
+});
+const revokedList = async (e) => (await e.BUYERNOVA_LEADS.get('revoked:list', 'json')) || [];
+
+test('full refund revokes the issued serial (not the machine) and success page stops revealing the code', async () => {
+  const e = env();
+  const mid = 'BRM-1A2B-3C4D-5E6F';
+  const sn = (await (await postWebhook(e, event(mid, 'trial'))).json()).sn;
+  const r = await postWebhook(e, refundEvent());
+  assert.deepEqual(await r.json(), { ok: true, revoked: sn });
+  assert.deepEqual(await revokedList(e), [sn]);
+  assert.ok(!(await revokedList(e)).includes(mid), 'machine code must not be revoked');
+  const d = await (await postOrder(e, redirectQuery('ch_1'))).json();
+  assert.equal(d.status, 'refunded');
+  assert.equal(d.code, undefined);
+  assert.deepEqual(await (await postWebhook(e, refundEvent())).json(), { ok: true, duplicate: true });
+});
+
+test('refund keeps earlier revocations and does not add duplicates', async () => {
+  const e = env();
+  await e.BUYERNOVA_LEADS.put('revoked:list', JSON.stringify(['SN261201-AAAAAAAA']));
+  const sn = (await (await postWebhook(e, event('BRM-1A2B-3C4D-5E6F', 'pro'))).json()).sn;
+  await postWebhook(e, refundEvent({ id: 'ref_a' }));
+  await postWebhook(e, refundEvent({ id: 'ref_b' }));
+  assert.deepEqual(await revokedList(e), ['SN261201-AAAAAAAA', sn]);
+});
+
+test('partial refund does not revoke and is flagged for manual review', async () => {
+  const e = env();
+  await postWebhook(e, event('BRM-1A2B-3C4D-5E6F', 'pro'));
+  const r = await postWebhook(e, refundEvent({ status: 'partially_refunded', refunded: 300, paid: 900 }));
+  assert.deepEqual(await r.json(), { ok: true, partial: true });
+  assert.deepEqual(await revokedList(e), []);
+  assert.ok([...e.BUYERNOVA_LEADS.m.keys()].some((k) => k.startsWith('lead:') && e.BUYERNOVA_LEADS.m.get(k).includes('Partial refund')));
+});
+
+test('refund for an unknown checkout is flagged, nothing revoked; forged refund is rejected', async () => {
+  const e = env();
+  const r = await postWebhook(e, refundEvent({ checkout: 'ch_unknown' }));
+  assert.deepEqual(await r.json(), { ok: true, manual: true });
+  assert.deepEqual(await revokedList(e), []);
+  assert.equal((await postWebhook(e, refundEvent(), 'deadbeef')).status, 401);
+});

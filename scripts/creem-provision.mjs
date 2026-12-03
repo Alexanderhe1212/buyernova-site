@@ -3,7 +3,7 @@
 //
 // Asks for ONE Creem API key (hidden input; creem_test_... = test mode, otherwise live), then:
 //   1. creates or updates the 4 one-time products (idempotent via external_id),
-//   2. creates the webhook https://buyernova.com/api/creem/webhook (checkout.completed) or reuses it,
+//   2. creates the webhook https://buyernova.com/api/creem/webhook (checkout.completed + refund.created) or updates the existing one,
 //   3. stores API key, webhook secret, product IDs and test flag as Cloudflare Pages secrets,
 //   4. redeploys and checks /api/checkout.
 // No secret is printed, logged or written to disk. Safe to re-run.
@@ -16,6 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROJECT = 'buyernova';
 const SITE = 'https://buyernova.com';
 const WEBHOOK_URL = `${SITE}/api/creem/webhook`;
+const WEBHOOK_EVENTS = ['checkout.completed', 'refund.created'];
 
 // Prices must match data/pricing.json and lib/license.js PLANS.
 const PRODUCTS = [
@@ -111,6 +112,11 @@ if (existing) {
   whSecret = s.data.secret;
   const ev = existing.events || [];
   console.log(`  ✓ 已存在 ${existing.id}（状态 ${existing.status}，事件 ${ev.length ? ev.join(', ') : '全部'}）`);
+  if (ev.length && WEBHOOK_EVENTS.some((e) => !ev.includes(e))) {
+    const u = await api(base, key, 'PATCH', `/v1/webhooks/${existing.id}`, { events: WEBHOOK_EVENTS });
+    if (u.status >= 300) fail(`更新 Webhook 事件失败：${errText(u)}`);
+    console.log(`  ✓ 已补充订阅事件：${WEBHOOK_EVENTS.join(', ')}`);
+  }
   if (existing.status && existing.status !== 'enabled' && existing.status !== 'active') {
     console.log('  ⚠ 这个 Webhook 不是启用状态，请在 Creem 后台启用它。');
   }
@@ -118,7 +124,7 @@ if (existing) {
   const c = await api(base, key, 'POST', '/v1/webhooks', {
     url: WEBHOOK_URL,
     name: 'buyernova.com license delivery',
-    events: ['checkout.completed'],
+    events: WEBHOOK_EVENTS,
   });
   if (c.status >= 300 || !c.data.secret) fail(`创建 Webhook 失败：${errText(c)}`);
   whSecret = c.data.secret;

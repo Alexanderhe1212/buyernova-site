@@ -46,7 +46,7 @@
     "priceUsdAnnual": 199,
     "priceCnyMonthly": 199,
     "priceCnyAnnual": 1280,
-    "billingNoteEn": "Billed $199/year (just $0.54/day · save 43%) · Includes 2x/yr free PC transfer",
+    "billingNoteEn": "Billed $199/year · Includes 2 free machine re-bindings per year",
     "billingNoteZh": "年付 ¥1,280/年（约 ¥3.5/天）· 含全年免费更新",
     "descEn": "For export factories, trading companies and B2B founders who research overseas buyers every day.",
     "descZh": "适合外贸工厂、跨境品牌与外贸 SOHO：全年不限次数研究海外本土买家，并在本机管理客户跟进。",
@@ -82,7 +82,7 @@
     "priceCnyMonthly": 450,
     "priceCnyAnnual": 2980,
     "billingNoteEn": "Billed $499/year for up to 5 separate Windows/Mac machines ($99/seat/yr)",
-    "billingNoteZh": "¥2,980/年可激活 5 台业务员电脑（单席位约 ¥596/年）",
+    "billingNoteZh": "¥2,980/年可激活 5 台业务员电脑（每席位约 US$99/年）",
     "descEn": "For export sales teams: a separate machine, mailbox and local CRM for every rep, plus custom industry glossaries.",
     "descZh": "适合外贸业务团队：每人独立电脑、独立企业邮和本地客户档案，并协助定制行业词库。",
     "featuresEn": [

@@ -435,7 +435,7 @@ def build_site() -> None:
                 ("trial", "新下载打开软件，不买码能先进去看看界面和速度吗？", "完全可以！BuyerNova 内置「⚡ 新机免码沙盒模式」，下载打开后点击「免码进工作台试搜 3 次」，无需绑卡、无需注册，直接用您自己的出口产品词真机跑 3 轮 24 国母语检索，亲眼看到挖出来的海外独立站后再决定是否开通。"),
                 ("precision", "会不会找出一堆没用的售后客服邮箱？", "不会。系统默认跳过 12 种语言的售后客服信箱前缀（如 support@、customerservice@、法国 sav@、德国 kundenservice@、西语 atencionalcliente@ 及 Zendesk 工单系统），优先查看企业官网的批发页（Wholesale）和欧盟企业依法公开的 Impressum / Mentions Légales 页面。找不到合适的商务联系方式时，宁可留空，也不乱填。"),
                 ("precision", "我是做冷门工业品 / 机械配件 / 定制包材的，也能搜到精准买家吗？", "非常适合！软件内置包装印刷、五金机械、家居照明、美妆个护、3C电子、服装箱包、汽摩配件、宠物户外 8 大行业模板，同时支持「任意自定义出口品类」——输入您的英文或中文产品词，系统自动生成海外进口批发商、独立品牌商、OEM 贴牌买手搜索胶囊并裂变 24 国母语。"),
-                ("network", "在国内办公室网络环境下能正常使用吗？需要安装 Python 或买昂贵 API 吗？", "Windows 安装包已内置运行环境，解压即用；Mac 版使用系统自带的 Python 3，新电脑首次打开时 macOS 可能提示安装「命令行开发者工具」，点安装即可。默认内置免费多引擎聚合检索与离线 12 语种定制模板库；如果您开启海外网络环境或免费注册填入 Serper.dev（官方赠送 2,500 次 Google 实时搜索额度）及 DeepSeek/通义千问密钥（几块钱能写上千封信），搜索覆盖面和写信个性化程度会更好。"),
+                ("network", "在国内办公室网络环境下能正常使用吗？需要安装 Python 或买昂贵 API 吗？", "Windows 与 Mac 安装包（4.7.0 起）都已内置运行环境，不需要另外安装 Python。默认内置免费多引擎聚合检索与离线 12 语种定制模板库；如果您开启海外网络环境或免费注册填入 Serper.dev（官方赠送 2,500 次 Google 实时搜索额度）及 DeepSeek/通义千问密钥（几块钱能写上千封信），搜索覆盖面和写信个性化程度会更好。"),
                 ("safety", "绑定我们公司自己的腾讯企业邮 / 阿里企业邮 / Gmail 发信，会不会伤害发件域名？", "与云端共享 IP 通道不同，BuyerNova 通过您自己的企业邮箱客户端协议合规 1 对 1 联络，并强制经过「5 道门禁邮箱验真 + DNS MX 邮局核验 + 人工卡片快审」，确认后按自然随机间隔及每日 30 封起步（每周稳步 +10）保守阶梯养号发出，客户一回信立即自动停止跟进。"),
                 ("safety", "软件是桌面端，我的海外客户名单和邮箱密码安全吗？系统弹窗拦截怎么办？", "所有客户库均保存在您本机硬盘 SQLite 数据库中，邮箱授权码使用苹果 macOS 钥匙串（Keychain）或 Windows 系统级 DPAPI 硬件加密，绝不上传任何第三方服务器。新版本独立安装包若首次遇到 Windows SmartScreen 蓝框或 Mac Gatekeeper 提示，点「更多信息→仍要运行」或「右键→打开」即可，更新日志页公开了官方 SHA-256 指纹供随时核验。"),
                 ("license", "「一机一码」如果我重装系统、或者明年换新电脑了怎么办？还要重新买吗？", "绝不需要重新买！我们提供明确的商业换机保障：专业版年卡用户每年享有 2 次免费换机解绑重签服务（企业团队版每年享有 5 次免费换绑名额，业务员离职换人随时迁移），联系官方微信或 WhatsApp 发送新机器码即可免费换发新码。"),
@@ -446,7 +446,7 @@ def build_site() -> None:
             ("trial", "Can I test BuyerNova on my own keywords before entering any payment details?", "Yes! Download the standalone Windows `.zip` or macOS `.dmg`, launch the app, and click <strong>Enter Free Sandbox (3 Live Searches)</strong>. Run real 24-language searches in your exact product niche first."),
             ("precision", "How do you avoid useless support@ customer-service emails?", "By default, Gate 2 skips retail customer-service and returns inboxes in 12+ languages (support@, customerservice@, sav@, kundenservice@, atencionalcliente@, Zendesk/Gorgias) and checks the company's /wholesale, /b2b and legally required EU Impressum / Mentions Légales pages for the business contact the company publishes itself (for example einkauf@, achats@, purchasing@). If no suitable published contact exists, the field stays empty."),
             ("precision", "Does it work for industrial hardware, machinery, lighting, textiles, or custom OEM niches?", "Yes. BuyerNova includes 8 built-in B2B industry templates plus a Custom Vertical Builder that generates buyer-intent search pills and 24-language commercial glossaries for any physical product category."),
-            ("network", "Do I need Python, technical skills, or expensive third-party API subscriptions?", "No coding needed. The Windows build bundles its runtime. The macOS build uses the system Python 3, so a brand-new Mac may ask once to install Apple's Command Line Tools. Built-in free multi-engine search and 12-language templates work out of the box, and you can optionally plug in your own Serper.dev (2,500 free Google credits) and OpenAI/DeepSeek/Gemini keys at cost."),
+            ("network", "Do I need Python, technical skills, or expensive third-party API subscriptions?", "No coding needed. From 4.7.0 both the Windows and macOS builds bundle their own runtime, so there is nothing else to install. Built-in free multi-engine search and 12-language templates work out of the box, and you can optionally plug in your own Serper.dev (2,500 free Google credits) and OpenAI/DeepSeek/Gemini keys at cost."),
             ("safety", "Will sending B2B outreach through BuyerNova hurt my Google Workspace, Microsoft 365, or corporate SMTP domain?", "BuyerNova is engineered specifically to protect corporate domains: it blocks listicles, data brokers, dead MX domains, and high-complaint legal/privacy prefixes (`privacy@`, `legal@`, `recht@`, `noreply@`), stages drafts for human review, paces delivery conservatively (starting at 30 emails/day, +10/week ramp with natural jitter), and halts follow-ups automatically upon IMAP reply detection."),
             ("safety", "Where is my buyer database stored, and why might Windows SmartScreen prompt on new builds?", "Your buyer records stay locally in SQLite on your own machine, and credentials are encrypted via macOS Keychain or Windows DPAPI. Every release is built cleanly via GitHub Actions with public SHA-256 checksums on our Changelog page."),
             ("license", "What happens if I reinstall Windows/macOS or buy a new computer with a hardware-locked license?", "Your investment is fully protected: Pro Annual includes 2 free hardware machine-code transfers per year (and Enterprise Team includes 5 free seat re-bindings per year for staff changes). Just message support with your new `BRM` code."),
@@ -1145,11 +1145,13 @@ def build_site() -> None:
         <div class="timeline">
           <div class="tl-item">
             <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
-            <h3>{'v4.6.1 — 多品牌顺位接力发信池、已发邮件总台账一键转 CRM、极简高转化发信与双端零断连重构' if zh else 'v4.6.1 — Sequential Multi-Brand Sender Relay, Sent Mail Ledger → CRM 2.0, Relaxed Outreach & Cross-Platform Stability'}</h3>
+            <h3>{'v4.7.0 — Mac 版内置运行环境、开机自启可关闭、按卖家资料写开发信、发信合规确认与安全修复' if zh else 'v4.7.0 — Bundled macOS Runtime, Optional Auto-Start, Seller-Profile Copy, Send Compliance Notice & Security Fixes'}</h3>
             <ul class="check-list">
-              <li>{'【多品牌独立发件隔离】支持按品牌独立配置企业邮箱与签名（每日 30 封合规起步、每周稳步 +10），后续跟进与 CRM 档案严格锁死对应品牌归属，彻底杜绝串号。' if zh else 'Multi-brand sender isolation (conservative 30/day starting ramp, +10/week with independent signatures) preserving strict brand ownership across follow-ups and CRM records.'}</li>
-              <li>{'【📬 已发邮件总台账 + 一键转 CRM】随时按品牌、日期、关键词搜索并弹窗查看每封已发邮件的完整正文、主题与客户背调，一键「⭐ 转入 CRM」自动带入全套企业资料与邮件记录。' if zh else 'Full-text Sent Mail Ledger with brand/date/keyword filtering, modal body preview, and 1-click Promote to CRM 2.0 carrying full company intel and email history.'}</li>
-              <li>{'【极简发信门禁 + 双端防断连与 Windows 同等提速】发信分值放宽至 45 并提供「⚡ 全天即刻匀速发 / 🌍 仅客户当地工作时间发」开关、复合隐私退订邮箱拦截；启用 SQLite WAL + 15 秒锁等待与 3 次防抖重连根治断连；Windows 补齐注册表代理自动读取、AliDNS、Bing 直抓同步深挖、独立 session.lock 与 BRK1 一步极简激活（双端 85/85 自动化测试全绿）。' if zh else 'Relaxed single-score outreach (45), instant vs. business-hours toggle, compound privacy/noreply blocking, SQLite WAL + 3-miss auto-reconnect, Windows Registry proxy/AliDNS/Bing HTML parity, separate session.lock & 1-step BRK1 activation (85/85 dual-OS CI passing).'}</li>
+              <li>{'Mac 安装包内置 Python 3.11（Apple 芯片与 Intel 通用），新电脑不用再安装命令行开发者工具。' if zh else 'The macOS build now bundles Python 3.11 (Apple silicon and Intel), so a new Mac no longer needs Command Line Tools.'}</li>
+              <li>{'开机自动启动改为设置里的开关，默认关闭；批量发信前需先确认一次 B2B 合规说明。' if zh else 'Start at login is now a setting (off by default), and bulk sending requires a one-time B2B compliance acknowledgement.'}</li>
+              <li>{'开发信、跟进信和 12 个销售场景话术改为读取您自己的卖家资料，不再写死包装行业的起订量等说法。' if zh else 'Outreach, follow-ups and the 12 sales-playbook scenarios now use your own seller profile instead of fixed packaging-industry wording.'}</li>
+              <li>{'安全修复：界面脚本注入、导入路径限制、安装包下载校验 SHA-256；确定失败的发送不再占用当日额度。' if zh else 'Security fixes (UI script injection, import path limits, SHA-256 check on in-app installer downloads); definitely-failed sends no longer use up the daily quota.'}</li>
+              <li>{'Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
             </ul>
             <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
               Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
@@ -1160,6 +1162,16 @@ def build_site() -> None:
               <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v{esc(dl['latestVersion'])} (.dmg)</a>
               <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
             </div>
+          </div>
+
+          <div class="tl-item" style="border-left-color:#38bdf8">
+            <span class="card-badge">v4.6.1 · 2026-11-30</span>
+            <h3>{'v4.6.1 — 多品牌顺位接力发信池、已发邮件总台账一键转 CRM、极简高转化发信与双端零断连重构' if zh else 'v4.6.1 — Sequential Multi-Brand Sender Relay, Sent Mail Ledger → CRM 2.0, Relaxed Outreach & Cross-Platform Stability'}</h3>
+            <ul class="check-list">
+              <li>{'【多品牌独立发件隔离】支持按品牌独立配置企业邮箱与签名（每日 30 封合规起步、每周稳步 +10），后续跟进与 CRM 档案严格锁死对应品牌归属，彻底杜绝串号。' if zh else 'Multi-brand sender isolation (conservative 30/day starting ramp, +10/week with independent signatures) preserving strict brand ownership across follow-ups and CRM records.'}</li>
+              <li>{'【📬 已发邮件总台账 + 一键转 CRM】随时按品牌、日期、关键词搜索并弹窗查看每封已发邮件的完整正文、主题与客户背调，一键「⭐ 转入 CRM」自动带入全套企业资料与邮件记录。' if zh else 'Full-text Sent Mail Ledger with brand/date/keyword filtering, modal body preview, and 1-click Promote to CRM 2.0 carrying full company intel and email history.'}</li>
+              <li>{'【极简发信门禁 + 双端防断连与 Windows 同等提速】发信分值放宽至 45 并提供「⚡ 全天即刻匀速发 / 🌍 仅客户当地工作时间发」开关、复合隐私退订邮箱拦截；启用 SQLite WAL + 15 秒锁等待与 3 次防抖重连根治断连；Windows 补齐注册表代理自动读取、AliDNS、Bing 直抓同步深挖、独立 session.lock 与 BRK1 一步极简激活（双端 85/85 自动化测试全绿）。' if zh else 'Relaxed single-score outreach (45), instant vs. business-hours toggle, compound privacy/noreply blocking, SQLite WAL + 3-miss auto-reconnect, Windows Registry proxy/AliDNS/Bing HTML parity, separate session.lock & 1-step BRK1 activation (85/85 dual-OS CI passing).'}</li>
+            </ul>
           </div>
 
           <div class="tl-item" style="border-left-color:#38bdf8">

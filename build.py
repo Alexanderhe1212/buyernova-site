@@ -439,7 +439,7 @@ def build_site() -> None:
                 ("safety", "绑定我们公司自己的腾讯企业邮 / 阿里企业邮 / Gmail 发信，会不会伤害发件域名？", "与云端共享 IP 通道不同，BuyerNova 通过您自己的企业邮箱客户端协议合规 1 对 1 联络，并强制经过「5 道门禁邮箱验真 + DNS MX 邮局核验 + 人工卡片快审」，确认后按自然随机间隔及每日 30 封起步（每周稳步 +10）保守阶梯养号发出，客户一回信立即自动停止跟进。"),
                 ("safety", "软件是桌面端，我的海外客户名单和邮箱密码安全吗？系统弹窗拦截怎么办？", "所有客户库均保存在您本机硬盘 SQLite 数据库中，邮箱授权码使用苹果 macOS 钥匙串（Keychain）或 Windows 系统级 DPAPI 硬件加密，绝不上传任何第三方服务器。新版本独立安装包若首次遇到 Windows SmartScreen 蓝框或 Mac Gatekeeper 提示，点「更多信息→仍要运行」或「右键→打开」即可，更新日志页公开了官方 SHA-256 指纹供随时核验。"),
                 ("license", "「一机一码」如果我重装系统、或者明年换新电脑了怎么办？还要重新买吗？", "绝不需要重新买！我们提供明确的商业换机保障：专业版年卡用户每年享有 2 次免费换机解绑重签服务（企业团队版每年享有 5 次免费换绑名额，业务员离职换人随时迁移），联系官方微信或 WhatsApp 发送新机器码即可免费换发新码。"),
-                ("license", "支持哪些付款方式？后续更新收费吗？", "目前支持微信支付和支付宝扫码付款，付款后由我们人工签发注册码；海外信用卡 / PayPal 在线付款正在开通中。暂不提供对公转账和发票。授权有效期内的 4.x 版本更新免费。"),
+                ("license", "支持哪些付款方式？后续更新收费吗？", "支持在线刷卡 / PayPal（付款后自动签发注册码），也支持微信支付和支付宝扫码付款（付款后由我们人工签发注册码）。暂不提供对公转账和发票。授权有效期内的 4.x 版本更新免费。"),
             ]
         return [
             ("trial", "Why do you offer a 24-Hour Live Sprint Pass ($9) instead of a 7-day free trial?", "A 7-day unrestricted trial is easy to abuse with scripts. Instead, every new Mac/PC gets <strong>3 free live sandbox searches with no payment</strong> right after install, plus an optional 24-Hour Live Sprint Pass ($9, limit 1x per hardware ID, bulk CSV export unlocked on Pro, 100% credited when upgrading to Annual within 48 hours)."),
@@ -450,7 +450,7 @@ def build_site() -> None:
             ("safety", "Will sending B2B outreach through BuyerNova hurt my Google Workspace, Microsoft 365, or corporate SMTP domain?", "BuyerNova is engineered specifically to protect corporate domains: it blocks listicles, data brokers, dead MX domains, and high-complaint legal/privacy prefixes (`privacy@`, `legal@`, `recht@`, `noreply@`), stages drafts for human review, paces delivery conservatively (starting at 30 emails/day, +10/week ramp with natural jitter), and halts follow-ups automatically upon IMAP reply detection."),
             ("safety", "Where is my buyer database stored, and why might Windows SmartScreen prompt on new builds?", "Your buyer records stay locally in SQLite on your own machine, and credentials are encrypted via macOS Keychain or Windows DPAPI. Every release is built cleanly via GitHub Actions with public SHA-256 checksums on our Changelog page."),
             ("license", "What happens if I reinstall Windows/macOS or buy a new computer with a hardware-locked license?", "Your investment is fully protected: Pro Annual includes 2 free hardware machine-code transfers per year (and Enterprise Team includes 5 free seat re-bindings per year for staff changes). Just message support with your new `BRM` code."),
-            ("license", "Which payment methods are supported, and are updates included?", "WeChat Pay and Alipay are available now, with the license issued by our team after payment. International card / PayPal checkout is being enabled. We do not issue invoices or accept wire transfers yet. All 4.x updates are free during your license term."),
+            ("license", "Which payment methods are supported, and are updates included?", "Pay online by card or PayPal and your license is issued automatically, or pay by WeChat Pay / Alipay and we issue the license after payment. We do not issue invoices or accept wire transfers yet. All 4.x updates are free during your license term."),
         ]
 
     def faq_section_html(zh: bool, faqs: list[tuple[str, str, str]]) -> str:
@@ -1035,7 +1035,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">🔐 {'一机一码授权 · 购买与激活' if zh else 'HARDWARE LICENSE CHECKOUT & ACTIVATION'}</div>
           <h1>{'在线购买 & 提交 BRM 机器码获取激活码' if zh else 'Order & Activate Your BRM Machine Code'}</h1>
-          <p>{'从软件激活页点击「去官网买码」会自动填好机器码。扫码付款后点击生成凭证发给我们，我们会人工签发 BRK1 注册码。' if zh else 'Opening this page from the BuyerNova app fills in your BRM machine code. After paying, send us the order packet and we will issue your signed BRK1 key.'}</p>
+          <p>{'从软件激活页点击「去官网买码」会自动填好机器码。在线刷卡 / PayPal 付款后自动显示 BRK1 注册码；扫码付款后点击生成凭证发给我们，我们会人工签发。' if zh else 'Opening this page from the BuyerNova app fills in your BRM machine code. Pay online by card or PayPal and your signed BRK1 key appears right after payment. If you pay by QR code, send us the order packet and we will issue it.'}</p>
         </div>
 
         <div class="checkout-grid">
@@ -1094,7 +1094,7 @@ def build_site() -> None:
 
           <div class="card">
             <h2>{'第二步：扫码付款' if zh else 'Step 2: Pay by QR Code'}</h2>
-            <p style="font-size:13.5px">{'支持微信 / 支付宝扫码付款（¥39 体验卡 / ¥1,280 年卡 / ¥2,980 团队版）。海外信用卡 / PayPal 在线付款正在开通中，开通后会显示在左侧按钮。' if zh else 'Pay in RMB with WeChat Pay or Alipay. International card / PayPal checkout is being enabled; once live, the online payment button appears on the left.'}</p>
+            <p style="font-size:13.5px">{'支持微信 / 支付宝扫码付款（¥39 体验卡 / ¥1,280 年卡 / ¥2,980 团队版）。刷卡 / PayPal 请用左侧「在线支付」按钮，付款后自动发码。' if zh else 'Pay in RMB with WeChat Pay or Alipay. To pay by card or PayPal, use the online payment button on the left; the license is issued automatically.'}</p>
             <div class="qr-box-3">
               <div class="qr-card">
                 <img src="{esc(ck['wechatQrImage'])}" alt="WeChat Pay QR Code" width="145" height="145">
@@ -1623,7 +1623,7 @@ def build_site() -> None:
         "## Flagship Commercial Software",
         f"- [BuyerNova (latest {dl['latestVersion']})]({site_url}/products/buyer-radar): Local-first B2B buyer research & export CRM desktop software with multilingual public discovery, pre-send email syntax/MX verification, conservative multi-brand 1-to-1 outreach (30/day start, +10/week), Full-Text Sent Mail Ledger, and Windows/macOS parity.",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",
-        f"- [Hardware Machine-Code Activation]({site_url}/activate): BRM-XXXX-XXXX-XXXX validation, RMB WeChat Pay/Alipay payment (international card checkout being enabled), and ECDSA P-256 BRK1 license key activation.",
+        f"- [Hardware Machine-Code Activation]({site_url}/activate): BRM-XXXX-XXXX-XXXX validation, online card/PayPal checkout via Creem with automatic license delivery, RMB WeChat Pay/Alipay payment, and ECDSA P-256 BRK1 license key activation.",
         f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v{dl['latestVersion']} engineering updates and SHA-256 installer verification.",
         "",
         "## Technical Playbooks & Documentation",

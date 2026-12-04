@@ -1145,13 +1145,13 @@ def build_site() -> None:
         <div class="timeline">
           <div class="tl-item">
             <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
-            <h3>{'v4.8.0 — Windows 版自动更新' if zh else 'v4.8.0 — Automatic Updates on Windows'}</h3>
+            <h3>{'v4.9.0 — 一键找高匹配客户、找客户时核实邮箱、减少退信' if zh else 'v4.9.0 — One-Step Buyer Search, Address Checks While Researching, Fewer Bounces'}</h3>
             <ul class="check-list">
-              <li>{'Windows 版每 6 小时自动检查新版本，在后台下载并核对 SHA-256；下载好后点「重启并更新」，约 20 秒完成，客户数据不受影响。更新失败会自动回到旧版本。' if zh else 'The Windows build checks for new versions every 6 hours, downloads them in the background and verifies the SHA-256. Click “Restart and update” and it finishes in about 20 seconds without touching your data; a failed update rolls back to the previous version.'}</li>
-              <li>{'打开新版本时，如果旧版本还在后台运行，新版本会自动接管，不再出现「装了新版打开还是旧版」。' if zh else 'Opening the new version now takes over from an older copy still running in the background, so you no longer see the old version after installing.'}</li>
-              <li>{'检查更新失败时会明确提示，不再显示「已是最新」；开启 VPN 后不用重启软件也能检查。' if zh else 'A failed update check is now reported as a failure instead of “up to date”, and turning on a VPN works without restarting the app.'}</li>
-              <li>{'从 4.7.0 或更早版本升级需要手动安装一次 4.8.0：解压到桌面或 D 盘的单独文件夹（不要放进 C 盘的 Program Files 文件夹，也不要在压缩包里直接打开）。之后的版本会自动更新。' if zh else 'Moving from 4.7.0 or earlier needs one manual install of 4.8.0: extract it to its own folder on the Desktop or D: (not the Program Files folder on C:, and not straight from inside the zip). Later versions update automatically.'}</li>
-              <li>{'Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
+              <li>{'找客户改成 3 步：填你的产品，选买家类型（品牌方、批发分销、进口商、零售）和国家，点「开始找客户」。软件用当地语言搜索，逐个打开公司官网核对，默认只显示高匹配的公司，并写明理由。' if zh else 'Finding buyers is now 3 steps: enter your product, pick buyer types (brands, wholesalers, importers, retailers) and countries, then click Start. BuyerNova searches in the local language, opens each company website to check the fit, and shows high-match companies first with the reasons.'}</li>
+              <li>{'可以把公司标为「好客户」「不相关」或「同行」，不相关和同行以后不会再出现。' if zh else 'Mark a company as a good fit, not relevant, or a competitor; not-relevant and competitor sites stay out of later searches.'}</li>
+              <li>{'找联系方式时就向对方的邮件服务器核实地址是否存在，无效地址直接丢弃，确认不了的第三方地址只允许手动发送，减少退信、保护您的发件域名。' if zh else 'While researching contacts, each published address is checked with the company’s mail server. Invalid addresses are dropped and unconfirmed third-party addresses are manual-only, which cuts bounces and protects your sending domain.'}</li>
+              <li>{'不配置付费搜索接口也能使用；设置在重启和升级后保留，新版本第一次启动前自动备份本机数据。' if zh else 'Works without a paid search API; your settings survive restarts and upgrades, and local data is backed up automatically before a new version first runs.'}</li>
+              <li>{'Windows 4.8.0 用户会在软件内收到「重启并更新」。Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'Windows 4.8.0 users get “Restart and update” inside the app. The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
             </ul>
             <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
               Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
@@ -1162,6 +1162,18 @@ def build_site() -> None:
               <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v{esc(dl['latestVersion'])} (.dmg)</a>
               <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
             </div>
+          </div>
+
+          <div class="tl-item">
+            <span class="card-badge">v4.8.0 · 2026-12-04</span>
+            <h3>{'v4.8.0 — Windows 版自动更新' if zh else 'v4.8.0 — Automatic Updates on Windows'}</h3>
+            <ul class="check-list">
+              <li>{'Windows 版每 6 小时自动检查新版本，在后台下载并核对 SHA-256；下载好后点「重启并更新」，约 20 秒完成，客户数据不受影响。更新失败会自动回到旧版本。' if zh else 'The Windows build checks for new versions every 6 hours, downloads them in the background and verifies the SHA-256. Click “Restart and update” and it finishes in about 20 seconds without touching your data; a failed update rolls back to the previous version.'}</li>
+              <li>{'打开新版本时，如果旧版本还在后台运行，新版本会自动接管，不再出现「装了新版打开还是旧版」。' if zh else 'Opening the new version now takes over from an older copy still running in the background, so you no longer see the old version after installing.'}</li>
+              <li>{'检查更新失败时会明确提示，不再显示「已是最新」；开启 VPN 后不用重启软件也能检查。' if zh else 'A failed update check is now reported as a failure instead of “up to date”, and turning on a VPN works without restarting the app.'}</li>
+              <li>{'从 4.7.0 或更早版本升级需要手动安装一次 4.8.0：解压到桌面或 D 盘的单独文件夹（不要放进 C 盘的 Program Files 文件夹，也不要在压缩包里直接打开）。之后的版本会自动更新。' if zh else 'Moving from 4.7.0 or earlier needs one manual install of 4.8.0: extract it to its own folder on the Desktop or D: (not the Program Files folder on C:, and not straight from inside the zip). Later versions update automatically.'}</li>
+              <li>{'Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
+            </ul>
           </div>
 
           <div class="tl-item">

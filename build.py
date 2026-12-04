@@ -1145,13 +1145,13 @@ def build_site() -> None:
         <div class="timeline">
           <div class="tl-item">
             <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
-            <h3>{'v4.9.0 — 一键找高匹配客户、找客户时核实邮箱、减少退信' if zh else 'v4.9.0 — One-Step Buyer Search, Address Checks While Researching, Fewer Bounces'}</h3>
+            <h3>{'v4.10.0 — 更简单：3 步设置，之后只用看「今天」' if zh else 'v4.10.0 — Simpler: 3-Step Setup, Then Just Check “Today”'}</h3>
             <ul class="check-list">
-              <li>{'找客户改成 3 步：填你的产品，选买家类型（品牌方、批发分销、进口商、零售）和国家，点「开始找客户」。软件用当地语言搜索，逐个打开公司官网核对，默认只显示高匹配的公司，并写明理由。' if zh else 'Finding buyers is now 3 steps: enter your product, pick buyer types (brands, wholesalers, importers, retailers) and countries, then click Start. BuyerNova searches in the local language, opens each company website to check the fit, and shows high-match companies first with the reasons.'}</li>
-              <li>{'可以把公司标为「好客户」「不相关」或「同行」，不相关和同行以后不会再出现。' if zh else 'Mark a company as a good fit, not relevant, or a competitor; not-relevant and competitor sites stay out of later searches.'}</li>
-              <li>{'找联系方式时就向对方的邮件服务器核实地址是否存在，无效地址直接丢弃，确认不了的第三方地址只允许手动发送，减少退信、保护您的发件域名。' if zh else 'While researching contacts, each published address is checked with the company’s mail server. Invalid addresses are dropped and unconfirmed third-party addresses are manual-only, which cuts bounces and protects your sending domain.'}</li>
-              <li>{'不配置付费搜索接口也能使用；设置在重启和升级后保留，新版本第一次启动前自动备份本机数据。' if zh else 'Works without a paid search API; your settings survive restarts and upgrades, and local data is backed up automatically before a new version first runs.'}</li>
-              <li>{'Windows 4.8.0 用户会在软件内收到「重启并更新」。Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'Windows 4.8.0 users get “Restart and update” inside the app. The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
+              <li>{'新的「今天」首页：第一次使用只需 3 步——填公司、产品和目标国家，绑定公司邮箱，开启自动开发。' if zh else 'A new “Today” page: first use takes 3 steps — enter your company, product and target countries, connect your company mailbox, and switch on automatic prospecting.'}</li>
+              <li>{'设置完成后首页只有一个开关和今天的数字（新找到、已发送、等你回复、该跟进）；客户回信直接列在首页。暂停时用一句话说明原因。' if zh else 'After setup the page shows one switch and today’s numbers (found, sent, waiting for your answer, due follow-ups); buyer replies are listed right there, and any pause is explained in one sentence.'}</li>
+              <li>{'侧边栏只保留 5 项，展会、地图、社媒、招标等工具收进「更多工具」；设置页只显示常用的 4 项。' if zh else 'The sidebar now has 5 items; trade shows, maps, social and tenders live under “More tools”, and Settings shows the 4 everyday sections.'}</li>
+              <li>{'修复：合规确认报错、首页偶尔空白、重启后主题被重置；没有填写真实公司名和发件邮箱时不能开启自动发送。' if zh else 'Fixes: the compliance confirmation error, an occasionally blank home page, and the theme resetting after a restart; automatic sending now requires a real company name and sending mailbox.'}</li>
+              <li>{'Windows 4.8.0 及以上的用户会在软件内收到「重启并更新」。Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'Windows users on 4.8.0 or later get “Restart and update” inside the app. The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
             </ul>
             <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
               Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
@@ -1162,6 +1162,17 @@ def build_site() -> None:
               <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v{esc(dl['latestVersion'])} (.dmg)</a>
               <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
             </div>
+          </div>
+
+          <div class="tl-item">
+            <span class="card-badge">v4.9.0 · 2026-12-05</span>
+            <h3>{'v4.9.0 — 一键找高匹配客户、找客户时核实邮箱、减少退信' if zh else 'v4.9.0 — One-Step Buyer Search, Address Checks While Researching, Fewer Bounces'}</h3>
+            <ul class="check-list">
+              <li>{'找客户改成 3 步：填你的产品，选买家类型（品牌方、批发分销、进口商、零售）和国家，点「开始找客户」。软件用当地语言搜索，逐个打开公司官网核对，默认只显示高匹配的公司，并写明理由。' if zh else 'Finding buyers is now 3 steps: enter your product, pick buyer types (brands, wholesalers, importers, retailers) and countries, then click Start. BuyerNova searches in the local language, opens each company website to check the fit, and shows high-match companies first with the reasons.'}</li>
+              <li>{'可以把公司标为「好客户」「不相关」或「同行」，不相关和同行以后不会再出现。' if zh else 'Mark a company as a good fit, not relevant, or a competitor; not-relevant and competitor sites stay out of later searches.'}</li>
+              <li>{'找联系方式时就向对方的邮件服务器核实地址是否存在，无效地址直接丢弃，确认不了的第三方地址只允许手动发送，减少退信、保护您的发件域名。' if zh else 'While researching contacts, each published address is checked with the company’s mail server. Invalid addresses are dropped and unconfirmed third-party addresses are manual-only, which cuts bounces and protects your sending domain.'}</li>
+              <li>{'不配置付费搜索接口也能使用；设置在重启和升级后保留，新版本第一次启动前自动备份本机数据。' if zh else 'Works without a paid search API; your settings survive restarts and upgrades, and local data is backed up automatically before a new version first runs.'}</li>
+            </ul>
           </div>
 
           <div class="tl-item">

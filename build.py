@@ -1145,6 +1145,50 @@ def build_site() -> None:
         <div class="timeline">
           <div class="tl-item">
             <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
+            <h3>{'v4.10.0 — 更简单：3 步设置，之后只用看「今天」' if zh else 'v4.10.0 — Simpler: 3-Step Setup, Then Just Check “Today”'}</h3>
+            <ul class="check-list">
+              <li>{'新的「今天」首页：第一次使用只需 3 步——填公司、产品和目标国家，绑定公司邮箱，开启自动开发。' if zh else 'A new “Today” page: first use takes 3 steps — enter your company, product and target countries, connect your company mailbox, and switch on automatic prospecting.'}</li>
+              <li>{'设置完成后首页只有一个开关和今天的数字（新找到、已发送、等你回复、该跟进）；客户回信直接列在首页。暂停时用一句话说明原因。' if zh else 'After setup the page shows one switch and today’s numbers (found, sent, waiting for your answer, due follow-ups); buyer replies are listed right there, and any pause is explained in one sentence.'}</li>
+              <li>{'侧边栏只保留 5 项，展会、地图、社媒、招标等工具收进「更多工具」；设置页只显示常用的 4 项。' if zh else 'The sidebar now has 5 items; trade shows, maps, social and tenders live under “More tools”, and Settings shows the 4 everyday sections.'}</li>
+              <li>{'修复：合规确认报错、首页偶尔空白、重启后主题被重置；没有填写真实公司名和发件邮箱时不能开启自动发送。' if zh else 'Fixes: the compliance confirmation error, an occasionally blank home page, and the theme resetting after a restart; automatic sending now requires a real company name and sending mailbox.'}</li>
+              <li>{'Windows 4.8.0 及以上的用户会在软件内收到「重启并更新」。Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'Windows users on 4.8.0 or later get “Restart and update” inside the app. The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
+            </ul>
+            <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
+              Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
+              macOS SHA-256: {esc(dl.get('macosSha256', ''))}
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇ Windows x64 v{esc(dl['latestVersion'])} (.zip)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v{esc(dl['latestVersion'])} (.dmg)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <span class="card-badge">v4.9.0 · 2026-12-05</span>
+            <h3>{'v4.9.0 — 一键找高匹配客户、找客户时核实邮箱、减少退信' if zh else 'v4.9.0 — One-Step Buyer Search, Address Checks While Researching, Fewer Bounces'}</h3>
+            <ul class="check-list">
+              <li>{'找客户改成 3 步：填你的产品，选买家类型（品牌方、批发分销、进口商、零售）和国家，点「开始找客户」。软件用当地语言搜索，逐个打开公司官网核对，默认只显示高匹配的公司，并写明理由。' if zh else 'Finding buyers is now 3 steps: enter your product, pick buyer types (brands, wholesalers, importers, retailers) and countries, then click Start. BuyerNova searches in the local language, opens each company website to check the fit, and shows high-match companies first with the reasons.'}</li>
+              <li>{'可以把公司标为「好客户」「不相关」或「同行」，不相关和同行以后不会再出现。' if zh else 'Mark a company as a good fit, not relevant, or a competitor; not-relevant and competitor sites stay out of later searches.'}</li>
+              <li>{'找联系方式时就向对方的邮件服务器核实地址是否存在，无效地址直接丢弃，确认不了的第三方地址只允许手动发送，减少退信、保护您的发件域名。' if zh else 'While researching contacts, each published address is checked with the company’s mail server. Invalid addresses are dropped and unconfirmed third-party addresses are manual-only, which cuts bounces and protects your sending domain.'}</li>
+              <li>{'不配置付费搜索接口也能使用；设置在重启和升级后保留，新版本第一次启动前自动备份本机数据。' if zh else 'Works without a paid search API; your settings survive restarts and upgrades, and local data is backed up automatically before a new version first runs.'}</li>
+            </ul>
+          </div>
+
+          <div class="tl-item">
+            <span class="card-badge">v4.8.0 · 2026-12-04</span>
+            <h3>{'v4.8.0 — Windows 版自动更新' if zh else 'v4.8.0 — Automatic Updates on Windows'}</h3>
+            <ul class="check-list">
+              <li>{'Windows 版每 6 小时自动检查新版本，在后台下载并核对 SHA-256；下载好后点「重启并更新」，约 20 秒完成，客户数据不受影响。更新失败会自动回到旧版本。' if zh else 'The Windows build checks for new versions every 6 hours, downloads them in the background and verifies the SHA-256. Click “Restart and update” and it finishes in about 20 seconds without touching your data; a failed update rolls back to the previous version.'}</li>
+              <li>{'打开新版本时，如果旧版本还在后台运行，新版本会自动接管，不再出现「装了新版打开还是旧版」。' if zh else 'Opening the new version now takes over from an older copy still running in the background, so you no longer see the old version after installing.'}</li>
+              <li>{'检查更新失败时会明确提示，不再显示「已是最新」；开启 VPN 后不用重启软件也能检查。' if zh else 'A failed update check is now reported as a failure instead of “up to date”, and turning on a VPN works without restarting the app.'}</li>
+              <li>{'从 4.7.0 或更早版本升级需要手动安装一次 4.8.0：解压到桌面或 D 盘的单独文件夹（不要放进 C 盘的 Program Files 文件夹，也不要在压缩包里直接打开）。之后的版本会自动更新。' if zh else 'Moving from 4.7.0 or earlier needs one manual install of 4.8.0: extract it to its own folder on the Desktop or D: (not the Program Files folder on C:, and not straight from inside the zip). Later versions update automatically.'}</li>
+              <li>{'Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
+            </ul>
+          </div>
+
+          <div class="tl-item">
+            <span class="card-badge">v4.7.0 · 2026-12-03</span>
             <h3>{'v4.7.0 — Mac 版内置运行环境、开机自启可关闭、按卖家资料写开发信、发信合规确认与安全修复' if zh else 'v4.7.0 — Bundled macOS Runtime, Optional Auto-Start, Seller-Profile Copy, Send Compliance Notice & Security Fixes'}</h3>
             <ul class="check-list">
               <li>{'Mac 安装包内置 Python 3.11（Apple 芯片与 Intel 通用），新电脑不用再安装命令行开发者工具。' if zh else 'The macOS build now bundles Python 3.11 (Apple silicon and Intel), so a new Mac no longer needs Command Line Tools.'}</li>
@@ -1153,15 +1197,6 @@ def build_site() -> None:
               <li>{'安全修复：界面脚本注入、导入路径限制、安装包下载校验 SHA-256；确定失败的发送不再占用当日额度。' if zh else 'Security fixes (UI script injection, import path limits, SHA-256 check on in-app installer downloads); definitely-failed sends no longer use up the daily quota.'}</li>
               <li>{'Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
             </ul>
-            <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
-              Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
-              macOS SHA-256: {esc(dl.get('macosSha256', ''))}
-            </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ Windows x64 v{esc(dl['latestVersion'])} (.zip)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v{esc(dl['latestVersion'])} (.dmg)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
-            </div>
           </div>
 
           <div class="tl-item" style="border-left-color:#38bdf8">

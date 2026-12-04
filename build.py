@@ -1145,6 +1145,27 @@ def build_site() -> None:
         <div class="timeline">
           <div class="tl-item">
             <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
+            <h3>{'v4.8.0 — Windows 版自动更新' if zh else 'v4.8.0 — Automatic Updates on Windows'}</h3>
+            <ul class="check-list">
+              <li>{'Windows 版每 6 小时自动检查新版本，在后台下载并核对 SHA-256；下载好后点「重启并更新」，约 20 秒完成，客户数据不受影响。更新失败会自动回到旧版本。' if zh else 'The Windows build checks for new versions every 6 hours, downloads them in the background and verifies the SHA-256. Click “Restart and update” and it finishes in about 20 seconds without touching your data; a failed update rolls back to the previous version.'}</li>
+              <li>{'打开新版本时，如果旧版本还在后台运行，新版本会自动接管，不再出现「装了新版打开还是旧版」。' if zh else 'Opening the new version now takes over from an older copy still running in the background, so you no longer see the old version after installing.'}</li>
+              <li>{'检查更新失败时会明确提示，不再显示「已是最新」；开启 VPN 后不用重启软件也能检查。' if zh else 'A failed update check is now reported as a failure instead of “up to date”, and turning on a VPN works without restarting the app.'}</li>
+              <li>{'从 4.7.0 或更早版本升级需要手动安装一次 4.8.0：解压到桌面或 D 盘的单独文件夹（不要放进 C 盘的 Program Files 文件夹，也不要在压缩包里直接打开）。之后的版本会自动更新。' if zh else 'Moving from 4.7.0 or earlier needs one manual install of 4.8.0: extract it to its own folder on the Desktop or D: (not the Program Files folder on C:, and not straight from inside the zip). Later versions update automatically.'}</li>
+              <li>{'Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
+            </ul>
+            <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
+              Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
+              macOS SHA-256: {esc(dl.get('macosSha256', ''))}
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇ Windows x64 v{esc(dl['latestVersion'])} (.zip)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v{esc(dl['latestVersion'])} (.dmg)</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <span class="card-badge">v4.7.0 · 2026-12-03</span>
             <h3>{'v4.7.0 — Mac 版内置运行环境、开机自启可关闭、按卖家资料写开发信、发信合规确认与安全修复' if zh else 'v4.7.0 — Bundled macOS Runtime, Optional Auto-Start, Seller-Profile Copy, Send Compliance Notice & Security Fixes'}</h3>
             <ul class="check-list">
               <li>{'Mac 安装包内置 Python 3.11（Apple 芯片与 Intel 通用），新电脑不用再安装命令行开发者工具。' if zh else 'The macOS build now bundles Python 3.11 (Apple silicon and Intel), so a new Mac no longer needs Command Line Tools.'}</li>
@@ -1153,15 +1174,6 @@ def build_site() -> None:
               <li>{'安全修复：界面脚本注入、导入路径限制、安装包下载校验 SHA-256；确定失败的发送不再占用当日额度。' if zh else 'Security fixes (UI script injection, import path limits, SHA-256 check on in-app installer downloads); definitely-failed sends no longer use up the daily quota.'}</li>
               <li>{'Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
             </ul>
-            <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
-              Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
-              macOS SHA-256: {esc(dl.get('macosSha256', ''))}
-            </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="btn btn-primary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ Windows x64 v{esc(dl['latestVersion'])} (.zip)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v{esc(dl['latestVersion'])} (.dmg)</a>
-              <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
-            </div>
           </div>
 
           <div class="tl-item" style="border-left-color:#38bdf8">

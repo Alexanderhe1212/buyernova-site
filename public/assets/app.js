@@ -610,4 +610,28 @@
       });
     }
   }
+
+  /* 8. GA4 conversion funnel tracking (never blocks user actions) */
+  const track = (name, params = {}) => {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, { page_path: window.location.pathname, ...params });
+      }
+    } catch {}
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a,button') : null;
+    if (!a) return;
+    const href = (a.getAttribute('href') || '').trim();
+    if (/\.dmg($|\?)|\.zip($|\?)|releases\/download/i.test(href)) {
+      const platform = /dmg|mac/i.test(href) ? 'macos' : /win|zip/i.test(href) ? 'windows' : 'other';
+      track('download_click', { platform, link_url: href });
+    } else if (/wa\.me|api\.whatsapp\.com/i.test(href)) {
+      track('whatsapp_click');
+    } else if (/^mailto:/i.test(href)) {
+      track('email_click');
+    } else if (a.dataset && a.dataset.checkoutPlan) {
+      track('checkout_start', { plan: a.dataset.checkoutPlan });
+    }
+  });
 })();

@@ -479,6 +479,28 @@ def build_site() -> None:
       </div>
     </section>"""
 
+    def trust_strip_html(zh: bool) -> str:
+        items = (
+            [
+                "⬇️ 免费下载（新机免码试搜 3 次）",
+                "💳 刷卡 / PayPal / 微信 / 支付宝即时开通",
+                "🛡️ 7 天零风险保障（未激活可退 · 24h 卡 48h 内全额抵扣）",
+                "🔒 100% 本地 SQLite 隐私（绝不上传云端）",
+            ]
+            if zh
+            else [
+                "⬇️ Free Download (3 No-Key Sandbox Searches)",
+                "💳 Instant Checkout via Visa / MasterCard / PayPal",
+                "🛡️ 7-Day Zero-Risk Guarantee (48h 24h-Pass Upgrade Credit)",
+                "🔒 100% Local-First Privacy (On-Device SQLite)",
+            ]
+        )
+        pills = "".join(
+            f'<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.22);font-size:13px;color:var(--text)">{it}</span>'
+            for it in items
+        )
+        return f'<div class="trust-strip" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 22px">{pills}</div>'
+
     def pricing_cards_html(zh: bool) -> str:
         cards = []
         for p in pricing:
@@ -514,7 +536,7 @@ def build_site() -> None:
             <ul class="check-list">{feats}</ul>
           </div>
           <a class="btn {'btn-primary' if p['popular'] else 'btn-secondary'}" style="width:100%" href="{act_url}">
-            {'立即提交机器码开通 →' if zh else 'Select & Activate Machine Code →'}
+            {'立即自助开通（刷卡/PayPal/微信/支付宝）→' if zh else 'Instant Checkout (Visa / MasterCard / PayPal) →'}
           </a>
         </div>"""
             )
@@ -859,10 +881,11 @@ def build_site() -> None:
         <h1>{('BuyerNova 外贸买家研究与 CRM<br><span class="gradient-text">用母语研究海外买家，在本机管理跟进</span>' if zh else 'BuyerNova Desktop<br><span class="gradient-text">Native-language buyer research and an export CRM on your own computer.</span>')}</h1>
         <p class="hero-sub">{('解决外贸买家研究与跟进的四个常见问题：① 只搜英文漏掉大量本土品牌；② 找到的多是 support@ 售后客服信箱，没人回；③ 客户资料分散在表格与聊天记录里容易流失；④ 发信前不核验邮箱，退信伤域名。' if zh else 'Built to solve the four biggest bottlenecks in B2B export research and CRM: English-only blindspots, useless retail support@ mailboxes, fragmented spreadsheets, and unverified bounce-prone emails.')}</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'下载 Windows 10/11 免配置版 (.zip)' if zh else 'Download Windows x64 (.zip)'}</a>
-          <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 安装镜像 (.dmg)' if zh else 'Download macOS (.dmg)'}</a>
-          <a class="btn btn-secondary" href="{pfx}/activate?plan=pro">🔑 {'开通 24h 体验卡 / 年卡 →' if zh else 'Get 24h Pass or Pro Key →'}</a>
+          <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'免费下载 Windows 10/11 (.zip)' if zh else 'Free Download Windows x64 (.zip)'}</a>
+          <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'免费下载 macOS (.dmg)' if zh else 'Free Download macOS (.dmg)'}</a>
+          <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'Pricing & Instant Checkout →'}</a>
         </div>
+        {trust_strip_html(zh)}
         {workbench_html(zh)}
       </div>
     </section>
@@ -982,7 +1005,11 @@ def build_site() -> None:
           <div class="eyebrow">💎 {'先免码试搜 3 次 · 再选 24h 体验卡或年卡' if zh else '3 FREE SANDBOX SEARCHES · THEN A 24H PASS OR ANNUAL PLAN'}</div>
           <h1>{'诚意透明、防薅保真的商业授权方案' if zh else 'Simple Licensing for BuyerNova'}</h1>
           <p>{'所有正式版都可导出自己的客户档案（CSV/Excel），数据存本机，并含每年 2–5 次免费换电脑。' if zh else 'Every Pro & Team license lets you export your own records to CSV/Excel, keeps data on your machine, and includes free annual PC transfers.'}</p>
+          <div style="margin-top:14px">
+            <a class="btn btn-secondary btn-sm" href="{pfx}/products/buyer-radar">⬇️ {'还没安装？先免费下载试搜 3 次 →' if zh else 'New here? Free Download (3 Sandbox Searches) →'}</a>
+          </div>
         </div>
+        {trust_strip_html(zh)}
         <div class="billing-toggle-bar">
           <div class="seg-group">
             <button type="button" class="seg-btn active" data-cycle="annual">{'年付省 46%（主推 · 含换机保障）' if zh else 'Annual Billing (Save 43%)'}</button>
@@ -1443,13 +1470,15 @@ def build_site() -> None:
           </div>
           <p style="margin:10px 0 0;font-size:14px;color:var(--muted)">{esc(a['summaryZh'] if zh else a['summaryEn'])}</p>
         </div>
-        <div class="card" style="margin-top:20px;border-color:var(--accent)">
-          <h2>{'立即在您的电脑上免费试搜 3 次验证效果' if zh else 'Run 3 Free Live Sandbox Searches on Your Mac or PC'}</h2>
-          <p>{'免费下载 BuyerNova 桌面端免码试搜 3 次，或使用 ¥39 / $9 二十四小时极速体验卡跑通全流程（48h 内升年卡全额抵扣）。' if zh else 'Download BuyerNova for Windows or macOS (includes 3 free sandbox searches) or grab a 24h Live Sprint Pass ($9, credited on upgrade).'}</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova →' if zh else 'Download BuyerNova →'}</a>
-            <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">{'领取 24h 体验卡 / 年卡 →' if zh else 'Get 24h Pass or Pro Key →'}</a>
+        <div class="card" style="margin-top:24px;border:1.5px solid var(--accent);background:linear-gradient(135deg,rgba(14,165,233,0.10),rgba(15,23,42,0.75))">
+          <span class="card-badge">{'⚡ 本机免费验证 · 零风险' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
+          <h2 style="margin-top:8px">{'立即在您的电脑上免费试搜 3 次验证效果' if zh else 'Try BuyerNova Free on Your Mac or PC (3 Sandbox Searches)'}</h2>
+          <p>{'免费下载 BuyerNova 桌面端免码试搜 3 次，或直接通过 Visa / MasterCard / PayPal / 微信 / 支付宝即时开通（支持 7 天零风险保障，24h 体验卡 48h 内升年卡全额抵扣）。' if zh else 'Download BuyerNova free for Windows or macOS (3 no-key sandbox searches), or activate instantly via Visa, MasterCard, or PayPal with our 7-day zero-risk guarantee and 100% local-first privacy.'}</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Activation →'}</a>
           </div>
+          <div style="font-size:12px;color:var(--muted)">{'🔒 100% 本地 SQLite 隐私 · 每日 30 封起步（每周 +10）保守阶梯养号 · 刷卡 / PayPal 即时发码' if zh else '🔒 100% Local-First Privacy · Conservative 30/day (+10/week) Outreach · Instant Visa/MasterCard/PayPal Checkout'}</div>
         </div>
       </div>
     </article>"""

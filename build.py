@@ -128,6 +128,7 @@ def build_site() -> None:
                 ("/zh/products/buyer-radar", "下载软件", "radar"),
                 ("/zh/pricing", "价格与授权", "pricing"),
                 ("/zh/docs", "实战教程", "docs"),
+                ("/zh/tools/domain-health-checker", "域名体检", "tools"),
                 ("/zh/open-source", "开源中心", "oss"),
                 ("/zh/contact", "联系演示", "contact"),
             ]
@@ -136,6 +137,7 @@ def build_site() -> None:
                 ("/products/buyer-radar", "Download", "radar"),
                 ("/pricing", "Pricing", "pricing"),
                 ("/docs", "Playbooks", "docs"),
+                ("/tools/domain-health-checker", "DNS Tool", "tools"),
                 ("/open-source", "Open Source", "oss"),
                 ("/contact", "Contact", "contact"),
             ]
@@ -190,6 +192,7 @@ def build_site() -> None:
           <ul>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
+            <li><a href="{'/zh/tools/domain-health-checker' if zh else '/tools/domain-health-checker'}">{'免费域名邮箱 SPF/DKIM/DMARC 体检' if zh else 'Free Domain Email Health Checker'}</a></li>
             <li><a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">GitHub Releases ↗</a></li>
           </ul>
         </div>
@@ -1322,6 +1325,14 @@ def build_site() -> None:
           <h1>{'实战获客方法论与软件保姆级手册' if zh else 'B2B Outbound Playbooks & Product Documentation'}</h1>
           <p>{'讲清楚 24 国小语种买家研究方法、保护企业邮箱域名信誉的 5 道门禁，以及免码试搜和激活教程。' if zh else 'Practical guides on native-language buyer research, email deliverability, and BuyerNova setup.'}</p>
         </div>
+        <div class="card" style="margin-bottom:24px;border:1.5px solid rgba(10,123,104,0.32);background:linear-gradient(135deg,rgba(16,185,129,0.07),rgba(37,99,235,0.05));display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+          <div>
+            <span class="card-badge">{'🛠️ 免费在线互动工具' if zh else '🛠️ FREE INTERACTIVE TOOL'}</span>
+            <h2 style="margin:8px 0 6px;font-size:20px">{'外贸企业邮箱域名健康体检（MX / SPF / DMARC / DKIM）' if zh else 'Free Online Domain Email Health & SPF/DKIM/DMARC Checker'}</h2>
+            <p style="margin:0;color:var(--muted);font-size:14px">{'输入您的企业域名，实时输出 0-100 送达就绪评分、可复制 DNS 修复代码，以及 30 封/天保守养号与 5% 硬退信熔断计算器。' if zh else 'Run a live DNS-over-HTTPS scan on your sending domain for a 0-100 deliverability score, copy-paste DNS fixes, and a 30/day (+10/week) ramp-up guardrail calculator.'}</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="{pfx}/tools/domain-health-checker">{'立即免费检测域名 →' if zh else 'Run Free DNS Check →'}</a>
+        </div>
         <div class="bento-grid">{doc_cards}</div>
       </div>
     </section>"""
@@ -1338,6 +1349,212 @@ def build_site() -> None:
             docs_index_body,
             [],
             active_nav="docs",
+        )
+
+        # 8C. FREE INTERACTIVE TOOL: /tools/domain-health-checker
+        tool_url = f"{site_url}{pfx}/tools/domain-health-checker"
+        tool_faqs = (
+            [
+                (
+                    "为什么外贸开发信前必须先查 MX、SPF、DMARC 和 DKIM？",
+                    "海外企业邮箱网关（Google Workspace、Microsoft 365 等）会先核验发件域名的 DNS 认证记录。如果缺少 SPF 或 DMARC，即使邮件内容完全合规，也极易直接进垃圾箱或被拒收。",
+                ),
+                (
+                    "DKIM 提示「常见选择器未命中」代表一定没配置吗？",
+                    "不一定。本工具会并行探测 7 个常见选择器（default、google、selector1、selector2、qq、k1、s1）。如果您的邮箱服务商使用了自定义选择器，请登录企业邮箱管理后台核对 DKIM 状态。",
+                ),
+                (
+                    "为什么推荐每天 30 封起步、每周 +10 封的保守养号节奏？",
+                    "新配置好 DNS 的企业邮箱需要逐步建立正向发信信誉。从 30 封/天起步并按周递增 +10 封，同时严守 7 天内硬退信率超过 5%（满 20 封）即暂停自动跟进的护栏，能最大程度避免域名信誉受损。",
+                ),
+                (
+                    "查完发件域名 DNS 后，发信前还需要做什么？",
+                    "DNS 配置只是第 1 步。每次发送前还需对收件人名单做本地 MX + SMTP RCPT + Catch-All 校验，提前剔除无效地址和硬退信风险。BuyerNova 桌面端在您的电脑本地完成全部校验，名单绝不上传云端。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why check MX, SPF, DMARC, and DKIM before B2B outreach?",
+                    "Receiving mail servers such as Google Workspace and Microsoft 365 verify your sending domain DNS records first. Missing SPF or DMARC records frequently route legitimate B2B quotes into junk folders or trigger rejections.",
+                ),
+                (
+                    "Does a DKIM warning mean DKIM is definitely missing?",
+                    "Not necessarily. This live checker probes 7 common selectors (default, google, selector1, selector2, qq, k1, s1) in parallel. If your email host uses a custom selector name, confirm DKIM status inside your mail admin console.",
+                ),
+                (
+                    "Why follow a 30/day (+10/week) ramp-up and 5% hard-bounce guardrail?",
+                    "Gradual 1-to-1 sending builds positive domain reputation without triggering sudden-volume filters. Starting at 30/day (+10/week) and pausing automated follow-ups whenever rolling 7-day hard bounces exceed 5% (min 20 sends) keeps your corporate domain healthy.",
+                ),
+                (
+                    "What is the next step after fixing domain DNS records?",
+                    "DNS authentication is step 1. Before every send, verify recipient addresses locally with MX, SMTP RCPT, and Catch-All checks inside BuyerNova Desktop so invalid contacts never damage your sender reputation.",
+                ),
+            ]
+        )
+        tool_faq_html = "".join(
+            f"""
+            <details class="faq-item" {'open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <p>{esc(ans)}</p>
+            </details>"""
+            for i, (q, ans) in enumerate(tool_faqs)
+        )
+        tool_schemas = [
+            {
+                "@type": "WebApplication",
+                "@id": f"{tool_url}#app",
+                "name": "BuyerNova Domain Email Health & SPF/DKIM/DMARC Checker" if not zh else "BuyerNova 外贸域名邮箱健康体检工具",
+                "url": tool_url,
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "publisher": {"@id": f"{site_url}#org"},
+                "description": (
+                    "免费在线检测外贸企业邮箱域名的 MX、SPF、DMARC 与常见 DKIM 选择器，输出 0-100 评分与 30 封/天保守养号排期。"
+                    if zh
+                    else "Free online DNS-over-HTTPS checker for MX, SPF, DMARC, and common DKIM selectors with a 0-100 deliverability score and 30/day (+10/week) ramp-up calculator."
+                ),
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Tools", "item": f"{site_url}{pfx}/docs"},
+                    {"@type": "ListItem", "position": 3, "name": "域名邮箱体检" if zh else "Domain Email Health Checker", "item": tool_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in tool_faqs
+                ],
+            },
+        ]
+
+        tool_body = f"""
+    <section class="section">
+      <div class="container">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/docs">{'实战教程与工具' if zh else 'Playbooks & Tools'}</a> / {'域名邮箱健康体检' if zh else 'Domain Email Health Checker'}</p>
+        <div class="section-head" style="text-align:left;max-width:860px;margin:0 0 28px">
+          <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 实时 Cloudflare DNS-over-HTTPS 检测' if zh else 'FREE ONLINE TOOL · LIVE CLOUDFLARE DNS-OVER-HTTPS'}</div>
+          <h1 style="font-size:clamp(30px,4.5vw,48px);line-height:1.12;margin:0 0 14px">{'免费外贸域名邮箱健康体检：MX / SPF / DKIM / DMARC 实时检测' if zh else 'Free Online Domain Email Health & SPF/DKIM/DMARC Checker'}</h1>
+          <p style="margin:0;color:var(--muted);font-size:16px">{'输入您的企业邮箱域名，3 秒内并行检查 MX、SPF、DMARC 与 7 个常见 DKIM 选择器，生成 0-100 送达就绪评分与一键可复制的 DNS 修复配置。' if zh else 'Check your sending domain MX, SPF, DMARC, and 7 common DKIM selectors in parallel. Get a transparent 0-100 deliverability readiness score and copy-paste DNS fixes in seconds.'}</p>
+        </div>
+
+        <div class="dhc-shell" id="bnDomainChecker" data-zh="{'1' if zh else '0'}">
+          <form class="dhc-form" id="dhcForm" novalidate>
+            <label for="dhcInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">{'输入企业域名' if zh else 'Enter sending domain'}</label>
+            <input id="dhcInput" class="dhc-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="{'输入发件域名，例如 buyernova.com 或 yourcompany.com' if zh else 'Enter your domain, e.g. buyernova.com or yourcompany.com'}" value="">
+            <button type="submit" id="dhcSubmit" class="btn btn-primary">{'立即体检 →' if zh else 'Run Health Check →'}</button>
+          </form>
+          <div class="dhc-presets">
+            <span>{'快速体验示例：' if zh else 'Quick test:'}</span>
+            <button type="button" class="dhc-chip" data-dhc-preset="buyernova.com">buyernova.com</button>
+            <button type="button" class="dhc-chip" data-dhc-preset="google.com">google.com</button>
+            <button type="button" class="dhc-chip" data-dhc-preset="github.com">github.com</button>
+          </div>
+          <div id="dhcStatus" class="dhc-status" role="status" aria-live="polite"></div>
+
+          <div id="dhcResults" class="dhc-results">
+            <div class="dhc-score-banner">
+              <div class="dhc-score-left">
+                <div id="dhcScoreRing" class="dhc-score-ring">0</div>
+                <div>
+                  <h2 id="dhcScoreTitle" style="margin:0 0 4px;font-size:20px"></h2>
+                  <p id="dhcScoreSub" style="margin:0;font-size:13.5px;color:var(--muted)"></p>
+                </div>
+              </div>
+              <button type="button" id="dhcCopyReport" class="btn btn-secondary btn-sm">📋 {'复制体检摘要' if zh else 'Copy Score Summary'}</button>
+            </div>
+            <div id="dhcCards" class="dhc-grid"></div>
+          </div>
+        </div>
+
+        <div class="dhc-shell" id="bnRampCalc" data-zh="{'1' if zh else '0'}" style="margin-top:26px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px">
+            <div>
+              <span class="card-badge">{'🛡️ 保守阶梯养号与 5% 熔断护栏' if zh else '🛡️ SAFE RAMP-UP & 5% BOUNCE GUARDRAIL'}</span>
+              <h2 style="margin:8px 0 4px;font-size:22px">{'30 封/天（每周 +10）保守养号与硬退信止损计算器' if zh else 'Safe Ramp-Up (30/day +10/week) & 5% Bounce Guardrail Calculator'}</h2>
+              <p style="margin:0;font-size:14px;color:var(--muted)">{'根据您的企业发件邮箱数量，计算每周安全日发上限、5 个工作日总容量与 5% 硬退信自动暂停阈值。' if zh else 'Plan your conservative 1-to-1 sending schedule per mailbox and see the exact hard-bounce stop threshold before sender reputation is affected.'}</p>
+            </div>
+          </div>
+          <div class="dhc-calc-controls">
+            <div class="dhc-field">
+              <label for="rampStart">{'第 1 周日发上限（单箱）' if zh else 'Week 1 Daily Cap (per box)'}</label>
+              <input id="rampStart" type="number" min="5" max="100" value="30">
+            </div>
+            <div class="dhc-field">
+              <label for="rampStep">{'每周保守递增（封/天）' if zh else 'Weekly Step (+emails/day)'}</label>
+              <input id="rampStep" type="number" min="0" max="30" value="10">
+            </div>
+            <div class="dhc-field">
+              <label for="rampBoxes">{'企业发件邮箱数量' if zh else 'Sender Mailboxes'}</label>
+              <input id="rampBoxes" type="number" min="1" max="20" value="1">
+            </div>
+            <div class="dhc-field">
+              <label for="rampWeeks">{'养号观察周期（周）' if zh else 'Ramp-Up Window (weeks)'}</label>
+              <select id="rampWeeks">
+                <option value="4" selected>{'4 周（标准）' if zh else '4 weeks (Standard)'}</option>
+                <option value="6">{'6 周（稳健）' if zh else '6 weeks (Gradual)'}</option>
+                <option value="8">{'8 周（全新域名）' if zh else '8 weeks (Brand-new domain)'}</option>
+              </select>
+            </div>
+          </div>
+          <div class="dhc-table-wrap">
+            <table class="dhc-table">
+              <thead>
+                <tr>
+                  <th>{'周期' if zh else 'Week'}</th>
+                  <th>{'单箱日上限' if zh else 'Per-Mailbox Cap'}</th>
+                  <th>{'团队总日上限' if zh else 'Total Daily Cap'}</th>
+                  <th>{'每周安全容量' if zh else 'Weekly Volume'}</th>
+                  <th>{'5% 硬退信熔断线' if zh else '5% Hard-Bounce Stop'}</th>
+                </tr>
+              </thead>
+              <tbody id="rampTableBody"></tbody>
+            </table>
+          </div>
+          <p id="rampSummary" style="margin:14px 0 0;font-size:13.5px;color:var(--ink-2)"></p>
+        </div>
+
+        <div class="dhc-cta-box">
+          <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
+          <h2 style="margin:10px 0 8px;font-size:24px">{'DNS 体检只是第 1 步。每次发信前，在 BuyerNova 桌面端运行本地 MX + SMTP RCPT + Catch-All 校验。' if zh else 'DNS is step 1. Before every send, run local MX + SMTP RCPT + Catch-All verification in BuyerNova Desktop.'}</h2>
+          <p style="margin:0 0 18px;color:var(--ink-2);max-width:780px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，内置 24 国小语种公开买家研究、发信前本地多级邮箱校验、30 封/天（每周 +10）保守养号队列与 5% 硬退信自动熔断，全部客户数据本地 SQLite 私有保存。' if zh else 'BuyerNova runs locally on your Mac or Windows computer with 24-language public buyer research, local pre-send MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and automated 5% hard-bounce pause protection.'}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
+          </div>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套实战教程：' if zh else 'Related technical playbooks: '}<a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里邮箱 SPF·DKIM·DMARC 配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a></p>
+        </div>
+
+        <div style="margin-top:42px;max-width:860px">
+          <h2 style="margin:0 0 16px;font-size:24px">{'常见问题（FAQ）' if zh else 'Frequently Asked Questions'}</h2>
+          <div class="faq-list">{tool_faq_html}</div>
+        </div>
+      </div>
+    </section>"""
+
+        write_page(
+            "/tools/domain-health-checker",
+            zh,
+            (
+                f"免费外贸域名邮箱体检：SPF/DKIM/DMARC 实时检测 | {bname}"
+                if zh
+                else f"Free Domain Email Health & SPF/DKIM/DMARC Checker | {bname}"
+            ),
+            (
+                "免费在线实时检测企业邮箱 MX、SPF、DMARC 与常见 DKIM 选择器，输出 0-100 送达就绪评分、可复制 DNS 修复配置与 30封/天保守养号排期。"
+                if zh
+                else "Check MX, SPF, DMARC, and common DKIM selectors live via Cloudflare DoH. Get a 0-100 deliverability score, copy-paste DNS fixes, and a 30/day ramp-up plan."
+            ),
+            tool_body,
+            tool_schemas,
+            active_nav="tools",
+            lastmod="2026-12-05",
         )
 
         # 8B. CONTACT, TEAM DEMO & ENTERPRISE INQUIRY PAGE: /contact
@@ -1689,6 +1906,10 @@ def build_site() -> None:
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",
         f"- [Hardware Machine-Code Activation]({site_url}/activate): BRM-XXXX-XXXX-XXXX validation, online card/PayPal checkout via Creem with automatic license delivery, RMB WeChat Pay/Alipay payment, and ECDSA P-256 BRK1 license key activation.",
         f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v{dl['latestVersion']} engineering updates and SHA-256 installer verification.",
+        "",
+        "## Free Online Tools",
+        f"- [Free Domain Email Health & SPF/DKIM/DMARC Checker (EN)]({site_url}/tools/domain-health-checker): Live Cloudflare DNS-over-HTTPS checker for MX, SPF, DMARC, and common DKIM selectors with a 0-100 deliverability readiness score, copy-paste DNS fixes, and a 30/day (+10/week) safe ramp-up & 5% hard-bounce guardrail calculator.",
+        f"- [免费外贸域名邮箱健康体检工具 (ZH)]({site_url}/zh/tools/domain-health-checker): 中文版实时 MX/SPF/DMARC/DKIM 体检与 30 封/天保守养号排期计算器。",
         "",
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],

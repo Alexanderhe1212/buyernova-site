@@ -634,4 +634,264 @@
       track('checkout_start', { plan: a.dataset.checkoutPlan });
     }
   });
+
+  /* 9. Domain Email Health Checker & Safe Ramp-Up Calculator (/tools/domain-health-checker) */
+  const dhcRoot = document.getElementById('bnDomainChecker');
+  if (dhcRoot) {
+    const isZh = dhcRoot.dataset.zh === '1';
+    const form = document.getElementById('dhcForm');
+    const input = document.getElementById('dhcInput');
+    const submitBtn = document.getElementById('dhcSubmit');
+    const statusBox = document.getElementById('dhcStatus');
+    const resultsBox = document.getElementById('dhcResults');
+    const scoreRing = document.getElementById('dhcScoreRing');
+    const scoreTitle = document.getElementById('dhcScoreTitle');
+    const scoreSub = document.getElementById('dhcScoreSub');
+    const cardsGrid = document.getElementById('dhcCards');
+    const copyReportBtn = document.getElementById('dhcCopyReport');
+    let lastReportText = '';
+
+    const escHtml = (s) =>
+      String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const statusLabel = (st) => {
+      if (st === 'pass') return isZh ? '✓ 通过' : '✓ Pass';
+      if (st === 'warn') return isZh ? '⚠ 建议优化' : '⚠ Warning';
+      return isZh ? '✕ 缺失 / 异常' : '✕ Fail';
+    };
+
+    const gradeText = (grade, domain) => {
+      if (grade === 'ready') {
+        return isZh
+          ? `${domain}：DNS 基础健康，可进入保守养号阶段`
+          : `${domain}: Strong DNS baseline for conservative outreach`;
+      }
+      if (grade === 'needs_attention') {
+        return isZh
+          ? `${domain}：基础可用，但仍有影响进箱率的 DNS 待优化项`
+          : `${domain}: Usable baseline, with DNS gaps that can hurt inbox placement`;
+      }
+      return isZh
+        ? `${domain}：高风险，请先补齐缺失记录再开始外贸开发信`
+        : `${domain}: High risk. Fix missing DNS records before sending outreach`;
+    };
+
+    const localizedSummary = (key, chk, domain) => {
+      if (!isZh) return chk.summary;
+      if (key === 'mx') {
+        return chk.records && chk.records.length
+          ? `检测到 ${chk.records.length} 条 MX 记录（主记录：${chk.records[0].exchange}），企业收发路由正常。`
+          : '未检测到 MX 记录，收件方服务器无法验证该域名的退信路由。';
+      }
+      if (key === 'spf') {
+        if (chk.qualifier === '-all') return '检测到唯一有效的 SPF 记录，并启用了严格的硬拒策略（-all）。';
+        if (chk.qualifier === '~all') return '检测到唯一有效的 SPF 记录，并启用了推荐的软拒策略（~all）。';
+        if (chk.qualifier === '+all') return 'SPF 使用了不安全的 +all，相当于允许全网任意 IP 冒充您的域名发信。';
+        if (chk.qualifier === 'multiple') return `检测到 ${chk.records.length} 条 SPF 记录，RFC 7208 规定每个域名只能有 1 条，多条会导致 PermError。`;
+        if (chk.qualifier === 'missing') return '未检测到 SPF 记录，海外企业邮箱很容易将您的开发信判为垃圾邮件。';
+        return '检测到 SPF 记录，但缺少严格的 ~all 或 -all 结尾限定符。';
+      }
+      if (key === 'dmarc') {
+        if (chk.policy === 'missing') return `未在 _dmarc.${domain} 检测到 DMARC 记录。主流收件商（Google/Microsoft）要求配置 DMARC 才能稳定进箱。`;
+        if (chk.policy === 'reject' || chk.policy === 'quarantine') {
+          return chk.hasRua
+            ? `已启用强策略（p=${chk.policy}）且已配置 rua 报告邮箱。`
+            : `已启用强策略（p=${chk.policy}），建议补充 rua= 报告邮箱以便监控投递异常。`;
+        }
+        if (chk.policy === 'none') {
+          return chk.hasRua
+            ? '当前处于监控模式（p=none）并已配置 rua 报告邮箱。新域名先观察 2 周无误后，建议升级到 p=quarantine。'
+            : '当前为 p=none 且未配置 rua 报告邮箱，既无拦截也无法收到投递报告。';
+        }
+        return '检测到 DMARC 记录，但缺少有效的 p=none|quarantine|reject 策略标签。';
+      }
+      if (key === 'dkim') {
+        return chk.selectorsFound && chk.selectorsFound.length
+          ? `在常见选择器中检测到 DKIM 公钥：${chk.selectorsFound.join(', ')}。`
+          : `在常见选择器（${(chk.selectorsChecked || []).join(', ')}）未命中 DKIM 公钥。若您使用了自定义选择器，请在企业邮箱后台核对。`;
+      }
+      return chk.summary;
+    };
+
+    const renderCard = (key, title, chk, domain) => {
+      let rawText = '';
+      if (key === 'mx') {
+        rawText = chk.records.length
+          ? chk.records.map((r) => `Priority ${r.priority}  ${r.exchange}`).join('\n')
+          : (isZh ? '（无 MX 记录）' : '(No MX records found)');
+      } else if (key === 'dkim') {
+        rawText = chk.records.length
+          ? chk.records.map((r) => `${r.host}\n${r.record}`).join('\n\n')
+          : (isZh ? '（常见选择器未命中：default, google, selector1, selector2, qq, k1, s1）' : '(No hit on default, google, selector1, selector2, qq, k1, s1)');
+      } else {
+        rawText = chk.records.length
+          ? chk.records.join('\n')
+          : (isZh ? '（未找到对应 TXT 记录）' : '(No matching TXT record found)');
+      }
+
+      let fixHtml = '';
+      if (chk.recommendation) {
+        const rec = chk.recommendation;
+        const copyVal = rec.value || '';
+        const showCopy = copyVal.startsWith('v=');
+        fixHtml = `
+          <div class="dhc-fix">
+            <div class="dhc-fix-head">
+              <strong>${isZh ? '建议修复配置' : 'Recommended DNS Fix'} · ${escHtml(rec.type)} (${escHtml(rec.host)})</strong>
+              ${showCopy ? `<button type="button" class="dhc-copy-btn" data-copy-dns="${escHtml(copyVal)}">${isZh ? '复制记录' : 'Copy Record'}</button>` : ''}
+            </div>
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all">${escHtml(copyVal)}</div>
+            ${rec.note ? `<div style="margin-top:6px;color:var(--muted)">${escHtml(rec.note)}</div>` : ''}
+          </div>`;
+      }
+
+      return `
+        <div class="dhc-check-card">
+          <div class="dhc-check-head">
+            <h3 class="dhc-check-title">${escHtml(title)}</h3>
+            <span class="dhc-pill ${escHtml(chk.status)}">${statusLabel(chk.status)} · ${chk.score}/${chk.maxScore}</span>
+          </div>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-2)">${escHtml(localizedSummary(key, chk, domain))}</p>
+          <pre class="dhc-raw">${escHtml(rawText)}</pre>
+          ${fixHtml}
+        </div>`;
+    };
+
+    const runCheck = async (rawVal) => {
+      const val = (rawVal || '').trim();
+      if (!val) return;
+      input.value = val;
+      statusBox.className = 'dhc-status show loading';
+      statusBox.textContent = isZh
+        ? `正在通过 Cloudflare DNS-over-HTTPS 实时查询 ${val} 的 MX / SPF / DMARC / DKIM 记录…`
+        : `Querying live MX, SPF, DMARC, and DKIM records for ${val} via Cloudflare DNS-over-HTTPS...`;
+      submitBtn.disabled = true;
+
+      try {
+        const resp = await fetch(`/api/domain-check?domain=${encodeURIComponent(val)}`, {
+          headers: { Accept: 'application/json' },
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          statusBox.className = 'dhc-status show error';
+          statusBox.textContent = data.error || (isZh ? '域名格式无效或查询失败，请检查输入。' : 'Invalid domain or DNS lookup failed.');
+          resultsBox.classList.remove('show');
+          return;
+        }
+        statusBox.className = 'dhc-status';
+        scoreRing.className = `dhc-score-ring ${data.grade}`;
+        scoreRing.textContent = `${data.score}`;
+        scoreTitle.textContent = gradeText(data.grade, data.domain);
+        scoreSub.textContent = isZh
+          ? `总分 ${data.score}/100（MX ${data.checks.mx.score}/25 · SPF ${data.checks.spf.score}/30 · DMARC ${data.checks.dmarc.score}/30 · DKIM ${data.checks.dkim.score}/15）`
+          : `Deliverability Readiness Score: ${data.score}/100 (MX ${data.checks.mx.score}/25 · SPF ${data.checks.spf.score}/30 · DMARC ${data.checks.dmarc.score}/30 · DKIM ${data.checks.dkim.score}/15)`;
+
+        cardsGrid.innerHTML = [
+          renderCard('mx', isZh ? '1. MX 邮件交换记录' : '1. MX Mail Routing', data.checks.mx, data.domain),
+          renderCard('spf', isZh ? '2. SPF 发件人策略' : '2. SPF Sender Policy', data.checks.spf, data.domain),
+          renderCard('dmarc', isZh ? '3. DMARC 认证与报告' : '3. DMARC Policy & Reporting', data.checks.dmarc, data.domain),
+          renderCard('dkim', isZh ? '4. DKIM 常见选择器探测' : '4. DKIM Selector Check', data.checks.dkim, data.domain),
+        ].join('');
+
+        lastReportText = `${data.domain} DNS Health: ${data.score}/100 | MX:${data.checks.mx.status.toUpperCase()} SPF:${data.checks.spf.status.toUpperCase()} DMARC:${data.checks.dmarc.status.toUpperCase()} DKIM:${data.checks.dkim.status.toUpperCase()} | Checked via https://buyernova.com/tools/domain-health-checker`;
+        resultsBox.classList.add('show');
+        track('domain_health_check', { domain: data.domain, score: data.score, grade: data.grade });
+      } catch {
+        statusBox.className = 'dhc-status show error';
+        statusBox.textContent = isZh ? '网络请求失败，请稍后重试。' : 'Network error while querying DNS. Please try again.';
+        resultsBox.classList.remove('show');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runCheck(input.value);
+    });
+
+    dhcRoot.addEventListener('click', async (e) => {
+      const chip = e.target && e.target.closest ? e.target.closest('[data-dhc-preset]') : null;
+      if (chip) {
+        runCheck(chip.dataset.dhcPreset);
+        return;
+      }
+      const copyBtn = e.target && e.target.closest ? e.target.closest('[data-copy-dns]') : null;
+      if (copyBtn) {
+        try {
+          await navigator.clipboard.writeText(copyBtn.dataset.copyDns);
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = isZh ? '✓ 已复制' : '✓ Copied';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+        } catch {}
+      }
+    });
+
+    if (copyReportBtn) {
+      copyReportBtn.addEventListener('click', async () => {
+        if (!lastReportText) return;
+        try {
+          await navigator.clipboard.writeText(lastReportText);
+          const orig = copyReportBtn.textContent;
+          copyReportBtn.textContent = isZh ? '✓ 已复制体检摘要' : '✓ Summary Copied';
+          setTimeout(() => { copyReportBtn.textContent = orig; }, 1800);
+        } catch {}
+      });
+    }
+
+    const qDomain = new URLSearchParams(window.location.search).get('domain');
+    if (qDomain) runCheck(qDomain);
+  }
+
+  /* 10. Safe Ramp-Up & 5% Bounce Guardrail Calculator */
+  const rampRoot = document.getElementById('bnRampCalc');
+  if (rampRoot) {
+    const isZh = rampRoot.dataset.zh === '1';
+    const elStart = document.getElementById('rampStart');
+    const elStep = document.getElementById('rampStep');
+    const elBoxes = document.getElementById('rampBoxes');
+    const elWeeks = document.getElementById('rampWeeks');
+    const elBody = document.getElementById('rampTableBody');
+    const elSummary = document.getElementById('rampSummary');
+
+    const recalc = () => {
+      const start = Math.max(5, Math.min(100, parseInt(elStart.value, 10) || 30));
+      const step = Math.max(0, Math.min(30, parseInt(elStep.value, 10) || 10));
+      const boxes = Math.max(1, Math.min(20, parseInt(elBoxes.value, 10) || 1));
+      const weeks = Math.max(2, Math.min(8, parseInt(elWeeks.value, 10) || 4));
+
+      let rows = '';
+      let totalPeriod = 0;
+      for (let w = 1; w <= weeks; w++) {
+        const perBoxDay = Math.min(120, start + (w - 1) * step);
+        const totalDay = perBoxDay * boxes;
+        const weeklyVol = totalDay * 5; // 5 business days/week
+        totalPeriod += weeklyVol;
+        // 5% hard-bounce pause threshold (minimum 20 sends over 7 days)
+        const maxHardBounces = Math.max(1, Math.floor(weeklyVol * 0.05));
+        rows += `<tr>
+          <td><strong>${isZh ? `第 ${w} 周` : `Week ${w}`}</strong></td>
+          <td>${perBoxDay} ${isZh ? '封/天' : '/day'}</td>
+          <td>${totalDay} ${isZh ? '封/天' : '/day'}</td>
+          <td>${weeklyVol} ${isZh ? '封/周（5 工作日）' : '/week (5 biz days)'}</td>
+          <td><span class="dhc-pill warn">${isZh ? `≤ ${maxHardBounces} 封硬退信` : `Stop at > ${maxHardBounces} hard bounces`}</span></td>
+        </tr>`;
+      }
+      elBody.innerHTML = rows;
+      const finalDaily = Math.min(120, start + (weeks - 1) * step) * boxes;
+      elSummary.textContent = isZh
+        ? `按 5 个工作日计算，${weeks} 周稳健养号累计可发送 ${totalPeriod} 封精准 1 对 1 开发信，第 ${weeks} 周日产能达 ${finalDaily} 封。任意 7 天内发满 20 封且硬退信率超过 5%，应立即暂停自动跟进并清洗名单。`
+        : `Across ${weeks} weeks (5 business days/week), this conservative schedule sends ${totalPeriod} targeted 1-to-1 outreach emails, reaching ${finalDaily}/day by Week ${weeks}. If rolling 7-day hard bounces exceed 5% (min 20 sends), pause automated follow-ups immediately and re-verify your list.`;
+    };
+
+    [elStart, elStep, elBoxes, elWeeks].forEach((el) => {
+      if (el) el.addEventListener('input', recalc);
+    });
+    recalc();
+  }
 })();

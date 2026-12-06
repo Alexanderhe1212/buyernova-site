@@ -128,7 +128,7 @@ def build_site() -> None:
                 ("/zh/products/buyer-radar", "下载软件", "radar"),
                 ("/zh/pricing", "价格与授权", "pricing"),
                 ("/zh/docs", "实战教程", "docs"),
-                ("/zh/tools/domain-health-checker", "域名体检", "tools"),
+                ("/zh/tools", "免费工具", "tools"),
                 ("/zh/open-source", "开源中心", "oss"),
                 ("/zh/contact", "联系演示", "contact"),
             ]
@@ -137,7 +137,7 @@ def build_site() -> None:
                 ("/products/buyer-radar", "Download", "radar"),
                 ("/pricing", "Pricing", "pricing"),
                 ("/docs", "Playbooks", "docs"),
-                ("/tools/domain-health-checker", "DNS Tool", "tools"),
+                ("/tools", "Free Tools", "tools"),
                 ("/open-source", "Open Source", "oss"),
                 ("/contact", "Contact", "contact"),
             ]
@@ -192,8 +192,10 @@ def build_site() -> None:
           <ul>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
+            <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费外贸送达率工具箱（3 款）' if zh else 'Free Deliverability Tools Hub (3)'}</a></li>
             <li><a href="{'/zh/tools/domain-health-checker' if zh else '/tools/domain-health-checker'}">{'免费域名邮箱 SPF/DKIM/DMARC 体检' if zh else 'Free Domain Email Health Checker'}</a></li>
             <li><a href="{'/zh/tools/cold-email-deliverability-checker' if zh else '/tools/cold-email-deliverability-checker'}">{'免费开发信送达率与垃圾词检测' if zh else 'Free Cold Email Spam-Trigger Checker'}</a></li>
+            <li><a href="{'/zh/tools/spf-dmarc-record-generator' if zh else '/tools/spf-dmarc-record-generator'}">{'免费 SPF & DMARC DNS 记录生成器' if zh else 'Free SPF & DMARC Record Generator'}</a></li>
             <li><a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">GitHub Releases ↗</a></li>
           </ul>
         </div>
@@ -1343,6 +1345,14 @@ def build_site() -> None:
             </div>
             <div><a class="btn btn-primary btn-sm" href="{pfx}/tools/cold-email-deliverability-checker">{'立即检测开发信文案 →' if zh else 'Check Email Copy Free →'}</a></div>
           </div>
+          <div class="card" style="border:1.5px solid rgba(10,123,104,0.32);background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(14,165,233,0.06));display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+            <div>
+              <span class="card-badge">{'⚙️ 免费在线工具 · DNS 生成' if zh else '⚙️ FREE INTERACTIVE TOOL · GENERATOR'}</span>
+              <h2 style="margin:8px 0 6px;font-size:19px">{'免费 SPF & DMARC DNS 记录生成器' if zh else 'Free SPF & DMARC DNS Record Generator'}</h2>
+              <p style="margin:0;color:var(--muted);font-size:14px">{'勾选腾讯/阿里/Google/Microsoft 365/Zoho/飞书企业邮，一键生成可复制 SPF 与 DMARC TXT 记录并预警 RFC 7208 10 次查询上限。' if zh else 'Select Tencent Exmail, Alibaba Mail, Google Workspace, Microsoft 365, Zoho, or Feishu to generate copy-paste SPF & DMARC TXT records with RFC 7208 lookup warnings.'}</p>
+            </div>
+            <div><a class="btn btn-primary btn-sm" href="{pfx}/tools/spf-dmarc-record-generator">{'立即生成 DNS 记录 →' if zh else 'Generate DNS Records →'}</a></div>
+          </div>
         </div>
         <div class="bento-grid">{doc_cards}</div>
       </div>
@@ -1360,6 +1370,168 @@ def build_site() -> None:
             docs_index_body,
             [],
             active_nav="docs",
+        )
+
+        # 8B-TOOLS. FREE TOOLS HUB: /tools
+        tools_hub_url = f"{site_url}{pfx}/tools"
+        tools_hub_schemas = [
+            {
+                "@type": "CollectionPage",
+                "@id": f"{tools_hub_url}#page",
+                "name": "免费外贸邮箱送达率工具箱" if zh else "Free B2B Email Deliverability Tools",
+                "url": tools_hub_url,
+                "description": (
+                    "BuyerNova 免费外贸开发信送达率 3 件套：实时域名 MX/SPF/DKIM/DMARC 体检、纯前端开发信垃圾词评分，以及 SPF 与 DMARC DNS 记录生成器。"
+                    if zh
+                    else "Three free B2B export email deliverability tools: live SPF/DKIM/DMARC domain checker, cold email spam-trigger checker, and instant SPF & DMARC DNS generator."
+                ),
+                "isPartOf": {"@id": f"{site_url}#org"},
+            },
+            {
+                "@type": "ItemList",
+                "name": "BuyerNova Free Deliverability Suite" if not zh else "BuyerNova 外贸邮箱送达率免费工具套件",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Domain Email Health & SPF/DKIM/DMARC Checker" if not zh else "外贸域名邮箱健康体检工具",
+                        "url": f"{site_url}{pfx}/tools/domain-health-checker",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "B2B Cold Email Deliverability & Spam-Trigger Checker" if not zh else "外贸开发信送达率与垃圾词检测工具",
+                        "url": f"{site_url}{pfx}/tools/cold-email-deliverability-checker",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "SPF & DMARC DNS Record Generator" if not zh else "SPF & DMARC DNS 记录生成器",
+                        "url": f"{site_url}{pfx}/tools/spf-dmarc-record-generator",
+                    },
+                ],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Free Tools", "item": tools_hub_url},
+                ],
+            },
+        ]
+        tools_hub_body = f"""
+    <section class="section">
+      <div class="container">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / {'免费工具' if zh else 'Free Tools'}</p>
+        <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
+          <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线套件 · 无需注册 · 保护外贸发件域名信誉' if zh else 'FREE INTERACTIVE SUITE · ZERO SIGNUP · PROTECT SENDER REPUTATION'}</div>
+          <h1 style="font-size:clamp(30px,4.6vw,48px);line-height:1.12;margin:0 0 14px">{'外贸 B2B 邮箱送达率 3 件套免费工具' if zh else 'Free B2B Email Deliverability Suite (3 Interactive Tools)'}</h1>
+          <p style="margin:0;color:var(--muted);font-size:16px">{'从 DNS 记录生成、实时域名解析体检，到开发信文案垃圾词检测，完整覆盖外贸发信前 3 个核心环节，全部免费且零账号门槛。' if zh else 'Cover every pre-send deliverability check before reaching international buyers: generate clean SPF & DMARC records, verify live DNS authentication, and audit your cold email copy locally.'}</p>
+        </div>
+
+        <div class="tools-funnel-bar" aria-label="{'外贸发信全链路步骤' if zh else 'Full-funnel deliverability workflow'}">
+          <div class="tools-funnel-item">
+            <span class="tools-funnel-num">{'第 1 步 · 生成配置' if zh else 'STEP 1 · GENERATE'}</span>
+            <strong>{'SPF & DMARC 记录' if zh else 'Build SPF & DMARC'}</strong>
+            <span>{'一键合并多邮箱服务商' if zh else 'Merge providers under 10 lookups'}</span>
+          </div>
+          <div class="tools-funnel-item">
+            <span class="tools-funnel-num">{'第 2 步 · 实时体检' if zh else 'STEP 2 · VERIFY DNS'}</span>
+            <strong>{'在线 DNS 健康评分' if zh else 'Live DNS Health Scan'}</strong>
+            <span>{'Cloudflare DoH 0-100 评分' if zh else 'Live MX, SPF, DMARC & DKIM'}</span>
+          </div>
+          <div class="tools-funnel-item">
+            <span class="tools-funnel-num">{'第 3 步 · 打磨文案' if zh else 'STEP 3 · AUDIT COPY'}</span>
+            <strong>{'开发信垃圾词检测' if zh else 'Clean Cold Email Copy'}</strong>
+            <span>{'纯前端高亮风险词与短链' if zh else '100% local spam-trigger check'}</span>
+          </div>
+          <div class="tools-funnel-item">
+            <span class="tools-funnel-num">{'第 4 步 · 安全发信' if zh else 'STEP 4 · SAFE SEND'}</span>
+            <strong>{'BuyerNova 桌面端' if zh else 'BuyerNova Desktop'}</strong>
+            <span>{'本地校验 + 30封/天养号' if zh else 'Local verify + 30/day (+10/wk)'}</span>
+          </div>
+        </div>
+
+        <div class="tools-hub-grid">
+          <article class="tool-hub-card">
+            <div>
+              <span class="tool-hub-step">🛡️ {'工具 1 · 实时 DNS 检测' if zh else 'TOOL 1 · LIVE DNS CHECK'}</span>
+              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'域名邮箱健康与 SPF/DKIM/DMARC 体检' if zh else 'Domain Email Health & SPF/DKIM/DMARC Checker'}</h2>
+              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'通过 Cloudflare DNS-over-HTTPS 实时查询您的发件域名，3 秒输出 0-100 送达就绪评分、可复制 DNS 修复代码，以及 30 封/天保守养号计算器。' if zh else 'Run a live Cloudflare DNS-over-HTTPS scan on your sending domain for a transparent 0-100 deliverability score, copy-paste DNS fixes, and a 30/day (+10/week) ramp-up calculator.'}</p>
+              <ul class="tool-hub-list">
+                <li>{'并行检测 MX、SPF、DMARC 与 7 个常见 DKIM 选择器' if zh else 'Checks MX, SPF, DMARC & 7 common DKIM selectors'}</li>
+                <li>{'内置 30 封/天（每周 +10）与 5% 硬退信熔断排期表' if zh else 'Built-in 30/day (+10/week) & 5% bounce stop planner'}</li>
+                <li>{'一键复制体检摘要与推荐 DNS 记录' if zh else 'Copy-paste fix snippets & shareable score summary'}</li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/domain-health-checker">{'立即体检发件域名 →' if zh else 'Run Live DNS Check →'}</a>
+            </div>
+          </article>
+
+          <article class="tool-hub-card">
+            <div>
+              <span class="tool-hub-step">✍️ {'工具 2 · 纯前端文案体检' if zh else 'TOOL 2 · 100% CLIENT-SIDE'}</span>
+              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'B2B 外贸开发信送达率与垃圾词检测' if zh else 'B2B Cold Email Deliverability & Spam-Trigger Checker'}</h2>
+              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'粘贴开发信主题行与正文，100% 浏览器本地按 5 项透明规则即时打分，自动标红促销垃圾词、伪造 Re:/Fwd:、短链与附件风险。' if zh else 'Paste your subject line and body for an instant 0-100 Deliverability and Reply-Readiness Score across 5 transparent rules with highlighted spam triggers and zero data upload.'}</p>
+              <ul class="tool-hub-list">
+                <li>{'实时标红 35+ 英文高风险垃圾触发词与短链接' if zh else 'Highlights 35+ spam phrases, URL shorteners & ALL CAPS'}</li>
+                <li>{'自动检查 50-125 词黄金篇幅与低门槛回复 CTA' if zh else 'Checks 50-125 word target length & low-friction CTA'}</li>
+                <li>{'内置高风险推销模板 vs 高回复精准外贸模板对比' if zh else 'One-click Risky vs Clean B2B export draft presets'}</li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/cold-email-deliverability-checker">{'立即检测开发信文案 →' if zh else 'Audit Email Copy Free →'}</a>
+            </div>
+          </article>
+
+          <article class="tool-hub-card">
+            <div>
+              <span class="tool-hub-step">⚙️ {'工具 3 · DNS 记录生成' if zh else 'TOOL 3 · INSTANT GENERATOR'}</span>
+              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'SPF & DMARC DNS 记录生成器' if zh else 'SPF & DMARC DNS Record Generator'}</h2>
+              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'勾选腾讯企业邮、阿里企业邮、Google Workspace、Microsoft 365、Zoho 或飞书邮箱，即时生成标准 TXT 记录并预警 RFC 7208 10 次查询上限。' if zh else 'Select Tencent Exmail, Alibaba Mail, Google Workspace, Microsoft 365, Zoho, or Feishu to instantly build copy-paste SPF & DMARC TXT records with RFC 7208 lookup warnings.'}</p>
+              <ul class="tool-hub-list">
+                <li>{'支持多邮箱服务商合并 + 自定义 include 与 IPv4' if zh else 'Multi-provider merge + custom include & IPv4/CIDR'}</li>
+                <li>{'实时计算 SPF DNS 查询次数并预警 10 次硬上限' if zh else 'Live RFC 7208 10-lookup meter prevents PermError'}</li>
+                <li>{'附 Cloudflare / 腾讯云 DNSPod / 阿里云配置清单' if zh else 'Includes Cloudflare, DNSPod & Aliyun setup checklist'}</li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/spf-dmarc-record-generator">{'立即生成 SPF & DMARC →' if zh else 'Generate SPF & DMARC →'}</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="dhc-cta-box">
+          <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
+          <h2 style="margin:10px 0 8px;font-size:24px">{'配置好 DNS 与开发信后，在 BuyerNova 桌面端一站式完成买家研究、本地邮箱校验与保守跟进。' if zh else 'Once your DNS and copy are ready, run buyer research, local email verification, and safe 30/day (+10/week) outreach inside BuyerNova Desktop.'}</h2>
+          <p style="margin:0 0 18px;color:var(--ink-2);max-width:820px">{'BuyerNova 桌面端运行在您自己的 Mac 或 Windows 电脑上，支持 24 国小语种公开买家研究、发信前本地 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户档案本地 SQLite 私有保存。支持联系 support@buyernova.com 或 +1 720-711-0964。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Research public buyers across 24 languages, verify recipient mailboxes locally before every send, and follow a conservative 30/day (+10/week) ramp-up with 5% hard-bounce auto-pause. Support: support@buyernova.com or +1 720-711-0964.'}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova（免码试搜 3 次）→' if zh else 'Free Download BuyerNova (3 Sandbox Searches) →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/docs">📚 {'阅读外贸送达率实战教程 →' if zh else 'Read Deliverability Playbooks →'}</a>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+        write_page(
+            "/tools",
+            zh,
+            (
+                f"免费外贸邮箱送达率工具箱：DNS体检、开发信检测与记录生成 | {bname}"
+                if zh
+                else f"Free B2B Email Deliverability Tools (DNS & Copy) | {bname}"
+            ),
+            (
+                "BuyerNova 免费外贸开发信送达率 3 件套：实时域名 MX/SPF/DKIM/DMARC 体检、纯前端开发信垃圾词评分，以及腾讯/阿里/Google 企业邮 SPF 与 DMARC 记录生成器。"
+                if zh
+                else "Three free B2B export email deliverability tools: live SPF/DKIM/DMARC domain checker, cold email spam-trigger checker, and instant SPF & DMARC DNS generator."
+            ),
+            tools_hub_body,
+            tools_hub_schemas,
+            active_nav="tools",
+            lastmod="2026-12-06",
         )
 
         # 8C. FREE INTERACTIVE TOOL: /tools/domain-health-checker
@@ -1432,7 +1604,7 @@ def build_site() -> None:
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
-                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Tools", "item": f"{site_url}{pfx}/docs"},
+                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Free Tools", "item": f"{site_url}{pfx}/tools"},
                     {"@type": "ListItem", "position": 3, "name": "域名邮箱体检" if zh else "Domain Email Health Checker", "item": tool_url},
                 ],
             },
@@ -1448,10 +1620,12 @@ def build_site() -> None:
         tool_body = f"""
     <section class="section">
       <div class="container">
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/docs">{'实战教程与工具' if zh else 'Playbooks & Tools'}</a> / {'域名邮箱健康体检' if zh else 'Domain Email Health Checker'}</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/tools">{'免费工具' if zh else 'Free Tools'}</a> / {'域名邮箱健康体检' if zh else 'Domain Email Health Checker'}</p>
         <div class="tool-switcher" role="navigation" aria-label="{'免费外贸送达率工具切换' if zh else 'Free deliverability tools'}">
+          <a class="tool-switch-tab" href="{pfx}/tools">🧰 {'全部工具' if zh else 'All Tools'}</a>
           <a class="tool-switch-tab active" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案与垃圾词体检' if zh else '2. Email Copy Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:860px;margin:0 0 28px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 实时 Cloudflare DNS-over-HTTPS 检测' if zh else 'FREE ONLINE TOOL · LIVE CLOUDFLARE DNS-OVER-HTTPS'}</div>
@@ -1543,7 +1717,7 @@ def build_site() -> None:
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
           </div>
-          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套工具与实战教程：' if zh else 'Next free tool & playbooks: '}<a href="{pfx}/tools/cold-email-deliverability-checker">{'免费开发信送达率与垃圾词检测工具' if zh else 'Free Cold Email Copy & Spam-Trigger Checker'}</a> · <a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里邮箱 SPF·DKIM·DMARC 配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a></p>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套工具与实战教程：' if zh else 'Next free tools & playbooks: '}<a href="{pfx}/tools/spf-dmarc-record-generator">{'免费 SPF & DMARC 记录生成器' if zh else 'Free SPF & DMARC DNS Record Generator'}</a> · <a href="{pfx}/tools/cold-email-deliverability-checker">{'免费开发信送达率与垃圾词检测工具' if zh else 'Free Cold Email Copy & Spam-Trigger Checker'}</a> · <a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里邮箱 SPF·DKIM·DMARC 配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a></p>
         </div>
 
         <div style="margin-top:42px;max-width:860px">
@@ -1642,7 +1816,7 @@ def build_site() -> None:
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
-                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Tools", "item": f"{site_url}{pfx}/docs"},
+                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Free Tools", "item": f"{site_url}{pfx}/tools"},
                     {"@type": "ListItem", "position": 3, "name": "开发信送达率检测" if zh else "Cold Email Deliverability Checker", "item": ecc_url},
                 ],
             },
@@ -1658,10 +1832,12 @@ def build_site() -> None:
         ecc_body = f"""
     <section class="section">
       <div class="container">
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/docs">{'实战教程与工具' if zh else 'Playbooks & Tools'}</a> / {'开发信送达率与垃圾词检测' if zh else 'Cold Email Deliverability Checker'}</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/tools">{'免费工具' if zh else 'Free Tools'}</a> / {'开发信送达率与垃圾词检测' if zh else 'Cold Email Deliverability Checker'}</p>
         <div class="tool-switcher" role="navigation" aria-label="{'免费外贸送达率工具切换' if zh else 'Free deliverability tools'}">
+          <a class="tool-switch-tab" href="{pfx}/tools">🧰 {'全部工具' if zh else 'All Tools'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
-          <a class="tool-switch-tab active" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案与垃圾词体检' if zh else '2. Email Copy Check'}</a>
+          <a class="tool-switch-tab active" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 本地纯前端运行 · 零数据上传' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · ZERO UPLOAD'}</div>
@@ -1765,6 +1941,332 @@ def build_site() -> None:
             ),
             ecc_body,
             ecc_schemas,
+            active_nav="tools",
+            lastmod="2026-12-06",
+        )
+
+        # 8E. FREE INTERACTIVE TOOL #3: /tools/spf-dmarc-record-generator
+        dg_url = f"{site_url}{pfx}/tools/spf-dmarc-record-generator"
+        dg_faqs = (
+            [
+                (
+                    "同一个域名可以添加两条 v=spf1 的 TXT 记录吗？",
+                    "绝对不可以。按照 RFC 7208 标准，一个根域名（Host: @）只能有一条 v=spf1 TXT 记录。如果同时使用腾讯企业邮、阿里企业邮或第三方 CRM 发信，必须把所有 include: 合并进同一条 SPF 记录，否则收件服务器会返回 PermError 并导致 SPF 校验直接失败。",
+                ),
+                (
+                    "什么是 SPF 的 RFC 7208 10 次 DNS 查询上限？",
+                    "SPF 校验时，每个 include:、a、mx、redirect 机制以及它们内部嵌套的 include 都会消耗 DNS 查询次数，总数不能超过 10 次。一旦超过 10 次，Google Workspace 和 Microsoft 365 会直接判定 PermError。使用 ip4: 网段不消耗 DNS 查询次数。",
+                ),
+                (
+                    "SPF 应该选 ~all（软拒绝）还是 -all（硬拒绝），DMARC 应该先选哪个策略？",
+                    "大多数外贸企业邮箱推荐先用 ~all（SoftFail）配合 DMARC 的 p=none（仅监控并接收 rua 聚合报告）。持续观察 1 至 2 周、确认所有正常发件邮箱的 SPF 与 DKIM 均稳定通过后，再平滑升级到 p=quarantine 或 p=reject。",
+                ),
+                (
+                    "发布 SPF 和 DMARC 记录后，怎么确认已经在全球 DNS 生效？",
+                    "在 Cloudflare、DNSPod 或阿里云 DNS 保存记录后，通常 2 到 15 分钟内生效。你可以直接点击本页的「检测实时 DNS」按钮跳转到域名健康体检工具，通过 Cloudflare DNS-over-HTTPS 实时验证 MX、SPF、DMARC 与 DKIM。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Can I publish two separate v=spf1 TXT records on the same domain?",
+                    "No. Under RFC 7208, a domain may have only one v=spf1 TXT record at the root host (@). If you send from multiple providers such as Tencent Exmail and Google Workspace, merge every include: mechanism into a single SPF record or receiving servers will return a PermError.",
+                ),
+                (
+                    "What is the RFC 7208 10-DNS-lookup limit in SPF?",
+                    "Every include:, a, mx, and redirect mechanism (including nested includes inside a provider record) counts toward a strict limit of 10 DNS lookups. Exceeding 10 causes SPF PermError failures on Gmail and Microsoft 365. Using ip4: addresses consumes zero DNS lookups.",
+                ),
+                (
+                    "Should I pick ~all or -all for SPF, and which DMARC policy should I start with?",
+                    "For most B2B export teams, start with ~all (SoftFail) and DMARC p=none with a rua reporting address. Monitor aggregate reports for 1 to 2 weeks to confirm all legitimate mail passes SPF and DKIM, then step up to p=quarantine and eventually p=reject.",
+                ),
+                (
+                    "How do I verify my new SPF and DMARC records are live?",
+                    "DNS changes on Cloudflare, DNSPod, or Aliyun typically propagate within 2 to 15 minutes. Click the Test Live DNS button on this page to open our Domain Email Health Checker and scan your live MX, SPF, DMARC, and DKIM records immediately.",
+                ),
+            ]
+        )
+        dg_faq_html = "".join(
+            f"""
+            <details class="faq-item" {'open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <p>{esc(ans)}</p>
+            </details>"""
+            for i, (q, ans) in enumerate(dg_faqs)
+        )
+        dg_schemas = [
+            {
+                "@type": "WebApplication",
+                "@id": f"{dg_url}#app",
+                "name": "BuyerNova SPF & DMARC DNS Record Generator" if not zh else "BuyerNova 外贸邮箱 SPF & DMARC DNS 记录生成器",
+                "url": dg_url,
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "publisher": {"@id": f"{site_url}#org"},
+                "description": (
+                    "100% 纯前端免费外贸邮箱 SPF 与 DMARC DNS 记录生成器，支持腾讯企业邮、阿里企业邮、Google Workspace、Microsoft 365、Zoho 与飞书邮箱，内置 RFC 7208 10 次查询上限预警。"
+                    if zh
+                    else "100% client-side SPF and DMARC TXT record generator for Tencent Exmail, Alibaba Mail, Google Workspace, Microsoft 365, Zoho, and Feishu with live RFC 7208 10-lookup warnings."
+                ),
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Free Tools", "item": f"{site_url}{pfx}/tools"},
+                    {"@type": "ListItem", "position": 3, "name": "SPF & DMARC 记录生成器" if zh else "SPF & DMARC Record Generator", "item": dg_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in dg_faqs
+                ],
+            },
+        ]
+
+        dg_body = f"""
+    <section class="section">
+      <div class="container">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/tools">{'免费工具' if zh else 'Free Tools'}</a> / {'SPF & DMARC 记录生成器' if zh else 'SPF & DMARC Record Generator'}</p>
+        <div class="tool-switcher" role="navigation" aria-label="{'免费外贸送达率工具切换' if zh else 'Free deliverability tools'}">
+          <a class="tool-switch-tab" href="{pfx}/tools">🧰 {'全部工具' if zh else 'All Tools'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
+          <a class="tool-switch-tab active" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
+        </div>
+        <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
+          <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 本地即时生成 · RFC 7208 查询上限预警' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · RFC 7208 LOOKUP GUARD'}</div>
+          <h1 style="font-size:clamp(30px,4.5vw,48px);line-height:1.12;margin:0 0 14px">{'免费外贸企业邮箱 SPF & DMARC DNS 记录生成器' if zh else 'Free Online SPF & DMARC DNS Record Generator'}</h1>
+          <p style="margin:0;color:var(--muted);font-size:16px">{'勾选您的企业邮箱服务商（支持腾讯企业邮、阿里企业邮、Google Workspace、Microsoft 365、Zoho、飞书邮箱与自定义 include/IPv4），即时生成可直接复制粘贴到 Cloudflare、DNSPod 或阿里云 DNS 的标准 TXT 解析记录。' if zh else 'Select your B2B mail provider(s) (Tencent Exmail, Alibaba Mail, Google Workspace, Microsoft 365, Zoho, Feishu, plus custom include or IPv4) to generate exact, copy-paste-ready SPF and DMARC TXT records with live RFC 7208 lookup-limit warnings.'}</p>
+        </div>
+
+        <div class="dhc-shell" id="bnDnsGen" data-zh="{'1' if zh else '0'}">
+          <div class="ecc-presets">
+            <div class="ecc-preset-group">
+              <span style="font-size:13px;color:var(--muted);font-weight:600">{'常用外贸邮箱一键预设：' if zh else 'Quick single-provider presets:'}</span>
+              <button type="button" class="ecc-preset-btn" data-dg-preset="tencent">{'腾讯企业邮' if zh else 'Tencent Exmail'}</button>
+              <button type="button" class="ecc-preset-btn" data-dg-preset="alibaba">{'阿里企业邮' if zh else 'Alibaba Mail'}</button>
+              <button type="button" class="ecc-preset-btn" data-dg-preset="google">Google Workspace</button>
+              <button type="button" class="ecc-preset-btn" data-dg-preset="microsoft">Microsoft 365</button>
+            </div>
+          </div>
+
+          <div class="dg-section-title">
+            <span>{'1. 选择您的发件邮箱服务商（可多选，自动合并为单条 SPF）' if zh else '1. Select Your Mail Provider(s) (Multi-select merges into one SPF record)'}</span>
+          </div>
+          <div class="dg-provider-grid">
+            <label class="dg-provider-opt checked">
+              <input type="checkbox" name="dgProvider" value="tencent" checked>
+              <span class="dg-provider-meta">
+                <span class="dg-provider-name">{'腾讯企业邮 (Tencent Exmail)' if zh else 'Tencent Exmail'}</span>
+                <span class="dg-provider-inc">include:spf.mail.qq.com</span>
+              </span>
+            </label>
+            <label class="dg-provider-opt">
+              <input type="checkbox" name="dgProvider" value="alibaba">
+              <span class="dg-provider-meta">
+                <span class="dg-provider-name">{'阿里企业邮 (Alibaba Mail)' if zh else 'Alibaba Mail'}</span>
+                <span class="dg-provider-inc">include:spf.mxhichina.com</span>
+              </span>
+            </label>
+            <label class="dg-provider-opt">
+              <input type="checkbox" name="dgProvider" value="google">
+              <span class="dg-provider-meta">
+                <span class="dg-provider-name">Google Workspace</span>
+                <span class="dg-provider-inc">include:_spf.google.com</span>
+              </span>
+            </label>
+            <label class="dg-provider-opt">
+              <input type="checkbox" name="dgProvider" value="microsoft">
+              <span class="dg-provider-meta">
+                <span class="dg-provider-name">Microsoft 365</span>
+                <span class="dg-provider-inc">include:spf.protection.outlook.com</span>
+              </span>
+            </label>
+            <label class="dg-provider-opt">
+              <input type="checkbox" name="dgProvider" value="zoho">
+              <span class="dg-provider-meta">
+                <span class="dg-provider-name">Zoho Mail</span>
+                <span class="dg-provider-inc">include:zoho.com</span>
+              </span>
+            </label>
+            <label class="dg-provider-opt">
+              <input type="checkbox" name="dgProvider" value="feishu">
+              <span class="dg-provider-meta">
+                <span class="dg-provider-name">{'飞书邮箱 (Feishu / Lark)' if zh else 'Feishu / Lark Mail'}</span>
+                <span class="dg-provider-inc">include:_spf.larksuite.com</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="dg-section-title">
+            <span>{'2. 填写发件域名、策略与可选自定义参数' if zh else '2. Domain, SPF/DMARC Policy & Optional Custom Senders'}</span>
+          </div>
+          <div class="dg-config-grid">
+            <div class="dg-field">
+              <label for="dgDomain">{'您的发件域名（Domain）' if zh else 'Your Sending Domain'}</label>
+              <input id="dgDomain" type="text" autocomplete="off" spellcheck="false" placeholder="{'例如：yourcompany.com' if zh else 'e.g. yourcompany.com'}">
+              <div class="dg-field-hint">{'自动生成默认 rua 报告邮箱与实时体检链接' if zh else 'Used for default rua reporting address and live DNS verification link'}</div>
+            </div>
+            <div class="dg-field">
+              <label for="dgRua">{'DMARC 聚合报告接收邮箱（rua=mailto:...）' if zh else 'DMARC Report Email (rua=mailto:...)'}</label>
+              <input id="dgRua" type="email" autocomplete="off" spellcheck="false" placeholder="{'留空自动设为 dmarc@您的域名' if zh else 'Leave blank to default to dmarc@yourdomain.com'}">
+              <div class="dg-field-hint">{'建议设为同域名下的专用邮箱（如 dmarc@yourcompany.com）' if zh else 'Recommended: dedicated mailbox on the same domain (e.g. dmarc@yourcompany.com)'}</div>
+            </div>
+            <div class="dg-field">
+              <label for="dgSpfPolicy">{'SPF 策略（All Mechanism）' if zh else 'SPF Policy (All Mechanism)'}</label>
+              <select id="dgSpfPolicy">
+                <option value="~all" selected>{'~all 软拒绝 SoftFail（推荐：避免误拒正常邮件）' if zh else '~all SoftFail (Recommended: safest for B2B mailboxes)'}</option>
+                <option value="-all">{'-all 硬拒绝 HardFail（仅限已完全确认所有发件源）' if zh else '-all HardFail (Strict: only after every sender is verified)'}</option>
+              </select>
+            </div>
+            <div class="dg-field">
+              <label for="dgDmarcPolicy">{'DMARC 执行策略（p=）' if zh else 'DMARC Policy (p=)'}</label>
+              <select id="dgDmarcPolicy">
+                <option value="none" selected>{'p=none（第 1 阶段推荐：仅监控并收集报告）' if zh else 'p=none (Stage 1 Recommended: Monitor & collect reports)'}</option>
+                <option value="quarantine">{'p=quarantine（第 2 阶段：未通过校验进垃圾箱）' if zh else 'p=quarantine (Stage 2: Send failing mail to spam)'}</option>
+                <option value="reject">{'p=reject（第 3 阶段：直接拒收伪造邮件）' if zh else 'p=reject (Stage 3: Reject unauthenticated mail)'}</option>
+              </select>
+            </div>
+            <div class="dg-field">
+              <label for="dgPct">{'DMARC 策略生效比例（pct=1 到 100）' if zh else 'DMARC Percentage (pct=1 to 100)'}</label>
+              <input id="dgPct" type="number" min="1" max="100" value="100">
+              <div class="dg-field-hint">{'切换 quarantine/reject 时可先设 20% 灰度验证，稳定后改 100%' if zh else 'Default 100%. You can roll out quarantine gradually (e.g. 20 -> 50 -> 100).'}</div>
+            </div>
+            <div class="dg-field">
+              <label for="dgCustomIncludes">{'可选：额外自定义 include 域名（逗号或空格分隔）' if zh else 'Optional: Custom include: Domain(s)'}</label>
+              <input id="dgCustomIncludes" type="text" autocomplete="off" spellcheck="false" placeholder="{'例如：spf.sendgrid.net, mailgun.org' if zh else 'e.g. spf.sendgrid.net, mailgun.org'}">
+              <div class="dg-field-hint">{'每增加 1 条自定义 include 至少占用 1 次 DNS 查询' if zh else 'Each custom include uses at least 1 DNS lookup'}</div>
+            </div>
+            <div class="dg-field" style="grid-column:1 / -1">
+              <label for="dgCustomIp4">{'可选：自建服务器 IPv4 或 CIDR 网段（0 次 DNS 查询）' if zh else 'Optional: Dedicated IPv4 / CIDR Block(s) (0 DNS Lookups)'}</label>
+              <input id="dgCustomIp4" type="text" autocomplete="off" spellcheck="false" placeholder="{'例如：203.0.113.10, 198.51.100.0/24' if zh else 'e.g. 203.0.113.10, 198.51.100.0/24'}">
+            </div>
+          </div>
+
+          <div class="dg-lookup-box">
+            <div class="dg-lookup-head">
+              <span>🔍 {'RFC 7208 SPF DNS 查询次数实时预警（上限 10 次）' if zh else 'RFC 7208 SPF DNS Lookup Budget (Hard Limit: 10)'}</span>
+              <span id="dgLookupBadge" class="dhc-pill pass"></span>
+            </div>
+            <div class="dg-meter-bar"><div id="dgLookupFill" class="dg-meter-fill pass" style="width:30%"></div></div>
+            <p id="dgLookupText" style="margin:8px 0 0;font-size:12.5px;color:var(--muted)"></p>
+          </div>
+
+          <div class="dg-output-grid">
+            <div class="dg-record-card">
+              <div class="dhc-check-head">
+                <h2 class="dhc-check-title">1. {'SPF 记录（TXT）' if zh else 'SPF Record (TXT)'}</h2>
+                <button type="button" id="dgCopySpf" class="dhc-copy-btn">📋 {'复制 SPF' if zh else 'Copy SPF'}</button>
+              </div>
+              <div class="dg-record-meta">
+                <span class="dg-kv"><strong>Host:</strong> <span id="dgSpfHost">@</span></span>
+                <span class="dg-kv"><strong>Type:</strong> TXT</span>
+                <span class="dg-kv"><strong>TTL:</strong> Auto / 600</span>
+              </div>
+              <pre id="dgSpfVal" class="dg-code"></pre>
+              <div id="dgSpfWarnings" class="dg-warnings"></div>
+            </div>
+
+            <div class="dg-record-card">
+              <div class="dhc-check-head">
+                <h2 class="dhc-check-title">2. {'DMARC 记录（TXT）' if zh else 'DMARC Record (TXT)'}</h2>
+                <button type="button" id="dgCopyDmarc" class="dhc-copy-btn">📋 {'复制 DMARC' if zh else 'Copy DMARC'}</button>
+              </div>
+              <div class="dg-record-meta">
+                <span class="dg-kv"><strong>Host:</strong> <span id="dgDmarcHost">_dmarc</span></span>
+                <span class="dg-kv"><strong>Type:</strong> TXT</span>
+                <span class="dg-kv"><strong>TTL:</strong> Auto / 600</span>
+              </div>
+              <pre id="dgDmarcVal" class="dg-code"></pre>
+              <div id="dgDmarcWarnings" class="dg-warnings"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" id="dgCopyBoth" class="btn btn-primary btn-sm">📋 {'一键复制 SPF + DMARC 两条记录' if zh else 'Copy Both SPF & DMARC Records'}</button>
+              <a id="dgTestLiveLink" class="btn btn-secondary btn-sm" href="{pfx}/tools/domain-health-checker">🛡️ {'已发布？立即检测实时 DNS →' if zh else 'Already Published? Test Live DNS →'}</a>
+              <a class="btn btn-secondary btn-sm" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'检测开发信文案与垃圾词 →' if zh else 'Check Your Email Copy →'}</a>
+            </div>
+            <span style="font-size:12px;color:var(--muted)">🔒 {'100% 本地生成，零数据上传' if zh else '100% client-side, zero data uploaded'}</span>
+          </div>
+
+          <div style="margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--border)">
+            <strong style="font-size:13px;color:var(--ink)">🔑 {'别忘了同步开启 DKIM 签名（按您勾选的服务商）：' if zh else 'Do not forget DKIM signing (for your selected providers):'}</strong>
+            <ul id="dgDkimHints" style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink-2);display:grid;gap:5px"></ul>
+          </div>
+        </div>
+
+        <div class="dhc-shell" style="margin-top:26px">
+          <span class="card-badge">📋 {'主流域名解析商配置清单' if zh else '📋 DNS REGISTRAR SETUP CHECKLIST'}</span>
+          <h2 style="margin:8px 0 6px;font-size:22px">{'Cloudflare / 腾讯云 DNSPod / 阿里云 DNS 快速粘贴步骤' if zh else 'Quick Setup Checklist: Cloudflare, DNSPod & Aliyun DNS'}</h2>
+          <p style="margin:0;font-size:14px;color:var(--muted)">{'重要原则：根域名（@）上只能保留 1 条 v=spf1 记录。如果原有后台已经存在旧的 SPF 记录，请直接编辑替换为上方合并后的新值，切勿重复新增。' if zh else 'Critical rule: Keep only one v=spf1 TXT record on the root host (@). If an older SPF record already exists, edit and replace it with the merged value above instead of adding a second one.'}</p>
+          <div class="dg-registrar-grid">
+            <div class="dg-registrar-card">
+              <h3>☁️ Cloudflare DNS</h3>
+              <ol>
+                <li>{'进入域名 -> DNS -> Records，先搜索现有 TXT 记录中是否已有 v=spf1。' if zh else 'Open your domain -> DNS -> Records and check for any existing v=spf1 TXT record.'}</li>
+                <li>{'编辑或新增 Type: TXT、Name: @，粘贴上方 SPF 值，TTL 选 Auto。' if zh else 'Edit or add Type: TXT, Name: @, paste the SPF value above, TTL: Auto.'}</li>
+                <li>{'新增 Type: TXT、Name: _dmarc，粘贴上方 DMARC 值并保存。' if zh else 'Add Type: TXT, Name: _dmarc, paste the DMARC value above, and save.'}</li>
+              </ol>
+            </div>
+            <div class="dg-registrar-card">
+              <h3>🐧 {'腾讯云 DNSPod' if zh else 'DNSPod (Tencent Cloud)'}</h3>
+              <ol>
+                <li>{'进入「DNS 解析 DNSPod -> 我的域名 -> 记录管理」。' if zh else 'Open DNSPod -> My Domains -> DNS Records.'}</li>
+                <li>{'主机记录填 @，记录类型选 TXT，记录值粘贴 SPF（如有旧记录请点修改）。' if zh else 'Set Host to @, Type to TXT, and paste the SPF value (edit existing SPF if present).'}</li>
+                <li>{'新增主机记录 _dmarc，记录类型 TXT，粘贴 DMARC 值，TTL 600 秒。' if zh else 'Add Host _dmarc, Type TXT, paste the DMARC value, TTL 600s.'}</li>
+              </ol>
+            </div>
+            <div class="dg-registrar-card">
+              <h3>🟠 {'阿里云云解析 DNS' if zh else 'Aliyun DNS (Alibaba Cloud)'}</h3>
+              <ol>
+                <li>{'进入「云解析 DNS -> 公网 DNS 解析 -> 解析设置」。' if zh else 'Open Aliyun DNS -> Public Zone -> DNS Settings.'}</li>
+                <li>{'记录类型选 TXT，主机记录填 @，记录值粘贴上方合并后的 SPF 字符串。' if zh else 'Choose Type TXT, Host @, and paste the merged SPF string above.'}</li>
+                <li>{'再添加一条 TXT 记录，主机记录填 _dmarc，粘贴上方 DMARC 记录值。' if zh else 'Add a second TXT record with Host _dmarc and paste the DMARC value above.'}</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="dhc-cta-box">
+          <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
+          <h2 style="margin:10px 0 8px;font-size:24px">{'配好 SPF & DMARC 后，用 BuyerNova 桌面端本地校验收件邮箱并按 30 封/天（每周 +10）保守养号。' if zh else 'After publishing SPF & DMARC, verify recipient addresses locally and ramp up safely at 30/day (+10/week) in BuyerNova Desktop.'}</h2>
+          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户数据本地 SQLite 私有保存。支持联系 support@buyernova.com 或 +1 720-711-0964。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Run 24-language public buyer discovery, local MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and 5% hard-bounce auto-pause. Support: support@buyernova.com or +1 720-711-0964.'}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
+          </div>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套教程：' if zh else 'Step-by-step playbook: '}<a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里企业邮 SPF·DKIM·DMARC 完整配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/tools">{'查看全部 3 款免费工具' if zh else 'Browse All 3 Free Deliverability Tools'}</a></p>
+        </div>
+
+        <div style="margin-top:42px;max-width:860px">
+          <h2 style="margin:0 0 16px;font-size:24px">{'常见问题（FAQ）' if zh else 'Frequently Asked Questions'}</h2>
+          <div class="faq-list">{dg_faq_html}</div>
+        </div>
+      </div>
+    </section>"""
+
+        write_page(
+            "/tools/spf-dmarc-record-generator",
+            zh,
+            (
+                f"免费外贸邮箱 SPF & DMARC DNS 记录生成器 | {bname}"
+                if zh
+                else f"Free SPF & DMARC DNS Record Generator | {bname}"
+            ),
+            (
+                "一键生成腾讯企业邮、阿里企业邮、Google Workspace、Microsoft 365、Zoho 与飞书邮箱的标准 SPF 与 DMARC TXT 解析记录，实时预警 RFC 7208 10 次查询上限。"
+                if zh
+                else "Generate copy-paste SPF and DMARC TXT records for Tencent Exmail, Alibaba Mail, Google Workspace, Microsoft 365, Zoho, and Feishu with RFC 7208 lookup checks."
+            ),
+            dg_body,
+            dg_schemas,
             active_nav="tools",
             lastmod="2026-12-06",
         )
@@ -2120,10 +2622,14 @@ def build_site() -> None:
         f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v{dl['latestVersion']} engineering updates and SHA-256 installer verification.",
         "",
         "## Free Online Tools",
+        f"- [Free B2B Email Deliverability Suite Hub (EN)]({site_url}/tools): All 3 free interactive pre-send tools for B2B exporters (live DNS checker, cold email copy checker, and SPF/DMARC DNS record generator).",
+        f"- [免费外贸邮箱送达率工具箱 (ZH)]({site_url}/zh/tools): 外贸开发信送达率 3 件套总览入口。",
         f"- [Free Domain Email Health & SPF/DKIM/DMARC Checker (EN)]({site_url}/tools/domain-health-checker): Live Cloudflare DNS-over-HTTPS checker for MX, SPF, DMARC, and common DKIM selectors with a 0-100 deliverability readiness score, copy-paste DNS fixes, and a 30/day (+10/week) safe ramp-up & 5% hard-bounce guardrail calculator.",
         f"- [免费外贸域名邮箱健康体检工具 (ZH)]({site_url}/zh/tools/domain-health-checker): 中文版实时 MX/SPF/DMARC/DKIM 体检与 30 封/天保守养号排期计算器。",
         f"- [Free B2B Cold Email Deliverability & Spam-Trigger Checker (EN)]({site_url}/tools/cold-email-deliverability-checker): 100% client-side cold email analyzer scoring subject line health, word count, spam-trigger phrases, link hygiene, and low-friction CTA from 0 to 100 with exact highlighted risky copy.",
         f"- [免费外贸开发信送达率与垃圾词检测工具 (ZH)]({site_url}/zh/tools/cold-email-deliverability-checker): 中文版纯前端本地外贸开发信 0-100 送达评分、高风险促销词高亮与优化清单工具。",
+        f"- [Free SPF & DMARC DNS Record Generator (EN)]({site_url}/tools/spf-dmarc-record-generator): 100% client-side generator producing copy-paste SPF and DMARC TXT records for Tencent Exmail, Alibaba Mail, Google Workspace, Microsoft 365, Zoho, and Feishu with live RFC 7208 10-lookup warnings.",
+        f"- [免费外贸邮箱 SPF & DMARC DNS 记录生成器 (ZH)]({site_url}/zh/tools/spf-dmarc-record-generator): 中文版一键合并多服务商 SPF 与 DMARC 记录生成工具，含 Cloudflare/DNSPod/阿里云配置清单与 RFC 7208 10 次查询预警。",
         "",
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],

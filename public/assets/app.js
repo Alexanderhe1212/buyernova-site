@@ -1447,4 +1447,383 @@ Reply "no" if this is not relevant and I will not follow up.`,
     bodyInput.value = PRESETS.risky.body;
     render(false);
   }
+
+  /* 12. Free Online SPF & DMARC DNS Record Generator */
+  const dgRoot = document.getElementById('bnDnsGen');
+  if (dgRoot) {
+    const isZh = dgRoot.dataset.zh === '1';
+    const domainInput = document.getElementById('dgDomain');
+    const ruaInput = document.getElementById('dgRua');
+    const spfPolicySelect = document.getElementById('dgSpfPolicy');
+    const dmarcPolicySelect = document.getElementById('dgDmarcPolicy');
+    const pctInput = document.getElementById('dgPct');
+    const customIncInput = document.getElementById('dgCustomIncludes');
+    const customIp4Input = document.getElementById('dgCustomIp4');
+    const providerBoxes = Array.from(dgRoot.querySelectorAll('input[name="dgProvider"]'));
+
+    const spfHostEl = document.getElementById('dgSpfHost');
+    const spfValEl = document.getElementById('dgSpfVal');
+    const spfWarnEl = document.getElementById('dgSpfWarnings');
+    const spfCopyBtn = document.getElementById('dgCopySpf');
+
+    const dmarcHostEl = document.getElementById('dgDmarcHost');
+    const dmarcValEl = document.getElementById('dgDmarcVal');
+    const dmarcWarnEl = document.getElementById('dgDmarcWarnings');
+    const dmarcCopyBtn = document.getElementById('dgCopyDmarc');
+
+    const copyBothBtn = document.getElementById('dgCopyBoth');
+    const lookupBadge = document.getElementById('dgLookupBadge');
+    const lookupText = document.getElementById('dgLookupText');
+    const lookupFill = document.getElementById('dgLookupFill');
+    const dkimHintsEl = document.getElementById('dgDkimHints');
+    const testLiveLink = document.getElementById('dgTestLiveLink');
+
+    const PROVIDERS = {
+      tencent: {
+        nameEn: 'Tencent Exmail',
+        nameZh: '腾讯企业邮',
+        include: 'spf.mail.qq.com',
+        estimatedLookups: 3,
+        dkimEn: 'Tencent Exmail: Enable DKIM in Admin -> Domain Management -> DKIM.',
+        dkimZh: '腾讯企业邮：在管理后台「我的企业 -> 域名管理 -> DKIM」开启并添加 TXT 记录。',
+      },
+      alibaba: {
+        nameEn: 'Alibaba Mail',
+        nameZh: '阿里企业邮',
+        include: 'spf.mxhichina.com',
+        estimatedLookups: 2,
+        dkimEn: 'Alibaba Mail: Enable DKIM in Admin -> Security -> DKIM Settings.',
+        dkimZh: '阿里企业邮：在管理后台「安全管理 -> DKIM 设置」生成并发布 TXT 公钥。',
+      },
+      google: {
+        nameEn: 'Google Workspace',
+        nameZh: 'Google Workspace',
+        include: '_spf.google.com',
+        estimatedLookups: 4,
+        dkimEn: 'Google Workspace: Generate a 2048-bit key in Admin -> Apps -> Gmail -> Authenticate email.',
+        dkimZh: 'Google Workspace：在管理控制台「应用 -> Gmail -> 验证电子邮件」生成 2048 位 DKIM 密钥。',
+      },
+      microsoft: {
+        nameEn: 'Microsoft 365',
+        nameZh: 'Microsoft 365',
+        include: 'spf.protection.outlook.com',
+        estimatedLookups: 2,
+        dkimEn: 'Microsoft 365: Publish selector1 and selector2 CNAME records in Defender -> DKIM.',
+        dkimZh: 'Microsoft 365：在 Defender「DKIM」中发布 selector1 与 selector2 两条 CNAME 记录。',
+      },
+      zoho: {
+        nameEn: 'Zoho Mail',
+        nameZh: 'Zoho Mail',
+        include: 'zoho.com',
+        estimatedLookups: 2,
+        dkimEn: 'Zoho Mail: Add a selector in Admin -> Domains -> Email Configuration -> DKIM.',
+        dkimZh: 'Zoho Mail：在管理后台「Domains -> Email Configuration -> DKIM」添加选择器。',
+      },
+      feishu: {
+        nameEn: 'Feishu / Lark Mail',
+        nameZh: '飞书邮箱 (Lark)',
+        include: '_spf.larksuite.com',
+        estimatedLookups: 2,
+        dkimEn: 'Feishu / Lark Mail: Enable DKIM in Admin -> Workplace -> Mail -> Domain Management.',
+        dkimZh: '飞书邮箱：在管理后台「工作台 -> 邮箱 -> 域名管理」开启 DKIM 签名。',
+      },
+    };
+
+    const DOMAIN_RE = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+    const SPF_INC_RE = /^(?:_?[a-z0-9](?:[a-z0-9_-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+    const EMAIL_RE = /^[a-z0-9._%+-]+@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+
+    const escHtml = (s) => String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    const normalizeDomain = (raw) => {
+      let s = String(raw || '').trim().toLowerCase();
+      if (!s) return '';
+      if (s.includes('@')) s = s.split('@').pop();
+      s = s.replace(/^https?:\/\//i, '');
+      s = s.split(/[/?#]/)[0].split(':')[0].replace(/^\.+|\.+$/g, '');
+      return s;
+    };
+
+    const isValidIpv4OrCidr = (raw) => {
+      const parts = String(raw || '').trim().split('/');
+      if (parts.length > 2) return false;
+      const octets = parts[0].split('.');
+      if (octets.length !== 4) return false;
+      for (const o of octets) {
+        if (!/^\d{1,3}$/.test(o) || Number(o) > 255) return false;
+      }
+      if (parts.length === 2) {
+        if (!/^\d{1,2}$/.test(parts[1]) || Number(parts[1]) > 32) return false;
+      }
+      return true;
+    };
+
+    const splitTokens = (val) => String(val || '').split(/[\s,;]+/).map((t) => t.trim()).filter(Boolean);
+
+    let lastSpf = '';
+    let lastDmarc = '';
+    let lastDomain = 'yourdomain.com';
+
+    const render = () => {
+      const rawDom = normalizeDomain(domainInput.value);
+      const validDom = Boolean(rawDom && rawDom.length <= 253 && DOMAIN_RE.test(rawDom));
+      const displayDom = validDom ? rawDom : 'yourdomain.com';
+      lastDomain = displayDom;
+
+      const selectedIds = [];
+      providerBoxes.forEach((cb) => {
+        const label = cb.closest('.dg-provider-opt');
+        if (label) label.classList.toggle('checked', cb.checked);
+        if (cb.checked && PROVIDERS[cb.value]) selectedIds.push(cb.value);
+      });
+
+      const includes = [];
+      const seenInc = new Set();
+      let estLookups = 0;
+
+      selectedIds.forEach((id) => {
+        const p = PROVIDERS[id];
+        if (!seenInc.has(p.include)) {
+          seenInc.add(p.include);
+          includes.push(p.include);
+          estLookups += p.estimatedLookups;
+        }
+      });
+
+      const invalidInc = [];
+      splitTokens(customIncInput.value).forEach((tok) => {
+        const cleaned = tok.toLowerCase().replace(/^include:/i, '').replace(/^\.+|\.+$/g, '');
+        if (!cleaned) return;
+        if (!SPF_INC_RE.test(cleaned)) {
+          invalidInc.push(tok);
+          return;
+        }
+        if (!seenInc.has(cleaned)) {
+          seenInc.add(cleaned);
+          includes.push(cleaned);
+          estLookups += 1;
+        }
+      });
+
+      const ip4s = [];
+      const seenIp4 = new Set();
+      const invalidIp4 = [];
+      splitTokens(customIp4Input.value).forEach((tok) => {
+        const cleaned = tok.replace(/^ip4:/i, '').trim();
+        if (!cleaned) return;
+        if (!isValidIpv4OrCidr(cleaned)) {
+          invalidIp4.push(tok);
+          return;
+        }
+        if (!seenIp4.has(cleaned)) {
+          seenIp4.add(cleaned);
+          ip4s.push(cleaned);
+        }
+      });
+
+      const spfPolicy = spfPolicySelect.value === '-all' ? '-all' : '~all';
+      const mechanisms = [
+        ...includes.map((inc) => `include:${inc}`),
+        ...ip4s.map((ip) => `ip4:${ip}`),
+      ];
+      const spfVal = ['v=spf1', ...mechanisms, spfPolicy].join(' ');
+      lastSpf = spfVal;
+
+      const lookupStatus = (includes.length > 10 || estLookups > 10)
+        ? 'fail'
+        : (estLookups >= 8 ? 'warn' : 'pass');
+
+      // Update RFC 7208 lookup meter
+      const pctWidth = Math.min(100, Math.round((estLookups / 10) * 100));
+      lookupFill.style.width = `${Math.max(4, pctWidth)}%`;
+      lookupFill.className = `dg-meter-fill ${lookupStatus}`;
+      lookupBadge.className = `dhc-pill ${lookupStatus}`;
+      lookupBadge.textContent = isZh
+        ? (lookupStatus === 'fail' ? `超限 (${estLookups}/10)` : lookupStatus === 'warn' ? `偏高 (${estLookups}/10)` : `安全 (${estLookups}/10)`)
+        : (lookupStatus === 'fail' ? `Limit Exceeded (${estLookups}/10)` : lookupStatus === 'warn' ? `Near Limit (${estLookups}/10)` : `Safe (${estLookups}/10)`);
+      lookupText.textContent = isZh
+        ? `当前包含 ${includes.length} 条 include 机制，预估总 DNS 查询次数约 ${estLookups} / 10（RFC 7208 硬性上限为 10 次；ip4 不消耗 DNS 查询）。`
+        : `${includes.length} include mechanism(s), estimated ${estLookups} / 10 total DNS lookups (RFC 7208 hard limit is 10; ip4 blocks use 0 lookups).`;
+
+      spfHostEl.textContent = `@ (${displayDom})`;
+      spfValEl.textContent = spfVal;
+
+      const spfWarns = [];
+      if (mechanisms.length === 0) {
+        spfWarns.push({
+          cls: 'warn',
+          msg: isZh
+            ? '未选择任何发件服务商或自定义 include/IPv4。请至少勾选 1 个企业邮箱服务商。'
+            : 'No mail providers or custom includes selected yet. Select at least one sending provider above.',
+        });
+      }
+      if (lookupStatus === 'fail') {
+        spfWarns.push({
+          cls: 'fail',
+          msg: isZh
+            ? `RFC 7208 警告：预估 DNS 查询次数已达 ${estLookups} 次（超过 10 次上限），收件服务器会返回 PermError 导致 SPF 失效！请移除未使用的服务商，或用 ip4 地址替代部分 include。`
+            : `RFC 7208 Warning: Estimated DNS lookups (${estLookups}) exceed the 10-lookup limit. Receiving servers return PermError and fail SPF. Remove unused providers or replace includes with ip4 blocks.`,
+        });
+      } else if (lookupStatus === 'warn') {
+        spfWarns.push({
+          cls: 'warn',
+          msg: isZh
+            ? `提示：预估 DNS 查询次数已达 ${estLookups}/10，接近 RFC 7208 上限。新增第三方发信工具前请先精简旧的 include。`
+            : `Heads up: Estimated DNS lookups (${estLookups}/10) are close to the RFC 7208 limit. Prune unused providers before adding more includes.`,
+        });
+      }
+      if (spfVal.length > 255) {
+        spfWarns.push({
+          cls: 'warn',
+          msg: isZh
+            ? `当前 SPF 长度 ${spfVal.length} 字符（超过 255 字节），部分 DNS 后台会自动分段，建议精简。`
+            : `SPF value is ${spfVal.length} characters (over 255 bytes). Some DNS panels require splitting long TXT strings.`,
+        });
+      }
+      if (invalidInc.length) {
+        spfWarns.push({
+          cls: 'fail',
+          msg: isZh
+            ? `已忽略格式无效的自定义 include：${invalidInc.join(', ')}`
+            : `Ignored invalid custom include(s): ${invalidInc.join(', ')}`,
+        });
+      }
+      if (invalidIp4.length) {
+        spfWarns.push({
+          cls: 'fail',
+          msg: isZh
+            ? `已忽略格式无效的 IPv4/CIDR：${invalidIp4.join(', ')}`
+            : `Ignored invalid IPv4/CIDR value(s): ${invalidIp4.join(', ')}`,
+        });
+      }
+      spfWarnEl.innerHTML = spfWarns
+        .map((w) => `<div class="dg-warn-item ${w.cls}">${escHtml(w.msg)}</div>`)
+        .join('');
+
+      // DMARC calculation
+      const dmarcPolicy = ['none', 'quarantine', 'reject'].includes(dmarcPolicySelect.value)
+        ? dmarcPolicySelect.value
+        : 'none';
+      const parsedPct = parseInt(pctInput.value, 10);
+      const pct = Number.isFinite(parsedPct) ? Math.max(1, Math.min(100, parsedPct)) : 100;
+      const rawRua = String(ruaInput.value || '').trim().toLowerCase().replace(/^mailto:/i, '');
+      const effectiveRua = rawRua || `dmarc@${displayDom}`;
+      const ruaValid = EMAIL_RE.test(effectiveRua);
+      const ruaDom = ruaValid ? effectiveRua.split('@')[1] : '';
+      const externalRua = Boolean(validDom && ruaValid && ruaDom !== rawDom);
+
+      const dmarcParts = ['v=DMARC1', `p=${dmarcPolicy}`, `pct=${pct}`];
+      if (ruaValid) dmarcParts.push(`rua=mailto:${effectiveRua}`);
+      dmarcParts.push('adkim=r', 'aspf=r');
+      const dmarcVal = dmarcParts.join('; ');
+      lastDmarc = dmarcVal;
+
+      dmarcHostEl.textContent = `_dmarc (${`_dmarc.${displayDom}`})`;
+      dmarcValEl.textContent = dmarcVal;
+
+      const dmarcWarns = [];
+      if (!ruaValid) {
+        dmarcWarns.push({
+          cls: 'fail',
+          msg: isZh
+            ? 'DMARC 报告接收邮箱（rua）格式无效，当前记录已省略 rua 字段。'
+            : 'Invalid DMARC report email (rua). The rua tag is omitted until a valid email is entered.',
+        });
+      }
+      if (externalRua) {
+        dmarcWarns.push({
+          cls: 'warn',
+          msg: isZh
+            ? `报告邮箱域名（${ruaDom}）与发件域名（${rawDom}）不同，需在 ${ruaDom} 添加跨域名授权记录，否则可能收不到聚合报告。`
+            : `Report email domain (${ruaDom}) differs from sending domain (${rawDom}). External DMARC reporting requires a _report._dmarc TXT authorization record on ${ruaDom}.`,
+        });
+      }
+      if (dmarcPolicy === 'reject' && pct === 100) {
+        dmarcWarns.push({
+          cls: 'warn',
+          msg: isZh
+            ? '您选择了严格模式 p=reject (pct=100)。新配置域名建议先用 p=none 观察 1-2 周，确认 SPF 与 DKIM 均稳定通过后再切换。'
+            : 'Strict p=reject (pct=100) selected. For a newly configured domain, start with p=none for 1 to 2 weeks to verify SPF and DKIM alignment before enforcing reject.',
+        });
+      }
+      dmarcWarnEl.innerHTML = dmarcWarns
+        .map((w) => `<div class="dg-warn-item ${w.cls}">${escHtml(w.msg)}</div>`)
+        .join('');
+
+      // DKIM hints for selected providers
+      if (dkimHintsEl) {
+        if (selectedIds.length === 0) {
+          dkimHintsEl.innerHTML = `<li style="color:var(--muted)">${isZh ? '勾选上方企业邮箱服务商后，这里会显示对应的 DKIM 开启入口。' : 'Select one or more mail providers above to view exact DKIM setup locations.'}</li>`;
+        } else {
+          dkimHintsEl.innerHTML = selectedIds
+            .map((id) => `<li>${escHtml(isZh ? PROVIDERS[id].dkimZh : PROVIDERS[id].dkimEn)}</li>`)
+            .join('');
+        }
+      }
+
+      // Dynamic Tool 1 cross-link
+      if (testLiveLink) {
+        const basePath = isZh ? '/zh/tools/domain-health-checker' : '/tools/domain-health-checker';
+        testLiveLink.href = validDom ? `${basePath}?domain=${encodeURIComponent(rawDom)}` : basePath;
+      }
+    };
+
+    const flashCopy = async (btn, text, doneLabel) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = doneLabel;
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      } catch {}
+    };
+
+    if (spfCopyBtn) {
+      spfCopyBtn.addEventListener('click', () => {
+        flashCopy(spfCopyBtn, lastSpf, isZh ? '✓ 已复制 SPF' : '✓ SPF Copied');
+        track('dns_gen_copy_spf', { domain: lastDomain });
+      });
+    }
+    if (dmarcCopyBtn) {
+      dmarcCopyBtn.addEventListener('click', () => {
+        flashCopy(dmarcCopyBtn, lastDmarc, isZh ? '✓ 已复制 DMARC' : '✓ DMARC Copied');
+        track('dns_gen_copy_dmarc', { domain: lastDomain });
+      });
+    }
+    if (copyBothBtn) {
+      copyBothBtn.addEventListener('click', () => {
+        const combined = [
+          `# BuyerNova SPF & DMARC Records for ${lastDomain}`,
+          `Host: @ | Type: TXT | Value: ${lastSpf}`,
+          `Host: _dmarc | Type: TXT | Value: ${lastDmarc}`,
+        ].join('\n');
+        flashCopy(copyBothBtn, combined, isZh ? '✓ 已复制全部两条记录' : '✓ Copied Both Records');
+        track('dns_gen_copy_both', { domain: lastDomain });
+      });
+    }
+
+    dgRoot.addEventListener('click', (e) => {
+      const presetBtn = e.target && e.target.closest ? e.target.closest('[data-dg-preset]') : null;
+      if (!presetBtn) return;
+      const pid = presetBtn.dataset.dgPreset;
+      providerBoxes.forEach((cb) => {
+        cb.checked = cb.value === pid;
+      });
+      render();
+    });
+
+    [domainInput, ruaInput, spfPolicySelect, dmarcPolicySelect, pctInput, customIncInput, customIp4Input]
+      .forEach((el) => {
+        if (el) el.addEventListener('input', render);
+        if (el && el.tagName === 'SELECT') el.addEventListener('change', render);
+      });
+    providerBoxes.forEach((cb) => cb.addEventListener('change', render));
+
+    const qDom = new URLSearchParams(window.location.search).get('domain');
+    if (qDom) domainInput.value = qDom;
+    render();
+  }
 })();

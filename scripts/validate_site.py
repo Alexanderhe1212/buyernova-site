@@ -91,11 +91,21 @@ def main() -> int:
 
     seen_titles = set()
     seen_descs = set()
+    brand_leak_re = re.compile(r"\b(?:mttpackaging\.com|mtt\s+packaging|gukapackaging|guka\s+packaging)\b", re.I)
+    visible_kb_re = re.compile(r"\b(?:BN|MTT)-F-\d{3,5}\b")
+    banned_copy_re = re.compile(r"(?:zero-risk guarantee|零风险保障|100% inbox guaranteed|unlimited mass blast)", re.I)
+    secret_leak_re = re.compile(r"\b(?:creem_live_|creem_test_|whsec_)[A-Za-z0-9_-]{8,}")
+
     for u in urls:
         rel_p = urlsplit(u).path.strip("/")
         html_file = (DIST / rel_p / "index.html") if rel_p else (DIST / "index.html")
         assert html_file.is_file(), f"Missing built file for {u}"
         html_text = html_file.read_text(encoding="utf-8")
+        no_comments = re.sub(r"<!--.*?-->", "", html_text, flags=re.S)
+        assert not brand_leak_re.search(no_comments), f"{u}: brand leakage detected (MTT/GUKA reference)"
+        assert not visible_kb_re.search(no_comments), f"{u}: visible KB fact ID leaked outside HTML comments"
+        assert not banned_copy_re.search(no_comments), f"{u}: banned promotional/AI-tell phrase detected"
+        assert not secret_leak_re.search(html_text), f"{u}: secret key prefix leaked into built HTML"
         p = PageInspector(html_text)
         if "/docs/" in rel_p or rel_p.startswith("docs/"):
             expected_lm = url_lastmod[u]

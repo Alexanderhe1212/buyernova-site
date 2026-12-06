@@ -358,12 +358,12 @@ def build_site() -> None:
           <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
             <div class="card" style="padding:16px">
               <span class="card-badge">🇫🇷 French draft · achats@ (example)</span>
-              <h4 style="margin:0 0 6px;color:var(--ink)">Maison Lavande (lavande.example)</h4>
+              <p style="margin:0 0 6px;color:var(--ink);font-weight:700;font-size:15px">Maison Lavande (lavande.example)</p>
               <p style="font-size:12.5px;margin:0">"Bonjour l'équipe Lavande, En découvrant vos collections, nous vérifions systématiquement les tolérances et prototypes physiques avant série..."</p>
             </div>
             <div class="card" style="padding:16px;border-color:rgba(217,119,6,0.35)">
               <span class="card-badge" style="color:#B45309;background:rgba(245,158,11,0.14)">🛡️ 已跳过客服信箱与名单中介</span>
-              <h4 style="margin:0 0 6px;color:var(--ink)">kundenservice@shop.example / list-broker.example</h4>
+              <p style="margin:0 0 6px;color:var(--ink);font-weight:700;font-size:15px">kundenservice@shop.example / list-broker.example</p>
               <p style="font-size:12.5px;margin:0">{'识别为售后客服台和名单中介，已跳过；改为查看该公司官网公开的 Impressum 页面中的商务联系方式。' if zh else 'Recognised as a retail support desk and a list broker, so both are skipped. The company’s own published Impressum page is checked for its business contact instead.'}</p>
             </div>
           </div>
@@ -497,7 +497,7 @@ def build_site() -> None:
             else [
                 "⬇️ Free Download (3 No-Key Sandbox Searches)",
                 "💳 Instant Checkout via Visa / MasterCard / PayPal",
-                "🛡️ 7-Day Zero-Risk Guarantee (48h 24h-Pass Upgrade Credit)",
+                "🛡️ 7-Day Refund Policy (48h 24h-Pass Upgrade Credit)",
                 "🔒 100% Local-First Privacy (On-Device SQLite)",
             ]
         )
@@ -913,6 +913,15 @@ def build_site() -> None:
     </section>
     {faq_section_html(zh, faqs[:5])}"""
 
+        radar_breadcrumb = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                {"@type": "ListItem", "position": 2, "name": "产品" if zh else "Products", "item": f"{site_url}{pfx}/products"},
+                {"@type": "ListItem", "position": 3, "name": "BuyerNova 下载" if zh else "BuyerNova Desktop", "item": f"{site_url}{pfx}/products/buyer-radar"},
+            ],
+        }
+
         write_page(
             "/products/buyer-radar",
             zh,
@@ -923,7 +932,7 @@ def build_site() -> None:
                 else "Download BuyerNova for macOS and Windows: 24-language buyer research, support-inbox filtering, pre-send MX checks, WhatsApp archiving and an export CRM."
             ),
             radar_body,
-            [software_schema],
+            [software_schema, radar_breadcrumb],
             active_nav="radar",
         )
 
@@ -1016,6 +1025,7 @@ def build_site() -> None:
           </div>
         </div>
         {trust_strip_html(zh)}
+        <h2 style="text-align:center;font-size:22px;margin:28px 0 14px">{'对比授权方案与价格' if zh else 'Compare License Plans and Pricing'}</h2>
         <div class="billing-toggle-bar">
           <div class="seg-group">
             <button type="button" class="seg-btn active" data-cycle="annual">{'年付省 46%（主推 · 含换机保障）' if zh else 'Annual Billing (Save 43%)'}</button>
@@ -1032,6 +1042,14 @@ def build_site() -> None:
     {why_choose_roi_html(zh)}
     {faq_section_html(zh, faqs)}"""
 
+        pricing_breadcrumb = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                {"@type": "ListItem", "position": 2, "name": "价格与授权" if zh else "Pricing", "item": f"{site_url}{pfx}/pricing"},
+            ],
+        }
+
         write_page(
             "/pricing",
             zh,
@@ -1042,7 +1060,7 @@ def build_site() -> None:
                 else "Compare BuyerNova plans: 3 free sandbox searches, $9 24-Hour Live Sprint Pass (credited on upgrade), $199/yr Pro, and $499/yr 5-Seat Team."
             ),
             pricing_body,
-            [software_schema, faq_schema],
+            [software_schema, faq_schema, pricing_breadcrumb],
             active_nav="pricing",
         )
 
@@ -2404,7 +2422,7 @@ def build_site() -> None:
         <div class="card" style="margin-top:24px;border:1.5px solid var(--accent);background:linear-gradient(135deg,rgba(14,165,233,0.10),rgba(15,23,42,0.75))">
           <span class="card-badge">{'⚡ 本机免费验证 · 零风险' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
           <h2 style="margin-top:8px">{'立即在您的电脑上免费试搜 3 次验证效果' if zh else 'Try BuyerNova Free on Your Mac or PC (3 Sandbox Searches)'}</h2>
-          <p>{'免费下载 BuyerNova 桌面端免码试搜 3 次，或直接通过 Visa / MasterCard / PayPal / 微信 / 支付宝即时开通（支持 7 天零风险保障，24h 体验卡 48h 内升年卡全额抵扣）。' if zh else 'Download BuyerNova free for Windows or macOS (3 no-key sandbox searches), or activate instantly via Visa, MasterCard, or PayPal with our 7-day zero-risk guarantee and 100% local-first privacy.'}</p>
+          <p>{'免费下载 BuyerNova 桌面端免码试搜 3 次，或直接通过 Visa / MasterCard / PayPal / 微信 / 支付宝即时开通（支持 7 天退款政策，24h 体验卡 48h 内升年卡全额抵扣）。' if zh else 'Download BuyerNova free for Windows or macOS (3 no-key sandbox searches), or activate instantly via Visa, MasterCard, or PayPal with our 7-day refund policy and 100% local-first privacy.'}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
             <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Activation →'}</a>

@@ -894,4 +894,557 @@
     });
     recalc();
   }
+
+  /* 11. Free B2B Cold Email Deliverability & Spam-Trigger Checker */
+  const eccRoot = document.getElementById('bnEmailChecker');
+  if (eccRoot) {
+    const isZh = eccRoot.dataset.zh === '1';
+    const subjectInput = document.getElementById('eccSubject');
+    const bodyInput = document.getElementById('eccBody');
+    const subjectMeta = document.getElementById('eccSubjectMeta');
+    const bodyMeta = document.getElementById('eccBodyMeta');
+    const resultsBox = document.getElementById('eccResults');
+    const scoreRing = document.getElementById('eccScoreRing');
+    const scoreTitle = document.getElementById('eccScoreTitle');
+    const scoreSub = document.getElementById('eccScoreSub');
+    const metricsBox = document.getElementById('eccMetrics');
+    const rulesBox = document.getElementById('eccRules');
+    const previewBox = document.getElementById('eccPreview');
+    const triggerTagsBox = document.getElementById('eccTriggerTags');
+    const checklistBox = document.getElementById('eccChecklist');
+    const copyReportBtn = document.getElementById('eccCopyReport');
+    const analyzeBtn = document.getElementById('eccAnalyzeBtn');
+    const clearBtn = document.getElementById('eccClearBtn');
+
+    const SPAM_TRIGGERS = [
+      'free money', '100% guaranteed', '100% free', 'act now', 'buy now',
+      'urgent', 'click here', 'limited time offer', 'limited time', 'no risk',
+      'risk free', 'risk-free', 'guaranteed results', 'make money fast',
+      'double your', 'congratulations', 'order now', 'special promotion',
+      'exclusive deal', 'lowest price', 'cash bonus', 'earn extra',
+      'no obligation', 'apply now', 'once in a lifetime', 'unbelievable',
+      'miracle', 'instant access', 'best price guaranteed', 'free gift',
+      'call now', 'wire transfer', 'act immediately', 'winner',
+      'huge discount', 'discount code',
+    ];
+
+    const SHORTENER_DOMAINS = [
+      'bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd',
+      'buff.ly', 'cutt.ly', 'rb.gy', 'shorturl.at', 'rebrand.ly',
+    ];
+
+    const SAFE_ACRONYMS = new Set([
+      'HTTP', 'HTTPS', 'HTML', 'SMTP', 'DMARC', 'DKIM', 'GDPR', 'PECR', 'CASL',
+      'MOQ', 'OEM', 'ODM', 'ISO', 'ROHS', 'REACH', 'ASTM', 'ANSI', 'NEMA', 'IP67',
+      'IP68', 'EXW', 'FOB', 'CIF', 'DDP', 'DAP', 'USD', 'EUR', 'GBP', 'RMB',
+      'HVAC', 'PTFE', 'EPDM', 'HDPE', 'LDPE', 'PP', 'ABS', 'CNC', 'PCB', 'PCBA',
+      'LED', 'OLED', 'RFID', 'ERP', 'CRM', 'SaaS', 'API', 'SDK', 'B2B', 'RFQ',
+      'ASAP', 'CE', 'UL', 'FCC', 'FDA', 'SGS', 'BSCI', 'SEDEX', 'TUV',
+    ]);
+
+    const PRESETS = {
+      risky: {
+        subject: 'Re: URGENT!! 100% GUARANTEED LOWEST PRICE FACTORY OFFER $$$',
+        body: `Dear Sir/Madam,
+
+ACT NOW for a LIMITED TIME OFFER! We are a leading manufacturer offering HUGE DISCOUNT and 100% FREE samples with NO RISK and GUARANTEED RESULTS!
+
+Click here to see our full catalog: http://bit.ly/factory-deal-2026
+Check our promo page: https://tinyurl.com/best-price-99
+Or visit our server directly: http://45.33.32.156/catalog.zip
+
+We have been established for 20 years with ISO9001, CE, RoHS, SGS, BSCI, FDA certifications, 50,000 sqm factory, 500 workers, and 80 production lines. We manufacture all kinds of industrial components, consumer goods, packaging, hardware, plastics, electronics, and custom OEM/ODM products at the lowest price in the world. Please find attached catalog.pdf and price-list.zip for your immediate review.
+
+BUY NOW and ORDER NOW to get an EXCLUSIVE DEAL and CASH BONUS on your first wire transfer! This is a ONCE IN A LIFETIME opportunity, so please reply immediately and place an order today!!!
+
+Best regards,
+Sales Team`,
+      },
+      clean: {
+        subject: 'CNC aluminum housings for NordWerk Q3 line',
+        body: `Hi Lukas,
+
+I noticed NordWerk recently added two compact IP67 enclosures to your industrial sensor catalog on nordwerk.de.
+
+We machine 6061-T6 aluminum housings in Changzhou with +/-0.02 mm tolerance and 200-unit pilot runs for European sensor brands. Most teams use us as a secondary supplier when local lead times stretch past 6 weeks.
+
+Would it be useful if I sent a 1-page tolerance and lead-time spec sheet for your Q3 review?
+
+Best regards,
+Hannah Lin
+Export Engineer, Precision Metal Co.
+https://precisionmetal.example/specs
+Reply "no" if this is not relevant and I will not follow up.`,
+      },
+    };
+
+    const escHtml = (s) => String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    const countWords = (text) => {
+      const s = String(text || '').trim();
+      if (!s) return 0;
+      const cjk = s.match(/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/g) || [];
+      const nonCjk = s.replace(/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/g, ' ');
+      const latin = nonCjk.trim() ? nonCjk.trim().split(/\s+/).filter(Boolean).length : 0;
+      return latin + Math.ceil(cjk.length / 2);
+    };
+
+    const extractUrls = (text) => {
+      const matches = String(text || '').match(/\b(?:https?:\/\/|www\.)[^\s<>"')]+/gi) || [];
+      return matches.map((raw) => {
+        const cleaned = raw.replace(/[.,;:!?]+$/, '');
+        const normalized = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+        let host = '';
+        try { host = new URL(normalized).hostname.toLowerCase(); } catch {}
+        const isIp = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || (/^\[?[0-9a-f:]+\]?$/i.test(host) && host.includes(':'));
+        const isShortener = SHORTENER_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
+        return { raw: cleaned, host, isIp, isShortener };
+      });
+    };
+
+    const findAllCaps = (text) => {
+      const tokens = String(text || '').match(/\b[A-Z]{4,}\b/g) || [];
+      return tokens.filter((w) => !SAFE_ACRONYMS.has(w));
+    };
+
+    const findSpamMatches = (text) => {
+      const s = String(text || '');
+      if (!s.trim()) return [];
+      const out = [];
+      for (const phrase of SPAM_TRIGGERS) {
+        const re = new RegExp(`(?<![a-z0-9])${escRe(phrase)}(?![a-z0-9])`, 'gi');
+        const found = s.match(re);
+        if (found && found.length) out.push({ phrase, count: found.length, sample: found[0] });
+      }
+      return out;
+    };
+
+    const analyze = (subject, body) => {
+      const subj = String(subject || '').trim();
+      const content = String(body || '').trim();
+      const fullText = `${subj}\n${content}`.trim();
+      const subjectChars = subj.length;
+      const subjectWords = countWords(subj);
+      const bodyWords = countWords(content);
+      const paragraphs = content ? content.split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean) : [];
+      const longestParagraphWords = paragraphs.reduce((m, p) => Math.max(m, countWords(p)), 0);
+
+      // 1. Subject (20)
+      let subjectScore = 20;
+      const subjectIssues = [];
+      if (!subj) {
+        subjectScore = 0;
+        subjectIssues.push({ code: 'subject_empty', severity: 'fail' });
+      } else {
+        if (subjectWords < 3 || subjectWords > 8 || subjectChars > 50) {
+          subjectScore -= subjectChars > 65 || subjectWords > 10 ? 7 : 4;
+          subjectIssues.push({ code: subjectWords < 3 ? 'subject_too_short' : 'subject_too_long', severity: subjectChars > 65 ? 'fail' : 'warn' });
+        }
+        const subjCaps = findAllCaps(subj);
+        const letters = subj.replace(/[^a-zA-Z]/g, '');
+        const upperRatio = letters.length >= 6 ? letters.replace(/[^A-Z]/g, '').length / letters.length : 0;
+        if (subjCaps.length >= 2 || upperRatio > 0.55) {
+          subjectScore -= 6;
+          subjectIssues.push({ code: 'subject_all_caps', severity: 'fail' });
+        }
+        if (/[!?]{2,}|\${2,}|!!|\$\$/.test(subj)) {
+          subjectScore -= 5;
+          subjectIssues.push({ code: 'subject_punctuation', severity: 'fail' });
+        }
+        if (/^(?:re|fwd|fw)\s*:/i.test(subj)) {
+          subjectScore -= 6;
+          subjectIssues.push({ code: 'subject_deceptive_prefix', severity: 'fail' });
+        }
+      }
+      subjectScore = Math.max(0, Math.min(20, subjectScore));
+
+      // 2. Length & Scannability (20)
+      let lengthScore = 20;
+      const lengthIssues = [];
+      if (!content) {
+        lengthScore = 0;
+        lengthIssues.push({ code: 'body_empty', severity: 'fail' });
+      } else {
+        if (bodyWords < 25) {
+          lengthScore -= 10;
+          lengthIssues.push({ code: 'body_too_short', severity: 'warn' });
+        } else if (bodyWords < 50) {
+          lengthScore -= 4;
+          lengthIssues.push({ code: 'body_slightly_short', severity: 'warn' });
+        } else if (bodyWords > 180) {
+          lengthScore -= 12;
+          lengthIssues.push({ code: 'body_wall_of_text', severity: 'fail' });
+        } else if (bodyWords > 125) {
+          lengthScore -= 5;
+          lengthIssues.push({ code: 'body_slightly_long', severity: 'warn' });
+        }
+        if (longestParagraphWords > 85) {
+          lengthScore -= 5;
+          lengthIssues.push({ code: 'paragraph_too_dense', severity: 'warn' });
+        }
+      }
+      lengthScore = Math.max(0, Math.min(20, lengthScore));
+
+      // 3. Spam-Trigger Risk (25)
+      let spamScore = 25;
+      const spamIssues = [];
+      const matchedTriggers = findSpamMatches(fullText);
+      const bodyCaps = findAllCaps(content);
+      const exclCount = (content.match(/!/g) || []).length;
+      if (!fullText) {
+        spamScore = 0;
+        spamIssues.push({ code: 'spam_no_content', severity: 'fail' });
+      } else {
+        if (matchedTriggers.length > 0) {
+          spamScore -= Math.min(22, matchedTriggers.length * 6);
+          spamIssues.push({ code: 'spam_triggers_found', severity: matchedTriggers.length >= 2 ? 'fail' : 'warn', count: matchedTriggers.length });
+        }
+        if (bodyCaps.length >= 3) {
+          spamScore -= 5;
+          spamIssues.push({ code: 'body_all_caps', severity: 'warn', words: bodyCaps.slice(0, 6) });
+        }
+        if (exclCount >= 3) {
+          spamScore -= 4;
+          spamIssues.push({ code: 'excessive_exclamations', severity: 'warn', count: exclCount });
+        }
+      }
+      spamScore = Math.max(0, Math.min(25, spamScore));
+
+      // 4. Links & Attachments (20)
+      let linksScore = 20;
+      const linkIssues = [];
+      const urls = extractUrls(fullText);
+      const shortenerUrls = urls.filter((u) => u.isShortener);
+      const ipUrls = urls.filter((u) => u.isIp);
+      const attachmentMention = /\b(?:attached|attachment|see attached|find attached)\b.*\b(?:\.pdf|\.zip|\.rar|\.exe|\.docx?|catalog|price\s*list|brochure)\b|\b(?:\.zip|\.rar|\.exe)\b/i.test(content);
+      if (!fullText) {
+        linksScore = 0;
+        linkIssues.push({ code: 'links_no_content', severity: 'fail' });
+      } else {
+        if (urls.length > 2) {
+          linksScore -= 10;
+          linkIssues.push({ code: 'too_many_links', severity: 'fail', count: urls.length });
+        } else if (urls.length === 2) {
+          linksScore -= 5;
+          linkIssues.push({ code: 'multiple_links', severity: 'warn', count: urls.length });
+        }
+        if (shortenerUrls.length > 0) {
+          linksScore -= 10;
+          linkIssues.push({ code: 'url_shortener', severity: 'fail', hosts: shortenerUrls.map((u) => u.host) });
+        }
+        if (ipUrls.length > 0) {
+          linksScore -= 12;
+          linkIssues.push({ code: 'raw_ip_link', severity: 'fail', urls: ipUrls.map((u) => u.raw) });
+        }
+        if (attachmentMention) {
+          linksScore -= 5;
+          linkIssues.push({ code: 'cold_attachment', severity: 'warn' });
+        }
+      }
+      linksScore = Math.max(0, Math.min(20, linksScore));
+
+      // 5. Personalization & CTA (15)
+      let ctaScore = 0;
+      const ctaIssues = [];
+      const hasGenericGreeting = /\b(?:dear sir\/madam|dear sir or madam|to whom it may concern|dear friend|dear valued customer)\b/i.test(content);
+      const hasPersonalGreeting = /(?:^|\n)\s*(?:hi|hello|dear|good morning|good afternoon)\s+(?!sir|madam|friend|team|all\b)[A-Z][a-z]{1,20}\b|\{\{[^}]+\}\}|\[(?:name|first\s*name|company|brand)\]/i.test(content);
+      const hasBuyerContext = /\b(?:noticed|saw your|your website|your catalog|your store|your line|your team|your product|your range|on\s+[a-z0-9-]+\.[a-z]{2,})\b/i.test(content);
+      const hasQuestion = /\?/.test(content);
+      const hasLowFrictionCta = /\b(?:would it be useful|worth a quick|open to|can i send|happy to share|should i send|mind if i send|interested in seeing|would you like me to send|make sense to)\b/i.test(content);
+      const hasHardSell = /\b(?:buy now|order now|place an order|wire transfer|reply immediately|act now|pay today)\b/i.test(content);
+
+      if (!content) {
+        ctaScore = 0;
+        ctaIssues.push({ code: 'cta_no_content', severity: 'fail' });
+      } else {
+        if (hasGenericGreeting) {
+          ctaIssues.push({ code: 'generic_greeting', severity: 'fail' });
+        } else if (hasPersonalGreeting || hasBuyerContext) {
+          ctaScore += hasPersonalGreeting && hasBuyerContext ? 8 : 6;
+        } else {
+          ctaScore += 2;
+          ctaIssues.push({ code: 'missing_personalization', severity: 'warn' });
+        }
+        if (hasHardSell) {
+          ctaIssues.push({ code: 'hard_sell_cta', severity: 'fail' });
+        } else if (hasQuestion && hasLowFrictionCta) {
+          ctaScore += 7;
+        } else if (hasQuestion) {
+          ctaScore += 5;
+        } else {
+          ctaScore += 1;
+          ctaIssues.push({ code: 'missing_clear_question', severity: 'warn' });
+        }
+      }
+      ctaScore = Math.max(0, Math.min(15, ctaScore));
+
+      const score = subjectScore + lengthScore + spamScore + linksScore + ctaScore;
+      const grade = score >= 80 ? 'ready' : score >= 55 ? 'needs_attention' : 'at_risk';
+
+      return {
+        score,
+        grade,
+        stats: { subjectChars, subjectWords, bodyWords, paragraphCount: paragraphs.length, linkCount: urls.length, spamMatchCount: matchedTriggers.length },
+        matchedTriggers,
+        urls,
+        checks: {
+          subject: { score: subjectScore, max: 20, status: subjectScore >= 16 ? 'pass' : subjectScore >= 10 ? 'warn' : 'fail', issues: subjectIssues },
+          length: { score: lengthScore, max: 20, status: lengthScore >= 16 ? 'pass' : lengthScore >= 10 ? 'warn' : 'fail', issues: lengthIssues },
+          spam: { score: spamScore, max: 25, status: spamScore >= 20 ? 'pass' : spamScore >= 12 ? 'warn' : 'fail', issues: spamIssues },
+          links: { score: linksScore, max: 20, status: linksScore >= 16 ? 'pass' : linksScore >= 10 ? 'warn' : 'fail', issues: linkIssues },
+          cta: { score: ctaScore, max: 15, status: ctaScore >= 12 ? 'pass' : ctaScore >= 7 ? 'warn' : 'fail', issues: ctaIssues },
+        },
+      };
+    };
+
+    const issueText = (issue) => {
+      const map = isZh ? {
+        subject_empty: '请填写邮件主题行。',
+        subject_too_short: '主题行偏短（建议 3-7 个词），缺少具体业务语境。',
+        subject_too_long: '主题行过长（建议 3-7 个词且 ≤50 字符），移动端易被截断。',
+        subject_all_caps: '主题行包含过多全大写字母（ALL CAPS），易触发垃圾箱过滤。',
+        subject_punctuation: '主题行含连用感叹号（!!）或美元符号（$$），典型促销垃圾特征。',
+        subject_deceptive_prefix: '首封开发信请勿伪造 Re: 或 Fwd: 前缀，极易导致买家投诉标记垃圾。',
+        body_empty: '请粘贴邮件正文内容。',
+        body_too_short: '正文过短（<25 词），缺乏足够的专业信息让买家回复。',
+        body_slightly_short: '正文略短（<50 词），可补充 1 句具体工艺/交期优势。',
+        body_slightly_long: '正文略长（126-180 词），建议精简至 50-125 词提升移动端阅读率。',
+        body_wall_of_text: '正文超过 180 词形成「文字墙」，首次联系海外买家回复率会显著下降。',
+        paragraph_too_dense: '存在超过 85 词的长段落，请拆分为 2-3 行短段落。',
+        spam_no_content: '输入内容后自动扫描垃圾触发词。',
+        spam_triggers_found: `检测到 ${issue.count} 个高风险促销/垃圾触发词，请替换下方高亮短语。`,
+        body_all_caps: `正文存在多处全大写词（${(issue.words || []).join(', ')}），请改回正常大小写。`,
+        excessive_exclamations: `正文感叹号过多（${issue.count} 次），建议首封开发信控制在 0-1 个。`,
+        links_no_content: '输入内容后自动检测链接与附件卫生。',
+        multiple_links: `检测到 ${issue.count} 个外部链接，建议首封开发信只保留 0-1 个官网链接。`,
+        too_many_links: `检测到 ${issue.count} 个外部链接，多链接首封邮件极易进入促销或垃圾箱。`,
+        url_shortener: `检测到短链接域名（${(issue.hosts || []).join(', ')}），企业邮件网关常直接拦截短链。`,
+        raw_ip_link: '检测到裸 IP 链接，几乎必定被企业邮箱安全网关拒收。',
+        cold_attachment: '首封陌生开发信提及附件（PDF/ZIP 等），建议等买家回复后再发目录。',
+        cta_no_content: '输入内容后评估个性化与低门槛行动号召。',
+        generic_greeting: '使用了「Dear Sir/Madam」类群发称呼，建议改为买家姓名或具体公司名。',
+        missing_personalization: '缺少明确的买家称呼或具体产品/官网观察细节，容易像群发模板。',
+        hard_sell_cta: '包含强推成交词（Buy now / Order now / Wire transfer），首封建议改为低门槛提问。',
+        missing_clear_question: '缺少 1 个清晰的低门槛问句（例如是否方便发 1 页规格表）。',
+      } : {
+        subject_empty: 'Add a subject line to analyze.',
+        subject_too_short: 'Subject is very short (aim for 3-7 words) and may lack clear context.',
+        subject_too_long: 'Subject is too long (aim for 3-7 words and <=50 characters so mobile inboxes do not truncate it).',
+        subject_all_caps: 'Avoid ALL CAPS shouting in the subject line; spam filters flag uppercase subjects.',
+        subject_punctuation: 'Remove repeated exclamation marks (!!) or currency symbols ($$) from the subject.',
+        subject_deceptive_prefix: 'Remove deceptive Re: or Fwd: prefixes on first-touch emails to prevent spam complaints.',
+        body_empty: 'Paste your email body to analyze.',
+        body_too_short: 'Body is under 25 words. Add brief buyer context and one concrete capability.',
+        body_slightly_short: 'Body is slightly short (<50 words). Aim for 50-125 words for first-touch B2B emails.',
+        body_slightly_long: 'Body is slightly long (126-180 words). Trimming to 50-125 words improves reply rates.',
+        body_wall_of_text: 'Wall of text detected (>180 words). Busy B2B buyers skip long first-touch pitches.',
+        paragraph_too_dense: 'One paragraph exceeds 85 words. Break it into short 2-3 line paragraphs.',
+        spam_no_content: 'Paste copy to scan for spam-trigger phrases.',
+        spam_triggers_found: `Found ${issue.count} high-risk promotional or spam-trigger phrase(s). Rewrite the highlighted words below.`,
+        body_all_caps: `Multiple ALL CAPS words in body (${(issue.words || []).join(', ')}). Use normal sentence case.`,
+        excessive_exclamations: `Too many exclamation marks (${issue.count}). Keep B2B first-touch copy calm (0-1 max).`,
+        links_no_content: 'Paste copy to inspect links and attachments.',
+        multiple_links: `Found ${issue.count} external links. Keep first-touch emails to 0-1 plain domain link.`,
+        too_many_links: `Found ${issue.count} external links. Multiple links in a first touch heavily trigger junk filters.`,
+        url_shortener: `URL shortener detected (${(issue.hosts || []).join(', ')}). Corporate mail gateways routinely block shortened links.`,
+        raw_ip_link: 'Raw IP URL detected. Enterprise spam filters treat bare IP links as phishing.',
+        cold_attachment: 'Avoid sending or promising .zip/.pdf catalog attachments on the first touch. Share after the buyer replies.',
+        cta_no_content: 'Paste copy to check buyer personalization and CTA friction.',
+        generic_greeting: 'Generic greeting ("Dear Sir/Madam") signals a mass template. Use the buyer name or company.',
+        missing_personalization: 'Add concrete buyer context (their product line, catalog, or website) so it reads like a real 1-to-1 email.',
+        hard_sell_cta: 'Hard-sell phrasing ("buy now", "order now", "wire transfer") hurts trust. Ask a low-friction question instead.',
+        missing_clear_question: 'End with one simple question (e.g. asking permission to send a 1-page spec sheet).',
+      };
+      return map[issue.code] || issue.code;
+    };
+
+    const highlightCopy = (text, triggers, urls) => {
+      const riskyTokens = [
+        ...triggers.map((t) => t.phrase),
+        ...urls.filter((u) => u.isShortener || u.isIp).map((u) => u.raw),
+      ].filter(Boolean);
+      if (!riskyTokens.length) return escHtml(text);
+      // Sort longest first so multi-word phrases match before substrings
+      const unique = Array.from(new Set(riskyTokens)).sort((a, b) => b.length - a.length);
+      const re = new RegExp(`(${unique.map(escRe).join('|')})`, 'gi');
+      return text.split(re).map((part, idx) => (
+        idx % 2 === 1 ? `<mark class="ecc-mark">${escHtml(part)}</mark>` : escHtml(part)
+      )).join('');
+    };
+
+    let lastSummary = '';
+    let debounceTimer = null;
+
+    const render = (trackEvent) => {
+      const subj = subjectInput.value || '';
+      const body = bodyInput.value || '';
+      const res = analyze(subj, body);
+
+      subjectMeta.textContent = isZh
+        ? `${res.stats.subjectWords} 词 · ${res.stats.subjectChars} 字符（建议 3-7 词 / ≤50 字符）`
+        : `${res.stats.subjectWords} words · ${res.stats.subjectChars} chars (target: 3-7 words / <=50 chars)`;
+      bodyMeta.textContent = isZh
+        ? `${res.stats.bodyWords} 词（首次开发信建议 50-125 词）`
+        : `${res.stats.bodyWords} words (target: 50-125 words)`;
+
+      scoreRing.textContent = String(res.score);
+      scoreRing.className = `dhc-score-ring ${res.grade}`;
+
+      if (res.grade === 'ready') {
+        scoreTitle.textContent = isZh ? `文案送达就绪（${res.score}/100）` : `Inbox & Reply Ready (${res.score}/100)`;
+        scoreSub.textContent = isZh
+          ? '您的首封开发信简洁、无促销敏感词且低门槛，适合通过合规企业邮箱按 30 封/天节奏发送。'
+          : 'Clean, concise, and low-friction. Pair this copy with verified DNS records and a 30/day (+10/week) sending schedule.';
+      } else if (res.grade === 'needs_attention') {
+        scoreTitle.textContent = isZh ? `有优化空间（${res.score}/100）` : `Needs Polish (${res.score}/100)`;
+        scoreSub.textContent = isZh
+          ? '整体尚可，但存在影响打开率或触发过滤的细节，建议按下方清单微调。'
+          : 'Decent foundation, but a few friction points could lower reply rates or trigger spam filters. Fix the yellow/red items below.';
+      } else {
+        scoreTitle.textContent = isZh ? `高垃圾箱风险（${res.score}/100）` : `High Spam-Filter Risk (${res.score}/100)`;
+        scoreSub.textContent = isZh
+          ? '检测到多项高风险促销词、链接或格式问题，直接发送极易进垃圾箱，请先修改再发。'
+          : 'Multiple spam triggers, link issues, or aggressive sales signals detected. Rewrite the highlighted items before sending.';
+      }
+
+      metricsBox.innerHTML = [
+        { label: isZh ? '主题字符数' : 'Subject Length', val: `${res.stats.subjectChars} ${isZh ? '字符' : 'chars'}` },
+        { label: isZh ? '正文字数' : 'Body Words', val: `${res.stats.bodyWords} ${isZh ? '词' : 'words'}` },
+        { label: isZh ? '垃圾触发词' : 'Spam Triggers', val: String(res.stats.spamMatchCount) },
+        { label: isZh ? '外部链接数' : 'External Links', val: String(res.stats.linkCount) },
+      ].map((m) => `<div class="ecc-metric"><div class="ecc-metric-label">${m.label}</div><div class="ecc-metric-val">${m.val}</div></div>`).join('');
+
+      const pillLabel = (st) => {
+        if (st === 'pass') return isZh ? '✓ 通过' : '✓ Pass';
+        if (st === 'warn') return isZh ? '⚠ 优化' : '⚠ Warn';
+        return isZh ? '✕ 需修复' : '✕ Fix';
+      };
+
+      const ruleDefs = [
+        { key: 'subject', title: isZh ? '1. 主题行健康度' : '1. Subject Line Health', passMsg: isZh ? '长度适中，无全大写、无夸张符号、无伪造 Re:/Fwd:。' : 'Concise length, no ALL CAPS, no spammy punctuation, no fake Re:/Fwd:.' },
+        { key: 'length', title: isZh ? '2. 字数与可读性' : '2. Word Count & Scannability', passMsg: isZh ? '篇幅精准控制在 50-125 词黄金区间，段落清晰易扫读。' : 'Right in the 50-125 word sweet spot with clean, scannable paragraphs.' },
+        { key: 'spam', title: isZh ? '3. 垃圾词与促销风险' : '3. Spam-Trigger & Promotional Risk', passMsg: isZh ? '未命中高风险促销垃圾短语，语气自然专业。' : 'Zero high-risk promotional or spam-trigger phrases detected.' },
+        { key: 'links', title: isZh ? '4. 链接与附件卫生' : '4. Links, Attachments & Tracking Hygiene', passMsg: isZh ? '外链数量克制（0-1 个），无短链接、无裸 IP 与冷附件风险。' : 'Clean link hygiene (0-1 link), no URL shorteners, raw IP links, or risky cold attachments.' },
+        { key: 'cta', title: isZh ? '5. 个性化与低门槛 CTA' : '5. Personalization & Low-Friction CTA', passMsg: isZh ? '具备明确买家语境，并以单一低门槛问句自然收尾。' : 'Specific buyer context with a single clear, low-friction question.', wide: true },
+      ];
+
+      rulesBox.innerHTML = ruleDefs.map((r) => {
+        const chk = res.checks[r.key];
+        const bodyHtml = chk.issues.length
+          ? `<ul class="ecc-issue-list">${chk.issues.map((i) => `<li>${escHtml(issueText(i))}</li>`).join('')}</ul>`
+          : `<p style="margin:0;font-size:13px;color:var(--muted)">${escHtml(r.passMsg)}</p>`;
+        return `<div class="ecc-rule-card${r.wide ? ' wide' : ''}">
+          <div class="dhc-check-head">
+            <h3 class="dhc-check-title">${r.title}</h3>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="ecc-rule-pts">${chk.score}/${chk.max}</span>
+              <span class="dhc-pill ${chk.status}">${pillLabel(chk.status)}</span>
+            </div>
+          </div>
+          ${bodyHtml}
+        </div>`;
+      }).join('');
+
+      // Highlighted copy preview
+      const combined = subj || body
+        ? `${isZh ? '主题：' : 'Subject: '}${subj}\n\n${body}`
+        : (isZh ? '在上方粘贴您的开发信主题与正文，系统将实时高亮所有垃圾触发词与风险链接。' : 'Paste your subject line and email body above to see exact spam-trigger phrases and risky links highlighted.');
+      previewBox.innerHTML = highlightCopy(combined, res.matchedTriggers, res.urls);
+
+      if (res.matchedTriggers.length) {
+        triggerTagsBox.innerHTML = res.matchedTriggers
+          .map((t) => `<span class="ecc-trigger-tag">${escHtml(t.phrase)}${t.count > 1 ? ` ×${t.count}` : ''}</span>`)
+          .join('');
+      } else {
+        triggerTagsBox.innerHTML = `<span class="dhc-pill pass">${isZh ? '✓ 未命中高风险垃圾触发词' : '✓ 0 spam-trigger phrases matched'}</span>`;
+      }
+
+      // Live actionable checklist
+      const items = [];
+      ruleDefs.forEach((r) => {
+        const chk = res.checks[r.key];
+        if (!chk.issues.length) {
+          items.push({ status: 'pass', text: `${r.title}: ${r.passMsg}` });
+        } else {
+          chk.issues.forEach((iss) => {
+            items.push({ status: iss.severity === 'fail' ? 'fail' : 'warn', text: issueText(iss) });
+          });
+        }
+      });
+      checklistBox.innerHTML = items.map((it) => `
+        <li class="ecc-check-item">
+          <span class="dhc-pill ${it.status}" style="flex-shrink:0">${pillLabel(it.status)}</span>
+          <span>${escHtml(it.text)}</span>
+        </li>`).join('');
+
+      lastSummary = `BuyerNova Cold Email Score: ${res.score}/100 (${res.grade}) | Subject:${res.checks.subject.score}/20 Length:${res.checks.length.score}/20 Spam:${res.checks.spam.score}/25 Links:${res.checks.links.score}/20 CTA:${res.checks.cta.score}/15 | Triggers:${res.stats.spamMatchCount} | Checked via https://buyernova.com/tools/cold-email-deliverability-checker`;
+      resultsBox.classList.add('show');
+
+      if (trackEvent) {
+        track('email_deliverability_check', {
+          score: res.score,
+          grade: res.grade,
+          triggers: res.stats.spamMatchCount,
+          words: res.stats.bodyWords,
+        });
+      }
+    };
+
+    const scheduleRender = () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => render(false), 120);
+    };
+
+    subjectInput.addEventListener('input', scheduleRender);
+    bodyInput.addEventListener('input', scheduleRender);
+
+    if (analyzeBtn) {
+      analyzeBtn.addEventListener('click', () => {
+        render(true);
+        resultsBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        subjectInput.value = '';
+        bodyInput.value = '';
+        render(false);
+        subjectInput.focus();
+      });
+    }
+
+    eccRoot.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-ecc-preset]') : null;
+      if (!btn) return;
+      const preset = PRESETS[btn.dataset.eccPreset];
+      if (!preset) return;
+      subjectInput.value = preset.subject;
+      bodyInput.value = preset.body;
+      render(true);
+    });
+
+    if (copyReportBtn) {
+      copyReportBtn.addEventListener('click', async () => {
+        if (!lastSummary) return;
+        try {
+          await navigator.clipboard.writeText(lastSummary);
+          const orig = copyReportBtn.textContent;
+          copyReportBtn.textContent = isZh ? '✓ 已复制评分摘要' : '✓ Summary Copied';
+          setTimeout(() => { copyReportBtn.textContent = orig; }, 1800);
+        } catch {}
+      });
+    }
+
+    // Preload the risky preset on first visit so users immediately see live red highlights and can compare with Clean B2B Draft
+    subjectInput.value = PRESETS.risky.subject;
+    bodyInput.value = PRESETS.risky.body;
+    render(false);
+  }
 })();

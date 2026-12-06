@@ -193,6 +193,7 @@ def build_site() -> None:
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
             <li><a href="{'/zh/tools/domain-health-checker' if zh else '/tools/domain-health-checker'}">{'免费域名邮箱 SPF/DKIM/DMARC 体检' if zh else 'Free Domain Email Health Checker'}</a></li>
+            <li><a href="{'/zh/tools/cold-email-deliverability-checker' if zh else '/tools/cold-email-deliverability-checker'}">{'免费开发信送达率与垃圾词检测' if zh else 'Free Cold Email Spam-Trigger Checker'}</a></li>
             <li><a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">GitHub Releases ↗</a></li>
           </ul>
         </div>
@@ -1325,13 +1326,23 @@ def build_site() -> None:
           <h1>{'实战获客方法论与软件保姆级手册' if zh else 'B2B Outbound Playbooks & Product Documentation'}</h1>
           <p>{'讲清楚 24 国小语种买家研究方法、保护企业邮箱域名信誉的 5 道门禁，以及免码试搜和激活教程。' if zh else 'Practical guides on native-language buyer research, email deliverability, and BuyerNova setup.'}</p>
         </div>
-        <div class="card" style="margin-bottom:24px;border:1.5px solid rgba(10,123,104,0.32);background:linear-gradient(135deg,rgba(16,185,129,0.07),rgba(37,99,235,0.05));display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
-          <div>
-            <span class="card-badge">{'🛠️ 免费在线互动工具' if zh else '🛠️ FREE INTERACTIVE TOOL'}</span>
-            <h2 style="margin:8px 0 6px;font-size:20px">{'外贸企业邮箱域名健康体检（MX / SPF / DMARC / DKIM）' if zh else 'Free Online Domain Email Health & SPF/DKIM/DMARC Checker'}</h2>
-            <p style="margin:0;color:var(--muted);font-size:14px">{'输入您的企业域名，实时输出 0-100 送达就绪评分、可复制 DNS 修复代码，以及 30 封/天保守养号与 5% 硬退信熔断计算器。' if zh else 'Run a live DNS-over-HTTPS scan on your sending domain for a 0-100 deliverability score, copy-paste DNS fixes, and a 30/day (+10/week) ramp-up guardrail calculator.'}</p>
+        <div class="docs-tools-grid">
+          <div class="card" style="border:1.5px solid rgba(10,123,104,0.32);background:linear-gradient(135deg,rgba(16,185,129,0.07),rgba(37,99,235,0.05));display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+            <div>
+              <span class="card-badge">{'🛠️ 免费在线工具 · DNS' if zh else '🛠️ FREE INTERACTIVE TOOL · DNS'}</span>
+              <h2 style="margin:8px 0 6px;font-size:19px">{'外贸企业邮箱域名健康体检（MX / SPF / DMARC / DKIM）' if zh else 'Free Online Domain Email Health & SPF/DKIM/DMARC Checker'}</h2>
+              <p style="margin:0;color:var(--muted);font-size:14px">{'输入您的企业域名，实时输出 0-100 送达就绪评分、可复制 DNS 修复代码，以及 30 封/天保守养号与 5% 硬退信熔断计算器。' if zh else 'Run a live DNS-over-HTTPS scan on your sending domain for a 0-100 deliverability score, copy-paste DNS fixes, and a 30/day (+10/week) ramp-up calculator.'}</p>
+            </div>
+            <div><a class="btn btn-primary btn-sm" href="{pfx}/tools/domain-health-checker">{'立即免费检测域名 →' if zh else 'Run Free DNS Check →'}</a></div>
           </div>
-          <a class="btn btn-primary btn-sm" href="{pfx}/tools/domain-health-checker">{'立即免费检测域名 →' if zh else 'Run Free DNS Check →'}</a>
+          <div class="card" style="border:1.5px solid rgba(10,123,104,0.32);background:linear-gradient(135deg,rgba(37,99,235,0.05),rgba(16,185,129,0.07));display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+            <div>
+              <span class="card-badge">{'✍️ 免费在线工具 · 文案体检' if zh else '✍️ FREE INTERACTIVE TOOL · COPY'}</span>
+              <h2 style="margin:8px 0 6px;font-size:19px">{'免费外贸开发信送达率与垃圾词检测工具' if zh else 'Free B2B Cold Email Deliverability & Spam-Trigger Checker'}</h2>
+              <p style="margin:0;color:var(--muted);font-size:14px">{'粘贴开发信主题与正文，纯浏览器本地按 5 项透明规则即时输出 0-100 送达评分，并高亮高风险促销词、短链与低效 CTA。' if zh else 'Paste your subject line and body for an instant 0-100 client-side deliverability score across 5 transparent rules with highlighted spam triggers.'}</p>
+            </div>
+            <div><a class="btn btn-primary btn-sm" href="{pfx}/tools/cold-email-deliverability-checker">{'立即检测开发信文案 →' if zh else 'Check Email Copy Free →'}</a></div>
+          </div>
         </div>
         <div class="bento-grid">{doc_cards}</div>
       </div>
@@ -1438,6 +1449,10 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/docs">{'实战教程与工具' if zh else 'Playbooks & Tools'}</a> / {'域名邮箱健康体检' if zh else 'Domain Email Health Checker'}</p>
+        <div class="tool-switcher" role="navigation" aria-label="{'免费外贸送达率工具切换' if zh else 'Free deliverability tools'}">
+          <a class="tool-switch-tab active" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案与垃圾词体检' if zh else '2. Email Copy Check'}</a>
+        </div>
         <div class="section-head" style="text-align:left;max-width:860px;margin:0 0 28px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 实时 Cloudflare DNS-over-HTTPS 检测' if zh else 'FREE ONLINE TOOL · LIVE CLOUDFLARE DNS-OVER-HTTPS'}</div>
           <h1 style="font-size:clamp(30px,4.5vw,48px);line-height:1.12;margin:0 0 14px">{'免费外贸域名邮箱健康体检：MX / SPF / DKIM / DMARC 实时检测' if zh else 'Free Online Domain Email Health & SPF/DKIM/DMARC Checker'}</h1>
@@ -1528,7 +1543,7 @@ def build_site() -> None:
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
           </div>
-          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套实战教程：' if zh else 'Related technical playbooks: '}<a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里邮箱 SPF·DKIM·DMARC 配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a></p>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套工具与实战教程：' if zh else 'Next free tool & playbooks: '}<a href="{pfx}/tools/cold-email-deliverability-checker">{'免费开发信送达率与垃圾词检测工具' if zh else 'Free Cold Email Copy & Spam-Trigger Checker'}</a> · <a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里邮箱 SPF·DKIM·DMARC 配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a></p>
         </div>
 
         <div style="margin-top:42px;max-width:860px">
@@ -1554,7 +1569,204 @@ def build_site() -> None:
             tool_body,
             tool_schemas,
             active_nav="tools",
-            lastmod="2026-12-05",
+            lastmod="2026-12-06",
+        )
+
+        # 8D. FREE INTERACTIVE TOOL #2: /tools/cold-email-deliverability-checker
+        ecc_url = f"{site_url}{pfx}/tools/cold-email-deliverability-checker"
+        ecc_faqs = (
+            [
+                (
+                    "外贸开发信为什么即使配好了 SPF/DKIM/DMARC 还是进垃圾箱？",
+                    "DNS 认证只解决「发件人身份可信」，收件方企业网关（Google Workspace、Microsoft 365 等）还会扫描邮件内容：如伪造 Re:/Fwd: 主题、全大写、大量促销垃圾词（100% guaranteed、Act now、Buy now）、多外链或短链接（bit.ly/tinyurl）以及首封带大附件，都会触发内容过滤。",
+                ),
+                (
+                    "第一封 B2B 外贸开发信写多少字最容易获得回复？",
+                    "实测 50 到 125 个英文词最合适，主题行控制在 3 到 7 个词且不超过 50 个字符。正文直奔买家具体产品线或网站细节，并用 1 个低门槛问题收尾（例如询问是否方便发送 1 页规格表），避免超过 180 词的工厂介绍文字墙。",
+                ),
+                (
+                    "我粘贴的开发信文案会上传到服务器吗？",
+                    "完全不会。本工具 100% 在您的浏览器本地纯前端运行，零后端请求、零日志留存，您的产品报价与客户文案绝不会离开您的电脑。",
+                ),
+                (
+                    "检测完开发信文案后，完整的外贸发信防护流程是什么？",
+                    "完整流程包含 3 步：第 1 步用域名体检工具核对发件域名 MX/SPF/DKIM/DMARC；第 2 步用本工具打磨开发信文案与低门槛 CTA；第 3 步在 BuyerNova 桌面端本地运行 MX + SMTP RCPT + Catch-All 校验，并按 30 封/天（每周 +10）保守养号节奏发送。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why can a B2B cold email still land in spam even with valid SPF, DKIM, and DMARC?",
+                    "DNS records authenticate your sending domain, while corporate mail filters also inspect message content. Deceptive Re:/Fwd: prefixes, ALL CAPS shouting, promotional spam-trigger phrases, URL shorteners (bit.ly, tinyurl), multiple links, and cold attachments frequently route first-touch emails into junk folders.",
+                ),
+                (
+                    "What is the ideal length for a first-touch B2B export email?",
+                    "Aim for 50 to 125 words in the body and 3 to 7 words (50 characters or fewer) in the subject line. Reference one concrete detail from the buyer catalog or website and close with a single low-friction question instead of a 200-word company brochure.",
+                ),
+                (
+                    "Is my email draft uploaded or stored on any server?",
+                    "No. This checker runs 100% client-side inside your browser with zero backend API calls and zero logging. Your draft never leaves your computer.",
+                ),
+                (
+                    "What should I do after cleaning my email copy?",
+                    "Combine clean copy with clean DNS records (using our Domain Email Health Checker) and verified recipient addresses. BuyerNova Desktop runs local MX, SMTP RCPT, and Catch-All verification on your own Mac or Windows computer and enforces a conservative 30/day (+10/week) outreach ramp-up.",
+                ),
+            ]
+        )
+        ecc_faq_html = "".join(
+            f"""
+            <details class="faq-item" {'open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <p>{esc(ans)}</p>
+            </details>"""
+            for i, (q, ans) in enumerate(ecc_faqs)
+        )
+        ecc_schemas = [
+            {
+                "@type": "WebApplication",
+                "@id": f"{ecc_url}#app",
+                "name": "BuyerNova B2B Cold Email Deliverability & Spam-Trigger Checker" if not zh else "BuyerNova 外贸开发信送达率与垃圾词检测工具",
+                "url": ecc_url,
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "publisher": {"@id": f"{site_url}#org"},
+                "description": (
+                    "100% 浏览器本地运行的外贸开发信送达率与垃圾触发词检测工具，按 5 项透明规则即时输出 0-100 评分与高亮修改清单。"
+                    if zh
+                    else "100% client-side B2B cold email deliverability and spam-trigger checker scoring subject health, word count, spam phrases, link hygiene, and CTA clarity from 0 to 100."
+                ),
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Tools", "item": f"{site_url}{pfx}/docs"},
+                    {"@type": "ListItem", "position": 3, "name": "开发信送达率检测" if zh else "Cold Email Deliverability Checker", "item": ecc_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in ecc_faqs
+                ],
+            },
+        ]
+
+        ecc_body = f"""
+    <section class="section">
+      <div class="container">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/docs">{'实战教程与工具' if zh else 'Playbooks & Tools'}</a> / {'开发信送达率与垃圾词检测' if zh else 'Cold Email Deliverability Checker'}</p>
+        <div class="tool-switcher" role="navigation" aria-label="{'免费外贸送达率工具切换' if zh else 'Free deliverability tools'}">
+          <a class="tool-switch-tab" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
+          <a class="tool-switch-tab active" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案与垃圾词体检' if zh else '2. Email Copy Check'}</a>
+        </div>
+        <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
+          <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 本地纯前端运行 · 零数据上传' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · ZERO UPLOAD'}</div>
+          <h1 style="font-size:clamp(30px,4.5vw,48px);line-height:1.12;margin:0 0 14px">{'免费 B2B 外贸开发信送达率与垃圾词检测工具' if zh else 'Free B2B Cold Email Deliverability & Spam-Trigger Checker'}</h1>
+          <p style="margin:0;color:var(--muted);font-size:16px">{'粘贴您的开发信主题行与正文，按 5 项透明规则实时输出 0-100 送达与回复就绪评分，自动高亮高风险垃圾触发词、短链与强推话术。' if zh else 'Paste your subject line and email body for an instant 0-100 Deliverability and Reply-Readiness Score across 5 transparent rules, with exact highlighted spam triggers and a live fix checklist.'}</p>
+        </div>
+
+        <div class="dhc-shell" id="bnEmailChecker" data-zh="{'1' if zh else '0'}">
+          <div class="ecc-presets">
+            <div class="ecc-preset-group">
+              <span style="font-size:13px;color:var(--muted);font-weight:600">{'一键加载对比示例：' if zh else 'One-click presets:'}</span>
+              <button type="button" class="ecc-preset-btn risky" data-ecc-preset="risky">⚠️ {'高风险推销模板（易进垃圾箱）' if zh else 'Risky Salesy Draft'}</button>
+              <button type="button" class="ecc-preset-btn" data-ecc-preset="clean">✅ {'高回复 B2B 外贸精准模板' if zh else 'Clean B2B Export Draft'}</button>
+            </div>
+            <button type="button" id="eccClearBtn" class="ecc-preset-btn">🧹 {'清空输入' if zh else 'Clear'}</button>
+          </div>
+
+          <div class="ecc-editor">
+            <div>
+              <label for="eccSubject" class="ecc-label">
+                <span>{'邮件主题行（Subject Line）' if zh else 'Subject Line'}</span>
+                <span id="eccSubjectMeta" class="ecc-label-hint"></span>
+              </label>
+              <input id="eccSubject" class="ecc-input" type="text" autocomplete="off" placeholder="{'例如：CNC aluminum housings for NordWerk Q3 line' if zh else 'e.g. CNC aluminum housings for NordWerk Q3 line'}">
+            </div>
+            <div>
+              <label for="eccBody" class="ecc-label">
+                <span>{'开发信正文（Email Body）' if zh else 'Email Body'}</span>
+                <span id="eccBodyMeta" class="ecc-label-hint"></span>
+              </label>
+              <textarea id="eccBody" class="ecc-textarea" placeholder="{'在此粘贴您的首封 B2B 外贸开发信正文…' if zh else 'Paste your first-touch B2B cold email draft here...'}"></textarea>
+            </div>
+            <div class="ecc-actions">
+              <span style="font-size:12.5px;color:var(--muted)">🔒 {'所有检测均在您的浏览器本地即时完成，不会上传任何文案。' if zh else 'Analyzed locally in your browser in real time. Your copy is never uploaded.'}</span>
+              <button type="button" id="eccAnalyzeBtn" class="btn btn-primary btn-sm">{'刷新详细诊断 ↓' if zh else 'Refresh Full Diagnostic ↓'}</button>
+            </div>
+          </div>
+
+          <div id="eccResults" class="dhc-results">
+            <div class="dhc-score-banner">
+              <div class="dhc-score-left">
+                <div id="eccScoreRing" class="dhc-score-ring">0</div>
+                <div>
+                  <h2 id="eccScoreTitle" style="margin:0 0 4px;font-size:20px"></h2>
+                  <p id="eccScoreSub" style="margin:0;font-size:13.5px;color:var(--muted)"></p>
+                </div>
+              </div>
+              <button type="button" id="eccCopyReport" class="btn btn-secondary btn-sm">📋 {'复制评分摘要' if zh else 'Copy Score Summary'}</button>
+            </div>
+
+            <div id="eccMetrics" class="ecc-metrics-strip"></div>
+            <div id="eccRules" class="ecc-rules-grid"></div>
+
+            <div class="ecc-preview-box">
+              <div class="dhc-check-head">
+                <h3 class="dhc-check-title">🔍 {'高风险短语与链接高亮预览' if zh else 'Highlighted Risky Phrases & Links'}</h3>
+                <span style="font-size:12px;color:var(--muted)">{'红色标记处建议优先改写' if zh else 'Rewrite highlighted text before sending'}</span>
+              </div>
+              <div id="eccTriggerTags" class="ecc-trigger-tags"></div>
+              <div id="eccPreview" class="ecc-preview-text"></div>
+            </div>
+
+            <div class="ecc-checklist">
+              <h3 class="dhc-check-title">✅ {'实时优化清单（Pass / Warn / Fix）' if zh else 'Live Pass / Warn / Fix Checklist'}</h3>
+              <ul id="eccChecklist" class="ecc-check-items"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dhc-cta-box">
+          <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
+          <h2 style="margin:10px 0 8px;font-size:24px">{'干净文案 + 合规 DNS + 已校验收件人。在 BuyerNova 桌面端运行本地 MX + SMTP RCPT + Catch-All 校验与 30 封/天（每周 +10）保守跟进。' if zh else 'Clean copy + clean DNS + verified recipients. Run local MX + SMTP RCPT + Catch-All verification and safe 30/day (+10/week) follow-up in BuyerNova Desktop.'}</h2>
+          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前多级邮箱校验、30 封/天（每周 +10）保守阶梯养号以及 5% 硬退信自动熔断，全部客户档案保存在您的本地 SQLite 数据库。如需人工协助，请联系 support@buyernova.com 或 +1 720-711-0964。' if zh else 'BuyerNova runs locally on your Mac or Windows computer with 24-language public buyer research, local pre-send MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and automated 5% hard-bounce pause protection. Need help? Contact support@buyernova.com or +1 720-711-0964.'}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'价格与即时开通 →' if zh else 'Pricing & Instant Checkout →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/tools/domain-health-checker">🛡️ {'免费检测域名 DNS →' if zh else 'Check Domain DNS Health →'}</a>
+          </div>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套实战教程：' if zh else 'Related technical playbooks: '}<a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a> · <a href="{pfx}/docs/cold-email-out-of-office-reply-handling">{'开发信遇到自动回复（OOO）如何专业跟进' if zh else 'Cold Email Out-of-Office (OOO) Reply Handling'}</a></p>
+        </div>
+
+        <div style="margin-top:42px;max-width:860px">
+          <h2 style="margin:0 0 16px;font-size:24px">{'常见问题（FAQ）' if zh else 'Frequently Asked Questions'}</h2>
+          <div class="faq-list">{ecc_faq_html}</div>
+        </div>
+      </div>
+    </section>"""
+
+        write_page(
+            "/tools/cold-email-deliverability-checker",
+            zh,
+            (
+                f"免费外贸开发信送达率与垃圾词检测工具 | {bname}"
+                if zh
+                else f"Free Cold Email Deliverability & Spam Checker | {bname}"
+            ),
+            (
+                "免费在线检测外贸开发信主题行、篇幅字数、高风险垃圾触发词、外链短链与低门槛 CTA，纯前端本地即时输出 0-100 送达评分与高亮修改清单。"
+                if zh
+                else "Check your B2B cold email subject, length, spam-trigger words, link hygiene, and CTA locally in seconds. Instant 0-100 deliverability score, zero signup."
+            ),
+            ecc_body,
+            ecc_schemas,
+            active_nav="tools",
+            lastmod="2026-12-06",
         )
 
         # 8B. CONTACT, TEAM DEMO & ENTERPRISE INQUIRY PAGE: /contact
@@ -1910,6 +2122,8 @@ def build_site() -> None:
         "## Free Online Tools",
         f"- [Free Domain Email Health & SPF/DKIM/DMARC Checker (EN)]({site_url}/tools/domain-health-checker): Live Cloudflare DNS-over-HTTPS checker for MX, SPF, DMARC, and common DKIM selectors with a 0-100 deliverability readiness score, copy-paste DNS fixes, and a 30/day (+10/week) safe ramp-up & 5% hard-bounce guardrail calculator.",
         f"- [免费外贸域名邮箱健康体检工具 (ZH)]({site_url}/zh/tools/domain-health-checker): 中文版实时 MX/SPF/DMARC/DKIM 体检与 30 封/天保守养号排期计算器。",
+        f"- [Free B2B Cold Email Deliverability & Spam-Trigger Checker (EN)]({site_url}/tools/cold-email-deliverability-checker): 100% client-side cold email analyzer scoring subject line health, word count, spam-trigger phrases, link hygiene, and low-friction CTA from 0 to 100 with exact highlighted risky copy.",
+        f"- [免费外贸开发信送达率与垃圾词检测工具 (ZH)]({site_url}/zh/tools/cold-email-deliverability-checker): 中文版纯前端本地外贸开发信 0-100 送达评分、高风险促销词高亮与优化清单工具。",
         "",
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],

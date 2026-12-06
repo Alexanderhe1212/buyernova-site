@@ -77,10 +77,13 @@ def main() -> int:
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [n.findtext("s:loc", "", ns) for n in sm_root.findall("s:url", ns)]
     lastmods = [n.findtext("s:lastmod", "", ns) for n in sm_root.findall("s:url", ns)]
+    url_lastmod = dict(zip(urls, lastmods))
     articles = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
     # 16 bilingual static route pairs (payment success page is noindex and excluded) + articles
     expected_urls = 32 + 2 * len(articles)
-    assert len(urls) == expected_urls and all(lastmods), f"Expected {expected_urls} dated sitemap URLs, got {len(urls)}"
+    assert len(urls) == expected_urls and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm) for lm in lastmods), (
+        f"Expected {expected_urls} YYYY-MM-DD sitemap URLs, got {len(urls)}"
+    )
     for success_path in ("activate/success", "zh/activate/success"):
         sp = PageInspector((DIST / success_path / "index.html").read_text(encoding="utf-8"))
         assert sp.robots == ["noindex, follow"], f"/{success_path} must be noindex"
@@ -92,7 +95,11 @@ def main() -> int:
         rel_p = urlsplit(u).path.strip("/")
         html_file = (DIST / rel_p / "index.html") if rel_p else (DIST / "index.html")
         assert html_file.is_file(), f"Missing built file for {u}"
-        p = PageInspector(html_file.read_text(encoding="utf-8"))
+        html_text = html_file.read_text(encoding="utf-8")
+        p = PageInspector(html_text)
+        if "/docs/" in rel_p or rel_p.startswith("docs/"):
+            expected_lm = url_lastmod[u]
+            assert f"Updated {expected_lm}" in html_text, f"{u}: visible Updated date does not match sitemap lastmod {expected_lm}"
         assert p.h1 == 1, f"{u}: expected 1 H1, got {p.h1}"
         t_clean = p.title.strip()
         assert 10 <= len(t_clean) < 70, f"{u}: title length {len(t_clean)} outside 10..69 ({t_clean!r})"

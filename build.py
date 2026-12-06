@@ -9,14 +9,38 @@ IndexNow verification key, and `404.html`. Changing `brandName`, `siteUrl`, or Q
 """
 from __future__ import annotations
 
+import datetime
+import hashlib
 import html as h
 import json
+import os
 import re
 import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
+
+# Per-page "last content change" ledger. Each indexable page (except docs, whose date is the
+# visible `dateModified` in data/articles.json) is fingerprinted from its <main> HTML. The stored
+# date only moves when the fingerprint changes, so rebuilding never bumps sitemap <lastmod>.
+# Commit data/page_lastmod.json together with the content change that moved it.
+LASTMOD_FILE = ROOT / "data/page_lastmod.json"
+LASTMOD_TOKEN = "__LASTMOD__"
+_VISIBLE_DATE_RE = re.compile(r"(Last updated: |最后更新：)\d{4}-\d{2}-\d{2}")
+
+
+def page_fingerprint(main_html: str) -> str:
+    """Stable hash of a page's main content (ignores comments, asset cache-busters, own date)."""
+    s = re.sub(r"<!--.*?-->", "", main_html, flags=re.S)
+    s = re.sub(r"\?v=[\w.-]+", "", s)
+    s = _VISIBLE_DATE_RE.sub(lambda m: m.group(1) + LASTMOD_TOKEN, s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()[:16]
+
+
+def build_date() -> str:
+    return os.environ.get("BUILD_DATE") or datetime.date.today().isoformat()
 
 
 def load_json(rel: str):
@@ -79,6 +103,9 @@ def build_site() -> None:
 
     sitemap_routes: list[tuple[str, str]] = []
     search_index_docs: list[dict] = []
+    lastmod_db: dict = json.loads(LASTMOD_FILE.read_text(encoding="utf-8")) if LASTMOD_FILE.is_file() else {}
+    lastmod_new: dict = {}
+    today = build_date()
 
     def html_to_clean_text(raw_html: str) -> str:
         s = re.sub(r"<(script|style|svg)[^>]*>.*?</\1>", " ", raw_html, flags=re.S | re.I)
@@ -98,11 +125,17 @@ def build_site() -> None:
         body_html: str,
         extra_graph: list[dict],
         active_nav: str = "",
-        lastmod: str = "2026-12-02",
+        lastmod: str | None = None,
         indexable: bool = True,
     ) -> None:
         p_en, p_zh = pair_paths(en_path)
         cur_path = p_zh if zh else p_en
+        if lastmod is None:
+            fp = page_fingerprint(body_html)
+            prev = lastmod_db.get(cur_path) or {}
+            lastmod = prev["lastmod"] if prev.get("fp") == fp and prev.get("lastmod") else today
+            lastmod_new[cur_path] = {"fp": fp, "lastmod": lastmod}
+        body_html = body_html.replace(LASTMOD_TOKEN, lastmod)
         canon_url = f"{site_url}{cur_path}" if cur_path != "/" else site_url
         en_url = f"{site_url}{p_en}" if p_en != "/" else site_url
         zh_url = f"{site_url}{p_zh}"
@@ -587,6 +620,27 @@ def build_site() -> None:
             for p in products
         )
 
+        latest_guides = [
+            a
+            for _, a in sorted(
+                enumerate(articles),
+                key=lambda t: (t[1].get("dateModified", ""), t[1].get("datePublished", ""), t[0]),
+                reverse=True,
+            )[:6]
+        ]
+        latest_guide_cards = "".join(
+            f"""
+        <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+          <div>
+            <span class="card-badge"><time datetime="{esc(a['dateModified'])}">{esc(a['dateModified'])}</time> · {esc(a['categoryZh'] if zh else a['categoryEn'])}</span>
+            <h3 style="font-size:18px;line-height:1.35"><a href="{pfx}/docs/{esc(a['slug'])}">{esc(a['titleZh'] if zh else a['titleEn'])}</a></h3>
+            <p style="margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{esc(a['summaryZh'] if zh else a['summaryEn'])}</p>
+          </div>
+          <div><a class="btn btn-secondary btn-sm" href="{pfx}/docs/{esc(a['slug'])}">{'阅读指南 →' if zh else 'Read Guide →'}</a></div>
+        </article>"""
+            for a in latest_guides
+        )
+
         # 1. HOME PAGE (Apple x Framer Bright Pearl Precision + Golden 8 Kinetic Flagship)
         home_body = f"""
     <section class="hero">
@@ -860,6 +914,20 @@ def build_site() -> None:
           </div>
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="latest-guides">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">📚 {'最新实战指南' if zh else 'LATEST GUIDES'}</div>
+          <h2>{'最新发布的 B2B 外贸获客与送达率指南' if zh else 'Latest B2B Buyer Research & Deliverability Guides'}</h2>
+          <p>{'围绕 24 国小语种买家研究、企业邮送达率保护与本地优先外贸 CRM 持续更新。' if zh else 'Practical, field-tested guides on 24-language buyer research, email deliverability, and local-first export CRM.'}</p>
+        </div>
+        <div class="bento-grid">{latest_guide_cards}</div>
+        <div style="text-align:center;margin-top:28px">
+          <a class="btn btn-secondary" href="{pfx}/docs">{f'查看全部 {len(articles)} 篇实战指南 →' if zh else f'Browse All {len(articles)} Guides →'}</a>
+        </div>
       </div>
     </section>
 
@@ -1549,7 +1617,6 @@ def build_site() -> None:
             tools_hub_body,
             tools_hub_schemas,
             active_nav="tools",
-            lastmod="2026-12-06",
         )
 
         # 8C. FREE INTERACTIVE TOOL: /tools/domain-health-checker
@@ -1761,7 +1828,6 @@ def build_site() -> None:
             tool_body,
             tool_schemas,
             active_nav="tools",
-            lastmod="2026-12-06",
         )
 
         # 8D. FREE INTERACTIVE TOOL #2: /tools/cold-email-deliverability-checker
@@ -1960,7 +2026,6 @@ def build_site() -> None:
             ecc_body,
             ecc_schemas,
             active_nav="tools",
-            lastmod="2026-12-06",
         )
 
         # 8E. FREE INTERACTIVE TOOL #3: /tools/spf-dmarc-record-generator
@@ -2286,7 +2351,6 @@ def build_site() -> None:
             dg_body,
             dg_schemas,
             active_nav="tools",
-            lastmod="2026-12-06",
         )
 
         # 8B. CONTACT, TEAM DEMO & ENTERPRISE INQUIRY PAGE: /contact
@@ -2358,7 +2422,6 @@ def build_site() -> None:
             contact_body,
             [software_schema],
             active_nav="contact",
-            lastmod="2026-12-04",
         )
 
         # 9. INDIVIDUAL DOC ARTICLES: /docs/<slug>
@@ -2450,7 +2513,7 @@ def build_site() -> None:
     <section class="section">
       <div class="container prose">
         <h1>{'隐私政策与本地数据私有承诺' if zh else 'Privacy Policy & Local-First Data Commitment'}</h1>
-        <p style="color:var(--muted)">{'最后更新：2026-12-04 · 适用于 buyernova.com 与 BuyerNova 桌面端软件' if zh else 'Last updated: 2026-12-04 · Applies to buyernova.com and BuyerNova Desktop Software'}</p>
+        <p style="color:var(--muted)">{'最后更新：' + LASTMOD_TOKEN + ' · 适用于 buyernova.com 与 BuyerNova 桌面端软件' if zh else 'Last updated: ' + LASTMOD_TOKEN + ' · Applies to buyernova.com and BuyerNova Desktop Software'}</p>
         <div class="quick-answer">
           <strong>{'核心承诺' if zh else 'Core Privacy Commitment'}</strong>
           <p style="margin:0">{'BuyerNova 桌面端采用本地 SQLite 架构。您的客户名单、邮箱 SMTP 密码、报价单、开发信正文与 WhatsApp 聊天记录全部保存在您自己的 Mac/Windows 电脑硬盘上，绝不上传至 BuyerNova 云端服务器。' if zh else 'BuyerNova Desktop runs on a local-first SQLite architecture. Your buyer lists, SMTP credentials, quotes, email drafts, and WhatsApp history stay strictly on your own Mac or Windows machine and are never uploaded to BuyerNova servers.'}</p>
@@ -2472,14 +2535,13 @@ def build_site() -> None:
             "BuyerNova 桌面端本地 SQLite 数据架构说明与网站隐私政策：客户档案、邮箱密码与报价记录保存在您的电脑上。" if zh else "BuyerNova privacy policy and local-first SQLite data commitment: buyer records, SMTP credentials, and quotes stay on your device.",
             privacy_body,
             [],
-            lastmod="2026-12-04",
         )
 
         terms_body = f"""
     <section class="section">
       <div class="container prose">
         <h1>{'服务条款：授权、付款、换机与退款' if zh else 'Terms of Service: Licensing, Payment, Transfers & Refunds'}</h1>
-        <p style="color:var(--muted)">{'最后更新：2026-12-04' if zh else 'Last updated: 2026-12-04'}</p>
+        <p style="color:var(--muted)">{'最后更新：' + LASTMOD_TOKEN if zh else 'Last updated: ' + LASTMOD_TOKEN}</p>
         <h2>{'1. 我们是谁' if zh else '1. Who we are'}</h2>
         <p>{'BuyerNova 桌面软件和 buyernova.com 由个人软件开发者 Hugo He（中国江苏常州）开发和运营。联系邮箱：' if zh else 'BuyerNova desktop software and buyernova.com are developed and operated by Hugo He, an individual software developer based in Changzhou, Jiangsu, China. Contact: '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a>{'。我们在 1 个工作日内回复。' if zh else '. We reply within 1 business day.'}</p>
         <h2>{'2. 软件是什么' if zh else '2. What the software is'}</h2>
@@ -2512,7 +2574,6 @@ def build_site() -> None:
             "BuyerNova 服务条款：运营者信息、一机一码授权、一次性付款（Creem 为记录商户）、换机、退款与可接受使用规则。" if zh else "BuyerNova terms of service: who operates it, per-machine licensing, one-time payments via Creem as Merchant of Record, transfers, refunds and acceptable use.",
             terms_body,
             [],
-            lastmod="2026-12-04",
         )
 
     for zh in (False, True):
@@ -2545,7 +2606,6 @@ def build_site() -> None:
             "BuyerNova 在线付款成功页：付款后自动为您填写的电脑机器码签发一机一码 BRK1 注册码，复制后在软件激活页粘贴即可使用。" if zh else "BuyerNova payment success page: your hardware-bound BRK1 license code is signed automatically for the machine code you entered at checkout.",
             success_body,
             [],
-            lastmod="2026-12-04",
             indexable=False,
         )
 
@@ -2554,7 +2614,7 @@ def build_site() -> None:
     <section class="section">
       <div class="container prose">
         <h1>{'退款政策' if zh else 'Refund Policy'}</h1>
-        <p style="color:var(--muted)">{'最后更新：2026-12-02' if zh else 'Last updated: 2026-12-02'}</p>
+        <p style="color:var(--muted)">{'最后更新：' + LASTMOD_TOKEN if zh else 'Last updated: ' + LASTMOD_TOKEN}</p>
         <h2>{'1. 先免费试用' if zh else '1. Try before you buy'}</h2>
         <p>{'每台电脑可免费试搜 3 次。购买前请先确认软件能在您的电脑上正常运行。' if zh else 'Every computer gets 3 free searches so you can confirm BuyerNova runs on your machine before paying.'}</p>
         <h2>{'2. 可以退款的情况' if zh else '2. When we refund'}</h2>
@@ -2580,10 +2640,13 @@ def build_site() -> None:
             "BuyerNova 软件授权退款政策：7 天内技术故障无法使用全额退款、未激活的月卡年卡可退、重复付款退还，以及申请退款的方式。" if zh else "BuyerNova refund policy: full refund within 7 days for unresolved technical faults or unactivated plans, duplicate payments returned, and how to request it.",
             refund_body,
             [],
-            lastmod="2026-12-04",
         )
 
     # 10. Emit sitemap.xml, robots.txt, llms.txt, IndexNow key & 404.html
+    ledger_txt = json.dumps(dict(sorted(lastmod_new.items())), ensure_ascii=False, indent=2) + "\n"
+    if not LASTMOD_FILE.is_file() or LASTMOD_FILE.read_text(encoding="utf-8") != ledger_txt:
+        LASTMOD_FILE.write_text(ledger_txt, encoding="utf-8")
+        print(f"[INFO] {LASTMOD_FILE.relative_to(ROOT)} updated (page content changed). Commit it with the change.")
     sm_items = "\n".join(f"  <url><loc>{esc(u)}</loc><lastmod>{lm}</lastmod></url>" for u, lm in sitemap_routes)
     (DIST / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm_items}\n</urlset>\n',

@@ -1264,7 +1264,7 @@ def build_site() -> None:
         <div class="timeline">
           <div class="tl-item">
             <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
-            <h3>{'v4.11.0 · CRM 4.2 名片与官网背调、4 步顾问式写信、发信恢复模式与手机通知' if zh else 'v4.11.0 · CRM 4.2 Card & Website Dossiers, Consultative Copy, Recovery Pacing & Mobile Alerts'}</h3>
+            <h3>{'v4.11.1 · CRM 4.2 名片与官网背调、4 步顾问式写信、发信恢复模式与多行业隔离升级' if zh else 'v4.11.1 · CRM 4.2 Card & Website Dossiers, Consultative Copy, Recovery Pacing & Multi-Industry Isolation'}</h3>
             <ul class="check-list">
               <li>{'CRM 4.2 客户研究与展会名片建档：支持拍照或批量选择展会名片自动识别建档（原图归入文件保险库），一键抓取客户官网生成主营产品与切入建议报告，内置 WhatsApp 号段核验与 3 天跟进提醒工作台。' if zh else 'CRM 4.2 buyer dossiers & trade-show card import: import business card photos into structured customer records with original card archiving, generate factual website research briefs, and track WhatsApp outreach with 3-day follow-up reminders.'}</li>
               <li>{'4 步顾问式多语种写信（支持 12 种语言与自定义大模型接口）：先具体欣赏客户的真实产品系列，再给出贴合品类的包装或产品规格建议、简洁说明工厂打样与品控配合，最后附一句低压力提问。' if zh else '4-step consultative first-touch drafting across 12 languages and custom AI providers: appreciate a specific buyer product line, offer a practical spec or packaging idea, state verified factory sampling capabilities, and close with one low-friction question.'}</li>

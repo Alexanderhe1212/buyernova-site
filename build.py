@@ -1264,13 +1264,13 @@ def build_site() -> None:
         <div class="timeline">
           <div class="tl-item">
             <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
-            <h3>{'v4.10.0 — 更简单：3 步设置，之后只用看「今天」' if zh else 'v4.10.0 — Simpler: 3-Step Setup, Then Just Check “Today”'}</h3>
+            <h3>{'v4.11.0 · CRM 4.2 名片与官网背调、4 步顾问式写信、发信恢复模式与手机通知' if zh else 'v4.11.0 · CRM 4.2 Card & Website Dossiers, Consultative Copy, Recovery Pacing & Mobile Alerts'}</h3>
             <ul class="check-list">
-              <li>{'新的「今天」首页：第一次使用只需 3 步——填公司、产品和目标国家，绑定公司邮箱，开启自动开发。' if zh else 'A new “Today” page: first use takes 3 steps — enter your company, product and target countries, connect your company mailbox, and switch on automatic prospecting.'}</li>
-              <li>{'设置完成后首页只有一个开关和今天的数字（新找到、已发送、等你回复、该跟进）；客户回信直接列在首页。暂停时用一句话说明原因。' if zh else 'After setup the page shows one switch and today’s numbers (found, sent, waiting for your answer, due follow-ups); buyer replies are listed right there, and any pause is explained in one sentence.'}</li>
-              <li>{'侧边栏只保留 5 项，展会、地图、社媒、招标等工具收进「更多工具」；设置页只显示常用的 4 项。' if zh else 'The sidebar now has 5 items; trade shows, maps, social and tenders live under “More tools”, and Settings shows the 4 everyday sections.'}</li>
-              <li>{'修复：合规确认报错、首页偶尔空白、重启后主题被重置；没有填写真实公司名和发件邮箱时不能开启自动发送。' if zh else 'Fixes: the compliance confirmation error, an occasionally blank home page, and the theme resetting after a restart; automatic sending now requires a real company name and sending mailbox.'}</li>
-              <li>{'Windows 4.8.0 及以上的用户会在软件内收到「重启并更新」。Mac 安装包暂未经过苹果公证：首次打开请右键 →「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'Windows users on 4.8.0 or later get “Restart and update” inside the app. The macOS build is not notarized yet: right-click → Open on first launch (macOS 15+: Privacy & Security → Open Anyway).'}</li>
+              <li>{'CRM 4.2 客户研究与展会名片建档：支持拍照或批量选择展会名片自动识别建档（原图归入文件保险库），一键抓取客户官网生成主营产品与切入建议报告，内置 WhatsApp 号段核验与 3 天跟进提醒工作台。' if zh else 'CRM 4.2 buyer dossiers & trade-show card import: import business card photos into structured customer records with original card archiving, generate factual website research briefs, and track WhatsApp outreach with 3-day follow-up reminders.'}</li>
+              <li>{'4 步顾问式多语种写信（支持 12 种语言与自定义大模型接口）：先具体欣赏客户的真实产品系列，再给出贴合品类的包装或产品规格建议、简洁说明工厂打样与品控配合，最后附一句低压力提问。' if zh else '4-step consultative first-touch drafting across 12 languages and custom AI providers: appreciate a specific buyer product line, offer a practical spec or packaging idea, state verified factory sampling capabilities, and close with one low-friction question.'}</li>
+              <li>{'按发件箱独立守护与恢复模式：默认 30 封/天（每周 +10）分散在工作日发送；单个邮箱退信偏高时自动切入低量已确认邮箱恢复模式，不再一刀切停摆，并修复 Microsoft 365 网关探测误判。' if zh else 'Per-inbox health & recovery mode: steady 30/day (+10/week) weekday pacing; an inbox above its bounce threshold shifts into low-volume confirmed-only recovery instead of halting all mailboxes, with accurate Microsoft 365 gateway handling.'}</li>
+              <li>{'界面全面归类 + 手机意向通知 + MCP 接入：取消零散的「更多工具 / 工具箱」折叠抽屉，按「今天 · 找客户 · 开发信 · 客户与回复 · 设置」清晰归位；新增飞书 / 企业微信 / 钉钉真人意向回信通知与本地 MCP 接口。' if zh else 'Cleaner navigation, mobile reply alerts & local MCP: every workflow now sits directly under Today, Find Buyers, Outreach, CRM, or Settings with zero hidden grab-bag menus, plus HTTPS webhook alerts for positive buyer replies and local MCP support.'}</li>
+              <li>{'Windows 4.8.0 及以上用户可在软件内一键「重启并更新」。Mac 安装包暂未经过苹果公证：首次打开请右键点「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'Windows users on 4.8.0+ can click “Restart and update” inside the app. The macOS build is not notarized yet: right-click and choose Open on first launch (macOS 15+: Privacy & Security -> Open Anyway).'}</li>
             </ul>
             <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
               Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
@@ -1281,6 +1281,17 @@ def build_site() -> None:
               <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v{esc(dl['latestVersion'])} (.dmg)</a>
               <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
             </div>
+          </div>
+
+          <div class="tl-item">
+            <span class="card-badge">v4.10.0 · 2026-12-05</span>
+            <h3>{'v4.10.0 — 更简单：3 步设置，之后只用看「今天」' if zh else 'v4.10.0 — Simpler: 3-Step Setup, Then Just Check “Today”'}</h3>
+            <ul class="check-list">
+              <li>{'新的「今天」首页：第一次使用只需 3 步——填公司、产品和目标国家，绑定公司邮箱，开启自动开发。' if zh else 'A new “Today” page: first use takes 3 steps — enter your company, product and target countries, connect your company mailbox, and switch on automatic prospecting.'}</li>
+              <li>{'设置完成后首页只有一个开关和今天的数字（新找到、已发送、等你回复、该跟进）；客户回信直接列在首页。暂停时用一句话说明原因。' if zh else 'After setup the page shows one switch and today’s numbers (found, sent, waiting for your answer, due follow-ups); buyer replies are listed right there, and any pause is explained in one sentence.'}</li>
+              <li>{'侧边栏只保留 5 项，展会、地图、社媒、招标等工具收进「更多工具」；设置页只显示常用的 4 项。' if zh else 'The sidebar now has 5 items; trade shows, maps, social and tenders live under “More tools”, and Settings shows the 4 everyday sections.'}</li>
+              <li>{'修复：合规确认报错、首页偶尔空白、重启后主题被重置；没有填写真实公司名和发件邮箱时不能开启自动发送。' if zh else 'Fixes: the compliance confirmation error, an occasionally blank home page, and the theme resetting after a restart; automatic sending now requires a real company name and sending mailbox.'}</li>
+            </ul>
           </div>
 
           <div class="tl-item">

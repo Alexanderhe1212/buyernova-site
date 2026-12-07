@@ -52,20 +52,20 @@
     "lastmod": "2026-12-03"
   },
   "/tools": {
-    "fp": "444b1c4f04771e2a",
-    "lastmod": "2026-12-06"
+    "fp": "d36549efcdbc6622",
+    "lastmod": "2026-12-07"
   },
   "/tools/cold-email-deliverability-checker": {
-    "fp": "e6e03cf19a4e4ec5",
-    "lastmod": "2026-12-06"
+    "fp": "c771ea1320c7125c",
+    "lastmod": "2026-12-07"
   },
   "/tools/domain-health-checker": {
-    "fp": "37a92282b5de6db5",
-    "lastmod": "2026-12-06"
+    "fp": "25e036696c41184a",
+    "lastmod": "2026-12-07"
   },
   "/tools/spf-dmarc-record-generator": {
-    "fp": "869541c24c750de2",
-    "lastmod": "2026-12-06"
+    "fp": "d28737c02345a85b",
+    "lastmod": "2026-12-07"
   },
   "/zh": {
     "fp": "a410e74add25e4d4",
@@ -120,19 +120,19 @@
     "lastmod": "2026-12-03"
   },
   "/zh/tools": {
-    "fp": "986c89a1db8794a8",
-    "lastmod": "2026-12-06"
+    "fp": "529047d48205f452",
+    "lastmod": "2026-12-07"
   },
   "/zh/tools/cold-email-deliverability-checker": {
-    "fp": "82095d5e30fd1119",
-    "lastmod": "2026-12-06"
+    "fp": "b44c9fd359e051f8",
+    "lastmod": "2026-12-07"
   },
   "/zh/tools/domain-health-checker": {
-    "fp": "35b79b74339041b8",
-    "lastmod": "2026-12-06"
+    "fp": "d46167127f660f0a",
+    "lastmod": "2026-12-07"
   },
   "/zh/tools/spf-dmarc-record-generator": {
-    "fp": "e52f439d1862c18a",
-    "lastmod": "2026-12-06"
+    "fp": "dd4aebbad9d657cd",
+    "lastmod": "2026-12-07"
   }
 }

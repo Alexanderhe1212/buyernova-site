@@ -1527,26 +1527,26 @@ def build_site() -> None:
         </div>
 
         <div class="tools-funnel-bar" aria-label="{'外贸发信全链路步骤' if zh else 'Full-funnel deliverability workflow'}">
-          <div class="tools-funnel-item">
+          <a class="tools-funnel-item" href="{pfx}/tools/spf-dmarc-record-generator">
             <span class="tools-funnel-num">{'第 1 步 · 生成配置' if zh else 'STEP 1 · GENERATE'}</span>
             <strong>{'SPF & DMARC 记录' if zh else 'Build SPF & DMARC'}</strong>
-            <span>{'一键合并多邮箱服务商' if zh else 'Merge providers under 10 lookups'}</span>
-          </div>
-          <div class="tools-funnel-item">
+            <span>{'一键合并多邮箱服务商 →' if zh else 'Merge providers under 10 lookups →'}</span>
+          </a>
+          <a class="tools-funnel-item" href="{pfx}/tools/domain-health-checker">
             <span class="tools-funnel-num">{'第 2 步 · 实时体检' if zh else 'STEP 2 · VERIFY DNS'}</span>
             <strong>{'在线 DNS 健康评分' if zh else 'Live DNS Health Scan'}</strong>
-            <span>{'Cloudflare DoH 0-100 评分' if zh else 'Live MX, SPF, DMARC & DKIM'}</span>
-          </div>
-          <div class="tools-funnel-item">
+            <span>{'Cloudflare DoH 0-100 评分 →' if zh else 'Live MX, SPF, DMARC & DKIM →'}</span>
+          </a>
+          <a class="tools-funnel-item" href="{pfx}/tools/cold-email-deliverability-checker">
             <span class="tools-funnel-num">{'第 3 步 · 打磨文案' if zh else 'STEP 3 · AUDIT COPY'}</span>
             <strong>{'开发信垃圾词检测' if zh else 'Clean Cold Email Copy'}</strong>
-            <span>{'纯前端高亮风险词与短链' if zh else '100% local spam-trigger check'}</span>
-          </div>
-          <div class="tools-funnel-item">
+            <span>{'纯前端高亮风险词与短链 →' if zh else '100% local copy & CTA check →'}</span>
+          </a>
+          <a class="tools-funnel-item" href="{pfx}/products/buyer-radar">
             <span class="tools-funnel-num">{'第 4 步 · 安全发信' if zh else 'STEP 4 · SAFE SEND'}</span>
             <strong>{'BuyerNova 桌面端' if zh else 'BuyerNova Desktop'}</strong>
-            <span>{'本地校验 + 30封/天养号' if zh else 'Local verify + 30/day (+10/wk)'}</span>
-          </div>
+            <span>{'30/day (+10/wk) 免费下载 →' if zh else '30/day (+10/wk) Free Download →'}</span>
+          </a>
         </div>
 
         <div class="tools-hub-grid">
@@ -1602,7 +1602,7 @@ def build_site() -> None:
         <div class="dhc-cta-box">
           <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
           <h2 style="margin:10px 0 8px;font-size:24px">{'配置好 DNS 与开发信后，在 BuyerNova 桌面端一站式完成买家研究、本地邮箱校验与保守跟进。' if zh else 'Once your DNS and copy are ready, run buyer research, local email verification, and safe 30/day (+10/week) outreach inside BuyerNova Desktop.'}</h2>
-          <p style="margin:0 0 18px;color:var(--ink-2);max-width:820px">{'BuyerNova 桌面端运行在您自己的 Mac 或 Windows 电脑上，支持 24 国小语种公开买家研究、发信前本地 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户档案本地 SQLite 私有保存。支持联系 support@buyernova.com 或 +1 720-711-0964。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Research public buyers across 24 languages, verify recipient mailboxes locally before every send, and follow a conservative 30/day (+10/week) ramp-up with 5% hard-bounce auto-pause. Support: support@buyernova.com or +1 720-711-0964.'}</p>
+          <p style="margin:0 0 18px;color:var(--ink-2);max-width:820px">{'BuyerNova 桌面端运行在您自己的 Mac 或 Windows 电脑上，支持 24 国小语种公开买家研究、发信前本地 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户档案本地 SQLite 私有保存。支持联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Research public buyers across 24 languages, verify recipient mailboxes locally before every send, and follow a conservative 30/day (+10/week) ramp-up with 5% hard-bounce auto-pause. Support: support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova（免码试搜 3 次）→' if zh else 'Free Download BuyerNova (3 Sandbox Searches) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
@@ -1755,6 +1755,10 @@ def build_site() -> None:
               <button type="button" id="dhcCopyReport" class="btn btn-secondary btn-sm">📋 {'复制体检摘要' if zh else 'Copy Score Summary'}</button>
             </div>
             <div id="dhcCards" class="dhc-grid"></div>
+          </div>
+          <div class="tool-inline-cta">
+            <span>{'检测完域名后，在本地桌面端按 30/day (+10/week) 安全节奏管理客户调研与外贸开发信。' if zh else 'Done checking your domain? Manage public buyer research, local mailbox verification, and 30/day (+10/week) outreach pacing on your own computer.'}</span>
+            <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
           </div>
         </div>
 
@@ -2000,12 +2004,16 @@ def build_site() -> None:
               <ul id="eccChecklist" class="ecc-check-items"></ul>
             </div>
           </div>
+          <div class="tool-inline-cta">
+            <span>{'打磨完开发信后，在本地桌面端完成收件人 MX/SMTP 校验，并按 30/day (+10/week) 安全节奏跟进海外买家。' if zh else 'Ready to send your cleaned draft? Run local MX/SMTP mailbox checks and follow a 30/day (+10/week) schedule with 5% hard-bounce auto-pause.'}</span>
+            <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
+          </div>
         </div>
 
         <div class="dhc-cta-box">
           <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
           <h2 style="margin:10px 0 8px;font-size:24px">{'干净文案 + 合规 DNS + 已校验收件人。在 BuyerNova 桌面端运行本地 MX + SMTP RCPT + Catch-All 校验与 30 封/天（每周 +10）保守跟进。' if zh else 'Clean copy + clean DNS + verified recipients. Run local MX + SMTP RCPT + Catch-All verification and safe 30/day (+10/week) follow-up in BuyerNova Desktop.'}</h2>
-          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前多级邮箱校验、30 封/天（每周 +10）保守阶梯养号以及 5% 硬退信自动熔断，全部客户档案保存在您的本地 SQLite 数据库。如需人工协助，请联系 support@buyernova.com 或 +1 720-711-0964。' if zh else 'BuyerNova runs locally on your Mac or Windows computer with 24-language public buyer research, local pre-send MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and automated 5% hard-bounce pause protection. Need help? Contact support@buyernova.com or +1 720-711-0964.'}</p>
+          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前多级邮箱校验、30 封/天（每周 +10）保守阶梯养号以及 5% 硬退信自动熔断，全部客户档案保存在您的本地 SQLite 数据库。如需人工协助，请联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova runs locally on your Mac or Windows computer with 24-language public buyer research, local pre-send MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and automated 5% hard-bounce pause protection. Need help? Contact support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'价格与即时开通 →' if zh else 'Pricing & Instant Checkout →'}</a>
@@ -2294,6 +2302,10 @@ def build_site() -> None:
             <strong style="font-size:13px;color:var(--ink)">🔑 {'别忘了同步开启 DKIM 签名（按您勾选的服务商）：' if zh else 'Do not forget DKIM signing (for your selected providers):'}</strong>
             <ul id="dgDkimHints" style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink-2);display:grid;gap:5px"></ul>
           </div>
+          <div class="tool-inline-cta">
+            <span>{'发布 SPF & DMARC 记录后，在本地桌面端按 30/day (+10/week) 安全节奏管理客户调研与外贸开发信跟进。' if zh else 'After publishing SPF and DMARC records, manage buyer research, local mailbox verification, and 30/day (+10/week) outreach pacing on your desktop.'}</span>
+            <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
+          </div>
         </div>
 
         <div class="dhc-shell" style="margin-top:26px">
@@ -2331,7 +2343,7 @@ def build_site() -> None:
         <div class="dhc-cta-box">
           <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
           <h2 style="margin:10px 0 8px;font-size:24px">{'配好 SPF & DMARC 后，用 BuyerNova 桌面端本地校验收件邮箱并按 30 封/天（每周 +10）保守养号。' if zh else 'After publishing SPF & DMARC, verify recipient addresses locally and ramp up safely at 30/day (+10/week) in BuyerNova Desktop.'}</h2>
-          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户数据本地 SQLite 私有保存。支持联系 support@buyernova.com 或 +1 720-711-0964。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Run 24-language public buyer discovery, local MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and 5% hard-bounce auto-pause. Support: support@buyernova.com or +1 720-711-0964.'}</p>
+          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户数据本地 SQLite 私有保存。支持联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Run 24-language public buyer discovery, local MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and 5% hard-bounce auto-pause. Support: support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>

@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "dfd7a0b987ef6678",
+    "fp": "134daf9afd65b012",
     "lastmod": "2026-12-08"
   },
   "/activate": {
@@ -12,7 +12,7 @@
     "lastmod": "2026-12-02"
   },
   "/changelog": {
-    "fp": "a6594f602358f282",
+    "fp": "f2f7696a46e33740",
     "lastmod": "2026-12-08"
   },
   "/contact": {
@@ -24,8 +24,8 @@
     "lastmod": "2026-12-07"
   },
   "/open-source": {
-    "fp": "6c8478eeac0575bd",
-    "lastmod": "2026-12-07"
+    "fp": "e3508ffbd9f41fb5",
+    "lastmod": "2026-12-08"
   },
   "/pricing": {
     "fp": "c04e5bba2f285ad8",
@@ -40,7 +40,7 @@
     "lastmod": "2026-12-03"
   },
   "/products/buyer-radar": {
-    "fp": "33fec6275e457fc3",
+    "fp": "ab6d3ff6852b9219",
     "lastmod": "2026-12-08"
   },
   "/refund": {
@@ -68,7 +68,7 @@
     "lastmod": "2026-12-07"
   },
   "/zh": {
-    "fp": "77a7415c3b5ab88d",
+    "fp": "596bafca5fd1566a",
     "lastmod": "2026-12-08"
   },
   "/zh/activate": {
@@ -80,7 +80,7 @@
     "lastmod": "2026-12-02"
   },
   "/zh/changelog": {
-    "fp": "741a2b1b645315d9",
+    "fp": "c28424fb432b63dc",
     "lastmod": "2026-12-08"
   },
   "/zh/contact": {
@@ -92,8 +92,8 @@
     "lastmod": "2026-12-07"
   },
   "/zh/open-source": {
-    "fp": "82cf215ce6c2fd8e",
-    "lastmod": "2026-12-07"
+    "fp": "b925a632fb9294b3",
+    "lastmod": "2026-12-08"
   },
   "/zh/pricing": {
     "fp": "32ef7bf9b569a868",
@@ -108,7 +108,7 @@
     "lastmod": "2026-12-03"
   },
   "/zh/products/buyer-radar": {
-    "fp": "e5a646d8b20e6ee8",
+    "fp": "9d208cff431e8f37",
     "lastmod": "2026-12-08"
   },
   "/zh/refund": {

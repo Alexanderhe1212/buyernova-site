@@ -519,6 +519,69 @@ def build_site() -> None:
       </div>
     </section>"""
 
+    def product_faq_html(zh: bool) -> str:
+        items = (
+            [
+                (
+                    "macOS 和 Windows 安装包需要单独配置 Python 环境吗？",
+                    "不需要。BuyerNova 桌面安装包（macOS `.dmg` 与 Windows 10/11 x64 `.zip`）已内置完整运行环境，下载解压或拖入应用程序后即可直接打开，无需命令行或编程基础。",
+                ),
+                (
+                    "如何核验官方安装包完整性？遇到 SmartScreen 或 Gatekeeper 提示怎么办？",
+                    "每个正式版本都在更新日志与开源透明页公布 SHA-256 校验值，安装前可用系统自带 `shasum -a 256` 或 `CertUtil -hashfile` 核对。新版本首次启动若触发 Windows SmartScreen 或 macOS Gatekeeper 提示，确认哈希一致后选择「更多信息 → 仍要运行」或「右键 → 打开」即可。",
+                ),
+                (
+                    "客户档案和邮箱授权码具体保存在哪里？采用什么技术标准？",
+                    '买家线索、跟进记录、报价单与 PI 台账保存在您本机硬盘的 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite（WAL 模式）</a> 数据库中；企业邮 SMTP/IMAP 授权码通过苹果 <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">macOS Keychain</a> 或微软 <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Windows DPAPI</a> 本机硬件级加密，不上传任何第三方云端。',
+                ),
+                (
+                    "为什么能跳过售后客服邮箱、精准找到欧洲本土买家的公开商务联络方式？",
+                    '系统内置 12 种语言售后信箱过滤规则，并优先查看企业官网的批发合作页及欧盟依法公开的企业公示页面（例如德国 <a href="https://www.gesetze-im-internet.de/ddg/__5.html" target="_blank" rel="noopener noreferrer">DDG §5 Impressum</a> 法定公示信息），只提取企业主动公开的商务联络通道。',
+                ),
+                (
+                    "发信前检查如何保护企业邮域名信誉？",
+                    '发信前自动执行域名 DNS MX 核验与 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener noreferrer">IETF RFC 7208（SPF）</a> 合规自检，草稿需经人工审核，并按每天 30 封起步（每周 +10）保守阶梯发出，连续软退信自动抑制、硬退信触发 5% 熔断停发。',
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Do the macOS and Windows installers require Python or command-line setup?",
+                    "No. Both the macOS `.dmg` and Windows 10/11 x64 `.zip` packages bundle their own runtime. Download, extract or drag to Applications, and launch directly with zero coding.",
+                ),
+                (
+                    "How can I verify installer integrity if SmartScreen or Gatekeeper prompts?",
+                    "Every release publishes official SHA-256 checksums on our Changelog and Open-Source Transparency pages. Verify the file locally with `shasum -a 256` or `CertUtil -hashfile` before choosing Run anyway or right-click Open.",
+                ),
+                (
+                    "Where are buyer records and mailbox credentials stored on my computer?",
+                    'All buyer profiles, quotes, PIs, and outreach logs live in a local <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite (WAL mode)</a> database on your disk. SMTP/IMAP credentials are encrypted on-device with <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> on macOS or <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a> on Windows.',
+                ),
+                (
+                    "How does BuyerNova find published B2B business contacts in Europe without hitting support desks?",
+                    'The desktop workflow filters retail customer-service prefixes in 12 languages and prioritizes B2B wholesale pages alongside legally mandated EU business disclosure pages such as the German <a href="https://www.gesetze-im-internet.de/ddg/__5.html" target="_blank" rel="noopener noreferrer">DDG Section 5 Impressum</a>.',
+                ),
+                (
+                    "How does pre-send verification protect my corporate email domain?",
+                    'Before any approved draft is sent, BuyerNova checks recipient MX records, encourages <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener noreferrer">IETF RFC 7208 (SPF)</a> alignment on your sender domain, paces delivery from 30 emails/day (+10/week ramp), and auto-pauses if hard bounces reach 5%.',
+                ),
+            ]
+        )
+        items_html = "".join(
+            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{a}</p></details>'
+            for q, a in items
+        )
+        return f"""
+    <section class="section" style="padding-top:16px" id="desktop-faq">
+      <div class="container prose" style="max-width:900px">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">🛠️ {'桌面端安装与本地架构答疑' if zh else 'DESKTOP INSTALL & ARCHITECTURE FAQ'}</div>
+          <h2>{'下载校验、本地存储与发信安全说明' if zh else 'Installer Verification, Local Storage & Domain Safety'}</h2>
+        </div>
+        {items_html}
+      </div>
+    </section>"""
+
     def trust_strip_html(zh: bool) -> str:
         items = (
             [
@@ -1006,8 +1069,8 @@ def build_site() -> None:
     <section class="hero" style="padding-bottom:24px">
       <div class="container">
         <div class="eyebrow">⚡ BuyerNova v{esc(dl['latestVersion'])} · {'macOS 与 Windows 安装包 · 新机免码试搜 3 次' if zh else 'macOS & Windows x64 · 3 Free Sandbox Searches'}</div>
-        <h1>{('BuyerNova 外贸买家研究与 CRM<br><span class="gradient-text">用母语研究海外买家，在本机管理跟进</span>' if zh else 'BuyerNova Desktop<br><span class="gradient-text">Native-language buyer research and an export CRM on your own computer.</span>')}</h1>
-        <p class="hero-sub">{('解决外贸买家研究与跟进的四个常见问题：① 只搜英文漏掉大量本土品牌；② 找到的多是 support@ 售后客服信箱，没人回；③ 客户资料分散在表格与聊天记录里容易流失；④ 发信前不核验邮箱，退信伤域名。' if zh else 'Built to solve the four biggest bottlenecks in B2B export research and CRM: English-only blindspots, useless retail support@ mailboxes, fragmented spreadsheets, and unverified bounce-prone emails.')}</p>
+        <h1>{('<span class="gradient-text">BuyerNova 下载：</span>本地优先外贸买家研究与出口 CRM 桌面软件' if zh else '<span class="gradient-text">BuyerNova Download:</span> Local-First B2B Buyer Research &amp; Export CRM')}</h1>
+        <p class="hero-sub">{('获取官方 BuyerNova 下载包（支持 macOS 与 Windows）。作为本地优先外贸开发与客户管理工具，解决外贸买家研究与跟进的四个常见问题：① 只搜英文漏掉大量本土品牌；② 找到的多是 support@ 售后客服信箱，没人回；③ 客户资料分散在表格与聊天记录里容易流失；④ 发信前不核验邮箱，退信伤域名。' if zh else 'Get the official BuyerNova download for macOS and Windows. Built as a Local-First B2B Buyer Research &amp; Export CRM to solve four bottlenecks: English-only blindspots, useless retail support@ mailboxes, fragmented spreadsheets, and unverified bounce-prone emails.')}</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'免费下载 Windows 10/11 (.zip)' if zh else 'Free Download Windows x64 (.zip)'}</a>
           <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'免费下载 macOS (.dmg)' if zh else 'Free Download macOS (.dmg)'}</a>
@@ -1074,7 +1137,7 @@ def build_site() -> None:
         </div>
       </div>
     </section>
-    {faq_section_html(zh, faqs[:5])}"""
+    {product_faq_html(zh)}"""
 
         radar_breadcrumb = {
             "@type": "BreadcrumbList",
@@ -1420,8 +1483,8 @@ def build_site() -> None:
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">💎 {'先免码试搜 3 次 · 再选 24h 体验卡或年卡' if zh else '3 FREE SANDBOX SEARCHES · THEN A 24H PASS OR ANNUAL PLAN'}</div>
-          <h1>{'诚意透明、防薅保真的商业授权方案' if zh else 'Simple Licensing for BuyerNova'}</h1>
-          <p>{'所有正式版都可导出自己的客户档案（CSV/Excel），数据存本机，并含每年 2–5 次免费换电脑。' if zh else 'Every Pro & Team license lets you export your own records to CSV/Excel, keeps data on your machine, and includes free annual PC transfers.'}</p>
+          <h1>{'BuyerNova 价格方案：透明一次性商业授权' if zh else 'BuyerNova Pricing: Transparent One-Time Plans'}</h1>
+          <p>{'透明无自动扣费的 BuyerNova 价格方案：所有正式版都可导出自己的客户档案（CSV/Excel），数据存本机 SQLite 数据库，并含每年 2–5 次免费换电脑。' if zh else 'Simple, transparent BuyerNova pricing with no automatic renewal. Every Pro &amp; Team license lets you export your own records to CSV/Excel, keeps your SQLite database on your own machine, and includes free annual PC transfers.'}</p>
           <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
             <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">⬇️ {'先免费下载（含 3 次免码试搜）→' if zh else 'Free Download (3 Sandbox Searches) →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">⚡ {'¥39 开通 24h 体验卡（48h 全额抵扣）→' if zh else 'Try 24-Hour Pass ($9, Full 48h Credit) →'}</a>
@@ -1459,7 +1522,8 @@ def build_site() -> None:
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
           <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>主攻欧洲德法西意荷波小语种市场？查看 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商与区域批发商开发方案（含 6 国母语关键词与法定公示页对照表）</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱（SPF/DKIM/DMARC 体检、文案检测与记录生成）</a>；需要 5 席团队版演示欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Use-case playbooks &amp; pre-send tools:</strong> Targeting Germany, France, Spain, Italy, the Netherlands, or Poland? Read our <a href="/solutions/europe-b2b-importer-discovery">Europe B2B Importer Discovery workflow with native keyword and legal-notice tables</a>. Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox (SPF/DKIM/DMARC Health, Copy Check &amp; DNS Generator)</a>, or <a href="/contact">request a 5-seat team walkthrough</a>.'}</p>
-          <p style="margin:0;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
+          <p style="margin:0;font-size:12.5px;color:var(--muted)">{'<strong>结账与本地安全标准：</strong>国际信用卡与 PayPal 结账及自动发码基于 <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem 官方支付与 Webhook 接口</a>；本地客户档案采用 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL 模式</a>，邮箱凭证通过 <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> 与 <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a> 本机加密。' if zh else '<strong>Checkout &amp; Local Security Standards:</strong> International card and PayPal billing with automated key delivery runs on <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem Checkout &amp; Webhooks</a>. Local CRM records use <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL mode</a>, and mailbox credentials are encrypted locally via <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a>.'}</p>
         </div>
       </div>
     </section>

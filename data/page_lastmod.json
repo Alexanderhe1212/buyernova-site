@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "a29d00a4d58e6a2c",
+    "fp": "3807ac8380430e44",
     "lastmod": "2026-12-08"
   },
   "/activate": {
@@ -20,8 +20,8 @@
     "lastmod": "2026-12-03"
   },
   "/docs": {
-    "fp": "540107a12e307885",
-    "lastmod": "2026-12-07"
+    "fp": "4affc9330a68a793",
+    "lastmod": "2026-12-08"
   },
   "/open-source": {
     "fp": "e3508ffbd9f41fb5",
@@ -60,15 +60,15 @@
     "lastmod": "2026-12-08"
   },
   "/tools/domain-health-checker": {
-    "fp": "2d3a7b0e2a4a2834",
+    "fp": "e15194127e1794cb",
     "lastmod": "2026-12-08"
   },
   "/tools/spf-dmarc-record-generator": {
-    "fp": "2fa1712402224c14",
+    "fp": "9af921ff1668cca2",
     "lastmod": "2026-12-08"
   },
   "/zh": {
-    "fp": "2f046379ef465ae5",
+    "fp": "30033bc81fbedd35",
     "lastmod": "2026-12-08"
   },
   "/zh/activate": {
@@ -88,8 +88,8 @@
     "lastmod": "2026-12-03"
   },
   "/zh/docs": {
-    "fp": "c730c963379c5c47",
-    "lastmod": "2026-12-07"
+    "fp": "77fe7ed42ad45fbe",
+    "lastmod": "2026-12-08"
   },
   "/zh/open-source": {
     "fp": "b925a632fb9294b3",
@@ -128,11 +128,11 @@
     "lastmod": "2026-12-08"
   },
   "/zh/tools/domain-health-checker": {
-    "fp": "00a8645ddeaba60c",
+    "fp": "8e60cad5e4560da3",
     "lastmod": "2026-12-08"
   },
   "/zh/tools/spf-dmarc-record-generator": {
-    "fp": "e3ec733b2b7ae803",
+    "fp": "7f2d79f5043d028b",
     "lastmod": "2026-12-08"
   }
 }

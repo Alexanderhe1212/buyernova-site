@@ -1940,7 +1940,7 @@ def build_site() -> None:
             <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡 →' if zh else 'Try 24-Hour Pass ($9) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
           </div>
-          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套工具与实战教程：' if zh else 'Next free tools & playbooks: '}<a href="{pfx}/tools/spf-dmarc-record-generator">{'免费 SPF & DMARC 记录生成器' if zh else 'Free SPF & DMARC DNS Record Generator'}</a> · <a href="{pfx}/tools/cold-email-deliverability-checker">{'免费开发信送达率与垃圾词检测工具' if zh else 'Free Cold Email Copy & Spam-Trigger Checker'}</a> · <a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里邮箱 SPF·DKIM·DMARC 配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a></p>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套工具与实战教程：' if zh else 'Next free tools & playbooks: '}<a href="{pfx}/tools/spf-dmarc-record-generator">{'免费 SPF & DMARC 记录生成器' if zh else 'Free SPF & DMARC DNS Record Generator'}</a> · <a href="{pfx}/tools/cold-email-deliverability-checker">{'免费开发信送达率与垃圾词检测工具' if zh else 'Free Cold Email Copy & Spam-Trigger Checker'}</a> · <a href="{pfx}/docs/b2b-cold-email-domain-authentication-benchmark-2026">{'2026 域名认证与 SPF 10 次查询基准' if zh else '2026 Domain Authentication & SPF 10-Lookup Benchmark'}</a> · <a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里邮箱 SPF·DKIM·DMARC 配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a></p>
         </div>
 
         <div style="margin-top:42px;max-width:860px">
@@ -2441,7 +2441,7 @@ def build_site() -> None:
         <div class="dhc-shell" style="margin-top:26px">
           <span class="card-badge">📋 {'主流域名解析商配置清单' if zh else '📋 DNS REGISTRAR SETUP CHECKLIST'}</span>
           <h2 style="margin:8px 0 6px;font-size:22px">{'Cloudflare / 腾讯云 DNSPod / 阿里云 DNS 快速粘贴步骤' if zh else 'Quick Setup Checklist: Cloudflare, DNSPod & Aliyun DNS'}</h2>
-          <p style="margin:0;font-size:14px;color:var(--muted)">{'重要原则：根域名（@）上只能保留 1 条 v=spf1 记录。如果原有后台已经存在旧的 SPF 记录，请直接编辑替换为上方合并后的新值，切勿重复新增。' if zh else 'Critical rule: Keep only one v=spf1 TXT record on the root host (@). If an older SPF record already exists, edit and replace it with the merged value above instead of adding a second one.'}</p>
+          <p style="margin:0;font-size:14px;color:var(--muted)">{'重要原则：根域名（@）上只能保留 1 条 v=spf1 记录。如果原有后台已经存在旧的 SPF 记录，请直接编辑替换为上方合并后的新值，切勿重复新增。完整 RFC 7208 10 次查询预算与 Gmail/Outlook 门槛见' if zh else 'Critical rule: Keep only one v=spf1 TXT record on the root host (@). If an older SPF record already exists, edit and replace it with the merged value above instead of adding a second one. See worked RFC 7208 lookup math and Gmail/Outlook rules in the '}<a href="{pfx}/docs/b2b-cold-email-domain-authentication-benchmark-2026">{'2026 外贸域名认证工程基准' if zh else '2026 B2B Domain Authentication Engineering Benchmark'}</a>{'' if zh else '.'}</p>
           <div class="dg-registrar-grid">
             <div class="dg-registrar-card">
               <h3>☁️ Cloudflare DNS</h3>

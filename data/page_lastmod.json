@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "134daf9afd65b012",
+    "fp": "a29d00a4d58e6a2c",
     "lastmod": "2026-12-08"
   },
   "/activate": {
@@ -28,7 +28,7 @@
     "lastmod": "2026-12-08"
   },
   "/pricing": {
-    "fp": "c04e5bba2f285ad8",
+    "fp": "c4dd570fecb0bab8",
     "lastmod": "2026-12-08"
   },
   "/privacy": {
@@ -40,7 +40,7 @@
     "lastmod": "2026-12-03"
   },
   "/products/buyer-radar": {
-    "fp": "ab6d3ff6852b9219",
+    "fp": "eee1aa2ed107a3c8",
     "lastmod": "2026-12-08"
   },
   "/refund": {
@@ -52,23 +52,23 @@
     "lastmod": "2026-12-03"
   },
   "/tools": {
-    "fp": "d36549efcdbc6622",
-    "lastmod": "2026-12-07"
+    "fp": "72954bd8a21e7e33",
+    "lastmod": "2026-12-08"
   },
   "/tools/cold-email-deliverability-checker": {
-    "fp": "c771ea1320c7125c",
-    "lastmod": "2026-12-07"
+    "fp": "0b43572210fddfbd",
+    "lastmod": "2026-12-08"
   },
   "/tools/domain-health-checker": {
-    "fp": "25e036696c41184a",
-    "lastmod": "2026-12-07"
+    "fp": "2d3a7b0e2a4a2834",
+    "lastmod": "2026-12-08"
   },
   "/tools/spf-dmarc-record-generator": {
-    "fp": "d28737c02345a85b",
-    "lastmod": "2026-12-07"
+    "fp": "2fa1712402224c14",
+    "lastmod": "2026-12-08"
   },
   "/zh": {
-    "fp": "596bafca5fd1566a",
+    "fp": "2f046379ef465ae5",
     "lastmod": "2026-12-08"
   },
   "/zh/activate": {
@@ -96,7 +96,7 @@
     "lastmod": "2026-12-08"
   },
   "/zh/pricing": {
-    "fp": "32ef7bf9b569a868",
+    "fp": "1cab7bf99c51a4aa",
     "lastmod": "2026-12-08"
   },
   "/zh/privacy": {
@@ -108,7 +108,7 @@
     "lastmod": "2026-12-03"
   },
   "/zh/products/buyer-radar": {
-    "fp": "9d208cff431e8f37",
+    "fp": "5d39118b3ecbc5dd",
     "lastmod": "2026-12-08"
   },
   "/zh/refund": {
@@ -120,19 +120,19 @@
     "lastmod": "2026-12-03"
   },
   "/zh/tools": {
-    "fp": "529047d48205f452",
-    "lastmod": "2026-12-07"
+    "fp": "46b788b08fd1fa53",
+    "lastmod": "2026-12-08"
   },
   "/zh/tools/cold-email-deliverability-checker": {
-    "fp": "b44c9fd359e051f8",
-    "lastmod": "2026-12-07"
+    "fp": "ae0971b8328373d1",
+    "lastmod": "2026-12-08"
   },
   "/zh/tools/domain-health-checker": {
-    "fp": "d46167127f660f0a",
-    "lastmod": "2026-12-07"
+    "fp": "00a8645ddeaba60c",
+    "lastmod": "2026-12-08"
   },
   "/zh/tools/spf-dmarc-record-generator": {
-    "fp": "dd4aebbad9d657cd",
-    "lastmod": "2026-12-07"
+    "fp": "e3ec733b2b7ae803",
+    "lastmod": "2026-12-08"
   }
 }

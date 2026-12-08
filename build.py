@@ -557,6 +557,19 @@ def build_site() -> None:
             u_ann_zh = "（24小时极速体验）" if p["id"] == "trial" else "/ 年"
             u_mon_zh = "（24小时极速体验）" if p["id"] == "trial" else "/ 30 天（一次性付款）"
             init_unit = u_ann_zh if zh else u_ann_en
+            cta_label = (
+                (
+                    "⚡ ¥39 开通 24h 体验卡（48h 全额抵扣）→"
+                    if p["id"] == "trial"
+                    else ("🔥 立即开通专业年卡（刷卡/PayPal/微信/支付宝）→" if p["id"] == "pro" else "🏢 开通 5 席团队版（¥2,980/年）→")
+                )
+                if zh
+                else (
+                    "⚡ Start 24-Hour Pass ($9, Credited on Upgrade) →"
+                    if p["id"] == "trial"
+                    else ("🔥 Activate Pro Annual ($199/yr · Instant Key) →" if p["id"] == "pro" else "🏢 Activate 5-Seat Team ($499/yr) →")
+                )
+            )
             cards.append(
                 f"""
         <div class="card price-card{pop_cls}" id="{esc(p['id'])}">
@@ -575,7 +588,7 @@ def build_site() -> None:
             <ul class="check-list">{feats}</ul>
           </div>
           <a class="btn {'btn-primary' if p['popular'] else 'btn-secondary'}" style="width:100%" href="{act_url}">
-            {'立即自助开通（刷卡/PayPal/微信/支付宝）→' if zh else 'Instant Checkout (Visa / MasterCard / PayPal) →'}
+            {cta_label}
           </a>
         </div>"""
             )
@@ -663,14 +676,14 @@ def build_site() -> None:
             <a id="bn-cta-win" class="btn btn-primary btn-lg" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'免费下载 Windows 版（含3次试搜）→' if zh else 'Download Windows Free (3 Searches) →'}</a>
           </div>
           <a id="bn-cta-mac" class="btn btn-secondary btn-lg magnetic" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 版 (.dmg)' if zh else 'Download macOS (.dmg)'}</a>
-          <a class="btn btn-secondary btn-lg magnetic" href="#theatre">{'观看实战工作流 ↓' if zh else 'Watch Live Workflow ↓'}</a>
+          <a class="btn btn-secondary btn-lg magnetic" href="{pfx}/activate?plan=trial">⚡ {'¥39 开通 24h 体验卡' if zh else '24-Hour Pass ($9)'}</a>
         </div>
         <script>(function(){{try{{if(/Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent)){{var w=document.getElementById('bn-cta-win'),m=document.getElementById('bn-cta-mac'),wrap=document.getElementById('bn-cta-primary-wrap'),p=document.getElementById('bn-hero-ctas');if(w&&m&&wrap&&p){{m.className='btn btn-primary btn-lg';w.className='btn btn-secondary btn-lg magnetic';wrap.appendChild(m);p.insertBefore(w,wrap.nextSibling);}}}}}}catch(e){{}}}})();</script>
         <div class="hero-meta">
           <span>✓ {'新机免码免费试搜 3 次' if zh else '3 Free Sandbox Searches (No Card)'}</span>
-          <span>✓ {'跳过售后客服与法务信箱' if zh else 'Skips support & legal inboxes'}</span>
-          <span>✓ {'30封/天保守阶梯养号保护域名' if zh else '30/Day Conservative Domain Ramp'}</span>
-          <span>✓ {'本地 SQLite 存储' if zh else 'Local SQLite storage'}</span>
+          <span>✓ {'24h 体验卡 ¥39（48h 升年卡全额抵扣）' if zh else '$9 24h Pass (100% Upgrade Credit in 48h)'}</span>
+          <span>✓ {'30封/天保守阶梯养号保护域名' if zh else '30/Day (+10/Wk) Conservative Ramp'}</span>
+          <span>✓ {'本地 SQLite 存储' if zh else 'Local SQLite Storage'}</span>
         </div>
         <div>
           <div class="live-ticker" id="bnLiveTicker">{'示例：🇩🇪 einkauf@kerzenhaus.example · MX 核验通过 → 已入本地 CRM' if zh else 'Example: 🇩🇪 einkauf@kerzenhaus.example · MX verified → added to local CRM'}</div>
@@ -680,17 +693,17 @@ def build_site() -> None:
 
     <section class="stage-3d-outer container" id="stage">
       <div class="stage-tabs" role="tablist" aria-label="{'BuyerNova 真实界面预览' if zh else 'BuyerNova Live Interface Preview'}">
-        <button type="button" role="tab" aria-selected="true" class="s-tab active" data-stage-src="/assets/screenshots/app-crm.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'CRM 4.0 客户跟进总览' if zh else 'CRM 4.0 Pipeline'}">{'CRM 4.0 总览' if zh else 'CRM 4.0'}</button>
-        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-customer.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'360° 客户档案与双渠道回信' if zh else '360° Buyer Drawer'}">{'360° 档案' if zh else '360° Profile'}</button>
-        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-business.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'商务报价与 PI 中心' if zh else 'Quotes & PI Center'}">{'报价与 PI' if zh else 'Quotes & PI'}</button>
-        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-deliverability.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} — {'5 道门禁发信风控台' if zh else '5-Gate MX Deliverability Guard'}">{'MX 防退信风控' if zh else 'MX Guard'}</button>
+        <button type="button" role="tab" aria-selected="true" class="s-tab active" data-stage-src="/assets/screenshots/app-crm.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'CRM 4.0 客户跟进总览' if zh else 'CRM 4.0 Pipeline'}">{'CRM 4.0 总览' if zh else 'CRM 4.0'}</button>
+        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-customer.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'360° 客户档案与双渠道回信' if zh else '360° Buyer Drawer'}">{'360° 档案' if zh else '360° Profile'}</button>
+        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-business.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'商务报价与 PI 中心' if zh else 'Quotes & PI Center'}">{'报价与 PI' if zh else 'Quotes & PI'}</button>
+        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-deliverability.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'5 道门禁发信风控台' if zh else '5-Gate MX Deliverability Guard'}">{'MX 防退信风控' if zh else 'MX Guard'}</button>
       </div>
       <div class="float-chip chip-left" id="bnChipL"><span class="chip-pill">VERIFIED MX</span><span>{'跳过法务/隐私信箱' if zh else 'Legal inboxes skipped'}</span></div>
       <div class="float-chip chip-right" id="bnChipR"><span class="chip-pill">LOCAL</span><span>{'SQLite 客户库锁在本机硬盘' if zh else 'SQLite vault on disk'}</span></div>
       <div class="hardware-3d" id="bnHw3d">
         <div class="hw-bar">
           <div class="hw-dots"><i style="background:#FF5F56"></i><i style="background:#FFBD2E"></i><i style="background:#27C93F"></i></div>
-          <div class="hw-label" id="bnHwLabel">BuyerNova {esc(dl['latestVersion'])} — {'CRM 4.0 客户跟进总览' if zh else 'CRM 4.0 Pipeline'}</div>
+          <div class="hw-label" id="bnHwLabel">BuyerNova {esc(dl['latestVersion'])} · {'CRM 4.0 客户跟进总览' if zh else 'CRM 4.0 Pipeline'}</div>
           <div class="hw-badge">ECDSA P-256</div>
         </div>
         <img id="bnHwImg" src="/assets/screenshots/app-crm.jpg" alt="{'BuyerNova 桌面端 CRM 4.0 与外贸买家研究真实界面截图' if zh else 'BuyerNova desktop app real interface screenshot showing local CRM and buyer research'}" width="1280" height="800" fetchpriority="high" decoding="async">
@@ -725,7 +738,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">⚡ {'三步闭环 · 告别无效复制粘贴' if zh else 'THREE-STEP EXPORT LOOP'}</div>
           <h2>{'三步自动化闭环，把时间留给报价与收定金。' if zh else 'Three automated steps. Zero wasted hours.'}</h2>
-          <p>{'从发信前 MX 邮局核验、360° 邮件与 WhatsApp 抽屉，到报价与 PI 本地私有归档，全程在一台电脑内丝滑完成。' if zh else 'From pre-send MX verification and unified Email + WhatsApp follow-up to local SQLite quotes & PI archiving—all inside one calm desktop workspace.'}</p>
+          <p>{'从发信前 MX 邮局核验、360° 邮件与 WhatsApp 抽屉，到报价与 PI 本地私有归档，全程在一台电脑内丝滑完成。' if zh else 'From pre-send MX verification and unified Email + WhatsApp follow-up to local SQLite quotes & PI archiving, all inside one calm desktop workspace.'}</p>
         </div>
         <div class="theatre-grid">
           <div class="step-cards">
@@ -745,8 +758,44 @@ def build_site() -> None:
               <div class="wf-progress"></div>
             </div>
           </div>
-          <div class="theatre-view">
+        <div class="theatre-view">
             <img id="bnWfImg" src="/assets/screenshots/app-deliverability.jpg" alt="{'BuyerNova 工作流实机界面' if zh else 'BuyerNova Workflow Step Preview'}" width="1280" height="800" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="quickstart" style="padding-top:16px">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🚀 {'3 分钟极速上手 · 先试搜再付费' if zh else '3-MINUTE QUICK START · VERIFY BEFORE YOU PAY'}</div>
+          <h2>{'4 步跑通外贸客户研究与安全触达，不用先填信用卡。' if zh else 'Go from download to verified buyer outreach in four clear steps.'}</h2>
+          <p>{'无论从搜索、社媒还是同行推荐来到这里，您都可以按以下顺序零门槛验证软件是否适合自己的出口品类。' if zh else 'Test BuyerNova on your own product niche first, check your corporate domain DNS for free, then unlock a 24-Hour Pass or Annual license.'}</p>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <span class="step-num">01 · {'下载与免码试搜' if zh else 'DOWNLOAD FREE'}</span>
+            <h3 style="margin:0 0 8px;font-size:18px">{'装好桌面端，直接试搜 3 次' if zh else 'Install Desktop & Run 3 Free Searches'}</h3>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">{'Windows (.zip) 与 macOS (.dmg) 均已内置运行环境，无需配置 Python，打开即可免码试用。' if zh else 'Standalone Windows (.zip) and macOS (.dmg) installers include the runtime. No Python or card needed.'}</p>
+            <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'查看安装包与 SHA-256 →' if zh else 'Download & Verify SHA-256 →'}</a>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02 · {'免费域名体检' if zh else 'DOMAIN CHECK'}</span>
+            <h3 style="margin:0 0 8px;font-size:18px">{'3 秒核验企业邮 SPF / DKIM / DMARC' if zh else 'Check Corporate SPF, DKIM & DMARC'}</h3>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">{'发信前先用浏览器免费工具检测发件域名健康分，生成合规 DNS 记录，避免进垃圾箱。' if zh else 'Run our free live Cloudflare DoH scanner before sending to catch missing SPF or DMARC records.'}</p>
+            <a class="tool-inline-cta-link" href="{pfx}/tools/domain-health-checker">{'免费体检发件域名 →' if zh else 'Run Free Domain Check →'}</a>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03 · {'24 国母语研究' if zh else '24-LANG SEARCH'}</span>
+            <h3 style="margin:0 0 8px;font-size:18px">{'定位本土品牌官网并本地核验 MX' if zh else 'Research Local Brands & Check MX'}</h3>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">{'输入您的产品词，用德/法/西/意/日等母语研究海外买家官网，跳过客服与法务信箱，按 30 封/天（每周 +10）保守跟进。' if zh else 'Search in 24 native languages, skip retail support and legal inboxes, and pace approved sends at 30/day (+10/week).'}</p>
+            <a class="tool-inline-cta-link" href="{pfx}/tools/cold-email-deliverability-checker">{'免费检测开发信文案 →' if zh else 'Check Cold Email Copy Free →'}</a>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04 · {'低门槛真机激活' if zh else 'ACTIVATE PASS'}</span>
+            <h3 style="margin:0 0 8px;font-size:18px">{'¥39 开通 24h 体验卡或直选年卡' if zh else 'Unlock $9 24-Hour Pass or Pro Annual'}</h3>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">{'24 小时体验卡在 48 小时内升年卡 100% 全额抵扣；在线刷卡/PayPal 即时出码，也支持微信与支付宝。' if zh else 'Test full 24h power for $9 (100% credited within 48h toward $199/yr Pro). Instant card/PayPal key issuance.'}</p>
+            <a class="tool-inline-cta-link" href="{pfx}/activate?plan=trial">{'立即开通 24h 体验卡 →' if zh else 'Start 24-Hour Pass ($9) →'}</a>
           </div>
         </div>
       </div>
@@ -848,14 +897,14 @@ def build_site() -> None:
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">🔐 {'可核验的安全透明 · 先试后买' if zh else 'VERIFIABLE SECURITY · TRY BEFORE YOU BUY'}</div>
-          <h2>{'不用盲信宣传，每一项安全与效果承诺都可以自己验证。' if zh else 'Built for verifiable trust—not black-box promises.'}</h2>
+          <h2>{'不用盲信宣传，每一项安全与效果承诺都可以自己验证。' if zh else 'Built for verifiable trust, not black-box promises.'}</h2>
           <p>{'安装外贸软件前，您最关心的无非三件事：客户数据安全吗？会不会伤企业邮域名？付款后有没有真人兜底？以下全部公开可查。' if zh else 'Before installing any desktop CRM on your work machine, you deserve transparent architecture, clean installers, and real human accountability.'}</p>
         </div>
         <div class="trust-grid">
           <div class="trust-card">
             <div class="trust-icon">🗄️</div>
             <h3>{'本地 SQLite 可自查' if zh else 'Inspectable Local SQLite Vault'}</h3>
-            <p>{'您的所有买家线索、报价单、PI 与邮箱配置均保存在本机硬盘，断网可查、随时可导出 CSV，绝不上传任何第三方云端数据库。' if zh else 'Every buyer record, quote, proforma invoice, and mailbox setting stays strictly on your Mac or Windows disk. Export to CSV anytime—zero cloud lock-in.'}</p>
+            <p>{'您的所有买家线索、报价单、PI 与邮箱配置均保存在本机硬盘，断网可查、随时可导出 CSV，绝不上传任何第三方云端数据库。' if zh else 'Every buyer record, quote, proforma invoice, and mailbox setting stays strictly on your Mac or Windows disk. Export to CSV anytime with zero cloud lock-in.'}</p>
             <span class="trust-proof">✓ WAL Local DB · Keychain / DPAPI</span>
           </div>
           <div class="trust-card">
@@ -961,7 +1010,8 @@ def build_site() -> None:
         <div class="hero-ctas">
           <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'免费下载 Windows 10/11 (.zip)' if zh else 'Free Download Windows x64 (.zip)'}</a>
           <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'免费下载 macOS (.dmg)' if zh else 'Free Download macOS (.dmg)'}</a>
-          <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'Pricing & Instant Checkout →'}</a>
+          <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 开通 24h 体验卡' if zh else '24-Hour Pass ($9)'}</a>
+          <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格方案 →' if zh else 'Compare Pricing →'}</a>
         </div>
         {trust_strip_html(zh)}
         {workbench_html(zh)}
@@ -981,6 +1031,35 @@ def build_site() -> None:
           <div class="card"><span class="card-badge">05 · 5-GATE OUTREACH</span><h3>{'5 道门禁质检 + 企业邮一键自测与匀速代发' if zh else '5-Gate Guard & 1-Click Corporate SMTP'}</h3><p>{'一键预设腾讯/阿里/网易/Gmail/Outlook/Zoho 企业邮并支持「发测试信给自己」；AI 结合贵司资料写好 12 语种草稿，您审核后按 18–30 秒间隔发出。' if zh else '1-click presets for Gmail, M365, Zoho & Exmail with a self-test email. Review 12-language drafts and send approved ones with 18–30s gaps.'}</p></div>
           <div class="card"><span class="card-badge">06 · LOCAL CRM</span><h3>{'十步外贸跟进 CRM + 回信自动停发 + 导出' if zh else '10-Stage Trade CRM & CSV/Excel Export'}</h3><p>{'从首封触达到寄样、PI 定金、复购全程留档，IMAP 检测到客户回信立即熔断自动跟进；正式版可把自己的客户档案导出为 Excel / CSV。' if zh else 'Track deals from first touch to sample, PI and repeat order, pause follow-ups automatically on IMAP reply, and export your own records to CSV/Excel.'}</p></div>
         </div>
+
+        <div class="card" style="margin-top:24px" id="cost-privacy-comparison">
+          <span class="card-badge">{'⚖️ 本地优先成本与隐私对比 · 可核验架构' if zh else '⚖️ LOCAL-FIRST COST & PRIVACY SNAPSHOT'}</span>
+          <h2 style="margin:10px 0 8px;font-size:24px">{'本地 SQLite 桌面授权 vs 按席位续费的云端外贸 SaaS' if zh else 'Local SQLite Desktop Ownership vs Per-Seat Cloud Subscriptions'}</h2>
+          <p style="margin:0 0 16px;color:var(--muted);font-size:14.5px">{'不虚构统计数据，只对比两类软件在存储架构、发件安全和授权账单上的真实差异。' if zh else 'No inflated claims. Compare verifiable architecture, sender safety, and licensing math side by side.'}</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'对比项目' if zh else 'Specification'}</th>
+                  <th><strong>BuyerNova {'本地桌面端' if zh else 'Local-First Desktop'}</strong></th>
+                  <th>{'按席位订阅的云端 SaaS' if zh else 'Per-Seat Cloud SaaS'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>{'客户与报价数据存储' if zh else 'Buyer & Quote Storage'}</strong></td><td>✅ {'本地 SQLite 文件留在自己 Mac/Windows 硬盘，随时导出 CSV/Excel' if zh else 'Local SQLite file on your Mac/Windows disk; export CSV/Excel anytime'}</td><td>⚠️ {'托管在第三方云服务器，停费后访问受限' if zh else 'Hosted on vendor cloud servers; tied to active billing'}</td></tr>
+                <tr><td><strong>{'邮箱凭证加密方式' if zh else 'Mailbox Credentials'}</strong></td><td>✅ {'macOS Keychain / Windows DPAPI 本机系统级加密' if zh else 'Encrypted locally via macOS Keychain or Windows DPAPI'}</td><td>⚠️ {'授权令牌或 SMTP 凭证保存在云端服务器' if zh else 'OAuth tokens or SMTP keys held in vendor cloud'}</td></tr>
+                <tr><td><strong>{'发信节奏与退信止损' if zh else 'Pacing & Bounce Guard'}</strong></td><td>✅ {'发信前本地 MX 核验，默认 30 封/天（每周 +10）起步，5% 硬退信自动熔断' if zh else 'Pre-send local MX check, 30/day (+10/week) ramp, 5% hard-bounce auto-pause'}</td><td>⚠️ {'共享云端发信池或缺乏保守阶梯保护' if zh else 'Shared sending infrastructure or manual pacing'}</td></tr>
+                <tr><td><strong>{'年度授权成本核算' if zh else 'Annual Cost Math'}</strong></td><td>🔥 {'单机年卡 ¥1,280/年（$199）；5 席团队版 ¥2,980/年（$499，5 台电脑），一次性付款无自动扣费' if zh else 'Pro $199/yr (¥1,280); 5-Seat Team $499/yr (¥2,980 for 5 machines); one-time payment, no auto-renewal'}</td><td>❌ {'按人头按月循环扣费，团队扩编成本线性上涨' if zh else 'Recurring monthly per-seat fees that multiply with every rep'}</td></tr>
+                <tr><td><strong>{'低门槛实测路径' if zh else 'Low-Friction Trial'}</strong></td><td>✅ {'新机免码试搜 3 次 + ¥39（$9）24 小时体验卡（48h 升年卡全额抵扣）' if zh else '3 free sandbox searches + $9 (¥39) 24-Hour Pass (100% credited within 48h)'}</td><td>⚠️ {'常见需先绑信用卡并开启自动续费' if zh else 'Often requires upfront card and auto-renewing trial'}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <a class="btn btn-primary btn-sm" href="{pfx}/activate?plan=trial">⚡ {'¥39 开通 24h 体验卡（48h 全额抵扣）→' if zh else 'Start 24-Hour Pass ($9, 48h Credit) →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/pricing">💳 {'查看专业年卡与 5 席团队版 →' if zh else 'Compare Pro & 5-Seat Team Plans →'}</a>
+          </div>
+        </div>
+
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.28);background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(37,99,235,0.04))">
           <span class="card-badge">{'🧰 发信前免费自检 · 合规与激活路径' if zh else '🧰 FREE PRE-SEND CHECKLIST & VERIFIED PATHS'}</span>
           <h3 style="margin:8px 0 6px">{'先用免费工具自检域名，再下载或开通正式授权' if zh else 'Check Your Domain Free, Then Download or Activate'}</h3>
@@ -1102,11 +1181,29 @@ def build_site() -> None:
           <div class="eyebrow">💎 {'先免码试搜 3 次 · 再选 24h 体验卡或年卡' if zh else '3 FREE SANDBOX SEARCHES · THEN A 24H PASS OR ANNUAL PLAN'}</div>
           <h1>{'诚意透明、防薅保真的商业授权方案' if zh else 'Simple Licensing for BuyerNova'}</h1>
           <p>{'所有正式版都可导出自己的客户档案（CSV/Excel），数据存本机，并含每年 2–5 次免费换电脑。' if zh else 'Every Pro & Team license lets you export your own records to CSV/Excel, keeps data on your machine, and includes free annual PC transfers.'}</p>
-          <div style="margin-top:14px">
-            <a class="btn btn-secondary btn-sm" href="{pfx}/products/buyer-radar">⬇️ {'还没安装？先免费下载试搜 3 次 →' if zh else 'New here? Free Download (3 Sandbox Searches) →'}</a>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">⬇️ {'先免费下载（含 3 次免码试搜）→' if zh else 'Free Download (3 Sandbox Searches) →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">⚡ {'¥39 开通 24h 体验卡（48h 全额抵扣）→' if zh else 'Try 24-Hour Pass ($9, Full 48h Credit) →'}</a>
           </div>
         </div>
         {trust_strip_html(zh)}
+        <div class="bento-grid" style="margin:20px 0 24px">
+          <div class="card" style="padding:16px 18px">
+            <span class="card-badge">{'低门槛实测' if zh else 'LOW-FRICTION TRIAL'}</span>
+            <strong style="display:block;margin:8px 0 4px;font-size:16px">{'24h 体验卡 · ¥39（$9）' if zh else '24-Hour Pass · $9 (¥39)'}</strong>
+            <p style="margin:0;font-size:13px;color:var(--muted)">{'单机真机跑满 24 小时，48 小时内升专业年卡 100% 全额抵扣。' if zh else 'Full 24h live run on your own keywords; 100% credited toward Pro Annual within 48h.'}</p>
+          </div>
+          <div class="card" style="padding:16px 18px;border-color:rgba(10,123,104,0.32)">
+            <span class="card-badge">{'个人/SOHO 主推' if zh else 'MOST POPULAR'}</span>
+            <strong style="display:block;margin:8px 0 4px;font-size:16px">{'专业商用年卡 · ¥1,280/年（$199）' if zh else 'Pro Annual · $199/yr (¥1,280)'}</strong>
+            <p style="margin:0;font-size:13px;color:var(--muted)">{'折合约 ¥3.5/天，一次性付费无自动续费，含 CSV 导出与每年 2 次免费换机。' if zh else 'One-time annual payment ($199/yr) with no auto-renewal, CSV/Excel export, and 2 free PC transfers/year.'}</p>
+          </div>
+          <div class="card" style="padding:16px 18px">
+            <span class="card-badge">{'外贸团队降本' if zh else 'EXPORT TEAM VALUE'}</span>
+            <strong style="display:block;margin:8px 0 4px;font-size:16px">{'5 席团队版 · ¥2,980/年（$499）' if zh else '5-Seat Team · $499/yr (¥2,980)'}</strong>
+            <p style="margin:0;font-size:13px;color:var(--muted)">{'一次含 5 套硬件授权与每年 5 次换绑，客户档案留在公司本机。' if zh else 'Includes 5 hardware licenses and 5 free annual re-bindings with local SQLite data ownership.'}</p>
+          </div>
+        </div>
         <h2 style="text-align:center;font-size:22px;margin:28px 0 14px">{'对比授权方案与价格' if zh else 'Compare License Plans and Pricing'}</h2>
         <div class="billing-toggle-bar">
           <div class="seg-group">
@@ -1626,7 +1723,8 @@ def build_site() -> None:
           <p style="margin:0 0 18px;color:var(--ink-2);max-width:820px">{'BuyerNova 桌面端运行在您自己的 Mac 或 Windows 电脑上，支持 24 国小语种公开买家研究、发信前本地 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户档案本地 SQLite 私有保存。支持联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Research public buyers across 24 languages, verify recipient mailboxes locally before every send, and follow a conservative 30/day (+10/week) ramp-up with 5% hard-bounce auto-pause. Support: support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova（免码试搜 3 次）→' if zh else 'Free Download BuyerNova (3 Sandbox Searches) →'}</a>
-            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡（48h 抵扣）→' if zh else 'Try 24-Hour Pass ($9 · 48h Credit) →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看年卡与团队版价格 →' if zh else 'View Annual & Team Pricing →'}</a>
             <a class="btn btn-secondary" href="{pfx}/docs">📚 {'阅读外贸送达率实战教程 →' if zh else 'Read Deliverability Playbooks →'}</a>
           </div>
         </div>
@@ -1779,7 +1877,10 @@ def build_site() -> None:
           </div>
           <div class="tool-inline-cta">
             <span>{'检测完域名后，在本地桌面端按 30/day (+10/week) 安全节奏管理客户调研与外贸开发信。' if zh else 'Done checking your domain? Manage public buyer research, local mailbox verification, and 30/day (+10/week) outreach pacing on your own computer.'}</span>
-            <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
+            <span style="display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
+              <a class="tool-inline-cta-link" style="color:var(--ink-2)" href="{pfx}/activate?plan=trial">{'¥39 试用 24h 体验卡 →' if zh else 'Try 24h Pass ($9) →'}</a>
+            </span>
           </div>
         </div>
 
@@ -1836,6 +1937,7 @@ def build_site() -> None:
           <p style="margin:0 0 18px;color:var(--ink-2);max-width:780px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，内置 24 国小语种公开买家研究、发信前本地多级邮箱校验、30 封/天（每周 +10）保守养号队列与 5% 硬退信自动熔断，全部客户数据本地 SQLite 私有保存。' if zh else 'BuyerNova runs locally on your Mac or Windows computer with 24-language public buyer research, local pre-send MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and automated 5% hard-bounce pause protection.'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡 →' if zh else 'Try 24-Hour Pass ($9) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
           </div>
           <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套工具与实战教程：' if zh else 'Next free tools & playbooks: '}<a href="{pfx}/tools/spf-dmarc-record-generator">{'免费 SPF & DMARC 记录生成器' if zh else 'Free SPF & DMARC DNS Record Generator'}</a> · <a href="{pfx}/tools/cold-email-deliverability-checker">{'免费开发信送达率与垃圾词检测工具' if zh else 'Free Cold Email Copy & Spam-Trigger Checker'}</a> · <a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里邮箱 SPF·DKIM·DMARC 配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a></p>
@@ -2027,7 +2129,10 @@ def build_site() -> None:
           </div>
           <div class="tool-inline-cta">
             <span>{'打磨完开发信后，在本地桌面端完成收件人 MX/SMTP 校验，并按 30/day (+10/week) 安全节奏跟进海外买家。' if zh else 'Ready to send your cleaned draft? Run local MX/SMTP mailbox checks and follow a 30/day (+10/week) schedule with 5% hard-bounce auto-pause.'}</span>
-            <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
+            <span style="display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
+              <a class="tool-inline-cta-link" style="color:var(--ink-2)" href="{pfx}/activate?plan=trial">{'¥39 试用 24h 体验卡 →' if zh else 'Try 24h Pass ($9) →'}</a>
+            </span>
           </div>
         </div>
 
@@ -2037,6 +2142,7 @@ def build_site() -> None:
           <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前多级邮箱校验、30 封/天（每周 +10）保守阶梯养号以及 5% 硬退信自动熔断，全部客户档案保存在您的本地 SQLite 数据库。如需人工协助，请联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova runs locally on your Mac or Windows computer with 24-language public buyer research, local pre-send MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and automated 5% hard-bounce pause protection. Need help? Contact support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡 →' if zh else 'Try 24-Hour Pass ($9) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'价格与即时开通 →' if zh else 'Pricing & Instant Checkout →'}</a>
             <a class="btn btn-secondary" href="{pfx}/tools/domain-health-checker">🛡️ {'免费检测域名 DNS →' if zh else 'Check Domain DNS Health →'}</a>
           </div>
@@ -2325,7 +2431,10 @@ def build_site() -> None:
           </div>
           <div class="tool-inline-cta">
             <span>{'发布 SPF & DMARC 记录后，在本地桌面端按 30/day (+10/week) 安全节奏管理客户调研与外贸开发信跟进。' if zh else 'After publishing SPF and DMARC records, manage buyer research, local mailbox verification, and 30/day (+10/week) outreach pacing on your desktop.'}</span>
-            <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
+            <span style="display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
+              <a class="tool-inline-cta-link" style="color:var(--ink-2)" href="{pfx}/activate?plan=trial">{'¥39 试用 24h 体验卡 →' if zh else 'Try 24h Pass ($9) →'}</a>
+            </span>
           </div>
         </div>
 
@@ -2367,6 +2476,7 @@ def build_site() -> None:
           <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户数据本地 SQLite 私有保存。支持联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Run 24-language public buyer discovery, local MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and 5% hard-bounce auto-pause. Support: support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡 →' if zh else 'Try 24-Hour Pass ($9) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
           </div>
           <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套教程：' if zh else 'Step-by-step playbook: '}<a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里企业邮 SPF·DKIM·DMARC 完整配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/tools">{'查看全部 3 款免费工具' if zh else 'Browse All 3 Free Deliverability Tools'}</a></p>

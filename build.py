@@ -223,6 +223,7 @@ def build_site() -> None:
         <div class="footer-col">
           <p class="footer-h">{'外贸获客工程专栏' if zh else 'Growth Playbooks'}</p>
           <ul>
+            <li><a href="{'/zh/solutions/europe-b2b-importer-discovery' if zh else '/solutions/europe-b2b-importer-discovery'}">{'欧洲小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
             <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费外贸送达率工具箱（3 款）' if zh else 'Free Deliverability Tools Hub (3)'}</a></li>
@@ -964,7 +965,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与团队版演示：</strong>还没配置好企业邮 DNS？先使用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱（SPF/DKIM/DMARC 体检、文案检测与记录生成）</a> 检查发件域名；需要 5 席团队版演示或行业词库咨询，欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Free pre-purchase tools &amp; team demos:</strong> Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox (SPF/DKIM/DMARC Health, Copy Check &amp; DNS Generator)</a> before activating. Need a 5-seat team walkthrough or custom setup? <a href="/contact">Request a team demo on our Contact page</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>主攻欧洲德法西意荷波小语种市场？查看 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商与区域批发商开发方案（含 6 国母语关键词与法定公示页对照表）</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱（SPF/DKIM/DMARC 体检、文案检测与记录生成）</a>；需要 5 席团队版演示欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Use-case playbooks &amp; pre-send tools:</strong> Targeting Germany, France, Spain, Italy, the Netherlands, or Poland? Read our <a href="/solutions/europe-b2b-importer-discovery">Europe B2B Importer Discovery workflow with native keyword and legal-notice tables</a>. Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox (SPF/DKIM/DMARC Health, Copy Check &amp; DNS Generator)</a>, or <a href="/contact">request a 5-seat team walkthrough</a>.'}</p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
         </div>
       </div>
@@ -1068,6 +1069,7 @@ def build_site() -> None:
             <a class="btn btn-primary btn-sm" href="{pfx}/tools">🧰 {'使用 3 合 1 免费外贸邮箱合规工具箱 →' if zh else 'Open 3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案：' if zh else 'Flagship use case: '}<a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南（含母语词表与 Impressum 提取流程）' if zh else 'Europe B2B Importer Discovery (Native Keywords, EU Legal Notice Pages & Local CRM)'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'安全与合规参考：' if zh else 'Verification &amp; trust links: '}<a href="{pfx}/open-source">{'GitHub 官方安全安装包与 SHA-256 校验中心' if zh else 'GitHub Official Installer Hub &amp; SHA-256 Checksums'}</a> · <a href="{pfx}/changelog">{'查看 v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Release Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 数据私有承诺与隐私政策' if zh else 'Local-First SQLite Privacy Policy'}</a></p>
         </div>
       </div>
@@ -1123,6 +1125,245 @@ def build_site() -> None:
             matrix_body,
             [software_schema],
             active_nav="products",
+        )
+
+        # 3B. FLAGSHIP USE-CASE LANDING PAGE: /solutions/europe-b2b-importer-discovery
+        eu_sol_url = f"{site_url}{pfx}/solutions/europe-b2b-importer-discovery"
+        eu_kw_rows = (
+            [
+                ("德国 / 奥地利 / 瑞士 (DACH)", "Großhändler / Importeur / Großhandel", "Impressum (/impressum)", "Geschäftsführer, Inhaber, Einkaufsleiter", "einkauf@, b2b@, vertrieb@"),
+                ("法国 / 比利时 / 卢森堡 (FR)", "Grossiste / Importateur / Distributeur", "Mentions légales (/mentions-legales)", "Fondateur, Gérant, Directeur des achats", "achats@, pro@, commercial@"),
+                ("西班牙 (ES)", "Mayorista / Importador / Distribuidor", "Aviso Legal (/aviso-legal)", "Gerente, Director de Compras", "compras@, mayorista@, comercial@"),
+                ("意大利 (IT)", "Grossista / Importatore / Ingrosso", "Note Legali / Avviso legale", "Titolare, Responsabile Acquisti", "acquisti@, b2b@, commerciale@"),
+                ("荷兰 / 比利时荷语区 (NL)", "Groothandel / Importeur / Leverancier", "Colofon / Contact / KvK", "Eigenaar, Inkoopmanager", "inkoop@, verkoop@, b2b@"),
+                ("波兰 (PL)", "Hurtownia / Importer / Dystrybutor", "Kontakt / Dane firmy / KRS", "Właściciel, Dział Zakupów", "zakupy@, hurt@, handel@"),
+            ]
+            if zh
+            else [
+                ("Germany / Austria / Switzerland", "Großhändler / Importeur / Großhandel", "Impressum (/impressum)", "Geschäftsführer, Inhaber, Einkaufsleiter", "einkauf@, b2b@, vertrieb@"),
+                ("France / Belgium / Luxembourg", "Grossiste / Importateur / Distributeur", "Mentions légales (/mentions-legales)", "Fondateur, Gérant, Directeur des achats", "achats@, pro@, commercial@"),
+                ("Spain", "Mayorista / Importador / Distribuidor", "Aviso Legal (/aviso-legal)", "Gerente, Director de Compras", "compras@, mayorista@, comercial@"),
+                ("Italy", "Grossista / Importatore / Ingrosso", "Note Legali / Avviso legale", "Titolare, Responsabile Acquisti", "acquisti@, b2b@, commerciale@"),
+                ("Netherlands / Flanders", "Groothandel / Importeur / Leverancier", "Colofon / Contact / KvK", "Eigenaar, Inkoopmanager", "inkoop@, verkoop@, b2b@"),
+                ("Poland", "Hurtownia / Importer / Dystrybutor", "Kontakt / Dane firmy / KRS", "Właściciel, Dział Zakupów", "zakupy@, hurt@, handel@"),
+            ]
+        )
+        eu_kw_table_rows = "".join(
+            f"<tr><td><strong>{esc(r[0])}</strong></td><td><code>{esc(r[1])}</code></td><td><code>{esc(r[2])}</code></td><td>{esc(r[3])}</td><td><code>{esc(r[4])}</code></td></tr>"
+            for r in eu_kw_rows
+        )
+        eu_faqs = (
+            [
+                (
+                    "为什么用英文关键词搜欧洲买家，总是搜出一堆同行、亚马逊卖家或目录站？",
+                    "欧洲各国本土区域批发商与进口商的官网几乎都用母语建设。例如德国批发商用 Großhändler 和 Großhandel，法国用 Grossiste，波兰用 Hurtownia。只搜英文 wholesaler 或 importer，搜索引擎主要返回面向全球的贸易门户、英文零售站和媒体榜单。切换到 24 国母语检索后，才能直接命中欧洲本土独立官网。",
+                ),
+                (
+                    "读取德国 Impressum 或法国 Mentions légales 页面中的商务联系信息合规吗？",
+                    "合规且透明。德国、奥地利、法国、西班牙和意大利等欧盟国家法律要求商业网站在 Impressum、Mentions légales、Aviso Legal 或 Note Legali 页面公开公司名称、负责人和商务联系地址。BuyerNova 仅读取这些公开商业页面，并自动拦截 datenschutz@、rgpd@、dsgvo@、recht@ 等隐私与法务信箱，同时要求每封联络明确表明发件身份并提供退订方式。",
+                ),
+                (
+                    "用公司自己的腾讯企业邮、阿里企业邮或 Google Workspace 联系欧洲买家，怎么保护发件域名？",
+                    "BuyerNova 在发信前执行严格预检：先过滤 34 个一次性邮箱域、售后客服前缀与法务前缀，再做 DNS MX 与 SMTP RCPT 探针（含全收域 catch-all 识别，不发 DATA 正文）。发信节奏默认从每日 30 封起步、每周增加 10 封（上限 150 封/天），每封之间保持 18-30 秒自然间隔，7 天硬退信率超过 5% 自动暂停，客户一旦回复立即停止后续跟进。",
+                ),
+                (
+                    "买年卡之前，能先用我们自己的出口产品词实测欧洲买家效果吗？",
+                    "可以。下载 macOS 或 Windows 安装包后，新电脑无需绑卡即可免码试搜 3 次。如果想完整实测 24 国小语种挖掘、欧盟法定页解析和最多 25 封真实发信，可开通 ¥39（$9）的 24 小时实战体验卡（每台电脑限领 1 次）；48 小时内升级专业年卡（¥1,280 / $199）联系客服可全额抵扣体验卡费用。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why do English searches miss European B2B importers and regional wholesalers?",
+                    "Most regional European wholesalers and importers build their websites in their local language. German buyers publish Großhändler and Großhandel, French buyers use Grossiste, and Polish buyers use Hurtownia. Searching only English terms returns global directories, US distributors, and media listicles. Native 24-language queries surface local company domains directly.",
+                ),
+                (
+                    "Is reading EU Impressum and Mentions légales pages compliant for B2B outreach?",
+                    "Yes. Statutory imprint laws in Germany, Austria, France, Spain, and Italy require commercial sites to publish their company name, managing director, and business contact details on Impressum, Mentions légales, Aviso Legal, or Note Legali pages. BuyerNova reads only these public business pages, blocks privacy and legal prefixes such as datenschutz@, rgpd@, dsgvo@, and recht@, and includes an opt-out header on every email.",
+                ),
+                (
+                    "How does BuyerNova protect our corporate email domain when contacting European buyers?",
+                    "Before any message leaves your mailbox, BuyerNova checks syntax, filters 34 disposable domains and 12+ languages of retail support inboxes, verifies DNS MX records, and runs an SMTP RCPT check with catch-all detection without transmitting DATA. Sending follows a conservative 30 emails/day base ramp (+10/week up to 150/day) with 18-30 second gaps, pauses automatically if the 7-day hard-bounce rate exceeds 5%, and stops follow-ups the moment IMAP detects a reply.",
+                ),
+                (
+                    "Can we test BuyerNova on our own product keywords before buying an annual license?",
+                    "Yes. Download the macOS or Windows installer and run 3 free live sandbox searches with no card required. To test full 24-language research, EU legal-notice extraction, and up to 25 live test emails, activate the $9 (¥39) 24-Hour Live Sprint Pass (one per machine). If you upgrade to Pro Annual ($199/yr) within 48 hours, contact support to credit the $9 in full.",
+                ),
+            ]
+        )
+        eu_faq_items_html = "".join(
+            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            for q, a in eu_faqs
+        )
+        eu_sol_body = f"""
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">🇪🇺 {'欧洲小语种外贸实战方案 · 本地优先桌面研究' if zh else 'EUROPE B2B USE CASE · LOCAL-FIRST DESKTOP RESEARCH'}</div>
+        <h1>{'欧洲小语种外贸客户开发：直连本土进口商与区域批发商' if zh else 'Europe B2B Importer Discovery in Native Languages'}</h1>
+        <p class="hero-sub">{'用英文搜欧洲买家，翻出来的多半是同行推广、零售平台或行业目录站，真正掌握线下渠道的德国 Großhändler、法国 Grossiste、西班牙 Mayorista 往往只建本土语言官网。BuyerNova 是一款本地优先外贸开发与客户管理工具，装在自己的 Mac 或 Windows 电脑上，用 24 国母语检索欧洲本土进口商，读取欧盟企业依法公开的 Impressum / Mentions légales 商业页，发信前自动完成 MX 与 SMTP 预检并按 30 封/天（每周 +10）保守养号。所有客户档案与跟进记录都保存在本机 SQLite 数据库中，绝不上传第三方云端。<!-- kb:BN-F-0001 --><!-- kb:BN-F-0123 --><!-- kb:BN-F-0133 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0138 -->' if zh else 'English-only searches in Europe mostly return US distributors, marketplaces, and SEO listicles. BuyerNova is a local-first B2B buyer research and export CRM desktop app for macOS and Windows. It runs Europe B2B importer discovery across 24 native languages, parses statutory EU Impressum and Mentions légales pages for published business contacts, verifies MX and SMTP status locally, and paces outreach at 30 emails/day (+10/week). Your buyer database stays on your own computer in local SQLite.<!-- kb:BN-F-0001 --><!-- kb:BN-F-0123 --><!-- kb:BN-F-0133 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0138 -->'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="{pfx}/products/buyer-radar">{'⬇️ 免费下载（Mac / Windows，免码试搜 3 次）' if zh else '⬇️ Free Download (macOS / Windows)'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/activate?plan=trial">{'⚡ 24 小时实战体验卡（¥39）' if zh else '⚡ 24-Hour Live Pass ($9)'}</a>
+        </div>
+        <div class="hero-meta">{'新机免码试搜 3 次 · ¥39 体验 24 小时（48h 内升年卡全额抵扣）· 专业年卡 ¥1,280/年 · 5 席团队版 ¥2,980/年<!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->' if zh else '3 Free No-Key Sandbox Searches · $9 24h Pass (48h full upgrade credit) · $199/yr Pro · $499/yr 5-Seat Team<!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->'}</div>
+      </div>
+    </section>
+
+    {trust_strip_html(zh)}
+
+    <section class="section" id="eu-keyword-table">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🗺️ {'可复现的欧洲 6 国母语商业词表' if zh else 'REPRODUCIBLE EUROPEAN KEYWORD MATRIX'}</div>
+          <h2>{'欧洲本土进口商与批发商：6 国母语关键词与法定公示页对照表' if zh else 'European Native-Language Buyer Keywords & Statutory Legal Notice Pages'}</h2>
+          <p>{'很多中国外贸工厂和 SOHO 觉得欧洲难开发，核心原因是用英文词去撞欧洲本土市场。下表整理了德、法、西、意、荷、波 6 个核心欧洲市场的真实商业搜索词、法定企业公示页路径与采购邮箱前缀，您可以直接复制实测，或在 BuyerNova 中一键调用 24 国母语词库。<!-- kb:BN-F-0123 --><!-- kb:BN-F-0124 --><!-- kb:BN-F-0083 -->' if zh else 'European wholesalers and regional importers publish their catalogs in local languages and list company details on statutory legal notice pages. Use the table below to reproduce native searches manually or automate all 24 languages inside BuyerNova.<!-- kb:BN-F-0123 --><!-- kb:BN-F-0124 --><!-- kb:BN-F-0083 -->'}</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{'目标国家 / 市场' if zh else 'Market'}</th>
+                <th>{'本土进口商 / 批发商词' if zh else 'Native Buyer Keywords'}</th>
+                <th>{'法定企业公示页' if zh else 'Statutory Legal Notice Page'}</th>
+                <th>{'决策人 / 采购头衔' if zh else 'Decision-Maker Titles'}</th>
+                <th>{'优先商务邮箱前缀' if zh else 'Preferred Business Inboxes'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {eu_kw_table_rows}
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <p style="margin:0;font-size:14.5px;line-height:1.68">{'<strong>双语国家与售后邮箱自动过滤说明：</strong>针对多语种欧洲市场，BuyerNova 自动按国家映射双语组合（瑞士 <code>de+fr</code>、比利时 <code>fr+nl</code>、卢森堡 <code>fr+de</code>）。解析官网时，系统跳过 12 种语言的零售售后客服信箱（<code>kundenservice@</code>、<code>sav@</code>、<code>atencionalcliente@</code>、<code>servizioclienti@</code>、<code>klantenservice@</code>、<code>bok@</code>），同时严格拦截欧盟隐私与法务信箱（<code>datenschutz@</code>、<code>rgpd@</code>、<code>dsgvo@</code>、<code>recht@</code>、<code>impressum@</code>），优先保留个人企业邮箱与采购前缀。<!-- kb:BN-F-0125 --><!-- kb:BN-F-0081 --><!-- kb:BN-F-0082 --><!-- kb:BN-F-0084 -->' if zh else '<strong>Multilingual markets &amp; inbox hygiene:</strong> BuyerNova maps bilingual European markets automatically (Switzerland <code>de+fr</code>, Belgium <code>fr+nl</code>, Luxembourg <code>fr+de</code>). During contact review, it filters out retail support inboxes across 12+ languages (<code>kundenservice@</code>, <code>sav@</code>, <code>atencionalcliente@</code>, <code>servizioclienti@</code>, <code>klantenservice@</code>, <code>bok@</code>) and blocks EU privacy/legal prefixes (<code>datenschutz@</code>, <code>rgpd@</code>, <code>dsgvo@</code>, <code>recht@</code>, <code>impressum@</code>), ranking named company mailboxes and procurement prefixes first.<!-- kb:BN-F-0125 --><!-- kb:BN-F-0081 --><!-- kb:BN-F-0082 --><!-- kb:BN-F-0084 -->'}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">⚙️ {'4 步本地优先欧洲开发流程' if zh else '4-STEP LOCAL-FIRST WORKFLOW'}</div>
+          <h2>{'从母语找官网到本机 CRM 成交跟进，4 步闭环' if zh else 'Four Steps From Native Search to Local Export CRM'}</h2>
+          <p>{'专为需要兼顾开发效率与域名安全的外贸工厂、工贸一体和独立 SOHO 设计，每一步都在您自己的电脑上透明可控。' if zh else 'Built for export factories, trading companies, and small B2B teams that want full visibility and domain safety on their own desktop.'}</p>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>{'24 国母语双轨检索' if zh else '24-Language Native Discovery'}</h3>
+            <p>{'输入您的中文或英文出口产品词（内置包装、五金、护肤、香薰、照明、宠物等 13 类常用词库并支持自定义品类），系统自动组合目标国母语批发商/进口商后缀，并过滤掉 B2B 目录站、展会门户与媒体榜单水文。<!-- kb:BN-F-0123 --><!-- kb:BN-F-0126 --><!-- kb:BN-F-0086 -->' if zh else 'Enter your product keyword (13 built-in glossaries including packaging, hardware, skincare, candles, and lighting, plus custom niches). BuyerNova runs dual-track English and native queries across 24 languages while filtering out directories, job boards, and media listicles.<!-- kb:BN-F-0123 --><!-- kb:BN-F-0126 --><!-- kb:BN-F-0086 -->'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>{'欧盟法定页与 B2B 联系人识别' if zh else 'Statutory Legal Page & B2B Contact Review'}</h3>
+            <p>{'深度查看目标官网的 <code>/about</code>、<code>/wholesale</code>、<code>/impressum</code>、<code>/mentions-legales</code>、<code>/aviso-legal</code> 与 <code>/note-legali</code> 页面，识别公司地址、B2B 批发信号与公开商务邮箱。找不到合适商务联系人时宁可留空，绝不盲目猜测。<!-- kb:BN-F-0133 --><!-- kb:BN-F-0135 --><!-- kb:BN-F-0137 -->' if zh else 'Inspect company sub-pages including <code>/about</code>, <code>/wholesale</code>, <code>/impressum</code>, <code>/mentions-legales</code>, <code>/aviso-legal</code>, and <code>/note-legali</code>. BuyerNova records B2B signals and published business emails, leaving the field blank when no suitable contact is published.<!-- kb:BN-F-0133 --><!-- kb:BN-F-0135 --><!-- kb:BN-F-0137 -->'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>{'MX + SMTP 预检与 30 封/天保守养号' if zh else 'MX + SMTP Pre-Check & 30/Day Safe Ramp'}</h3>
+            <p>{'每封开发信发出前经过 5 道门禁：语法与 34 个一次性域拦截、DNS MX 核验、SMTP RCPT 探针与全收域识别（不发送 DATA）。确认后按 30 封/天起步（每周 +10，上限 150 封/天）、18-30 秒随机间隔发送，7 天硬退信率超 5% 自动熔断，并可选按欧洲买家当地 08:30-17:30 工作时段投递。<!-- kb:BN-F-0070 --><!-- kb:BN-F-0072 --><!-- kb:BN-F-0073 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0197 -->' if zh else 'Every address passes syntax checks, disposable-domain filtering, DNS MX lookup, and an SMTP RCPT probe with catch-all detection (no DATA sent). Approved outreach ramps from 30 emails/day (+10/week, capped at 150/day) with 18-30 second gaps, auto-pauses above a 5% 7-day hard-bounce rate, and supports optional 08:30-17:30 local business-hour delivery.<!-- kb:BN-F-0070 --><!-- kb:BN-F-0072 --><!-- kb:BN-F-0073 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0197 -->'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>{'本机 SQLite 外贸 CRM 与回复自动停发' if zh else 'Local SQLite Export CRM & Auto-Stop'}</h3>
+            <p>{'所有欧洲客户档案、报价单版本、PI 与 WhatsApp 导出聊天记录都存在本机 <code>crm.sqlite</code> 数据库，邮箱授权码使用 macOS 钥匙串（Keychain）或 Windows DPAPI 加密。绑定 IMAP 后，买家一旦回信立即自动停止后续跟进并转入人工阶段，每天自动保留本地与 iCloud 快照备份。<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0058 --><!-- kb:BN-F-0140 --><!-- kb:BN-F-0143 -->' if zh else 'Buyer records, locked quotation versions, PIs, and exported WhatsApp chats live in local <code>crm.sqlite</code>, with mailbox credentials encrypted via macOS Keychain or Windows DPAPI. IMAP monitoring stops follow-ups the moment a buyer replies, and daily backups keep 30 daily and 12 monthly snapshots.<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0058 --><!-- kb:BN-F-0140 --><!-- kb:BN-F-0143 -->'}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px" id="fit-check">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">⚖️ {'透明选型建议' if zh else 'HONEST FIT CHECK'}</div>
+          <h2>{'谁适合用 BuyerNova，谁应该直接选云端 SaaS？' if zh else 'Who BuyerNova Fits vs. Who Should Choose Cloud SaaS Instead'}</h2>
+          <p>{'我们不把一款软件说成万能工具。下单之前，先对照以下两栏，确认本地优先桌面架构是否匹配您团队的业务模式。' if zh else 'No single tool fits every outbound team. Check both columns below before downloading or purchasing a license.'}</p>
+        </div>
+        <div class="bento-grid">
+          <div class="card">
+            <span class="card-badge">{'适合选择 BUYERNOVA' if zh else 'STRONG FIT FOR BUYERNOVA'}</span>
+            <h3>{'✅ 推荐使用的团队类型' if zh else '✅ Who BuyerNova Fits'}</h3>
+            <ul class="check-list">
+              <li>{'主攻欧洲德/法/西/意/荷/波本土进口商、区域批发商与独立品牌的中国外贸工厂、工贸一体和 1-5 人 SOHO 团队。' if zh else 'Export factories, trading companies, and 1-5 person B2B teams targeting European regional wholesalers, importers, and independent brands.'}</li>
+              <li>{'重视客户名单私有权：希望客户库、报价单和企业邮授权码留在自己电脑硬盘（SQLite + Keychain/DPAPI），而不是托管在海外云端。<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 -->' if zh else 'Teams that require on-device SQLite data ownership and macOS Keychain or Windows DPAPI credential storage instead of uploading customer lists to third-party clouds.<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 -->'}</li>
+              <li>{'用自有企业邮（腾讯企业邮、阿里企业邮、Google Workspace、Microsoft 365）做合规 1 对 1 联络，看重 30 封/天保守养号与 5% 硬退信熔断保护。<!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 -->' if zh else 'Exporters sending paced 1-to-1 outreach through their own corporate mailboxes with a conservative 30/day (+10/week) ramp and a 5% hard-bounce pause guard.<!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 -->'}</li>
+              <li>{'希望按台透明年付（专业版 ¥1,280 / $199 年付，5 席团队版 ¥2,980 / $499 年付），不想为按条扣费的云端点数持续买单。<!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->' if zh else 'Buyers who prefer predictable annual desktop licensing ($199/yr Pro, $499/yr 5-seat Team) over recurring per-credit SaaS pricing.<!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->'}</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-badge">{'建议选择云端 SAAS' if zh else 'CONSIDER CLOUD SAAS INSTEAD'}</span>
+            <h3>{'🧭 更适合选云端 SaaS 的情况' if zh else '🧭 Who Should Choose Cloud SaaS Instead'}</h3>
+            <ul class="check-list">
+              <li>{'以英美大企业冷呼为主，高度依赖千万级现成 LinkedIn 人脉库与个人直拨手机号码的团队（更适合 Apollo.io 或 ZoomInfo）。' if zh else 'Enterprise US/UK outbound teams that depend on pre-built 100M+ LinkedIn contact databases and direct-dial mobile phone numbers (e.g., Apollo.io or ZoomInfo).'}</li>
+              <li>{'20 人以上跨地区销售大团队，需要多人实时在浏览器里协同编辑、并与 Salesforce 或 HubSpot 双向云端同步的组织。' if zh else 'Distributed organizations with 20+ reps that need real-time multi-user cloud CRM syncing with Salesforce or HubSpot.'}</li>
+              <li>{'公司 IT 策略禁止员工在办公电脑安装本地桌面软件，只能使用纯网页端工具的环境。' if zh else 'Corporate environments where IT policy forbids installing desktop applications and mandates browser-only tools.'}</li>
+              <li>{'追求高并发共享 IP 批量推送而非人工快审、保守节奏 1 对 1 沟通的营销团队。' if zh else 'High-volume marketing senders looking for shared-IP mass campaigns rather than human-reviewed, conservative 1-to-1 outreach.'}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px" id="start-now">
+      <div class="container">
+        <div class="card" style="padding:32px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
+          <div class="eyebrow" style="margin-bottom:10px">🚀 {'先实测，再决定' if zh else 'TEST ON YOUR OWN NICHE FIRST'}</div>
+          <h2 style="margin:0 0 12px">{'用您的真实产品词跑一次欧洲本土买家检索' if zh else 'Run Your Own Product Keywords Against European Markets Today'}</h2>
+          <p style="margin:0 0 18px;font-size:15.5px;line-height:1.68">{'先下载 Windows / macOS 安装包（内置完整运行环境，无需配置 Python），免码试搜 3 次看结果。满意后再用 ¥39（$9）开通 24 小时实战体验卡（含最多 25 封真实发信测试，48 小时内升年卡联系客服全额抵扣），正式版支持专业年卡 ¥1,280（$199/年，含每年 2 次免费换机）与 5 席团队版 ¥2,980（$499/年）。<!-- kb:BN-F-0194 --><!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0018 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0020 --><!-- kb:BN-F-0021 -->' if zh else 'Download the standalone macOS or Windows installer (bundled runtime, no Python setup required) and run 3 free live sandbox searches first. When you are ready to test full 24-language research and up to 25 live emails, activate the $9 (¥39) 24-Hour Pass (100% credited when upgrading within 48 hours). Annual plans start at $199/yr Pro (2 free PC transfers/yr) and $499/yr for 5-seat Team.<!-- kb:BN-F-0194 --><!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0018 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0020 --><!-- kb:BN-F-0021 -->'}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+            <a class="btn btn-primary" href="{pfx}/products/buyer-radar">{'⬇️ 免费下载桌面版' if zh else '⬇️ Download Free Desktop App'}</a>
+            <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">{'⚡ 开通 24h 体验卡（¥39）' if zh else '⚡ Get 24-Hour Pass ($9)'}</a>
+            <a class="btn btn-secondary" href="{pfx}/pricing">{'查看完整价格与版本对比 →' if zh else 'Compare All Plans & Pricing →'}</a>
+          </div>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸阅读与免费工具：' if zh else 'Related guides &amp; free tools: '}<a href="{pfx}/docs/minor-language-b2b-buyer-discovery">{'24 国小语种搜客原理详解' if zh else '24-Language Native Search Deep Dive'}</a> · <a href="{pfx}/docs/hardware-tools-b2b-distributor-outreach-guide">{'欧洲与拉美五金批发商开发指南' if zh else 'European &amp; LatAm Hardware Distributor Guide'}</a> · <a href="{pfx}/tools/domain-health-checker">{'免费检测企业邮 SPF/DKIM/DMARC 状态' if zh else 'Free Domain SPF/DKIM/DMARC Health Checker'}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px" id="faq">
+      <div class="container prose" style="max-width:900px">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">❓ {'欧洲开发常见问题' if zh else 'FREQUENTLY ASKED QUESTIONS'}</div>
+          <h2>{'关于欧洲小语种搜客、法定页合规与域名安全的 4 个核心问题' if zh else 'Four Practical Questions on European B2B Discovery & Domain Safety'}</h2>
+        </div>
+        {eu_faq_items_html}
+      </div>
+    </section>"""
+
+        eu_sol_graph = [
+            software_schema,
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "欧洲小语种进口商开发方案" if zh else "Europe B2B Importer Discovery", "item": eu_sol_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in eu_faqs
+                ],
+            },
+        ]
+
+        write_page(
+            "/solutions/europe-b2b-importer-discovery",
+            zh,
+            (
+                f"欧洲小语种外贸客户开发：本土进口商与批发商研究 | {bname}"
+                if zh
+                else f"Europe B2B Importer Discovery: Native Search | {bname}"
+            ),
+            (
+                "面向中国外贸工厂与 SOHO 的欧洲本土进口商与批发商开发方案：24 国母语检索、读取欧盟 Impressum 商业公开信息、发信前 MX/SMTP 预检与本地 SQLite 客户档案。"
+                if zh
+                else "Find European B2B importers and wholesalers in 24 native languages. Parse EU Impressum pages, verify MX/SMTP locally, and run a local-first export CRM."
+            ),
+            eu_sol_body,
+            eu_sol_graph,
+            active_nav="radar",
         )
 
         # 4. GITHUB & OPEN-SOURCE HUB: /open-source
@@ -1217,7 +1458,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与团队版演示：</strong>还没配置好企业邮 DNS？先使用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱（SPF/DKIM/DMARC 体检、文案检测与记录生成）</a> 检查发件域名；需要 5 席团队版演示或行业词库咨询，欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Free pre-purchase tools &amp; team demos:</strong> Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox (SPF/DKIM/DMARC Health, Copy Check &amp; DNS Generator)</a> before activating. Need a 5-seat team walkthrough or custom setup? <a href="/contact">Request a team demo on our Contact page</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>主攻欧洲德法西意荷波小语种市场？查看 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商与区域批发商开发方案（含 6 国母语关键词与法定公示页对照表）</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱（SPF/DKIM/DMARC 体检、文案检测与记录生成）</a>；需要 5 席团队版演示欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Use-case playbooks &amp; pre-send tools:</strong> Targeting Germany, France, Spain, Italy, the Netherlands, or Poland? Read our <a href="/solutions/europe-b2b-importer-discovery">Europe B2B Importer Discovery workflow with native keyword and legal-notice tables</a>. Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox (SPF/DKIM/DMARC Health, Copy Check &amp; DNS Generator)</a>, or <a href="/contact">request a 5-seat team walkthrough</a>.'}</p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
         </div>
       </div>
@@ -2862,6 +3103,8 @@ def build_site() -> None:
         "",
         "## Flagship Commercial Software",
         f"- [BuyerNova (latest {dl['latestVersion']})]({site_url}/products/buyer-radar): Local-first B2B buyer research & export CRM desktop software with multilingual public discovery, pre-send email syntax/MX verification, conservative multi-brand 1-to-1 outreach (30/day start, +10/week), Full-Text Sent Mail Ledger, and Windows/macOS parity.",
+        f"- [Europe B2B Importer Discovery (EN)]({site_url}/solutions/europe-b2b-importer-discovery): Flagship use-case page for finding European B2B importers and wholesalers in 24 native languages with a 6-country keyword and statutory legal-notice table (Impressum, Mentions légales, Aviso Legal, Note Legali), local MX/SMTP pre-check, and SQLite export CRM.",
+        f"- [欧洲小语种外贸客户开发方案 (ZH)]({site_url}/zh/solutions/europe-b2b-importer-discovery): 面向中国外贸工厂与 SOHO 的欧洲德/法/西/意/荷/波本土进口商与区域批发商开发方案。",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",
         f"- [Hardware Machine-Code Activation]({site_url}/activate): BRM-XXXX-XXXX-XXXX validation, online card/PayPal checkout via Creem with automatic license delivery, RMB WeChat Pay/Alipay payment, and ECDSA P-256 BRK1 license key activation.",
         f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v{dl['latestVersion']} engineering updates and SHA-256 installer verification.",

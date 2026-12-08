@@ -914,6 +914,10 @@ def build_site() -> None:
           </div>
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
+        <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与团队版演示：</strong>还没配置好企业邮 DNS？先使用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱（SPF/DKIM/DMARC 体检、文案检测与记录生成）</a> 检查发件域名；需要 5 席团队版演示或行业词库咨询，欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Free pre-purchase tools &amp; team demos:</strong> Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox (SPF/DKIM/DMARC Health, Copy Check &amp; DNS Generator)</a> before activating. Need a 5-seat team walkthrough or custom setup? <a href="/contact">Request a team demo on our Contact page</a>.'}</p>
+          <p style="margin:0;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
+        </div>
       </div>
     </section>
 
@@ -976,6 +980,16 @@ def build_site() -> None:
           <div class="card"><span class="card-badge">04 · WHATSAPP CRM</span><h3>{'WhatsApp 聊天归档进客户档案' if zh else 'WhatsApp Chats in the Buyer Record'}</h3><p>{'在独立的 WhatsApp Web 窗口里打开客户聊天，一键把文字和图片存进对应客户档案，跟邮件、报价放在一起。' if zh else 'Open a buyer chat in a separate WhatsApp Web window and save its text and images into that buyer’s record, next to emails and quotes.'}</p></div>
           <div class="card"><span class="card-badge">05 · 5-GATE OUTREACH</span><h3>{'5 道门禁质检 + 企业邮一键自测与匀速代发' if zh else '5-Gate Guard & 1-Click Corporate SMTP'}</h3><p>{'一键预设腾讯/阿里/网易/Gmail/Outlook/Zoho 企业邮并支持「发测试信给自己」；AI 结合贵司资料写好 12 语种草稿，您审核后按 18–30 秒间隔发出。' if zh else '1-click presets for Gmail, M365, Zoho & Exmail with a self-test email. Review 12-language drafts and send approved ones with 18–30s gaps.'}</p></div>
           <div class="card"><span class="card-badge">06 · LOCAL CRM</span><h3>{'十步外贸跟进 CRM + 回信自动停发 + 导出' if zh else '10-Stage Trade CRM & CSV/Excel Export'}</h3><p>{'从首封触达到寄样、PI 定金、复购全程留档，IMAP 检测到客户回信立即熔断自动跟进；正式版可把自己的客户档案导出为 Excel / CSV。' if zh else 'Track deals from first touch to sample, PI and repeat order, pause follow-ups automatically on IMAP reply, and export your own records to CSV/Excel.'}</p></div>
+        </div>
+        <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.28);background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(37,99,235,0.04))">
+          <span class="card-badge">{'🧰 发信前免费自检 · 合规与激活路径' if zh else '🧰 FREE PRE-SEND CHECKLIST & VERIFIED PATHS'}</span>
+          <h3 style="margin:8px 0 6px">{'先用免费工具自检域名，再下载或开通正式授权' if zh else 'Check Your Domain Free, Then Download or Activate'}</h3>
+          <p style="margin:0 0 12px;color:var(--muted);font-size:14px">{'发信前建议先通过我们的 3 合 1 免费外贸邮箱合规工具箱核验企业邮 SPF / DKIM / DMARC 与开发信文案；需要直接开通授权、核验安装包哈希或查阅本地数据隐私承诺，请按需直达：' if zh else 'Before sending your first outreach sequence, verify your corporate SPF / DKIM / DMARC records and draft copy with our free browser toolbox, or jump directly to activation and release verification:'}</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <a class="btn btn-primary btn-sm" href="{pfx}/tools">🧰 {'使用 3 合 1 免费外贸邮箱合规工具箱 →' if zh else 'Open 3-in-1 Free Email Compliance Toolbox →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--muted)">{'安全与合规参考：' if zh else 'Verification &amp; trust links: '}<a href="{pfx}/open-source">{'GitHub 官方安全安装包与 SHA-256 校验中心' if zh else 'GitHub Official Installer Hub &amp; SHA-256 Checksums'}</a> · <a href="{pfx}/changelog">{'查看 v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Release Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 数据私有承诺与隐私政策' if zh else 'Local-First SQLite Privacy Policy'}</a></p>
         </div>
       </div>
     </section>
@@ -1105,6 +1119,10 @@ def build_site() -> None:
           </div>
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
+        <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与团队版演示：</strong>还没配置好企业邮 DNS？先使用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱（SPF/DKIM/DMARC 体检、文案检测与记录生成）</a> 检查发件域名；需要 5 席团队版演示或行业词库咨询，欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Free pre-purchase tools &amp; team demos:</strong> Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox (SPF/DKIM/DMARC Health, Copy Check &amp; DNS Generator)</a> before activating. Need a 5-seat team walkthrough or custom setup? <a href="/contact">Request a team demo on our Contact page</a>.'}</p>
+          <p style="margin:0;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
+        </div>
       </div>
     </section>
     {why_choose_roi_html(zh)}
@@ -1164,10 +1182,10 @@ def build_site() -> None:
               <div class="form-field">
                 <label for="orderPlan">{'选择授权套餐档位 *' if zh else 'Select License Tier *'}</label>
                 <select id="orderPlan" name="plan" required>
-                  <option value="trial">{'⚡ 24 小时极速实战体验卡 — ¥39 / $9（单机限领1次 · 48h内升年卡全额抵扣）' if zh else '⚡ 24-Hour Live Sprint Pass — $9 / ¥39 (1x per PC · Credited on upgrade)'}</option>
-                  <option value="pro" selected>{'🔥 专业出海商用版（年卡）— ¥1,280 / $199（含导出 + 2 次免费换机）' if zh else '🔥 Pro Commercial Annual — $199 / ¥1,280 (CSV export + 2 free transfers)'}</option>
-                  <option value="monthly">{'专业出海版（月卡 30天）— ¥199 / $29（含导出）' if zh else 'Pro Monthly (30 Days) — $29 / ¥199'}</option>
-                  <option value="team">{'🏢 企业外贸团队版（5台电脑年卡）— ¥2,980 / $499（含 5 次换绑）' if zh else '🏢 Enterprise Team Suite (5 Machines Annual) — $499 / ¥2,980'}</option>
+                  <option value="trial">{'⚡ 24 小时极速实战体验卡 — ¥39 / $9（单机限领1次 · 48h内升年卡全额抵扣）' if zh else '⚡ 24-Hour Live Sprint Pass: $9 / ¥39 (1x per PC · Credited on upgrade)'}</option>
+                  <option value="pro" selected>{'🔥 专业出海商用版（年卡）— ¥1,280 / $199（含导出 + 2 次免费换机）' if zh else '🔥 Pro Commercial Annual: $199 / ¥1,280 (CSV export + 2 free transfers)'}</option>
+                  <option value="monthly">{'专业出海版（月卡 30天）— ¥199 / $29（含导出）' if zh else 'Pro Monthly (30 Days): $29 / ¥199'}</option>
+                  <option value="team">{'🏢 企业外贸团队版（5台电脑年卡）— ¥2,980 / $499（含 5 次换绑）' if zh else '🏢 Enterprise Team Suite (5 Machines Annual): $499 / ¥2,980'}</option>
                 </select>
               </div>
               <div class="form-field">
@@ -1189,7 +1207,7 @@ def build_site() -> None:
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
                 <button type="button" id="btnOnlineCheckout" class="btn btn-primary" style="display:none;width:100%">
-                  💳 {'在线刷卡 / PayPal 支付，付款后自动发码 →' if zh else 'Pay online (card / PayPal) — license issued automatically →'}
+                  💳 {'在线刷卡 / PayPal 支付，付款后自动发码 →' if zh else 'Pay online (card / PayPal): license issued automatically →'}
                 </button>
                 <div id="onlineCheckoutMsg" class="mid-status" style="width:100%"></div>
                 <a id="btnDirectIntlCheckout" class="btn btn-secondary" style="display:none;width:100%" href="#" target="_blank" rel="noopener"
@@ -1198,6 +1216,7 @@ def build_site() -> None:
                 </a>
                 <button type="submit" class="btn btn-secondary" style="width:100%">{'已扫码付款？核验机器码并生成领码凭证 →' if zh else 'Paid by QR / transfer? Validate & generate order packet →'}</button>
               </div>
+              <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">{'提交订单或在线付款即表示同意我们的 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">退款政策</a>。' if zh else 'By placing an order, you agree to our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">Refund Policy</a>.'}</p>
             </form>
 
             <div id="orderPacketBox" style="display:none;margin-top:20px;padding:16px;background:rgba(10,123,104,0.08);border:1px solid var(--accent);border-radius:14px">
@@ -1230,7 +1249,8 @@ def build_site() -> None:
                 <a href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">Windows (.zip)</a> · <a href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">macOS (.dmg)</a>
               </li>
               <li>{'24h 体验卡每台电脑限领 1 次（48h 内升年卡全额抵扣）；年卡每年含 2 次免费换机迁移。' if zh else 'The 24h Sprint Pass is limited to 1 per machine (credited in full on upgrade within 48h); Pro includes 2 free PC transfers per year.'}</li>
-                          </ul>
+              <li>{'需要换机迁移或 5 席团队版协助？请通过 <a href="/zh/contact">联系我们页面</a> 咨询；激活后发信前可用 <a href="/zh/tools">免费邮箱合规工具箱</a> 自检域名。' if zh else 'Need a machine transfer or 5-seat team onboarding? Reach us on the <a href="/contact">Contact &amp; Support page</a>. Before sending, verify your domain with the <a href="/tools">Free Email Compliance Toolbox</a>.'}</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -1281,6 +1301,7 @@ def build_site() -> None:
               <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 macOS v{esc(dl['latestVersion'])} (.dmg)</a>
               <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
             </div>
+            <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">{'完整历史发行包与开源工具计划请见 <a href="/zh/open-source">GitHub 开源与官方安全安装包分发中心</a>。' if zh else 'Browse all verified release binaries and open-source trade utilities in the <a href="/open-source">GitHub Open-Source Hub &amp; Installer Feed</a>.'}</p>
           </div>
 
           <div class="tl-item">

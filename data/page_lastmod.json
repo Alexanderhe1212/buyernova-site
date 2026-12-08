@@ -1,19 +1,19 @@
 {
   "/": {
-    "fp": "477b45e9786458bd",
-    "lastmod": "2026-12-07"
+    "fp": "dfd7a0b987ef6678",
+    "lastmod": "2026-12-08"
   },
   "/activate": {
-    "fp": "b2fd8ce9bcae425c",
-    "lastmod": "2026-12-03"
+    "fp": "61bf68e529402a64",
+    "lastmod": "2026-12-08"
   },
   "/activate/success": {
     "fp": "e6e651a15cba2e06",
     "lastmod": "2026-12-02"
   },
   "/changelog": {
-    "fp": "c87ed6fe092e16f4",
-    "lastmod": "2026-12-07"
+    "fp": "a6594f602358f282",
+    "lastmod": "2026-12-08"
   },
   "/contact": {
     "fp": "df41239b3512062a",
@@ -28,8 +28,8 @@
     "lastmod": "2026-12-07"
   },
   "/pricing": {
-    "fp": "8d93262e1095d340",
-    "lastmod": "2026-12-06"
+    "fp": "c04e5bba2f285ad8",
+    "lastmod": "2026-12-08"
   },
   "/privacy": {
     "fp": "fa8fc18518748130",
@@ -40,8 +40,8 @@
     "lastmod": "2026-12-03"
   },
   "/products/buyer-radar": {
-    "fp": "83032f4bcffed2a6",
-    "lastmod": "2026-12-07"
+    "fp": "33fec6275e457fc3",
+    "lastmod": "2026-12-08"
   },
   "/refund": {
     "fp": "438ca70f64e5a0b8",
@@ -68,20 +68,20 @@
     "lastmod": "2026-12-07"
   },
   "/zh": {
-    "fp": "71af2587f525dcae",
-    "lastmod": "2026-12-07"
+    "fp": "77a7415c3b5ab88d",
+    "lastmod": "2026-12-08"
   },
   "/zh/activate": {
-    "fp": "1d3831458d9b533c",
-    "lastmod": "2026-12-03"
+    "fp": "8ccd9b969fcc81a7",
+    "lastmod": "2026-12-08"
   },
   "/zh/activate/success": {
     "fp": "acd5cdf2355f17fc",
     "lastmod": "2026-12-02"
   },
   "/zh/changelog": {
-    "fp": "ede35a231656f7a6",
-    "lastmod": "2026-12-07"
+    "fp": "741a2b1b645315d9",
+    "lastmod": "2026-12-08"
   },
   "/zh/contact": {
     "fp": "0f6235015058582d",
@@ -96,8 +96,8 @@
     "lastmod": "2026-12-07"
   },
   "/zh/pricing": {
-    "fp": "040385f8324a1748",
-    "lastmod": "2026-12-06"
+    "fp": "32ef7bf9b569a868",
+    "lastmod": "2026-12-08"
   },
   "/zh/privacy": {
     "fp": "c9343de9c7cb2123",
@@ -108,8 +108,8 @@
     "lastmod": "2026-12-03"
   },
   "/zh/products/buyer-radar": {
-    "fp": "bd426b031c01e78d",
-    "lastmod": "2026-12-07"
+    "fp": "e5a646d8b20e6ee8",
+    "lastmod": "2026-12-08"
   },
   "/zh/refund": {
     "fp": "3597a75ea420b359",

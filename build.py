@@ -1381,13 +1381,12 @@ def build_site() -> None:
         <div class="timeline">
           <div class="tl-item">
             <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
-            <h3>{'v4.12.0 · 专注 5 家跟单台、5 步中文进展账本、邮件+WhatsApp 准实时同步与多重组合筛选' if zh else 'v4.12.0 · Top-5 Daily Focus Queue, 5-Step Progress Ledger, Near-Instant Email+WhatsApp Sync & Multi-Select Filters'}</h3>
+            <h3>{'v4.12.1 · 四栏实时智能漏斗、50% 新客开发配额保护、多工作区并行巡航与 Mac/Win 一键本地更新' if zh else 'v4.12.1 · Live 4-Stage Smart Funnel, 50% New-Buyer Quota Guard, Parallel Multi-Workspace Autopilot & 1-Click Mac/Win Self-Update'}</h3>
             <ul class="check-list">
-              <li>{'专注 5 家跟单台与 5 步外贸主线：把繁杂的 10 个阶段收拢为「初次开发 → 聊需求 → 报价打样 → 下单出货 → 成交复购」5 步并配 SOP 提示；每天自动筛出最紧要的 5 家真实买家（自动滤除退信、自动休假回复与工单机器人），点「这家搞定了 · 下一家」逐个清零不混乱。' if zh else 'Top-5 Daily Focus Queue & 5-step export workflow: consolidates 10 granular stages into 5 clear milestones with practical SOP hints, surfacing at most 5 genuine priority buyers at a time (filtering out bounces, OOO replies, and ticket bots) with a one-click Done & Next flow.'}</li>
-              <li>{'邮件 + WhatsApp 准实时同步与跨渠道防撞车：macOS 端 12 秒级监听本地 WhatsApp 消息变化、75 秒增量拉取邮件并无感刷新界面（不冲掉正在输入的草稿）；客户在 WhatsApp 回复后自动停发冷邮件催单序列，同名/同域名档案自动合一。' if zh else 'Near-instant Email + WhatsApp sync & cross-channel sequence guard: 12-second local WhatsApp WAL change detection on macOS and 75-second incremental IMAP sync with non-intrusive live UI updates; automatically halts cold email follow-ups once a buyer replies on WhatsApp.'}</li>
-              <li>{'找客户名单多重组合筛选 + CRM 4.2 名片/官网背调：客户名单筛选胶囊支持多选叠加（如「高匹配 + 含决策人 + 已获邮箱 + 含电话/WA」并联动显示命中数），配合离线双架构名片识别、4 步顾问式多语种写信与发件箱独立恢复模式。' if zh else 'Multi-select lead filters & CRM 4.2 dossiers: combine match tier, decision-maker, verified email, and phone/WhatsApp filters simultaneously with live intersection counts, alongside offline Universal card OCR, 4-step consultative copy, and per-inbox recovery pacing.'}</li>
-              <li>{'界面全面归类 + 手机意向通知 + MCP 接入：取消零散的「更多工具 / 工具箱」折叠抽屉，按「今天 · 找客户 · 开发信 · 客户与回复 · 设置」清晰归位；新增飞书 / 企业微信 / 钉钉真人意向回信通知与本地 MCP 接口。' if zh else 'Cleaner navigation, mobile reply alerts & local MCP: every workflow now sits directly under Today, Find Buyers, Outreach, CRM, or Settings with zero hidden grab-bag menus, plus HTTPS webhook alerts for positive buyer replies and local MCP support.'}</li>
-              <li>{'Windows 4.8.0 及以上用户可在软件内一键「重启并更新」。Mac 安装包暂未经过苹果公证：首次打开请右键点「打开」（macOS 15 及以上在「隐私与安全性」里点「仍要打开」）。' if zh else 'Windows users on 4.8.0+ can click “Restart and update” inside the app. The macOS build is not notarized yet: right-click and choose Open on first launch (macOS 15+: Privacy & Security -> Open Anyway).'}</li>
+              <li>{'左侧四栏 15 秒实时漏斗联动：「今天」同屏合并真人意向邮件与待回 WhatsApp 客户；「找客户」只统计符合匹配条件且尚未发信的高匹配潜客，发信后实时减 1 并转入「客户与回复」；已发邮件总台账支持 500 封平滑滚动与表头吸顶。' if zh else 'Live 15-second 4-stage sidebar funnel: Today merges human-intent email replies with waiting WhatsApp buyers; Find Buyers counts only qualified uncontacted leads and shifts them into CRM in real time as emails go out; Sent Mail Ledger supports 500-row smooth scrolling with sticky headers.'}</li>
+              <li>{'50% 新客首封配额保护与历史高回复 ICP 智能优选：自动限制老客户跟进序列最多占用每日/每小时 50% 发信额度，确保每天至少一半配额持续开发全新客户；并按历史真人回复国家、高转化品类、A 级匹配度与决策人直邮自动优先排序。' if zh else '50% new-buyer quota reservation & learned ICP prioritization: caps follow-up sequences at 50% of daily/hourly send capacity so fresh buyer acquisition never stalls, prioritizing leads by historically responsive markets, categories, Grade-A fit, and decision-maker contacts.'}</li>
+              <li>{'多工作区 24 小时并行巡航 + 外贸服务/软件专属获客模板：支持右上角一键切换多个物理隔离的业务工作区，后台守护进程同时独立运行各工作区的自动开发与邮箱同步；新增外贸软件与跨境 B2B 服务行业模式。' if zh else 'Parallel 24/7 multi-workspace daemon & B2B software outreach mode: switch isolated business workspaces in one click from the top bar while the background worker runs each workspace independently, including a dedicated B2B software/service exporter-prospecting template.'}</li>
+              <li>{'macOS + Windows 双端新版本自动提醒与一键本地更新：主工作台与 CRM 顶栏自动检测 GitHub 新版本，校验 SHA-256 与代码签名后一键在本地完成热更新与无缝重启（客户数据库 100% 保留）。' if zh else 'Automatic update reminders & 1-click local self-update on both macOS and Windows: detects new verified releases inside both the main workbench and CRM, verifies SHA-256 checksums and code signatures, and updates locally in place without touching local databases.'}</li>
             </ul>
             <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
               Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
@@ -1399,6 +1398,17 @@ def build_site() -> None:
               <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
             </div>
             <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">{'完整历史发行包与开源工具计划请见 <a href="/zh/open-source">GitHub 开源与官方安全安装包分发中心</a>。' if zh else 'Browse all verified release binaries and open-source trade utilities in the <a href="/open-source">GitHub Open-Source Hub &amp; Installer Feed</a>.'}</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="card-badge">v4.12.0 · 2026-12-08</span>
+            <h3>{'v4.12.0 · 专注 5 家跟单台、5 步中文进展账本、邮件+WhatsApp 准实时同步与多重组合筛选' if zh else 'v4.12.0 · Top-5 Daily Focus Queue, 5-Step Progress Ledger, Near-Instant Email+WhatsApp Sync & Multi-Select Filters'}</h3>
+            <ul class="check-list">
+              <li>{'专注 5 家跟单台与 5 步外贸主线：把繁杂的 10 个阶段收拢为「初次开发 → 聊需求 → 报价打样 → 下单出货 → 成交复购」5 步并配 SOP 提示；每天自动筛出最紧要的 5 家真实买家（自动滤除退信、自动休假回复与工单机器人），点「这家搞定了 · 下一家」逐个清零不混乱。' if zh else 'Top-5 Daily Focus Queue & 5-step export workflow: consolidates 10 granular stages into 5 clear milestones with practical SOP hints, surfacing at most 5 genuine priority buyers at a time (filtering out bounces, OOO replies, and ticket bots) with a one-click Done & Next flow.'}</li>
+              <li>{'邮件 + WhatsApp 准实时同步与跨渠道防撞车：macOS 端 12 秒级监听本地 WhatsApp 消息变化、75 秒增量拉取邮件并无感刷新界面（不冲掉正在输入的草稿）；客户在 WhatsApp 回复后自动停发冷邮件催单序列，同名/同域名档案自动合一。' if zh else 'Near-instant Email + WhatsApp sync & cross-channel sequence guard: 12-second local WhatsApp WAL change detection on macOS and 75-second incremental IMAP sync with non-intrusive live UI updates; automatically halts cold email follow-ups once a buyer replies on WhatsApp.'}</li>
+              <li>{'找客户名单多重组合筛选 + CRM 4.2 名片/官网背调：客户名单筛选胶囊支持多选叠加（如「高匹配 + 含决策人 + 已获邮箱 + 含电话/WA」并联动显示命中数），配合离线双架构名片识别、4 步顾问式多语种写信与发件箱独立恢复模式。' if zh else 'Multi-select lead filters & CRM 4.2 dossiers: combine match tier, decision-maker, verified email, and phone/WhatsApp filters simultaneously with live intersection counts, alongside offline Universal card OCR, 4-step consultative copy, and per-inbox recovery pacing.'}</li>
+              <li>{'界面全面归类 + 手机意向通知 + MCP 接入：取消零散的「更多工具 / 工具箱」折叠抽屉，按「今天 · 找客户 · 开发信 · 客户与回复 · 设置」清晰归位；新增飞书 / 企业微信 / 钉钉真人意向回信通知与本地 MCP 接口。' if zh else 'Cleaner navigation, mobile reply alerts & local MCP: every workflow now sits directly under Today, Find Buyers, Outreach, CRM, or Settings with zero hidden grab-bag menus, plus HTTPS webhook alerts for positive buyer replies and local MCP support.'}</li>
+            </ul>
           </div>
 
           <div class="tl-item">

@@ -1113,6 +1113,7 @@ def build_site() -> None:
                 <tr><td><strong>{'客户与报价数据存储' if zh else 'Buyer & Quote Storage'}</strong></td><td>✅ {'本地 SQLite 文件留在自己 Mac/Windows 硬盘，随时导出 CSV/Excel' if zh else 'Local SQLite file on your Mac/Windows disk; export CSV/Excel anytime'}</td><td>⚠️ {'托管在第三方云服务器，停费后访问受限' if zh else 'Hosted on vendor cloud servers; tied to active billing'}</td></tr>
                 <tr><td><strong>{'邮箱凭证加密方式' if zh else 'Mailbox Credentials'}</strong></td><td>✅ {'macOS Keychain / Windows DPAPI 本机系统级加密' if zh else 'Encrypted locally via macOS Keychain or Windows DPAPI'}</td><td>⚠️ {'授权令牌或 SMTP 凭证保存在云端服务器' if zh else 'OAuth tokens or SMTP keys held in vendor cloud'}</td></tr>
                 <tr><td><strong>{'发信节奏与退信止损' if zh else 'Pacing & Bounce Guard'}</strong></td><td>✅ {'发信前本地 MX 核验，默认 30 封/天（每周 +10）起步，5% 硬退信自动熔断' if zh else 'Pre-send local MX check, 30/day (+10/week) ramp, 5% hard-bounce auto-pause'}</td><td>⚠️ {'共享云端发信池或缺乏保守阶梯保护' if zh else 'Shared sending infrastructure or manual pacing'}</td></tr>
+                <tr><td><strong>{'多语言界面与多工作区（v4.13.0）' if zh else 'Multi-Language UI & Workspaces (v4.13.0)'}</strong></td><td>✅ {'工作台/CRM/欢迎页 8 语种实时切换 + 物理隔离多工作区并行巡航与 Trusted-MX 快速审核通道' if zh else '8-language real-time UI switcher across Workbench/CRM/Welcome + parallel isolated workspaces & trusted-MX review fast-lane'}</td><td>⚠️ {'多团队或子品牌常需额外开通企业版席位' if zh else 'Multi-brand workspaces often gated behind enterprise tiers'}</td></tr>
                 <tr><td><strong>{'年度授权成本核算' if zh else 'Annual Cost Math'}</strong></td><td>🔥 {'单机年卡 ¥1,280/年（$199）；5 席团队版 ¥2,980/年（$499，5 台电脑），一次性付款无自动扣费' if zh else 'Pro $199/yr (¥1,280); 5-Seat Team $499/yr (¥2,980 for 5 machines); one-time payment, no auto-renewal'}</td><td>❌ {'按人头按月循环扣费，团队扩编成本线性上涨' if zh else 'Recurring monthly per-seat fees that multiply with every rep'}</td></tr>
                 <tr><td><strong>{'低门槛实测路径' if zh else 'Low-Friction Trial'}</strong></td><td>✅ {'新机免码试搜 3 次 + ¥39（$9）24 小时体验卡（48h 升年卡全额抵扣）' if zh else '3 free sandbox searches + $9 (¥39) 24-Hour Pass (100% credited within 48h)'}</td><td>⚠️ {'常见需先绑信用卡并开启自动续费' if zh else 'Often requires upfront card and auto-renewing trial'}</td></tr>
               </tbody>
@@ -1686,12 +1687,11 @@ def build_site() -> None:
         <div class="timeline">
           <div class="tl-item">
             <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
-            <h3>{'v4.12.1 · 四栏实时智能漏斗、50% 新客开发配额保护、多工作区并行巡航与 Mac/Win 一键本地更新' if zh else 'v4.12.1 · Live 4-Stage Smart Funnel, 50% New-Buyer Quota Guard, Parallel Multi-Workspace Autopilot & 1-Click Mac/Win Self-Update'}</h3>
+            <h3>{'v4.13.0 · 工作台/CRM/欢迎页 8 语种实时界面切换与多工作区高频调度优化' if zh else 'v4.13.0 · 8-Language Real-Time UI Switcher Across Workbench, CRM & Welcome + Fast Workspace Tick Scheduling'}</h3>
             <ul class="check-list">
-              <li>{'左侧四栏 15 秒实时漏斗联动：「今天」同屏合并真人意向邮件与待回 WhatsApp 客户；「找客户」只统计符合匹配条件且尚未发信的高匹配潜客，发信后实时减 1 并转入「客户与回复」；已发邮件总台账支持 500 封平滑滚动与表头吸顶。' if zh else 'Live 15-second 4-stage sidebar funnel: Today merges human-intent email replies with waiting WhatsApp buyers; Find Buyers counts only qualified uncontacted leads and shifts them into CRM in real time as emails go out; Sent Mail Ledger supports 500-row smooth scrolling with sticky headers.'}</li>
-              <li>{'50% 新客首封配额保护与历史高回复 ICP 智能优选：自动限制老客户跟进序列最多占用每日/每小时 50% 发信额度，确保每天至少一半配额持续开发全新客户；并按历史真人回复国家、高转化品类、A 级匹配度与决策人直邮自动优先排序。' if zh else '50% new-buyer quota reservation & learned ICP prioritization: caps follow-up sequences at 50% of daily/hourly send capacity so fresh buyer acquisition never stalls, prioritizing leads by historically responsive markets, categories, Grade-A fit, and decision-maker contacts.'}</li>
-              <li>{'多工作区 24 小时并行巡航 + 外贸服务/软件专属获客模板：支持右上角一键切换多个物理隔离的业务工作区，后台守护进程同时独立运行各工作区的自动开发与邮箱同步；新增外贸软件与跨境 B2B 服务行业模式。' if zh else 'Parallel 24/7 multi-workspace daemon & B2B software outreach mode: switch isolated business workspaces in one click from the top bar while the background worker runs each workspace independently, including a dedicated B2B software/service exporter-prospecting template.'}</li>
-              <li>{'macOS + Windows 双端新版本自动提醒与一键本地更新：主工作台与 CRM 顶栏自动检测 GitHub 新版本，校验 SHA-256 与代码签名后一键在本地完成热更新与无缝重启（客户数据库 100% 保留）。' if zh else 'Automatic update reminders & 1-click local self-update on both macOS and Windows: detects new verified releases inside both the main workbench and CRM, verifies SHA-256 checksums and code signatures, and updates locally in place without touching local databases.'}</li>
+              <li>{'8 种界面语言实时一键切换：在主工作台、CRM 客户管理与首次欢迎页的明暗主题按钮旁新增 8 语种即时切换器，跨国团队与外贸业务员无需重启软件即可无缝切换界面语言。' if zh else '8-language real-time UI switcher: placed directly beside the brightness toggle across the Workbench, CRM, and Welcome screens so international export teams can switch interface languages instantaneously without restarting.'}</li>
+              <li>{'多工作区高频任务优先调度：后台守护进程优先响应活跃工作区的快速巡航与收信任务，避免被 2 小时周期的公开招标检索阻塞。' if zh else 'Fast workspace tick prioritization: background daemon now prioritizes rapid active-workspace ticks ahead of 2-hour tender scans for snappier CRM and inbox responsiveness.'}</li>
+              <li>{'Windows 子工作区 SQLite 句柄清理与稳定性加固：修复 Windows 端多子工作区切换与测试时的 SQLite 文件句柄释放问题，确保长时间本地运行零锁库。' if zh else 'Windows SQLite sub-workspace stability fix: ensures clean SQLite file handle release during sub-workspace switching and automated verification on Windows x64.'}</li>
             </ul>
             <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
               Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
@@ -1703,6 +1703,27 @@ def build_site() -> None:
               <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
             </div>
             <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">{'完整历史发行包与开源工具计划请见 <a href="/zh/open-source">GitHub 开源与官方安全安装包分发中心</a>。' if zh else 'Browse all verified release binaries and open-source trade utilities in the <a href="/open-source">GitHub Open-Source Hub &amp; Installer Feed</a>.'}</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="card-badge">v4.12.2 · 2026-12-08</span>
+            <h3>{'v4.12.2 · 子工作区 AI 配置继承、下游买家预设自愈、品牌称呼/邮箱质检门与 Trusted-MX 快速审核通道' if zh else 'v4.12.2 · Sub-Workspace AI Inheritance, Buyer Preset Self-Healing, Brand Greeting/Email Gates & Trusted-MX Review Fast-Lane'}</h3>
+            <ul class="check-list">
+              <li>{'子工作区自动继承主工作区 AI 密钥配置：新建独立品牌或品类子工作区时无需重复配置大模型 API 密钥，开箱即用。' if zh else 'Sub-workspace AI inheritance: newly created product or brand sub-workspaces automatically inherit configured AI credentials without redundant setup.'}</li>
+              <li>{'下游买家预设自动自愈与品牌称呼/邮箱门禁：自动修正不完整的下游买家行业预设，并在发信前强化品牌称呼与收件邮箱格式门禁，进一步压低退信与误发。' if zh else 'Downstream buyer preset self-healing & brand greeting/email quality gates: repairs incomplete downstream buyer presets and enforces stricter greeting and mailbox validation before dispatch.'}</li>
+              <li>{'Trusted-MX 可信邮箱服务器快速审核通道：通过权威 MX 校验的企业域名买家进入快速审核流，加速高匹配潜客进入联系队列。' if zh else 'Trusted-MX review fast-lane: leads whose domains pass trusted mail-server verification move faster through review into your outreach queue.'}</li>
+            </ul>
+          </div>
+
+          <div class="tl-item">
+            <span class="card-badge">v4.12.1 · 2026-12-08</span>
+            <h3>{'v4.12.1 · 四栏实时智能漏斗、50% 新客开发配额保护、多工作区并行巡航与 Mac/Win 一键本地更新' if zh else 'v4.12.1 · Live 4-Stage Smart Funnel, 50% New-Buyer Quota Guard, Parallel Multi-Workspace Autopilot & 1-Click Mac/Win Self-Update'}</h3>
+            <ul class="check-list">
+              <li>{'左侧四栏 15 秒实时漏斗联动：「今天」同屏合并真人意向邮件与待回 WhatsApp 客户；「找客户」只统计符合匹配条件且尚未发信的高匹配潜客，发信后实时减 1 并转入「客户与回复」；已发邮件总台账支持 500 封平滑滚动与表头吸顶。' if zh else 'Live 15-second 4-stage sidebar funnel: Today merges human-intent email replies with waiting WhatsApp buyers; Find Buyers counts only qualified uncontacted leads and shifts them into CRM in real time as emails go out; Sent Mail Ledger supports 500-row smooth scrolling with sticky headers.'}</li>
+              <li>{'50% 新客首封配额保护与历史高回复 ICP 智能优选：自动限制老客户跟进序列最多占用每日/每小时 50% 发信额度，确保每天至少一半配额持续开发全新客户；并按历史真人回复国家、高转化品类、A 级匹配度与决策人直邮自动优先排序。' if zh else '50% new-buyer quota reservation & learned ICP prioritization: caps follow-up sequences at 50% of daily/hourly send capacity so fresh buyer acquisition never stalls, prioritizing leads by historically responsive markets, categories, Grade-A fit, and decision-maker contacts.'}</li>
+              <li>{'多工作区 24 小时并行巡航 + 外贸服务/软件专属获客模板：支持右上角一键切换多个物理隔离的业务工作区，后台守护进程同时独立运行各工作区的自动开发与邮箱同步；新增外贸软件与跨境 B2B 服务行业模式。' if zh else 'Parallel 24/7 multi-workspace daemon & B2B software outreach mode: switch isolated business workspaces in one click from the top bar while the background worker runs each workspace independently, including a dedicated B2B software/service exporter-prospecting template.'}</li>
+              <li>{'macOS + Windows 双端新版本自动提醒与一键本地更新：主工作台与 CRM 顶栏自动检测 GitHub 新版本，校验 SHA-256 与代码签名后一键在本地完成热更新与无缝重启（客户数据库 100% 保留）。' if zh else 'Automatic update reminders & 1-click local self-update on both macOS and Windows: detects new verified releases inside both the main workbench and CRM, verifies SHA-256 checksums and code signatures, and updates locally in place without touching local databases.'}</li>
+            </ul>
           </div>
 
           <div class="tl-item">
@@ -1955,8 +1976,8 @@ def build_site() -> None:
         <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / {'免费工具' if zh else 'Free Tools'}</p>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线套件 · 无需注册 · 保护外贸发件域名信誉' if zh else 'FREE INTERACTIVE SUITE · ZERO SIGNUP · PROTECT SENDER REPUTATION'}</div>
-          <h1 style="font-size:clamp(30px,4.6vw,48px);line-height:1.12;margin:0 0 14px">{'外贸 B2B 邮箱送达率 3 件套免费工具' if zh else 'Free B2B Email Deliverability Suite (3 Interactive Tools)'}</h1>
-          <p style="margin:0;color:var(--muted);font-size:16px">{'从 DNS 记录生成、实时域名解析体检，到开发信文案垃圾词检测，完整覆盖外贸发信前 3 个核心环节，全部免费且零账号门槛。' if zh else 'Cover every pre-send deliverability check before reaching international buyers: generate clean SPF & DMARC records, verify live DNS authentication, and audit your cold email copy locally.'}</p>
+          <h1 style="font-size:clamp(30px,4.6vw,48px);line-height:1.12;margin:0 0 14px">{'外贸 B2B 邮箱送达率与 SEO/GEO 免费工具箱' if zh else 'Free B2B Email Deliverability & SEO/GEO Tools Suite'}</h1>
+          <p style="margin:0;color:var(--muted);font-size:16px">{'BuyerNova 免费工具箱提供 4 款无需注册、本地优先的外贸增长实用工具：在线生成合规 SPF 与 DMARC 记录、通过 Cloudflare DoH 实时检测发件域名 MX/SPF/DKIM/DMARC 健康度、纯前端排查开发信垃圾触发词，以及开源 SEO & GEO 一键体检与 30 天 AI 增长方案插件，全部零账号门槛即可立即使用。' if zh else 'BuyerNova offers four free, zero-signup utilities built for export teams and indie founders: generate compliant SPF and DMARC DNS records under the RFC 7208 10-lookup limit, run live Cloudflare DoH domain authentication scans, audit cold email copy locally in your browser, and check any webpage with our open-source SEO and GEO One-Click Auditor Chrome Extension and CLI.'}</p>
         </div>
 
         <div class="tools-funnel-bar" aria-label="{'外贸发信全链路步骤' if zh else 'Full-funnel deliverability workflow'}">
@@ -2030,6 +2051,45 @@ def build_site() -> None:
               <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/spf-dmarc-record-generator">{'立即生成 SPF & DMARC →' if zh else 'Generate SPF & DMARC →'}</a>
             </div>
           </article>
+
+          <article class="tool-hub-card">
+            <div>
+              <span class="tool-hub-step">🚀 {'开源插件 4 · SEO & GEO 体检修复' if zh else 'OPEN SOURCE 4 · CHROME + CLI + MCP'}</span>
+              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'SEO & GEO 一键体检与 30 天 AI 增长插件 (v2.3)' if zh else 'SEO & GEO One-Click Auditor & 30-Day AI Growth Kit (v2.3)'}</h2>
+              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'MIT 开源零依赖工具包：支持 Chrome 插件（EN/中文双语）、npx 命令行与 MCP Server。一键比对静态 HTML 与实时 DOM，展开即复制修复代码并生成可直接交给 AI 执行的 30 天增长方案。' if zh else 'Zero-dependency MIT toolkit spanning a Chrome Extension (EN/ZH), npx CLI, and stdio MCP Server. Compares raw server HTML vs live DOM, expands copy-paste code fixes, and exports a 30-day AI-executable growth plan.'}</p>
+              <ul class="tool-hub-list">
+                <li>{'12 项 Google/Bing/AI 搜索体检 + 每项标红直接展开修复代码' if zh else '12-point zero-JS SEO & GEO audit with inline Fix Code drawer'}</li>
+                <li>{'一键复制 AI 修复提示词与 30 天 SEO/GEO 流量增长方案' if zh else '1-click AI Fix Prompt + tailored 30-Day AI Growth Plan (.md)'}</li>
+                <li>{'100% 本地浏览器运行，零数据上传，含 1080x1350 红绿体检卡导出' if zh else '100% local execution, zero telemetry, 1080x1350 PNG Scorecard'}</li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary" style="width:100%;justify-content:center" href="https://github.com/Alexanderhe1212/open-backlink-kit/releases/tag/v2.3.0" target="_blank" rel="noopener">{'免费下载 Chrome 插件 / GitHub 源码 →' if zh else 'Free Download Chrome Extension & CLI →'}</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="card" style="margin:24px 0">
+          <span class="card-badge">{'📊 免费工具能力对照表 · 零注册零数据上传' if zh else '📊 FREE TOOLKIT MATRIX · ZERO SIGNUP & LOCAL-FIRST'}</span>
+          <h2 style="margin:10px 0 12px;font-size:22px">{'4 款免费工具适用场景与核心输出一览' if zh else 'Quick Comparison: Which Free Tool to Run First'}</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'免费工具' if zh else 'Free Tool'}</th>
+                  <th>{'解决的核心问题' if zh else 'Primary Problem Solved'}</th>
+                  <th>{'运行方式与隐私' if zh else 'Execution & Privacy'}</th>
+                  <th>{'直接交付输出' if zh else 'Actionable Output'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong><a href="{pfx}/tools/spf-dmarc-record-generator">{'SPF & DMARC 记录生成器' if zh else 'SPF & DMARC Record Generator'}</a></strong></td><td>{'合并多邮箱服务商并防止超过 RFC 7208 的 10 次查询上限' if zh else 'Merge mail providers without breaking the RFC 7208 10-lookup cap'}</td><td>{'100% 浏览器本地计算' if zh else '100% browser local'}</td><td>{'可复制 TXT 记录 + 域名后台配置清单' if zh else 'Copy-paste TXT records + DNS checklist'}</td></tr>
+                <tr><td><strong><a href="{pfx}/tools/domain-health-checker">{'域名邮箱健康体检' if zh else 'Domain Email Health Checker'}</a></strong></td><td>{'核验 MX、SPF、DKIM 与 DMARC 是否就绪，降低进垃圾箱风险' if zh else 'Verify live MX, SPF, DKIM, and DMARC before cold outreach'}</td><td>{'Cloudflare DoH 实时只读查询' if zh else 'Live read-only Cloudflare DoH'}</td><td>{'0-100 评分 + 30/天 (+10/周) 养号表' if zh else '0-100 score + 30/day (+10/wk) ramp plan'}</td></tr>
+                <tr><td><strong><a href="{pfx}/tools/cold-email-deliverability-checker">{'开发信垃圾词检测' if zh else 'Cold Email Copy Checker'}</a></strong></td><td>{'排查 35+ 垃圾触发词、伪造 Re:、短链与过长篇幅' if zh else 'Catch 35+ spam phrases, fake Re:, short links, and bloated drafts'}</td><td>{'100% 浏览器本地，零上传' if zh else '100% client-side, zero upload'}</td><td>{'风险高亮 + 50-125 词精简建议' if zh else 'Inline risk highlights + length guidance'}</td></tr>
+                <tr><td><strong><a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'SEO & GEO 一键体检插件' if zh else 'SEO & GEO One-Click Auditor'}</a></strong></td><td>{'排查官网零 JS 可读性、Schema/表格缺失与 AI 爬虫拦截' if zh else 'Detect CSR/JS invisibility, missing Schema/tables & blocked AI bots'}</td><td>{'本地 Chrome 扩展 / npx / MCP' if zh else 'Local Chrome Ext / npx / MCP'}</td><td>{'代码补丁 + AI 提示词 + 30 天增长方案' if zh else 'Fix snippets + AI prompt + 30d plan'}</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="dhc-cta-box">

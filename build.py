@@ -2041,11 +2041,11 @@ def build_site() -> None:
         <div class="timeline">
           <div class="tl-item">
             <span class="card-badge">LATEST RELEASE · v{esc(dl['latestVersion'])} · {esc(dl['releaseDate'])}</span>
-            <h3>{'v4.13.0 · 工作台/CRM/欢迎页 8 语种实时界面切换与多工作区高频调度优化' if zh else 'v4.13.0 · 8-Language Real-Time UI Switcher Across Workbench, CRM & Welcome + Fast Workspace Tick Scheduling'}</h3>
+            <h3>{'v4.14.0 · 免填机器码一键在线购买（BNO 短口令秒激活 + 自助换机 + 5席共享口令）与 8 语种深度精修' if zh else 'v4.14.0 · Zero-Friction Pay-First Checkout (Instant BNO Activation Pass + Self-Service PC Transfer + 5-Seat Team Pass) & Deep 8-Language Polish'}</h3>
             <ul class="check-list">
-              <li>{'8 种界面语言实时一键切换：在主工作台、CRM 客户管理与首次欢迎页的明暗主题按钮旁新增 8 语种即时切换器，跨国团队与外贸业务员无需重启软件即可无缝切换界面语言。' if zh else '8-language real-time UI switcher: placed directly beside the brightness toggle across the Workbench, CRM, and Welcome screens so international export teams can switch interface languages instantaneously without restarting.'}</li>
-              <li>{'多工作区高频任务优先调度：后台守护进程优先响应活跃工作区的快速巡航与收信任务，避免被 2 小时周期的公开招标检索阻塞。' if zh else 'Fast workspace tick prioritization: background daemon now prioritizes rapid active-workspace ticks ahead of 2-hour tender scans for snappier CRM and inbox responsiveness.'}</li>
-              <li>{'Windows 子工作区 SQLite 句柄清理与稳定性加固：修复 Windows 端多子工作区切换与测试时的 SQLite 文件句柄释放问题，确保长时间本地运行零锁库。' if zh else 'Windows SQLite sub-workspace stability fix: ensures clean SQLite file handle release during sub-workspace switching and automated verification on Windows x64.'}</li>
+              <li>{'免机器码极速购买与一键激活：官网付款不再要求预先下载查填 17 位机器码，结账后 3 秒自动签发 BNO 短激活口令，打开桌面端粘贴口令即可自动完成底层硬件加密绑定（5 席团队版同一口令可直接激活 5 台电脑）。' if zh else '1-click pay-first checkout & BNO short activation pass: no machine ID needed before payment—receive an instant BNO pass right after checkout and paste it inside BuyerNova to auto-bind hardware in 1 click (Team passes unlock up to 5 machines).'}</li>
+              <li>{'免费自助换机迁移：年卡与月卡用户在重装系统或更换新电脑时，在软件激活页点击「确认换机」即可自动解绑旧设备并迁移授权，无需等待人工重签。' if zh else 'Self-service PC transfer: Pro and Team users can transfer their license to a new computer directly inside the activation screen with automatic old-device unbinding.'}</li>
+              <li>{'8 语种界面全量精修（2,543+ 词条零夹杂）：完整覆盖主工作台、CRM 3.0、激活页及后台 24h 实时运行控制台全部动态播报。' if zh else 'Deep 8-language localization polish (2,543+ exact entries): full zero-leak coverage across Workbench, CRM 3.0, Activation, and live 24/7 console feeds.'}</li>
             </ul>
             <p style="font-size:12px;color:var(--muted);margin:8px 0 12px;font-family:monospace;word-break:break-all">
               Windows SHA-256: {esc(dl.get('windowsSha256', ''))}<br>
@@ -2057,6 +2057,16 @@ def build_site() -> None:
               <a class="btn btn-secondary btn-sm" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 SHA256SUMS.txt</a>
             </div>
             <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">{'完整历史发行包与开源工具计划请见 <a href="/zh/open-source">GitHub 开源与官方安全安装包分发中心</a>。' if zh else 'Browse all verified release binaries and open-source trade utilities in the <a href="/open-source">GitHub Open-Source Hub &amp; Installer Feed</a>.'}</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="card-badge">v4.13.1 · 2026-12-09</span>
+            <h3>{'v4.13.1 · 工作台/CRM/欢迎页 8 语种实时界面切换与多工作区高频调度优化' if zh else 'v4.13.1 · 8-Language Real-Time UI Switcher Across Workbench, CRM & Welcome + Fast Workspace Tick Scheduling'}</h3>
+            <ul class="check-list">
+              <li>{'8 种界面语言实时一键切换：在主工作台、CRM 客户管理与首次欢迎页的明暗主题按钮旁新增 8 语种即时切换器，跨国团队与外贸业务员无需重启软件即可无缝切换界面语言。' if zh else '8-language real-time UI switcher: placed directly beside the brightness toggle across the Workbench, CRM, and Welcome screens so international export teams can switch interface languages instantaneously without restarting.'}</li>
+              <li>{'多工作区高频任务优先调度：后台守护进程优先响应活跃工作区的快速巡航与收信任务，避免被 2 小时周期的公开招标检索阻塞。' if zh else 'Fast workspace tick prioritization: background daemon now prioritizes rapid active-workspace ticks ahead of 2-hour tender scans for snappier CRM and inbox responsiveness.'}</li>
+              <li>{'Windows 子工作区 SQLite 句柄清理与稳定性加固：修复 Windows 端多子工作区切换与测试时的 SQLite 文件句柄释放问题，确保长时间本地运行零锁库。' if zh else 'Windows SQLite sub-workspace stability fix: ensures clean SQLite file handle release during sub-workspace switching and automated verification on Windows x64.'}</li>
+            </ul>
           </div>
 
           <div class="tl-item">

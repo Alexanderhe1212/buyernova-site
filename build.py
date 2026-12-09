@@ -224,6 +224,7 @@ def build_site() -> None:
           <p class="footer-h">{'外贸获客工程专栏' if zh else 'Growth Playbooks'}</p>
           <ul>
             <li><a href="{'/zh/solutions/europe-b2b-importer-discovery' if zh else '/solutions/europe-b2b-importer-discovery'}">{'欧洲小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery'}</a></li>
+            <li><a href="{'/zh/solutions/export-factory-local-crm' if zh else '/solutions/export-factory-local-crm'}">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
             <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费外贸送达率工具箱（3 款）' if zh else 'Free Deliverability Tools Hub (3)'}</a></li>
@@ -1028,7 +1029,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>主攻欧洲德法西意荷波小语种市场？查看 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商与区域批发商开发方案（含 6 国母语关键词与法定公示页对照表）</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱（SPF/DKIM/DMARC 体检、文案检测与记录生成）</a>；需要 5 席团队版演示欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Use-case playbooks &amp; pre-send tools:</strong> Targeting Germany, France, Spain, Italy, the Netherlands, or Poland? Read our <a href="/solutions/europe-b2b-importer-discovery">Europe B2B Importer Discovery workflow with native keyword and legal-notice tables</a>. Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox (SPF/DKIM/DMARC Health, Copy Check &amp; DNS Generator)</a>, or <a href="/contact">request a 5-seat team walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>主攻欧洲德法西意荷波小语种市场？查看 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商与区域批发商开发方案</a>；外贸工厂与工贸一体团队想防止业务员离职带走客户名单并隔离多条产线，查看 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 与客户开发方案</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a>；需要 5 席团队版演示欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Use-case playbooks &amp; pre-send tools:</strong> Targeting Europe? Read our <a href="/solutions/europe-b2b-importer-discovery">Europe B2B Importer Discovery playbook</a>. Running an OEM/ODM manufacturing sales team? See our <a href="/solutions/export-factory-local-crm">Local-First Export Factory CRM &amp; Buyer Research solution</a>. Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox</a>, or <a href="/contact">request a 5-seat team walkthrough</a>.'}</p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
         </div>
       </div>
@@ -1133,7 +1134,7 @@ def build_site() -> None:
             <a class="btn btn-primary btn-sm" href="{pfx}/tools">🧰 {'使用 3 合 1 免费外贸邮箱合规工具箱 →' if zh else 'Open 3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案：' if zh else 'Flagship use case: '}<a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南（含母语词表与 Impressum 提取流程）' if zh else 'Europe B2B Importer Discovery (Native Keywords, EU Legal Notice Pages & Local CRM)'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案：' if zh else 'Flagship use cases: '}<a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'安全与合规参考：' if zh else 'Verification &amp; trust links: '}<a href="{pfx}/open-source">{'GitHub 官方安全安装包与 SHA-256 校验中心' if zh else 'GitHub Official Installer Hub &amp; SHA-256 Checksums'}</a> · <a href="{pfx}/changelog">{'查看 v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Release Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 数据私有承诺与隐私政策' if zh else 'Local-First SQLite Privacy Policy'}</a></p>
         </div>
       </div>
@@ -1379,7 +1380,7 @@ def build_site() -> None:
             <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">{'⚡ 开通 24h 体验卡（¥39）' if zh else '⚡ Get 24-Hour Pass ($9)'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">{'查看完整价格与版本对比 →' if zh else 'Compare All Plans & Pricing →'}</a>
           </div>
-          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸阅读与免费工具：' if zh else 'Related guides &amp; free tools: '}<a href="{pfx}/docs/minor-language-b2b-buyer-discovery">{'24 国小语种搜客原理详解' if zh else '24-Language Native Search Deep Dive'}</a> · <a href="{pfx}/docs/hardware-tools-b2b-distributor-outreach-guide">{'欧洲与拉美五金批发商开发指南' if zh else 'European &amp; LatAm Hardware Distributor Guide'}</a> · <a href="{pfx}/tools/domain-health-checker">{'免费检测企业邮 SPF/DKIM/DMARC 状态' if zh else 'Free Domain SPF/DKIM/DMARC Health Checker'}</a></p>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸阅读与免费工具：' if zh else 'Related solutions, guides &amp; free tools: '}<a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 方案' if zh else 'Local-First Export Factory CRM Solution'}</a> · <a href="{pfx}/docs/minor-language-b2b-buyer-discovery">{'24 国小语种搜客原理详解' if zh else '24-Language Native Search Deep Dive'}</a> · <a href="{pfx}/docs/hardware-tools-b2b-distributor-outreach-guide">{'欧洲与拉美五金批发商开发指南' if zh else 'European &amp; LatAm Hardware Distributor Guide'}</a> · <a href="{pfx}/tools/domain-health-checker">{'免费检测企业邮 SPF/DKIM/DMARC 状态' if zh else 'Free Domain SPF/DKIM/DMARC Health Checker'}</a></p>
         </div>
       </div>
     </section>
@@ -1427,6 +1428,317 @@ def build_site() -> None:
             ),
             eu_sol_body,
             eu_sol_graph,
+            active_nav="radar",
+        )
+
+        # 3C. FLAGSHIP USE-CASE LANDING PAGE: /solutions/export-factory-local-crm
+        factory_sol_url = f"{site_url}{pfx}/solutions/export-factory-local-crm"
+        factory_cmp_rows = (
+            [
+                (
+                    "客户名单私有权与离职防飞单",
+                    "所有客户档案、报价单、PI 与跟进记录保存在公司电脑本地 SQLite（WAL 模式），交接只需拷贝本机数据目录，离职无法带走云端全库",
+                    "数据托管在第三方海外或云端服务器，账号权限管理复杂，导出表格容易导致名单流失",
+                    "分散在业务员个人电脑与聊天记录中，人员离职后历史报价与客户背景几乎全部断层",
+                ),
+                (
+                    "邮箱凭证与本机加密标准",
+                    "企业邮授权码调用 macOS Keychain 或 Windows DPAPI 系统级加密存储，不写明文文件",
+                    "需将企业邮 OAuth 令牌或 SMTP 密码托管到第三方云平台服务器",
+                    "密码和客户表常明文留在桌面或共享盘，缺少统一安全边界",
+                ),
+                (
+                    "计费模式与年度成本",
+                    "一次性年付授权：专业版 ¥1,280（$199/年，含 2 次换机），5 席团队版 ¥2,980（$499/年），无按条点数费",
+                    "按席位按月持续订阅，叠加联系人点数或发信额度包后，团队年度支出持续攀升",
+                    "表格本身免费，但隐性成本体现在重复跟进、漏报与业务员离职造成的客户流失",
+                ),
+                (
+                    "发件域名信誉与送达保护",
+                    "直连工厂自有企业邮，发信前本地 MX + SMTP RCPT 预检，30 封/天（每周 +10，上限 150 封/天）保守养号，7 天硬退信超 5% 自动熔断",
+                    "部分云端发信工具依赖共享 IP 池，容易受同池其他租户牵连影响域名信誉",
+                    "无前置邮箱校验与硬退信熔断，容易误发无效地址导致企业邮域名进垃圾箱",
+                ),
+                (
+                    "OEM / ODM 多产线与多品牌隔离",
+                    "支持右上角一键切换多个物理隔离的业务工作区，后台多工作区守护进程独立巡航与同步邮箱",
+                    "多子品牌或多产线隔离通常被锁定在更高阶的企业版套餐中",
+                    "靠建不同文件夹与表格标签区分，极易串单或发错公司抬头",
+                ),
+                (
+                    "新客开发配额与跨国团队界面",
+                    "50% 新客开发配额保护（老客跟进最多占一半额度）+ 8 语种实时界面一键切换，无需重启",
+                    "跟进队列容易挤占新客配额，多语种界面支持参差不齐",
+                    "全靠人工盯表排期，业务一忙就停止开发新买家",
+                ),
+                (
+                    "离线可用性与自动备份",
+                    "本机离线可随时查档复盘，支持每日自动快照（保留 30 份日备份与 12 份月备份）",
+                    "强依赖外网连接与云服务商稳定性，停服或欠费即无法访问历史记录",
+                    "依赖人工手动拷贝，误删或硬盘故障后难以恢复完整时间线",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Buyer List Ownership & Turnover Protection",
+                    "All buyer profiles, quotes, PIs, and outreach logs stay in local SQLite (WAL mode) on company machines for clean internal handover",
+                    "Customer lists live on third-party cloud servers where bulk exports and shared logins complicate turnover governance",
+                    "Scattered across individual laptops and chat threads, causing immediate history loss when a rep leaves",
+                ),
+                (
+                    "Mailbox Credential Security",
+                    "Mailbox app passwords encrypted via native macOS Keychain or Windows DPAPI, never saved in plain text",
+                    "Requires delegating corporate mailbox OAuth tokens or SMTP credentials to remote vendor servers",
+                    "Credentials and contact sheets frequently sit unencrypted in shared folders or local downloads",
+                ),
+                (
+                    "Licensing & Annual Cost",
+                    "Predictable annual desktop licensing: $199/yr Pro (2 free PC transfers/yr) or $499/yr 5-Seat Team, with no per-credit fees",
+                    "Recurring per-seat monthly subscriptions plus contact-credit add-ons that scale up every quarter",
+                    "No software fee, but high hidden cost from missed follow-ups, duplicate quotes, and lost buyer history",
+                ),
+                (
+                    "Sending Infrastructure & Domain Safety",
+                    "Sends directly through your own corporate mailbox with local MX/SMTP pre-check, 30/day (+10/week, 150/day cap) ramp, and 5% hard-bounce auto-pause",
+                    "Shared-IP cloud relays can expose your corporate domain reputation to unrelated tenants on the same sending pool",
+                    "No automated MX/SMTP screening or bounce circuit breaker, risking domain blocks from invalid addresses",
+                ),
+                (
+                    "OEM / ODM Multi-Line Isolation",
+                    "Physically isolated multi-workspace architecture with an independent background daemon for each factory line, sub-brand, or territory",
+                    "Multi-workspace or multi-brand separation is commonly gated behind higher enterprise tiers",
+                    "Managed through separate folders and tabs, making cross-brand mix-ups and wrong templates easy",
+                ),
+                (
+                    "New-Buyer Quota & Multilingual UI",
+                    "50% new-buyer quota guard prevents follow-ups from starving fresh prospecting, paired with an 8-language real-time UI switcher",
+                    "Follow-up sequences often consume daily send limits and stall new lead acquisition",
+                    "Manual scheduling means prospecting stops whenever active quoting gets busy",
+                ),
+                (
+                    "Offline Access & Local Backups",
+                    "Full offline read access to buyer history and automated local backup rotation (30 daily and 12 monthly snapshots)",
+                    "Requires constant cloud connectivity and active billing to access your own historical records",
+                    "Depends on manual file copies, leaving teams exposed to accidental overwrites",
+                ),
+            ]
+        )
+        factory_cmp_table_rows = "".join(
+            f"<tr><td><strong>{esc(r[0])}</strong></td><td>{esc(r[1])}</td><td>{esc(r[2])}</td><td>{esc(r[3])}</td></tr>"
+            for r in factory_cmp_rows
+        )
+        factory_faqs = (
+            [
+                (
+                    "外贸业务员离职时，本地化 SQLite 外贸 CRM 如何防止客户名单和报价记录丢失？",
+                    "BuyerNova 将客户档案、报价单版本、PI 记录与全量发信台账保存在公司办公电脑的本地 SQLite 数据库（crm.sqlite）中，并支持每日自动快照（保留 30 份日备份与 12 份月备份）。业务员离职交接时，主管直接接管公司电脑工作区或拷贝本机数据目录即可完整保留跟进上下文，无需把核心客户库上传到第三方云端平台。",
+                ),
+                (
+                    "工厂同时做多条 OEM / ODM 产线或不同外贸独立站，如何避免发错邮件和串客？",
+                    "BuyerNova v4.13.0 内置物理隔离的多工作区守护进程。您可以为每条产线、子品牌或目标大区建立独立工作区，每个工作区拥有独立的 SQLite 客户库、企业邮发送配置、模板与发信配额，支持右上角一键切换并在后台并行巡航，彻底避免不同产线之间串客或错用抬头。",
+                ),
+                (
+                    "为什么不用共享 IP 的云端发信工具，而坚持直连工厂自己的企业邮？",
+                    "共享 IP 云端发信池容易因同池其他用户的低质量列表拖累整体信誉，反而伤害工厂主域名。BuyerNova 坚持直连工厂自有企业邮（如腾讯企业邮、阿里企业邮、Google Workspace、Microsoft 365），遵守 RFC 7208（SPF）、RFC 6376（DKIM）与 RFC 7489（DMARC）认证标准，配合 30 封/天（每周 +10，上限 150 封/天）保守养号与 7 天硬退信超 5% 自动熔断，长期保护域名信誉。",
+                ),
+                (
+                    "工厂团队想先测试效果再采购 5 席团队版，具体的试用和抵扣规则是什么？",
+                    "下载 macOS 或 Windows 桌面安装包（内置完整运行环境，无需配置 Python）后，新电脑无需绑卡即可免码试搜 3 次。若需在真实产线词上完整测试本地买家研究、多工作区与最多 25 封发信，可开通 ¥39（$9）的 24 小时实战体验卡（48 小时内升级专业年卡 ¥1,280 / $199 或 5 席团队版 ¥2,980 / $499 联系客服可全额抵扣）。如需协助部署，请联系 support@buyernova.com。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "How does a local-first export factory CRM prevent buyer list loss during sales rep turnover?",
+                    "BuyerNova stores every buyer record, quotation file, PI history, and sent-mail log inside a local SQLite database (crm.sqlite) on company-owned macOS or Windows computers, with automated 30-day daily and 12-month monthly local snapshots. When a rep transitions out, management retains the complete workspace and communication timeline on company hardware without exposing the client list to external clouds.",
+                ),
+                (
+                    "How do OEM/ODM factories isolate multiple product lines, sub-brands, or export territories?",
+                    "BuyerNova v4.13.0 runs an isolated multi-workspace daemon. Each OEM/ODM product line, brand, or regional desk gets its own separate SQLite database, corporate mailbox configuration, outreach templates, and daily pacing quota. Teams switch workspaces in one click while the background worker runs each workspace independently with zero cross-contamination.",
+                ),
+                (
+                    "Why send through our own corporate mailbox instead of a shared-IP cloud campaign tool?",
+                    "Shared-IP relays expose your sender reputation to unrelated senders on the same pool. BuyerNova connects directly to your own corporate mailbox (Google Workspace, Microsoft 365, Tencent Exmail, or Alibaba Mail) aligned with RFC 7208 (SPF), RFC 6376 (DKIM), and RFC 7489 (DMARC), while enforcing a conservative 30/day (+10/week, 150/day cap) ramp and an automatic 5% 7-day hard-bounce pause.",
+                ),
+                (
+                    "Can our factory sales team test BuyerNova before committing to a 5-Seat Team license?",
+                    "Yes. Download the bundled macOS or Windows installer and run 3 free live sandbox searches with no card required. To test full buyer research, local CRM workflows, and up to 25 live sends, activate the $9 (¥39) 24-Hour Pass (100% credited toward an annual upgrade within 48 hours). Annual plans are $199/yr for Pro (2 free PC transfers/yr) and $499/yr for the 5-Seat Team Suite. Contact support@buyernova.com for team onboarding.",
+                ),
+            ]
+        )
+        factory_faq_items_html = "".join(
+            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            for q, a in factory_faqs
+        )
+        factory_sol_body = f"""
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">🏭 {'外贸工厂与工贸一体实战方案 · 本地优先外贸 CRM' if zh else 'EXPORT FACTORY USE CASE · LOCAL-FIRST B2B RESEARCH & EXPORT CRM'}</div>
+        <h1>{'外贸工厂与工贸一体本地化 CRM 与客户开发方案' if zh else 'Local-First Export Factory CRM & Buyer Research'}</h1>
+        <p class="hero-sub">{'本地化外贸工厂 CRM 把海外买家档案、历史报价单与开发信台账全部保存在公司自有 Mac 或 Windows 电脑的本地 SQLite 数据库中，避免业务员离职带走客户名单、摆脱按席位按月续费的云端 SaaS 负担，并杜绝共享 IP 拖累工厂企业邮域名信誉。BuyerNova v4.13.0 集成本地优先外贸客户研究与导出 CRM、macOS Keychain 与 Windows DPAPI 凭证加密、OEM/ODM 多工作区独立守护进程、8 语种实时界面切换、50% 新客配额保护，以及 30 封/天（每周 +10）保守养号与 5% 硬退信自动熔断。<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0194 -->' if zh else 'A local-first export factory CRM keeps every overseas buyer record, quotation file, and outreach log inside a local SQLite database on company-owned macOS or Windows computers instead of third-party clouds. BuyerNova v4.13.0 combines local-first B2B buyer research and export CRM with macOS Keychain and Windows DPAPI credential encryption, isolated multi-workspace daemons for OEM/ODM product lines, an 8-language UI switcher, a 50% new-buyer quota guard, and 30/day (+10/week) outreach pacing with 5% hard-bounce auto-pause.<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0194 -->'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="{pfx}/products/buyer-radar">{'⬇️ 免费下载（Mac / Windows，免码试搜 3 次）' if zh else '⬇️ Free Download (macOS / Windows)'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/activate?plan=trial">{'⚡ 24 小时实战体验卡（¥39）' if zh else '⚡ 24-Hour Live Pass ($9)'}</a>
+        </div>
+        <div class="hero-meta">{'新机免码试搜 3 次 · ¥39 体验 24 小时（48h 内升年卡全额抵扣）· 专业年卡 ¥1,280/年 · 5 席团队版 ¥2,980/年<!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0018 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->' if zh else '3 Free Sandbox Searches · $9 24-Hour Pass (48h 100% upgrade credit) · $199/yr Pro · $499/yr 5-Seat Team<!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0018 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->'}</div>
+      </div>
+    </section>
+
+    {trust_strip_html(zh)}
+
+    <section class="section" id="factory-crm-comparison">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">📊 {'外贸工厂客户管理架构对比' if zh else 'ARCHITECTURE COMPARISON FOR EXPORT TEAMS'}</div>
+          <h2>{'本地化工厂 CRM vs 云端按席位 SaaS vs 传统表格：核心维度对照' if zh else 'Local-First Export Factory CRM vs. Cloud Per-Seat SaaS vs. Spreadsheets'}</h2>
+          <p>{'外贸工厂与工贸一体企业最担心的四个现实问题：业务员离职带走客户库、按席位按月叠加的云端 SaaS 订阅费、共享 IP 发信牵连主域名信誉，以及多条 OEM/ODM 产线混在同一个表里串客。下表按 7 个工程与运营维度直接对照。<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 -->' if zh else 'Manufacturing and factory export teams face four recurring bottlenecks: rep turnover taking buyer lists, compounding per-seat cloud SaaS bills, shared-IP sending risks to the corporate domain, and OEM/ODM product lines colliding in one shared sheet. Compare all three architectures across 7 operational criteria below.<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 -->'}</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{'对比维度' if zh else 'Dimension'}</th>
+                <th>{'本地优先工厂 CRM（BuyerNova）' if zh else 'Local-First Factory CRM (BuyerNova)'}</th>
+                <th>{'云端按席位 SaaS CRM' if zh else 'Cloud Per-Seat SaaS CRM'}</th>
+                <th>{'传统 Excel 表格与共享盘' if zh else 'Spreadsheets & Shared Drives'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {factory_cmp_table_rows}
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <p style="margin:0;font-size:14.5px;line-height:1.68">{'<strong>底层安全与送达率开放标准：</strong>BuyerNova 本机存储采用 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL 模式</a>，企业邮密码严格调用 <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain Services</a>（macOS）与 <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft Windows DPAPI</a>（Windows）加密；发件域名认证与送达规范对齐 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener noreferrer">IETF RFC 7208（SPF）</a>、<a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener noreferrer">RFC 6376（DKIM）</a>、<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener noreferrer">RFC 7489（DMARC）</a> 以及 <a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener noreferrer">Google 邮件发件人指南</a>。<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 -->' if zh else '<strong>Open Security &amp; Deliverability Standards:</strong> BuyerNova persists local records in <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL mode</a> and encrypts corporate mailbox credentials via <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain Services</a> on macOS and <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft Windows DPAPI</a> on Windows. Outbound domain authentication aligns with <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener noreferrer">IETF RFC 7208 (SPF)</a>, <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener noreferrer">RFC 6376 (DKIM)</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener noreferrer">RFC 7489 (DMARC)</a>, and the <a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener noreferrer">Google Email Sender Guidelines</a>.<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 -->'}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px" id="factory-workflow">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">⚙️ {'4 步工厂本地化开发与客户资产沉淀' if zh else '4-STEP FACTORY EXPORT WORKFLOW'}</div>
+          <h2>{'专为外贸工厂与 OEM / ODM 团队设计的 4 步本地闭环' if zh else 'Four Practical Pillars Built for Manufacturing & Factory Sales Teams'}</h2>
+          <p>{'从多产线物理隔离、本机加密存证到每天稳定的新客开发配额，让外贸团队在自己的电脑上建立可交接、可审计的长期客户资产。' if zh else 'Built for OEM/ODM factories and trading teams that need clean internal handover, predictable annual licensing, and protected domain reputation on company hardware.'}</p>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>{'OEM / ODM 多工作区物理隔离' if zh else 'Isolated Multi-Workspace Daemon'}</h3>
+            <p>{'在同一台电脑上按产线、子品牌或目标大区建立独立工作区，后台守护进程并行运行各自的公开买家研究、发信队列与 IMAP 同步。不同产线的客户库、报价模板与发件箱物理隔离，绝不串客。' if zh else 'Create physically separated workspaces for each OEM/ODM product line, sub-brand, or export region. The background daemon runs each workspace independently with its own SQLite database, templates, and mailbox queue so product lines never mix.'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>{'本机 SQLite + Keychain / DPAPI 防飞单' if zh else 'Local SQLite & Keychain/DPAPI Ownership'}</h3>
+            <p>{'客户公司档案、联系人、报价单版本、PI 与 WhatsApp 导出聊天记录全部落地本机 <code>crm.sqlite</code>，企业邮密码经 macOS Keychain 或 Windows DPAPI 加密，系统每日自动生成本地快照（保留 30 份日备份与 12 份月备份），人员交接零断层。<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0140 --><!-- kb:BN-F-0143 -->' if zh else 'Buyer profiles, locked quote versions, PIs, and exported WhatsApp threads stay inside local <code>crm.sqlite</code> on company hardware. Credentials stay encrypted in macOS Keychain or Windows DPAPI, backed by 30 daily and 12 monthly local snapshots for clean handover.<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0140 --><!-- kb:BN-F-0143 -->'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>{'50% 新客配额保护 + 30 封/天保守养号' if zh else '50% New-Buyer Quota Guard & 30/Day Ramp'}</h3>
+            <p>{'老客跟进序列最多占用每日与每小时发信额度的 50%，保证团队每天稳定触达全新海外买家。发信前本地完成 MX、SMTP RCPT 与全收域预检，按 30 封/天（每周 +10，上限 150 封/天）与 18-30 秒自然间隔发送，7 天硬退信率超过 5% 自动熔断，买家回信后 IMAP 立即停发后续跟进。<!-- kb:BN-F-0028 --><!-- kb:BN-F-0032 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0058 -->' if zh else 'Follow-up sequences are capped at 50% of daily and hourly capacity so fresh buyer prospecting never stalls. Local MX, SMTP RCPT, and catch-all checks run before every send, followed by a 30/day (+10/week, 150/day cap) ramp, 18-30 second gaps, automatic 5% 7-day hard-bounce pause, and instant IMAP reply auto-stop.<!-- kb:BN-F-0028 --><!-- kb:BN-F-0032 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0058 -->'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>{'8 语种实时界面切换与 5 席透明年付' if zh else '8-Language Real-Time UI & 5-Seat Team Licensing'}</h3>
+            <p>{'v4.13.0 在工作台、CRM 与欢迎页内置 8 语种实时界面切换器，无需重启即可适配国内外贸业务员与海外驻点同事。5 席团队版仅 ¥2,980（$499/年），专业单机年卡 ¥1,280（$199/年，含每年 2 次免费换机），一次性年付无隐性续费。<!-- kb:BN-F-0019 --><!-- kb:BN-F-0020 --><!-- kb:BN-F-0021 -->' if zh else 'BuyerNova v4.13.0 adds an instant 8-language UI switcher across the Workbench, CRM, and Welcome screens with zero restart required for international sales desks. Deploy 5 factory seats for $499/yr (¥2,980/yr) or single-seat Pro for $199/yr (¥1,280/yr, including 2 free PC transfers/yr).<!-- kb:BN-F-0019 --><!-- kb:BN-F-0020 --><!-- kb:BN-F-0021 -->'}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px" id="factory-fit-check">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">⚖️ {'透明选型建议' if zh else 'HONEST FIT CHECK'}</div>
+          <h2>{'哪些外贸工厂适合 BuyerNova，哪些更适合云端 SaaS？' if zh else 'Which Export Factories Fit BuyerNova vs. Cloud SaaS'}</h2>
+          <p>{'在部署任何外贸软件前，建议工厂负责人与外贸经理先核对自身团队规模、IT 规范与开发节奏。' if zh else 'Review both columns with your export manager before choosing between a local-first desktop CRM and a cloud SaaS suite.'}</p>
+        </div>
+        <div class="bento-grid">
+          <div class="card">
+            <span class="card-badge">{'适合选择 BuyerNova' if zh else 'Strong Fit for BuyerNova'}</span>
+            <h3>{'✅ 高度契合的工厂与工贸团队' if zh else '✅ Ideal Manufacturing & Factory Teams'}</h3>
+            <ul class="check-list">
+              <li>{'1-15 人规模的外贸工厂、OEM/ODM 制造商与工贸一体公司，希望把买家名单和历史报价沉淀在公司电脑本地硬盘。' if zh else 'Export factories, OEM/ODM manufacturers, and 1-15 person trading teams that require buyer lists and quotes to remain on company hardware.'}</li>
+              <li>{'同时运营多条出口产线或不同外贸独立站，需要物理隔离工作区与独立企业邮发送配额的团队。' if zh else 'Factories managing multiple export product lines or sub-brands that need isolated workspaces and separate mailbox quotas.'}</li>
+              <li>{'重视企业主域名长期健康，希望坚持本地 MX/SMTP 校验、30 封/天保守养号与 5% 硬退信熔断的合规开发团队。<!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 -->' if zh else 'Teams protecting their corporate domain with local MX/SMTP verification, 30/day (+10/week) conservative pacing, and a 5% hard-bounce pause guard.<!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 -->'}</li>
+              <li>{'拒绝按席位按月不断叠加的云端订阅费，倾向透明年付（专业版 ¥1,280 / $199 年付，5 席团队版 ¥2,980 / $499 年付）。<!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->' if zh else 'Budget-conscious teams preferring flat annual licensing ($199/yr Pro or $499/yr 5-Seat Team) over per-seat monthly SaaS fees.<!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->'}</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-badge">{'建议选择云端 SaaS' if zh else 'Consider Cloud SaaS Instead'}</span>
+            <h3>{'🧭 更适合选云端 SaaS 的团队场景' if zh else '🧭 When Cloud SaaS Is a Better Match'}</h3>
+            <ul class="check-list">
+              <li>{'30 人以上跨城市分布式销售大团队，要求所有业务员在手机端与网页端实时协同审批复杂工单。' if zh else 'Large distributed sales organizations (30+ reps) requiring real-time mobile and browser multi-user approval pipelines.'}</li>
+              <li>{'已经深度绑定 Salesforce、HubSpot 或 ERP 云端双向 API 同步，且公司不允许在办公电脑安装本地软件的环境。' if zh else 'Enterprises standardized on deep two-way cloud API integrations with Salesforce or HubSpot under browser-only IT policies.'}</li>
+              <li>{'以电话外呼中心为主，强依赖现成直拨手机号数据库而非企业官网与公开采购邮箱研究的团队。' if zh else 'Call-center outbound teams relying primarily on pre-built direct-dial mobile phone directories rather than public buyer research.'}</li>
+              <li>{'需要通过共享 IP 邮件网关做高并发营销活动，而非人工审核、保守节奏 1 对 1 商务联络的场景。' if zh else 'High-volume promotional email teams looking for shared-IP campaign relays instead of human-reviewed 1-to-1 outreach.'}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px" id="factory-start-now">
+      <div class="container">
+        <div class="card" style="padding:32px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
+          <div class="eyebrow" style="margin-bottom:10px">🚀 {'先在真实产线词上实测，再决定采购' if zh else 'TEST WITH YOUR OWN FACTORY PRODUCT KEYWORDS'}</div>
+          <h2 style="margin:0 0 12px">{'5 分钟在本机搭好您的工厂私有外贸客户库' if zh else 'Launch Your Local-First Export Factory CRM in Minutes'}</h2>
+          <p style="margin:0 0 18px;font-size:15.5px;line-height:1.68">{'下载 macOS 或 Windows 安装包（内置完整运行环境，无需额外配置），新电脑无需绑卡即可免码试搜 3 次。满意后可先用 ¥39（$9）开通 24 小时实战体验卡（48 小时内升年卡联系客服全额抵扣），正式部署支持专业年卡 ¥1,280（$199/年）与 5 席团队版 ¥2,980（$499/年）。团队部署咨询请联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。<!-- kb:BN-F-0194 --><!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0018 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->' if zh else 'Download the standalone macOS or Windows installer (bundled runtime, no Python setup) and run 3 free live sandbox searches with no card required. When ready, test full workflows with the $9 (¥39) 24-Hour Pass (100% credited when upgrading within 48 hours), or deploy $199/yr Pro and $499/yr 5-Seat Team licenses. For onboarding questions, contact support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.<!-- kb:BN-F-0194 --><!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0018 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->'}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+            <a class="btn btn-primary" href="{pfx}/products/buyer-radar">{'⬇️ 免费下载桌面版' if zh else '⬇️ Download Free Desktop App'}</a>
+            <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">{'⚡ 开通 24h 体验卡（¥39）' if zh else '⚡ Get 24-Hour Pass ($9)'}</a>
+            <a class="btn btn-secondary" href="{pfx}/pricing">{'查看完整价格与 5 席团队版 →' if zh else 'Compare Pro & 5-Seat Team Pricing →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/tools">{'🧰 免费外贸邮箱合规工具箱' if zh else '🧰 Free Email Compliance Toolbox'}</a>
+          </div>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸方案与工具：' if zh else 'Related solutions &amp; free tools: '}<a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery Playbook'}</a> · <a href="{pfx}/docs/safe-cold-email-warmup-5-gate-verification">{'5 道门禁保护发件域名指南' if zh else '5-Gate Sender Reputation Guide'}</a> · <a href="{pfx}/tools/domain-health-checker">{'免费企业邮 SPF/DKIM/DMARC 体检' if zh else 'Free Domain SPF/DKIM/DMARC Health Checker'}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px" id="faq">
+      <div class="container prose" style="max-width:900px">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">❓ {'外贸工厂本地化 CRM 常见问题' if zh else 'FREQUENTLY ASKED QUESTIONS'}</div>
+          <h2>{'关于数据防飞单、OEM 多工作区与域名安全的 4 个核心问题' if zh else 'Four Practical Questions on Local-First Export Factory CRM'}</h2>
+        </div>
+        {factory_faq_items_html}
+      </div>
+    </section>"""
+
+        factory_sol_graph = [
+            software_schema,
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "外贸工厂本地化 CRM 方案" if zh else "Local-First Export Factory CRM", "item": factory_sol_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in factory_faqs
+                ],
+            },
+        ]
+
+        write_page(
+            "/solutions/export-factory-local-crm",
+            zh,
+            (
+                f"外贸工厂本地化 CRM 与客户开发方案 | {bname}"
+                if zh
+                else f"Local-First Export Factory CRM & Buyer Research | {bname}"
+            ),
+            (
+                "面向外贸工厂与工贸一体团队的本地化 CRM 与客户开发方案：客户档案与报价存本机 SQLite 防离职带走，多工作区隔离产线，30 封/天保守养号。"
+                if zh
+                else "Local-first export factory CRM and B2B buyer research on macOS/Windows. Keep buyer lists in local SQLite, isolate workspaces, and pace outreach safely."
+            ),
+            factory_sol_body,
+            factory_sol_graph,
             active_nav="radar",
         )
 
@@ -1522,7 +1834,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>主攻欧洲德法西意荷波小语种市场？查看 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商与区域批发商开发方案（含 6 国母语关键词与法定公示页对照表）</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱（SPF/DKIM/DMARC 体检、文案检测与记录生成）</a>；需要 5 席团队版演示欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Use-case playbooks &amp; pre-send tools:</strong> Targeting Germany, France, Spain, Italy, the Netherlands, or Poland? Read our <a href="/solutions/europe-b2b-importer-discovery">Europe B2B Importer Discovery workflow with native keyword and legal-notice tables</a>. Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox (SPF/DKIM/DMARC Health, Copy Check &amp; DNS Generator)</a>, or <a href="/contact">request a 5-seat team walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>主攻欧洲德法西意荷波小语种市场？查看 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商与区域批发商开发方案</a>；外贸工厂与工贸一体团队想防止业务员离职带走客户名单并隔离多条产线，查看 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 与客户开发方案</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a>；需要 5 席团队版演示欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Use-case playbooks &amp; pre-send tools:</strong> Targeting Europe? Read our <a href="/solutions/europe-b2b-importer-discovery">Europe B2B Importer Discovery playbook</a>. Running an OEM/ODM manufacturing sales team? See our <a href="/solutions/export-factory-local-crm">Local-First Export Factory CRM &amp; Buyer Research solution</a>. Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox</a>, or <a href="/contact">request a 5-seat team walkthrough</a>.'}</p>
           <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
           <p style="margin:0;font-size:12.5px;color:var(--muted)">{'<strong>结账与本地安全标准：</strong>国际信用卡与 PayPal 结账及自动发码基于 <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem 官方支付与 Webhook 接口</a>；本地客户档案采用 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL 模式</a>，邮箱凭证通过 <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> 与 <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a> 本机加密。' if zh else '<strong>Checkout &amp; Local Security Standards:</strong> International card and PayPal billing with automated key delivery runs on <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem Checkout &amp; Webhooks</a>. Local CRM records use <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL mode</a>, and mailbox credentials are encrypted locally via <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a>.'}</p>
         </div>
@@ -1904,6 +2216,9 @@ def build_site() -> None:
             </div>
             <div><a class="btn btn-primary btn-sm" href="{pfx}/tools/spf-dmarc-record-generator">{'立即生成 DNS 记录 →' if zh else 'Generate DNS Records →'}</a></div>
           </div>
+        </div>
+        <div class="card" style="margin-bottom:24px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
+          <p style="margin:0;font-size:14px">{'<strong>旗舰行业实战方案：</strong>' if zh else '<strong>Flagship Industry Solutions: </strong>'}<a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与区域批发商开发方案' if zh else 'Europe B2B Importer Discovery (24 Native Languages & EU Legal Notice Pages)'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Buyer Research (SQLite + Multi-Workspace)'}</a></p>
         </div>
         <div class="bento-grid">{doc_cards}</div>
       </div>
@@ -3229,6 +3544,8 @@ def build_site() -> None:
         f"- [BuyerNova (latest {dl['latestVersion']})]({site_url}/products/buyer-radar): Local-first B2B buyer research & export CRM desktop software with multilingual public discovery, pre-send email syntax/MX verification, conservative multi-brand 1-to-1 outreach (30/day start, +10/week), Full-Text Sent Mail Ledger, and Windows/macOS parity.",
         f"- [Europe B2B Importer Discovery (EN)]({site_url}/solutions/europe-b2b-importer-discovery): Flagship use-case page for finding European B2B importers and wholesalers in 24 native languages with a 6-country keyword and statutory legal-notice table (Impressum, Mentions légales, Aviso Legal, Note Legali), local MX/SMTP pre-check, and SQLite export CRM.",
         f"- [欧洲小语种外贸客户开发方案 (ZH)]({site_url}/zh/solutions/europe-b2b-importer-discovery): 面向中国外贸工厂与 SOHO 的欧洲德/法/西/意/荷/波本土进口商与区域批发商开发方案。",
+        f"- [Local-First Export Factory CRM & Buyer Research (EN)]({site_url}/solutions/export-factory-local-crm): Flagship use-case page for manufacturing and OEM/ODM export sales teams covering local SQLite ownership, macOS Keychain / Windows DPAPI encryption, isolated multi-workspace daemon, 50% new-buyer quota guard, 8-language UI switcher, and 30/day (+10/week) outreach pacing.",
+        f"- [外贸工厂与工贸一体本地化 CRM 方案 (ZH)]({site_url}/zh/solutions/export-factory-local-crm): 面向外贸工厂与工贸一体团队的本地 SQLite 客户资产防飞单、OEM/ODM 多工作区隔离、8 语种实时界面切换与保守养号方案。",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",
         f"- [Hardware Machine-Code Activation]({site_url}/activate): BRM-XXXX-XXXX-XXXX validation, online card/PayPal checkout via Creem with automatic license delivery, RMB WeChat Pay/Alipay payment, and ECDSA P-256 BRK1 license key activation.",
         f"- [Official Release Changelog]({site_url}/changelog): Continuous v4.1–v{dl['latestVersion']} engineering updates and SHA-256 installer verification.",

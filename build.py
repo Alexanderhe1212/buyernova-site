@@ -3357,19 +3357,53 @@ def build_site() -> None:
     <section class="section">
       <div class="container prose">
         <h1>{'隐私政策与本地数据私有承诺' if zh else 'Privacy Policy & Local-First Data Commitment'}</h1>
-        <p style="color:var(--muted)">{'最后更新：' + LASTMOD_TOKEN + ' · 适用于 buyernova.com 与 BuyerNova 桌面端软件' if zh else 'Last updated: ' + LASTMOD_TOKEN + ' · Applies to buyernova.com and BuyerNova Desktop Software'}</p>
+        <p style="color:var(--muted)">{'最后更新：' + LASTMOD_TOKEN + ' · 适用于 buyernova.com、BuyerNova 桌面端软件及 SEO & GEO Auditor Chrome 扩展' if zh else 'Last updated: ' + LASTMOD_TOKEN + ' · Applies to buyernova.com, BuyerNova Desktop Software, and SEO & GEO Auditor Chrome Extension'}</p>
         <div class="quick-answer">
           <strong>{'核心承诺' if zh else 'Core Privacy Commitment'}</strong>
-          <p style="margin:0">{'BuyerNova 桌面端采用本地 SQLite 架构。您的客户名单、邮箱 SMTP 密码、报价单、开发信正文与 WhatsApp 聊天记录全部保存在您自己的 Mac/Windows 电脑硬盘上，绝不上传至 BuyerNova 云端服务器。' if zh else 'BuyerNova Desktop runs on a local-first SQLite architecture. Your buyer lists, SMTP credentials, quotes, email drafts, and WhatsApp history stay strictly on your own Mac or Windows machine and are never uploaded to BuyerNova servers.'}</p>
+          <p style="margin:0">{'BuyerNova 桌面端采用本地 SQLite 架构，开源插件 SEO & GEO Auditor 采用 100% 浏览器本地运行架构。您的客户名单、邮箱 SMTP 密码、报价单、开发信正文、WhatsApp 聊天记录与网页体检内容全部留在您自己的设备上，绝不上传至 BuyerNova 服务器，我们也绝不出售任何个人或企业数据。' if zh else 'BuyerNova Desktop runs on a local-first SQLite architecture, and our open-source SEO & GEO Auditor Chrome Extension runs 100% locally in your browser. Your buyer lists, SMTP credentials, quotes, email drafts, WhatsApp history, and audited page HTML stay strictly on your own device and are never uploaded to or sold by BuyerNova.'}</p>
         </div>
-        <h2>{'1. 网站收集的信息' if zh else '1. Information Collected on buyernova.com'}</h2>
-        <p>{'仅在您主动提交授权激活申请、机器码（BRM）或企业咨询表单时，我们才会记录您填写的联系方式与订单凭证，用于签发 ECDSA 授权码与售后换机支持。海外在线刷卡由支付服务商 Creem（作为 Merchant of Record）处理，我们只收到订单邮箱和机器码，不接触您的银行卡信息。' if zh else 'We only collect contact details, order receipts, and hardware machine codes (BRM) that you voluntarily submit for license issuance or technical support. Online card payments are processed by our payment provider Creem, which acts as Merchant of Record; we receive the order email and machine code, not your card details.'}</p>
-        <h2>{'2. 桌面软件本地运行原则' if zh else '2. Desktop App Local Execution'}</h2>
-        <p>{'您的所有开发信通过您自己的企业邮箱 SMTP 直发；客户档案、跟进提醒与邮件记录均本地落盘，卸载软件或删除本地数据库文件即彻底清除。网站不使用广告追踪；如启用 Google Analytics 4 / Microsoft Clarity，仅用于统计页面访问和按钮点击。' if zh else 'All outreach emails are sent directly through your own company SMTP mailbox. All CRM records and logs reside locally on your disk and remain under your control. The website does not use advertising trackers; if analytics (Google Analytics 4 / Microsoft Clarity) are enabled, they measure page visits and button clicks only.'}</p>
-        <h2>{'3. 数据控制者' if zh else '3. Who is responsible'}</h2>
-        <p>{'buyernova.com 由个人软件开发者 Hugo He（中国江苏常州）运营。在线付款数据由 Creem 依其隐私政策处理。' if zh else 'buyernova.com is operated by Hugo He, an individual software developer in Changzhou, Jiangsu, China. Online payment data is processed by Creem under its own privacy policy.'}</p>
-        <h2>{'4. 联系我们' if zh else '4. Contact'}</h2>
-        <p>{'如对数据隐私有任何疑问，请联系 ' if zh else 'For privacy inquiries, contact '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a>.</p>
+
+        <h2>{'1. 引言与数据控制者' if zh else '1. Introduction & Data Controller'}</h2>
+        <p>{'buyernova.com 网站、BuyerNova 桌面软件及配套免费工具（含开源 SEO & GEO Auditor Chrome 扩展与命令行工具）由独立软件开发者 Hugo He（中国江苏常州）运营。本隐私政策说明我们如何收集、使用、存储和保护您在使用本网站、软件及免费工具时的信息。' if zh else 'buyernova.com, BuyerNova Desktop Software, and our free companion tools (including the open-source SEO & GEO Auditor Chrome Extension and CLI) are operated by Hugo He, an independent software developer based in Changzhou, Jiangsu, China. This Privacy Policy explains how we collect, use, store, and protect your information.'}</p>
+
+        <h2>{'2. 我们收集的信息' if zh else '2. Information We Collect'}</h2>
+        <ul>
+          <li><strong>{'授权激活与联系表单' if zh else 'Licensing & Contact Forms'}：</strong>{'仅在您主动购买授权、申请换机或提交技术支持咨询时，我们收集您填写的姓名、电子邮箱、公司名称、订单编号与本机机器码（BRM），用于签发 ECDSA 授权码和提供售后支持。' if zh else 'Only when you purchase a license, request a machine transfer, or contact support do we collect the name, email address, company name, order reference, and hardware machine code (BRM) you voluntarily submit.'}</li>
+          <li><strong>{'支付信息（由 Creem 独立处理）' if zh else 'Payment Data (Processed by Creem)'}：</strong>{'海外在线刷卡与 PayPal 结账由记录商户（Merchant of Record）Creem 处理，我们仅接收订单状态、联系邮箱与机器码，绝不接触或保存您的银行卡号。' if zh else 'Online card and PayPal payments are processed by Creem as Merchant of Record. We receive only order confirmation, contact email, and machine code, never your payment card details.'}</li>
+          <li><strong>{'基础技术访问数据' if zh else 'Technical & Analytics Data'}：</strong>{'当您访问 buyernova.com 时，Cloudflare 基础设施与 Google Analytics 4（GA4）可能记录匿名聚合的页面访问、来源渠道、浏览器类型与按钮点击数据，用于改进文档和工具体验。' if zh else 'When you browse buyernova.com, Cloudflare infrastructure and Google Analytics 4 (GA4) may process aggregated technical data such as pages visited, referral source, browser type, and button interactions to improve site quality.'}</li>
+        </ul>
+
+        <h2>{'3. 桌面软件与 Chrome 扩展本地运行原则' if zh else '3. Desktop App & Chrome Extension Local Execution'}</h2>
+        <ul>
+          <li><strong>{'BuyerNova 桌面端（macOS / Windows）' if zh else 'BuyerNova Desktop (macOS / Windows)'}：</strong>{'所有客户档案、发信记录与跟进状态均保存在您本机硬盘的 SQLite 文件中；邮箱授权码通过 macOS Keychain 或 Windows DPAPI 硬件加密；邮件经由您自己的企业邮箱 SMTP 直发。卸载软件或删除本地数据库即彻底清除。' if zh else 'All buyer dossiers, email logs, and CRM records reside solely in a local SQLite database on your Mac or Windows machine. Mailbox credentials are encrypted via macOS Keychain or Windows DPAPI, and emails send directly through your own company SMTP server.'}</li>
+          <li><strong>{'SEO & GEO Auditor Chrome 扩展与在线免费工具' if zh else 'SEO & GEO Auditor Chrome Extension & Free Web Tools'}：</strong>{'扩展程序仅在您主动点击图标时于浏览器本地执行只读静态 HTML 检测、生成代码补丁与导出 PNG/Markdown，不监听后台标签页、不收集浏览历史、不向任何外部服务器上传网页内容或用户数据。在线开发信检测与 SPF/DMARC 生成器同样 100% 纯前端本地运行。' if zh else 'Our Chrome Extension executes on-demand, read-only HTML checks, fix generation, and PNG/Markdown exports strictly inside your local browser when you click the icon. It does not monitor background tabs, collect browsing history, or transmit page payloads to remote servers. Our web copy checker and DNS record generator also run 100% client-side.'}</li>
+        </ul>
+
+        <h2>{'4. 我们如何使用信息' if zh else '4. How We Use Your Information'}</h2>
+        <ul>
+          <li>{'签发、核验与维护您的 BuyerNova 软件授权（含免费换机与 48 小时体验卡抵扣）；' if zh else 'Issue, verify, and support your BuyerNova software licenses, including machine transfers and 24-hour pass credits;'}</li>
+          <li>{'回复产品咨询、技术支持请求及发送版本安全更新通知；' if zh else 'Respond to product inquiries, technical support requests, and security/release notices;'}</li>
+          <li>{'衡量文档、免费工具和下载页面的访问效果，持续优化产品体验；' if zh else 'Measure documentation and free-tool usefulness to improve user experience;'}</li>
+          <li>{'防范滥用、欺诈订单、垃圾表单与安全威胁。' if zh else 'Prevent abuse, fraudulent orders, spam submissions, and security threats.'}</li>
+        </ul>
+
+        <h2>{'5. 处理数据的法律依据（GDPR 等适用法规）' if zh else '5. Legal Basis for Processing'}</h2>
+        <p>{'我们依据以下合法基础处理信息：履行与您之间的 B2B 软件授权或商务沟通合同（发码、客服与退款）；您的明确同意（分析型 Cookie 与主动提交的咨询表单）；以及我们的正当合法权益（防止滥用、保障站点安全与改进软件质量）。' if zh else 'We process personal data based on: performance of a B2B software license or support request with you; your consent where required (analytics cookies and voluntary contact submissions); and our legitimate interests in website security, fraud prevention, and product improvement.'}</p>
+
+        <h2>{'6. Cookie 与追踪技术' if zh else '6. Cookies & Tracking Technologies'}</h2>
+        <p>{'buyernova.com 不使用广告联盟追踪或跨站再营销像素。必要的技术 Cookie 用于保障表单与结账跳转安全；Google Analytics 4 仅用于匿名聚合流量统计。您随时可通过浏览器设置清除或屏蔽 Cookie，不会影响阅读文档、使用免费工具或下载软件。' if zh else 'buyernova.com does not run ad-network tracking or cross-site retargeting pixels. Essential technical cookies support form and checkout integrity, and Google Analytics 4 measures aggregated site usage only. You may clear or block cookies in your browser settings at any time without affecting docs, free tools, or downloads.'}</p>
+
+        <h2>{'7. 信息共享与第三方服务商' if zh else '7. Sharing & Third-Party Service Providers'}</h2>
+        <p>{'我们绝不出售、出租或交易您的个人信息。仅在提供服务所必需的最小范围内，与以下受信任服务商协作：Cloudflare（静态托管与防攻击）、Creem（海外支付与税务记录商户）、企业邮件服务商（用于回复您的客服邮件），或在法律法规强制要求时配合披露。' if zh else 'We never sell, rent, or trade your personal information. Data is shared only on a strict need-to-know basis with essential infrastructure providers: Cloudflare (hosting and security), Creem (payment processing and tax compliance as Merchant of Record), and our business email provider for support replies, or when required by law.'}</p>
+
+        <h2>{'8. 数据保留与安全措施' if zh else '8. Data Retention & Data Security'}</h2>
+        <p>{'订单与授权记录根据商业售后与税务合规要求保留合理期限（通常在授权期满或交易完成后 3 至 7 年，或按适用法律要求）。我们采取全站 HTTPS 加密、ECDSA 离线签名发码、最小权限访问控制与表单限流等措施保护数据安全；但任何互联网传输均无法保证绝对零风险。' if zh else 'License and B2B transaction records are retained for a reasonable period required for license support and tax compliance (typically 3 to 7 years after transaction completion, or as required by law). We protect data with full-site HTTPS encryption, offline ECDSA license signing, least-privilege access controls, and form rate limiting, though no internet transmission can be guaranteed 100% secure.'}</p>
+
+        <h2>{'9. 您的隐私权利与跨境传输' if zh else '9. Your Privacy Rights & International Transfers'}</h2>
+        <p>{'根据 GDPR 及其他适用数据保护法律，您有权请求访问、更正或删除我们持有的您的个人数据，限制或反对特定处理，撤回分析同意，或向当地监管机构投诉。作为位于中国的独立软件开发者，您的咨询与授权数据可能在中国处理，或经由 Cloudflare、Creem 与邮件服务商在国际基础设施间传输，我们将采取合理合规保护措施。' if zh else 'Under GDPR and applicable privacy laws, you may have the right to access, correct, or delete your personal data, restrict or object to certain processing, withdraw consent, or lodge a complaint with a supervisory authority. As an independent developer based in China, support and licensing records may be processed in China and transferred internationally via Cloudflare, Creem, and email providers with appropriate safeguards.'}</p>
+
+        <h2>{'10. 联系我们' if zh else '10. Contact Us'}</h2>
+        <p>{'如对本隐私政策或您的数据权利有任何疑问，请发邮件至 ' if zh else 'If you have questions about this Privacy Policy or wish to exercise your privacy rights, please email '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a>{' 或通过 <a href="/zh/contact">联系我们页面</a> 提交请求，我们通常在 1 个工作日内回复。' if zh else ' or reach us via our <a href="/contact">Contact page</a>. We normally respond within 1 business day.'}</p>
       </div>
     </section>"""
         write_page(

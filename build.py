@@ -255,8 +255,22 @@ def build_site() -> None:
         analytics_tags = ""
         if ga4_id:
             analytics_tags += (
-                f'\n  <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga4_id)}"></script>'
-                f'\n  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{esc(ga4_id)}");</script>'
+                f'\n  <script>(function(){{'
+                f'var id="{esc(ga4_id)}",k="bn_cookie_consent_v1",loaded=false;'
+                f'window.dataLayer=window.dataLayer||[];'
+                f'window.gtag=function(){{dataLayer.push(arguments);}};'
+                f'window.gtag("consent","default",{{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"}});'
+                f'window["ga-disable-"+id]=true;'
+                f'window.bnLoadAnalytics=function(){{'
+                f'if(loaded||navigator.globalPrivacyControl)return;loaded=true;'
+                f'window["ga-disable-"+id]=false;'
+                f'window.gtag("consent","update",{{analytics_storage:"granted"}});'
+                f'var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;'
+                f'document.head.appendChild(s);'
+                f'window.gtag("js",new Date());window.gtag("config",id,{{anonymize_ip:true}});'
+                f'}};'
+                f'try{{if(localStorage.getItem(k)==="granted"&&!navigator.globalPrivacyControl)window.bnLoadAnalytics();}}catch(e){{}}'
+                f'}})();</script>'
             )
         if clarity_id:
             analytics_tags += (
@@ -330,6 +344,14 @@ def build_site() -> None:
     <a class="dock-btn" href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">WhatsApp</a>
     <a class="dock-btn primary" href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">{'免费下载 →' if zh else 'Free Download →'}</a>
   </div>
+  <div id="bnCookieBanner" role="dialog" aria-label="{'Cookie 同意设置' if zh else 'Cookie consent'}" style="display:none;position:fixed;left:16px;bottom:16px;z-index:9998;max-width:390px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:14px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,0.35);font-size:13px;line-height:1.5">
+    <div style="margin-bottom:10px;color:#cbd5e1">{'我们使用必要 Cookie 保障基础功能，仅在您点击同意后加载匿名 Google Analytics 4 流量统计。详见 ' if zh else 'We use essential cookies for core site functions and load anonymous Google Analytics 4 only after you click Accept. See our '}<a href="{'/zh/privacy' if zh else '/privacy'}" style="color:#38bdf8;text-decoration:underline">{'隐私政策' if zh else 'Privacy Policy'}</a>.</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" id="bnCookieReject" style="background:transparent;color:#cbd5e1;border:1px solid #475569;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer">{'仅必要' if zh else 'Reject'}</button>
+      <button type="button" id="bnCookieAccept" style="background:#10b981;color:#052e16;border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer">{'同意' if zh else 'Accept'}</button>
+    </div>
+  </div>
+  <script>(function(){{var k="bn_cookie_consent_v1",b=document.getElementById("bnCookieBanner");if(!b)return;try{{var v=localStorage.getItem(k);if(!v&&!navigator.globalPrivacyControl)b.style.display="block";}}catch(e){{}}var a=document.getElementById("bnCookieAccept"),r=document.getElementById("bnCookieReject");if(a)a.addEventListener("click",function(){{try{{localStorage.setItem(k,"granted");}}catch(e){{}}b.style.display="none";if(window.bnLoadAnalytics)window.bnLoadAnalytics();}});if(r)r.addEventListener("click",function(){{try{{localStorage.setItem(k,"denied");}}catch(e){{}}b.style.display="none";}});}})();</script>
   <script src="{js_src}" defer></script>
 </body>
 </html>

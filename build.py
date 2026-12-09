@@ -1076,7 +1076,7 @@ def build_site() -> None:
         write_page(
             "/",
             zh,
-            f"{bname} | {'外贸买家研究与 CRM 桌面软件官网' if zh else 'B2B Buyer Research & Export CRM for Mac and Windows'}",
+            f"{bname} | {'外贸买家研究与 CRM 桌面软件官网' if zh else 'B2B Buyer Research & Export CRM Desktop App'}",
             (
                 "免费下载 BuyerNova 外贸买家研究与 CRM 桌面软件：免码试搜 3 次，24 国母语研究海外买家官网，发信前 MX 核验，邮件、WhatsApp 与报价单统一管理。"
                 if zh
@@ -1193,7 +1193,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">🧩 {'产品' if zh else 'PRODUCT'}</div>
           <h1>{'BuyerNova：外贸买家研究与 CRM 桌面软件' if zh else 'BuyerNova: B2B Buyer Research & Export CRM'}</h1>
-          <p>{'目前我们只提供一款软件 BuyerNova：数据存在本机，按电脑授权，Mac 与 Windows 通用。' if zh else 'BuyerNova is our only product: local-first, licensed per machine, for Mac and Windows.'}</p>
+          <p>{'BuyerNova 是我们专注打造的外贸买家研究与出口 CRM 桌面软件，支持 macOS 与 Windows。所有买家档案、报价单与跟进记录均保存在本机 SQLite 数据库，按电脑机器码授权，新机免码试搜 3 次，无按月按席位续费锁定。' if zh else 'BuyerNova is our flagship local-first B2B buyer research and export CRM desktop application for macOS and Windows. All buyer records, quotes, and outreach notes stay in your local SQLite database, licensed per machine with 3 free sandbox searches and no monthly seat lock-in.'}</p>
         </div>
         <div class="bento-grid">{prod_cards}</div>
       </div>
@@ -1771,7 +1771,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">⭐ GitHub Official Binary Feed & Open-Source Tools</div>
           <h1>{'GitHub 官方安全安装包分发 & 开源工具中心' if zh else 'GitHub Official Installer Feed & Open-Source Hub'}</h1>
-          <p>{'我们采用商业软件标准「核心源码私有保护 + 独立公开发行库（buyer-radar-releases）免登录高速下载 + SHA-256 哈希校验」架构，并持续开源外贸基础小工具。' if zh else 'We distribute verified macOS & Windows installers with public SHA-256 checksums via GitHub Releases alongside open-source B2B utilities.'}</p>
+          <p>{'BuyerNova 采用商业软件标准「核心源码私有保护 + 独立公开发行库（buyer-radar-releases）免登录高速下载 + SHA-256 哈希校验」架构，为外贸团队提供经过自动化 CI 回归测试的 macOS 与 Windows 安装包，并持续开源外贸基础工具组件。' if zh else 'BuyerNova distributes CI-verified macOS and Windows x64 desktop installers with public SHA-256 checksums through our login-free GitHub Releases feed, alongside open-source B2B trade utilities built for export teams to verify domains, shipping metrics, and multilingual buyer terminology.'}</p>
         </div>
         <div class="bento-grid">
           <div class="card">
@@ -1793,6 +1793,21 @@ def build_site() -> None:
               <li>{'cbm-chargeable-weight：外箱 CBM 与空海运体积重/实重核验 CLI' if zh else 'cbm-chargeable-weight: Master-carton CBM & volumetric freight calculator'}</li>
             </ul>
             <a class="btn btn-secondary btn-sm" href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">{'查看公开 GitHub 发行库 →' if zh else 'View Public GitHub Releases →'}</a>
+          </div>
+        </div>
+        <div class="card" style="margin-top:24px">
+          <span class="card-badge">{'SECURITY & VERIFICATION' if not zh else '安全与完整性校验'}</span>
+          <h2>{'如何在安装前核验 SHA-256 哈希值' if zh else 'How to Verify Installer SHA-256 Checksums Before Installing'}</h2>
+          <p>{'每个正式版本在发布到 GitHub Releases 之前，都会通过自动化回归测试与密钥防泄漏检查，并同步生成公开的 SHA256SUMS.txt 清单。下载完成后，您可以直接在本地终端比对文件指纹，确认安装包未经任何第三方篡改。' if zh else 'Every production release passes automated regression tests and secret-leak checks before publishing to GitHub Releases alongside a public SHA256SUMS.txt manifest. After downloading, compare the local file digest in your terminal to confirm the binary matches our official build.'}</p>
+          <ul class="check-list">
+            <li><strong>macOS (Terminal):</strong> <code>shasum -a 256 BuyerNova-*.dmg</code></li>
+            <li><strong>Windows (PowerShell):</strong> <code>Get-FileHash BuyerNova-*.zip -Algorithm SHA256</code></li>
+            <li>{'将终端输出的 64 位哈希值与官方 SHA256SUMS.txt 中对应条目逐字核对；如需查看版本更新记录或免费在线工具，请访问更新日志与工具中心。' if zh else 'Match the 64-character hex digest against the corresponding line in SHA256SUMS.txt. Review release notes or explore our browser-based utilities below.'}</li>
+          </ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <a class="btn btn-secondary btn-sm" href="{pfx}/changelog">{'查看完整更新日志 →' if zh else 'Read Official Changelog →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/products/buyer-radar">{'查看 BuyerNova 产品详情 →' if zh else 'Explore BuyerNova Desktop →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/tools">{'使用免费外贸在线工具 →' if zh else 'Open Free B2B Tools →'}</a>
           </div>
         </div>
       </div>
@@ -2211,7 +2226,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">📚 {'外贸获客工程专栏 & 官方文档' if zh else 'ACQUISITION ENGINEERING & DOCS'}</div>
           <h1>{'实战获客方法论与软件保姆级手册' if zh else 'B2B Outbound Playbooks & Product Documentation'}</h1>
-          <p>{'讲清楚 24 国小语种买家研究方法、保护企业邮箱域名信誉的 5 道门禁，以及免码试搜和激活教程。' if zh else 'Practical guides on native-language buyer research, email deliverability, and BuyerNova setup.'}</p>
+          <p>{'系统讲解 24 国小语种母语买家研究方法、保护企业邮箱域名信誉的 5 道发前核验门禁、外贸工厂本地化 CRM 落地实践，以及 BuyerNova 在 macOS 与 Windows 上的免码试搜 3 次和离线机器码激活教程。' if zh else 'Explore practical engineering playbooks on 24-language native B2B buyer discovery, protecting your sending domain reputation with 5 pre-send verification gates, and completing BuyerNova installation, 3 free sandbox searches, and offline machine-code activation on macOS and Windows.'}</p>
         </div>
         <div class="docs-tools-grid">
           <div class="card" style="border:1.5px solid rgba(10,123,104,0.32);background:linear-gradient(135deg,rgba(16,185,129,0.07),rgba(37,99,235,0.05));display:flex;flex-direction:column;justify-content:space-between;gap:14px">
@@ -2668,7 +2683,7 @@ def build_site() -> None:
             (
                 f"免费外贸域名邮箱体检：SPF/DKIM/DMARC 实时检测 | {bname}"
                 if zh
-                else f"Free Domain Email Health & SPF/DKIM/DMARC Checker | {bname}"
+                else f"Free Domain Email & SPF/DKIM/DMARC Checker | {bname}"
             ),
             (
                 "免费在线实时检测企业邮箱 MX、SPF、DMARC 与常见 DKIM 选择器，输出 0-100 送达就绪评分、可复制 DNS 修复配置与 30封/天保守养号排期。"

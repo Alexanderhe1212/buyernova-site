@@ -1,9 +1,9 @@
 /**
  * Cloudflare Pages Function: /api/order
- * POST { query: "<the success page query string>" } → { status: 'issued' | 'processing' | 'manual', code? }
+ * POST { query: "<the success page query string>" } →
+ *   { status: 'ready' | 'issued' | 'processing' | 'manual' | 'refunded', pass_code?, code?, seats?, ... }
  *
- * The success redirect from Creem carries a `signature` (SHA-256 of "k=v|...|salt=<API key>", params in
- * arrival order, empty values skipped). We verify it before revealing the license code.
+ * Verifies Creem's redirect `signature` before revealing the activation pass or license key.
  */
 import { json, sha256Hex, safeEqual } from '../../lib/license.js';
 
@@ -29,8 +29,25 @@ export async function onRequestPost({ request, env }) {
   const expected = await sha256Hex(parts.join('|'));
   if (!safeEqual(expected, signature)) return json({ ok: false, error: 'Invalid signature' }, 401);
 
-  const rec = env.BUYERNOVA_LEADS ? await env.BUYERNOVA_LEADS.get(`license:${checkoutId}`, 'json') : null;
+  let rec = env.BUYERNOVA_LEADS ? await env.BUYERNOVA_LEADS.get(`license:${checkoutId}`, 'json') : null;
   if (!rec) return json({ ok: true, status: 'processing' });
-  if (rec.status !== 'issued') return json({ ok: true, status: rec.status || 'manual' });
-  return json({ ok: true, status: 'issued', code: rec.code, plan: rec.plan, mid: rec.mid, exp: rec.exp, sn: rec.sn });
+  if (rec.pass_code && env.BUYERNOVA_LEADS) {
+    const latest = await env.BUYERNOVA_LEADS.get(`pass:${rec.pass_code}`, 'json');
+    if (latest) rec = latest;
+  }
+  if (rec.status !== 'issued' && rec.status !== 'ready') {
+    return json({ ok: true, status: rec.status || 'manual' });
+  }
+  return json({
+    ok: true,
+    status: rec.status,
+    pass_code: rec.pass_code || '',
+    code: rec.code || '',
+    plan: rec.plan,
+    mid: rec.mid || '',
+    email: rec.email || '',
+    seats: rec.seats || 1,
+    exp: rec.exp || '',
+    sn: rec.sn || '',
+  });
 }

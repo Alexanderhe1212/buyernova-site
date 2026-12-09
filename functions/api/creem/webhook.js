@@ -1,14 +1,19 @@
 /**
  * Cloudflare Pages Function: /api/creem/webhook
- * Verifies the Creem `creem-signature` (HMAC-SHA256 of the raw body with CREEM_WEBHOOK_SECRET) and,
- * on a paid `checkout.completed`, signs a BRK1 license for the machine code stored in the checkout metadata.
- * Idempotent per checkout id. The code is stored in KV and shown on /activate/success.
- * On a fully refunded order (`refund.created`) the issued serial is added to `revoked:list`, which the
- * desktop app reads every 30 minutes. Partial refunds and unknown orders are left as `lead:*` for manual review.
- *
- * Secrets: CREEM_WEBHOOK_SECRET, LICENSE_SIGNING_KEY (PKCS#8 PEM). KV: BUYERNOVA_LEADS.
+ * Verifies Creem `creem-signature` (HMAC-SHA256) and handles:
+ *   1. `checkout.completed` (paid):
+ *      - Always issues a short activation pass `BNO-XXXX-XXXX-XXXX` (`pass:<pass_code>`) supporting
+ *        pay-first checkout (zero machine code needed before payment!), multi-seat Team activation (5 seats),
+ *        and self-service PC transfers.
+ *      - If `mid` was pre-supplied at checkout, also pre-binds & signs `BRK1` immediately (`status: 'issued'`).
+ *      - If `mid` was omitted (direct pay-first checkout), stores `status: 'ready'` ready for 1-click claim in-app.
+ *   2. `refund.created`:
+ *      - Marks both `license:<checkout_id>` and `pass:<pass_code>` as `refunded` and revokes all bound serials (`sn`)
+ *        in `revoked:list` so desktop apps deactivate automatically.
  */
-import { PLANS, MID_RE, json, hmacSha256Hex, safeEqual, importSigningKey, issueLicense } from '../../../lib/license.js';
+import { PLANS, MID_RE, json, hmacSha256Hex, safeEqual, importSigningKey, issueLicense, newPassCode } from '../../../lib/license.js';
+
+const REVOKED_KEY = 'revoked:list';
 
 export async function onRequestPost({ request, env }) {
   const raw = await request.text();
@@ -37,13 +42,13 @@ export async function onRequestPost({ request, env }) {
   if (await kv.get(doneKey)) return json({ ok: true, duplicate: true });
 
   const meta = ck.metadata || {};
-  let mid = String(meta.mid || '').toUpperCase();
-  let plan = String(meta.plan || '');
+  let mid = String(meta.mid || '').trim().toUpperCase();
+  let plan = String(meta.plan || '').trim();
   if ((!mid || !plan) && ck.request_id) {
     const pending = await kv.get(`pending:${ck.request_id}`, 'json');
     if (pending) {
-      mid = mid || pending.mid;
-      plan = plan || pending.plan;
+      mid = mid || String(pending.mid || '').trim().toUpperCase();
+      plan = plan || String(pending.plan || '').trim();
     }
   }
   const customer = ck.customer || {};
@@ -52,7 +57,7 @@ export async function onRequestPost({ request, env }) {
     order_id: order.id || '',
     request_id: ck.request_id || '',
     plan,
-    mid,
+    mid: MID_RE.test(mid) ? mid : '',
     email: customer.email || '',
     name: customer.name || meta.company || '',
     country: customer.country || '',
@@ -61,36 +66,116 @@ export async function onRequestPost({ request, env }) {
     paid_at: new Date().toISOString(),
   };
 
-  if (!PLANS[plan] || !MID_RE.test(mid)) {
-    // Paid but cannot auto-issue: keep for manual handling in the CRM sync (lead:*) instead of losing it.
-    await kv.put(`lead:${record.paid_at}:${ck.id}`, JSON.stringify({ ...record, ticket_id: ck.id, message: 'Creem paid order needs manual license (missing machine code/plan)' }));
+  const planSpec = PLANS[plan];
+  if (!planSpec) {
+    await kv.put(`lead:${record.paid_at}:${ck.id}`, JSON.stringify({ ...record, ticket_id: ck.id, message: 'Creem paid order needs manual license (unknown plan)' }));
     await kv.put(doneKey, JSON.stringify({ ...record, status: 'manual' }));
     return json({ ok: true, manual: true });
   }
 
-  let issued;
+  // Generate unique short activation pass BNO-XXXX-XXXX-XXXX
+  let passCode = newPassCode();
+  for (let i = 0; i < 4; i++) {
+    if (!(await kv.get(`pass:${passCode}`))) break;
+    passCode = newPassCode();
+  }
+
+  // Case 1: Optional `mid` was pre-supplied (e.g. opened from older app) -> pre-sign BRK1 + activate 1st seat
+  if (record.mid) {
+    let issued;
+    try {
+      const key = await importSigningKey(env.LICENSE_SIGNING_KEY);
+      issued = await issueLicense(key, { mid: record.mid, plan, customer: record.name || record.email });
+    } catch (e) {
+      console.log('[LICENSE_SIGN_ERROR]', String(e));
+      return json({ ok: false, error: 'signing failed' }, 500);
+    }
+    const stored = {
+      ...record,
+      status: 'issued',
+      pass_code: passCode,
+      code: issued.code,
+      sn: issued.payload.sn,
+      exp: issued.payload.exp,
+      tier: issued.payload.tier,
+      seats: planSpec.seats,
+      transfers: planSpec.transfers,
+      transfers_used: 0,
+      bindings: [{ mid: record.mid, sn: issued.payload.sn, code: issued.code, activated_at: record.paid_at }],
+    };
+    await kv.put(doneKey, JSON.stringify(stored));
+    await kv.put(`pass:${passCode}`, JSON.stringify(stored));
+    await kv.put(`issued:${issued.payload.sn}`, JSON.stringify(stored));
+    if (plan === 'trial') await kv.put(`trial:${record.mid}`, issued.payload.sn);
+    await indexEmailPass(kv, record.email, passCode);
+    await kv.put(
+      `lead:${record.paid_at}:${ck.id}`,
+      JSON.stringify({
+        ticket_id: ck.id,
+        submitted_at: record.paid_at,
+        name: record.name,
+        email: record.email,
+        plan,
+        machine_code: record.mid,
+        payment_ref: `Creem ${record.order_id} ${record.amount_paid ?? ''} ${record.currency}`.trim(),
+        message: `Auto-issued ${issued.payload.sn} (pass ${passCode})`,
+        cf_country: record.country,
+      }),
+      { expirationTtl: 60 * 60 * 24 * 90 }
+    );
+    return json({ ok: true, sn: issued.payload.sn, pass_code: passCode });
+  }
+
+  // Case 2: Pay-First direct website purchase (no machine code required before payment!)
+  // Verify signing key is valid before marking ready so config errors retry cleanly
   try {
-    const key = await importSigningKey(env.LICENSE_SIGNING_KEY);
-    issued = await issueLicense(key, { mid, plan, customer: record.name || record.email });
+    await importSigningKey(env.LICENSE_SIGNING_KEY);
   } catch (e) {
     console.log('[LICENSE_SIGN_ERROR]', String(e));
-    return json({ ok: false, error: 'signing failed' }, 500); // Creem retries the webhook
+    return json({ ok: false, error: 'signing failed' }, 500);
   }
-  const stored = { ...record, status: 'issued', code: issued.code, sn: issued.payload.sn, exp: issued.payload.exp, tier: issued.payload.tier };
+
+  const stored = {
+    ...record,
+    status: 'ready',
+    pass_code: passCode,
+    tier: planSpec.tier,
+    seats: planSpec.seats,
+    transfers: planSpec.transfers,
+    transfers_used: 0,
+    bindings: [],
+  };
   await kv.put(doneKey, JSON.stringify(stored));
-  await kv.put(`issued:${issued.payload.sn}`, JSON.stringify(stored));
-  if (plan === 'trial') await kv.put(`trial:${mid}`, issued.payload.sn);
-  // Also surfaces in the owner's local CRM via /api/contact sync (lead:* keys).
+  await kv.put(`pass:${passCode}`, JSON.stringify(stored));
+  await indexEmailPass(kv, record.email, passCode);
   await kv.put(
     `lead:${record.paid_at}:${ck.id}`,
-    JSON.stringify({ ticket_id: ck.id, submitted_at: record.paid_at, name: record.name, email: record.email, plan, machine_code: mid,
-      payment_ref: `Creem ${record.order_id} ${record.amount_paid ?? ''} ${record.currency}`.trim(), message: `Auto-issued ${issued.payload.sn}`, cf_country: record.country }),
+    JSON.stringify({
+      ticket_id: ck.id,
+      submitted_at: record.paid_at,
+      name: record.name,
+      email: record.email,
+      plan,
+      machine_code: 'PAY-FIRST',
+      payment_ref: `Creem ${record.order_id} ${record.amount_paid ?? ''} ${record.currency}`.trim(),
+      message: `Auto-issued Activation Pass ${passCode} (${planSpec.seats} seat)`,
+      cf_country: record.country,
+    }),
     { expirationTtl: 60 * 60 * 24 * 90 }
   );
-  return json({ ok: true, sn: issued.payload.sn });
+  return json({ ok: true, status: 'ready', pass_code: passCode });
 }
 
-const REVOKED_KEY = 'revoked:list';
+async function indexEmailPass(kv, email, passCode) {
+  const clean = String(email || '').trim().toLowerCase();
+  if (!clean || !clean.includes('@')) return;
+  const key = `email_passes:${clean}`;
+  const prev = (await kv.get(key, 'json')) || [];
+  if (!prev.includes(passCode)) {
+    prev.unshift(passCode);
+    await kv.put(key, JSON.stringify(prev.slice(0, 25)));
+  }
+}
 
 async function handleRefund(evt, env) {
   const kv = env.BUYERNOVA_LEADS;
@@ -102,7 +187,11 @@ async function handleRefund(evt, env) {
   if (await kv.get(doneKey)) return json({ ok: true, duplicate: true });
 
   const checkoutId = (ref.checkout && ref.checkout.id) || '';
-  const rec = checkoutId ? await kv.get(`license:${checkoutId}`, 'json') : null;
+  let rec = checkoutId ? await kv.get(`license:${checkoutId}`, 'json') : null;
+  if (rec && rec.pass_code) {
+    const latestPass = await kv.get(`pass:${rec.pass_code}`, 'json');
+    if (latestPass) rec = latestPass;
+  }
   const tx = ref.transaction || {};
   const refunded = Number(tx.refunded_amount ?? ref.refund_amount);
   const paid = Number(tx.amount_paid);
@@ -111,27 +200,51 @@ async function handleRefund(evt, env) {
   const note = (message) =>
     kv.put(
       `lead:${now}:${refundId}`,
-      JSON.stringify({ ticket_id: refundId, submitted_at: now, name: (ref.customer && ref.customer.name) || '', email: (ref.customer && ref.customer.email) || '',
-        plan: rec ? rec.plan : '', machine_code: rec ? rec.mid : '', payment_ref: `Creem refund ${refundId} checkout ${checkoutId}`, message }),
+      JSON.stringify({
+        ticket_id: refundId,
+        submitted_at: now,
+        name: (ref.customer && ref.customer.name) || '',
+        email: (ref.customer && ref.customer.email) || '',
+        plan: rec ? rec.plan : '',
+        machine_code: rec ? rec.mid || 'PAY-FIRST' : '',
+        payment_ref: `Creem refund ${refundId} checkout ${checkoutId}`,
+        message,
+      }),
       { expirationTtl: 60 * 60 * 24 * 90 }
     );
 
-  if (!rec || rec.status !== 'issued' || !rec.sn) {
-    await note('Creem refund received but no auto-issued license was found for this checkout: check manually.');
+  if (!rec || (rec.status !== 'issued' && rec.status !== 'ready')) {
+    await note('Creem refund received but no auto-issued license/pass was found for this checkout: check manually.');
     await kv.put(doneKey, JSON.stringify({ at: now, result: 'manual' }));
     return json({ ok: true, manual: true });
   }
+
+  const serials = [];
+  if (rec.sn) serials.push(rec.sn);
+  for (const b of rec.bindings || []) {
+    if (b && b.sn && !serials.includes(b.sn)) serials.push(b.sn);
+  }
+
   if (!full) {
-    await note(`Partial refund (${refunded}/${paid}) for ${rec.sn}: license NOT revoked, decide manually.`);
-    await kv.put(doneKey, JSON.stringify({ at: now, result: 'partial', sn: rec.sn }));
+    await note(`Partial refund (${refunded}/${paid}) for ${rec.pass_code || rec.sn}: license NOT revoked, decide manually.`);
+    await kv.put(doneKey, JSON.stringify({ at: now, result: 'partial', sn: rec.sn || rec.pass_code }));
     return json({ ok: true, partial: true });
   }
 
-  const list = (await kv.get(REVOKED_KEY, 'json')) || [];
-  if (!list.includes(rec.sn)) list.push(rec.sn);
-  await kv.put(REVOKED_KEY, JSON.stringify(list));
-  await kv.put(`license:${checkoutId}`, JSON.stringify({ ...rec, status: 'refunded', refunded_at: now, refund_id: refundId }));
-  await note(`Full refund: license ${rec.sn} revoked automatically.`);
-  await kv.put(doneKey, JSON.stringify({ at: now, result: 'revoked', sn: rec.sn }));
-  return json({ ok: true, revoked: rec.sn });
+  if (serials.length) {
+    const list = (await kv.get(REVOKED_KEY, 'json')) || [];
+    for (const s of serials) {
+      if (!list.includes(s)) list.push(s);
+    }
+    await kv.put(REVOKED_KEY, JSON.stringify(list));
+  }
+  const refundedRec = { ...rec, status: 'refunded', refunded_at: now, refund_id: refundId };
+  await kv.put(`license:${checkoutId}`, JSON.stringify(refundedRec));
+  if (rec.pass_code) {
+    await kv.put(`pass:${rec.pass_code}`, JSON.stringify(refundedRec));
+  }
+  const label = serials.length ? serials.join(', ') : rec.pass_code;
+  await note(`Full refund: license ${label} revoked automatically.`);
+  await kv.put(doneKey, JSON.stringify({ at: now, result: 'revoked', sn: serials[0] || rec.pass_code, revoked_serials: serials }));
+  return json({ ok: true, revoked: serials.length === 1 ? serials[0] : (serials[0] || rec.pass_code), revoked_serials: serials });
 }

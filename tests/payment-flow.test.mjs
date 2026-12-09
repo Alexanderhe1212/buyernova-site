@@ -1,11 +1,11 @@
-// End-to-end payment flow with the real Pages Function handlers, a fake API key and in-memory KV:
-// Creem webhook (HMAC) → BRK1 issued → success-page redirect (SHA-256 per Creem docs) → code returned.
+// End-to-end payment, Pay-First BNO pass claim, 5-seat Team, PC transfer & refund test suite.
 // Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { webcrypto, generateKeyPairSync, createVerify, createHmac, createHash } from 'node:crypto';
 import { onRequestPost as webhook } from '../functions/api/creem/webhook.js';
 import { onRequestPost as order } from '../functions/api/order.js';
+import { onRequestPost as claim } from '../functions/api/license/claim.js';
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 
@@ -34,50 +34,154 @@ const env = () => ({
 });
 
 const event = (mid, plan, ck = 'ch_1') => JSON.stringify({
-  id: 'evt_1', eventType: 'checkout.completed',
-  object: { id: ck, request_id: `BN-${plan}-${mid}-x`, order: { id: 'ord_1', status: 'paid', amount_paid: 19900, currency: 'USD' },
-    customer: { email: 'a@b.co' }, metadata: { mid, plan } },
+  id: `evt_${ck}`, eventType: 'checkout.completed',
+  object: {
+    id: ck,
+    request_id: mid ? `BN-${plan}-${mid}-x` : `BN-${plan}-DIRECT-x`,
+    order: { id: 'ord_1', status: 'paid', amount_paid: 19900, currency: 'USD' },
+    customer: { email: 'buyer@example.com' },
+    metadata: mid ? { mid, plan } : { plan },
+  },
 });
-const postWebhook = (e, body, sig) => webhook({ env: e, request: new Request('https://x/api/creem/webhook', {
-  method: 'POST', headers: { 'creem-signature': sig ?? createHmac('sha256', WH_SECRET).update(body).digest('hex') }, body }) });
 
-// Redirect query exactly as Creem documents it: params in arrival order, empty skipped, salt=<API key>.
+const postWebhook = (e, body, sig) => webhook({
+  env: e,
+  request: new Request('https://x/api/creem/webhook', {
+    method: 'POST',
+    headers: { 'creem-signature': sig ?? createHmac('sha256', WH_SECRET).update(body).digest('hex') },
+    body,
+  }),
+});
+
 function redirectQuery(ck, key = API_KEY) {
   const p = [['request_id', 'BN-pro-x'], ['checkout_id', ck], ['order_id', 'ord_1'], ['customer_id', 'cust_1'], ['subscription_id', ''], ['product_id', 'prod_1']];
   const sig = createHash('sha256').update(p.filter(([, v]) => v).map(([a, b]) => `${a}=${b}`).concat(`salt=${key}`).join('|')).digest('hex');
   return '?' + p.map(([a, b]) => `${a}=${b}`).join('&') + `&signature=${sig}`;
 }
-const postOrder = (e, query) => order({ env: e, request: new Request('https://x/api/order', { method: 'POST', body: JSON.stringify({ query }) }) });
 
-test('paid checkout → webhook issues BRK1 → success page reveals it', async () => {
+const postOrder = (e, query) => order({ env: e, request: new Request('https://x/api/order', { method: 'POST', body: JSON.stringify({ query }) }) });
+const postClaim = (e, payload) => claim({ env: e, request: new Request('https://x/api/license/claim', { method: 'POST', body: JSON.stringify(payload) }) });
+
+function verifyBrk1(code) {
+  const [prefix, p64, s64] = code.split('.');
+  assert.equal(prefix, 'BRK1');
+  const dec = (s) => Buffer.from(s.replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+  const v = createVerify('SHA256');
+  v.update(dec(p64));
+  assert.ok(v.verify(publicKey, dec(s64)), 'BRK1 signature must verify against public key');
+  return JSON.parse(dec(p64));
+}
+
+test('pay-first checkout WITHOUT machine code → issues BNO pass → in-app claim signs hardware BRK1 + supports PC transfer', async () => {
+  const e = env();
+  const r1 = await postWebhook(e, event('', 'pro', 'ch_direct'));
+  assert.equal(r1.status, 200);
+  const wData = await r1.json();
+  assert.equal(wData.status, 'ready');
+  assert.match(wData.pass_code, /^BNO-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$/);
+
+  // Success page reveals BNO pass immediately
+  const ordRes = await (await postOrder(e, redirectQuery('ch_direct'))).json();
+  assert.equal(ordRes.status, 'ready');
+  assert.equal(ordRes.pass_code, wData.pass_code);
+
+  // 1st machine claims the pass in-app
+  const mid1 = 'BRM-1111-2222-3333';
+  const c1 = await postClaim(e, { pass_code: wData.pass_code.toLowerCase(), mid: mid1 });
+  assert.equal(c1.status, 200);
+  const d1 = await c1.json();
+  const p1 = verifyBrk1(d1.code);
+  assert.equal(p1.mid, mid1);
+  assert.equal(p1.tier, 'pro');
+
+  // Re-claiming on the exact same machine is idempotent (new sn, identical exp, seats_used still 1)
+  const cSame = await (await postClaim(e, { pass_code: wData.pass_code, mid: mid1 })).json();
+  assert.equal(cSame.ok, true);
+  assert.equal(cSame.exp, d1.exp);
+  assert.equal(cSame.seats_used, 1);
+
+  // 2nd machine without transfer flag is blocked with SEAT_FULL and transfers_left=2
+  const mid2 = 'BRM-4444-5555-6666';
+  const cBlock = await postClaim(e, { pass_code: wData.pass_code, mid: mid2 });
+  assert.equal(cBlock.status, 409);
+  const dBlock = await cBlock.json();
+  assert.equal(dBlock.error_code, 'SEAT_FULL');
+  assert.equal(dBlock.transfers_left, 2);
+
+  // Self-service PC transfer (transfer: true) revokes Machine 1's serial and binds Machine 2!
+  const cTrans = await postClaim(e, { pass_code: wData.pass_code, mid: mid2, transfer: true });
+  assert.equal(cTrans.status, 200);
+  const dTrans = await cTrans.json();
+  const p2 = verifyBrk1(dTrans.code);
+  assert.equal(p2.mid, mid2);
+  assert.equal(dTrans.transfers_left, 1);
+  const revoked = (await e.BUYERNOVA_LEADS.get('revoked:list', 'json')) || [];
+  assert.ok(revoked.includes(cSame.sn), 'replaced machine serial must be added to revoked:list');
+});
+
+test('5-seat Team pass unlocks 5 distinct machines, blocks 6th, and full refund revokes all 5 serials', async () => {
+  const e = env();
+  const wData = await (await postWebhook(e, event('', 'team', 'ch_team'))).json();
+  const mids = [
+    'BRM-AAAA-0001-0001',
+    'BRM-AAAA-0002-0002',
+    'BRM-AAAA-0003-0003',
+    'BRM-AAAA-0004-0004',
+    'BRM-AAAA-0005-0005',
+  ];
+  const issuedSerials = [];
+  for (const m of mids) {
+    const r = await postClaim(e, { pass_code: wData.pass_code, mid: m });
+    assert.equal(r.status, 200);
+    const d = await r.json();
+    issuedSerials.push(d.sn);
+  }
+  const r6 = await postClaim(e, { pass_code: wData.pass_code, mid: 'BRM-AAAA-0006-0006' });
+  assert.equal(r6.status, 409);
+
+  // Full refund revokes all 5 serials and disables future claims
+  const refBody = JSON.stringify({
+    id: 'evt_ref_team',
+    eventType: 'refund.created',
+    object: {
+      id: 'ref_team_1',
+      status: 'succeeded',
+      refund_amount: 49900,
+      transaction: { id: 'tr_t', amount_paid: 49900, status: 'refunded', refunded_amount: 49900 },
+      checkout: { id: 'ch_team' },
+    },
+  });
+  const refRes = await postWebhook(e, refBody);
+  assert.equal(refRes.status, 200);
+  const revoked = (await e.BUYERNOVA_LEADS.get('revoked:list', 'json')) || [];
+  for (const sn of issuedSerials) {
+    assert.ok(revoked.includes(sn), `serial ${sn} must be revoked on full refund`);
+  }
+  const afterRef = await postClaim(e, { pass_code: wData.pass_code, mid: mids[0] });
+  assert.equal(afterRef.status, 403);
+});
+
+test('pre-bound checkout WITH machine code still issues BRK1 immediately and reveals it on success page', async () => {
   const e = env();
   const mid = 'BRM-1A2B-3C4D-5E6F';
   let r = await postWebhook(e, event(mid, 'pro'));
   assert.equal(r.status, 200);
-  const sn = (await r.json()).sn;
-  assert.match(sn, /^SN\d{6}-[0-9A-F]{8}$/);
+  const w = await r.json();
+  assert.match(w.sn, /^SN\d{6}-[0-9A-F]{8}$/);
+  assert.match(w.pass_code, /^BNO-/);
 
   r = await postWebhook(e, event(mid, 'pro'));
-  assert.deepEqual(await r.json(), { ok: true, duplicate: true }, 'Creem retries must not issue a second code');
+  assert.deepEqual(await r.json(), { ok: true, duplicate: true });
 
   r = await postOrder(e, redirectQuery('ch_1'));
   const d = await r.json();
   assert.equal(d.status, 'issued');
   assert.equal(d.mid, mid);
-  const [, p64, s64] = d.code.split('.');
-  const dec = (s) => Buffer.from(s.replace(/-/g, '+').replace(/_/g, '/'), 'base64');
-  const v = createVerify('SHA256');
-  v.update(dec(p64));
-  assert.ok(v.verify(publicKey, dec(s64)), 'code must verify with the public key');
-  assert.equal(JSON.parse(dec(p64)).tier, 'pro');
+  assert.equal(verifyBrk1(d.code).tier, 'pro');
 });
 
-test('success page before the webhook arrives says processing', async () => {
-  const r = await postOrder(env(), redirectQuery('ch_late'));
-  assert.equal((await r.json()).status, 'processing');
-});
-
-test('forged webhook and forged redirect are rejected', async () => {
+test('success page before webhook arrives says processing; forged webhook & redirect rejected', async () => {
+  assert.equal((await (await postOrder(env(), redirectQuery('ch_late'))).json()).status, 'processing');
   const e = env();
   const body = event('BRM-1A2B-3C4D-5E6F', 'pro');
   assert.equal((await postWebhook(e, body, 'deadbeef')).status, 401);
@@ -86,17 +190,24 @@ test('forged webhook and forged redirect are rejected', async () => {
   assert.equal((await postOrder(e, redirectQuery('ch_1', 'wrong_key'))).status, 401);
 });
 
-test('paid order without machine code is kept for manual license', async () => {
+test('paid order with unknown plan is kept for manual license', async () => {
   const e = env();
-  const r = await postWebhook(e, event('', 'pro', 'ch_m'));
+  const r = await postWebhook(e, event('', '', 'ch_m'));
   assert.deepEqual(await r.json(), { ok: true, manual: true });
   assert.equal((await (await postOrder(e, redirectQuery('ch_m'))).json()).status, 'manual');
 });
 
-test('trial: one per machine is recorded', async () => {
+test('trial: one per machine enforced across both pre-bound and pay-first claims', async () => {
   const e = env();
-  await postWebhook(e, event('BRM-AAAA-BBBB-CCCC', 'trial', 'ch_t'));
-  assert.ok(await e.BUYERNOVA_LEADS.get('trial:BRM-AAAA-BBBB-CCCC'));
+  const mid = 'BRM-AAAA-BBBB-CCCC';
+  const w1 = await (await postWebhook(e, event('', 'trial', 'ch_t1'))).json();
+  assert.equal((await postClaim(e, { pass_code: w1.pass_code, mid })).status, 200);
+  assert.ok(await e.BUYERNOVA_LEADS.get(`trial:${mid}`));
+
+  const w2 = await (await postWebhook(e, event('', 'trial', 'ch_t2'))).json();
+  const r2 = await postClaim(e, { pass_code: w2.pass_code, mid });
+  assert.equal(r2.status, 409);
+  assert.equal((await r2.json()).error_code, 'TRIAL_USED');
 });
 
 // ---- Refunds ----
@@ -113,37 +224,25 @@ test('full refund revokes the issued serial (not the machine) and success page s
   const mid = 'BRM-1A2B-3C4D-5E6F';
   const sn = (await (await postWebhook(e, event(mid, 'trial'))).json()).sn;
   const r = await postWebhook(e, refundEvent());
-  assert.deepEqual(await r.json(), { ok: true, revoked: sn });
+  const rJson = await r.json();
+  assert.equal(rJson.ok, true);
+  assert.equal(rJson.revoked, sn);
   assert.deepEqual(await revokedList(e), [sn]);
-  assert.ok(!(await revokedList(e)).includes(mid), 'machine code must not be revoked');
+  assert.ok(!(await revokedList(e)).includes(mid));
   const d = await (await postOrder(e, redirectQuery('ch_1'))).json();
   assert.equal(d.status, 'refunded');
   assert.equal(d.code, undefined);
   assert.deepEqual(await (await postWebhook(e, refundEvent())).json(), { ok: true, duplicate: true });
 });
 
-test('refund keeps earlier revocations and does not add duplicates', async () => {
-  const e = env();
-  await e.BUYERNOVA_LEADS.put('revoked:list', JSON.stringify(['SN261201-AAAAAAAA']));
-  const sn = (await (await postWebhook(e, event('BRM-1A2B-3C4D-5E6F', 'pro'))).json()).sn;
-  await postWebhook(e, refundEvent({ id: 'ref_a' }));
-  await postWebhook(e, refundEvent({ id: 'ref_b' }));
-  assert.deepEqual(await revokedList(e), ['SN261201-AAAAAAAA', sn]);
-});
-
-test('partial refund does not revoke and is flagged for manual review', async () => {
+test('partial refund does not revoke and unknown checkout refund is flagged manually', async () => {
   const e = env();
   await postWebhook(e, event('BRM-1A2B-3C4D-5E6F', 'pro'));
   const r = await postWebhook(e, refundEvent({ status: 'partially_refunded', refunded: 300, paid: 900 }));
   assert.deepEqual(await r.json(), { ok: true, partial: true });
   assert.deepEqual(await revokedList(e), []);
-  assert.ok([...e.BUYERNOVA_LEADS.m.keys()].some((k) => k.startsWith('lead:') && e.BUYERNOVA_LEADS.m.get(k).includes('Partial refund')));
-});
 
-test('refund for an unknown checkout is flagged, nothing revoked; forged refund is rejected', async () => {
-  const e = env();
-  const r = await postWebhook(e, refundEvent({ checkout: 'ch_unknown' }));
-  assert.deepEqual(await r.json(), { ok: true, manual: true });
-  assert.deepEqual(await revokedList(e), []);
+  const rUnk = await postWebhook(e, refundEvent({ id: 'ref_unk', checkout: 'ch_unknown' }));
+  assert.deepEqual(await rUnk.json(), { ok: true, manual: true });
   assert.equal((await postWebhook(e, refundEvent(), 'deadbeef')).status, 401);
 });

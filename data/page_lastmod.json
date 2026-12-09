@@ -1,15 +1,15 @@
 {
   "/": {
-    "fp": "72ff62fea8788b72",
+    "fp": "bd87a82895060c8f",
     "lastmod": "2026-12-09"
   },
   "/activate": {
-    "fp": "d868584a1d4cdce0",
+    "fp": "8d6825058f66e039",
     "lastmod": "2026-12-09"
   },
   "/activate/success": {
-    "fp": "e6e651a15cba2e06",
-    "lastmod": "2026-12-02"
+    "fp": "56a76a2ea7fb21cd",
+    "lastmod": "2026-12-09"
   },
   "/changelog": {
     "fp": "71150b316bb4927b",
@@ -28,7 +28,7 @@
     "lastmod": "2026-12-09"
   },
   "/pricing": {
-    "fp": "0bc2fc8127006694",
+    "fp": "b4c5d23d854ad175",
     "lastmod": "2026-12-09"
   },
   "/privacy": {
@@ -76,16 +76,16 @@
     "lastmod": "2026-12-08"
   },
   "/zh": {
-    "fp": "74323c172a22eb6f",
+    "fp": "58dbb8f0f4f8fa63",
     "lastmod": "2026-12-09"
   },
   "/zh/activate": {
-    "fp": "a79c5e522cce23c7",
+    "fp": "b6a19df8a46700b3",
     "lastmod": "2026-12-09"
   },
   "/zh/activate/success": {
-    "fp": "acd5cdf2355f17fc",
-    "lastmod": "2026-12-02"
+    "fp": "041810069624abba",
+    "lastmod": "2026-12-09"
   },
   "/zh/changelog": {
     "fp": "ed65ed25c00e8189",
@@ -104,7 +104,7 @@
     "lastmod": "2026-12-09"
   },
   "/zh/pricing": {
-    "fp": "1688909697723ea3",
+    "fp": "53e7cf855dd9425f",
     "lastmod": "2026-12-09"
   },
   "/zh/privacy": {

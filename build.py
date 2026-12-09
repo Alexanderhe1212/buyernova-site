@@ -216,7 +216,7 @@ def build_site() -> None:
           <p class="footer-h">{'商业授权与保障' if zh else 'Licensing & Trust'}</p>
           <ul>
             <li><a href="{'/zh/pricing' if zh else '/pricing'}">{'版本对比与24h体验卡' if zh else 'Pricing & 24h Sprint Pass'}</a></li>
-            <li><a href="{'/zh/activate' if zh else '/activate'}">{'提交 BRM 机器码领码' if zh else 'BRM Machine-Code Activation'}</a></li>
+            <li><a href="{'/zh/activate' if zh else '/activate'}">{'在线购买与一键激活' if zh else 'Buy &amp; Instant Activation'}</a></li>
             <li><a href="{'/zh/docs/quickstart-installation-and-machine-code-activation' if zh else '/docs/quickstart-installation-and-machine-code-activation'}">{'Windows / Mac 安装与放行' if zh else 'macOS & Windows Quickstart'}</a></li>
           </ul>
         </div>
@@ -674,7 +674,7 @@ def build_site() -> None:
             <p>{esc(p['descZh'] if zh else p['descEn'])}</p>
             <ul class="check-list">{feats}</ul>
           </div>
-          <a class="btn {'btn-primary' if p['popular'] else 'btn-secondary'}" style="width:100%" href="{act_url}">
+          <a class="btn {'btn-primary' if p['popular'] else 'btn-secondary'}" style="width:100%" href="{act_url}" data-direct-checkout="{esc(p['id'])}">
             {cta_label}
           </a>
         </div>"""
@@ -763,7 +763,7 @@ def build_site() -> None:
             <a id="bn-cta-win" class="btn btn-primary btn-lg" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'免费下载 Windows 版（含3次试搜）→' if zh else 'Download Windows Free (3 Searches) →'}</a>
           </div>
           <a id="bn-cta-mac" class="btn btn-secondary btn-lg magnetic" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 版 (.dmg)' if zh else 'Download macOS (.dmg)'}</a>
-          <a class="btn btn-secondary btn-lg magnetic" href="{pfx}/activate?plan=trial">⚡ {'¥39 开通 24h 体验卡' if zh else '24-Hour Pass ($9)'}</a>
+          <a class="btn btn-secondary btn-lg magnetic" href="{pfx}/activate?plan=trial" data-direct-checkout="trial">⚡ {'¥39 一键开通 24h 体验卡' if zh else 'Buy 24-Hour Pass ($9)'}</a>
         </div>
         <script>(function(){{try{{if(/Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent)){{var w=document.getElementById('bn-cta-win'),m=document.getElementById('bn-cta-mac'),wrap=document.getElementById('bn-cta-primary-wrap'),p=document.getElementById('bn-hero-ctas');if(w&&m&&wrap&&p){{m.className='btn btn-primary btn-lg';w.className='btn btn-secondary btn-lg magnetic';wrap.appendChild(m);p.insertBefore(w,wrap.nextSibling);}}}}}}catch(e){{}}}})();</script>
         <div class="hero-meta">
@@ -950,7 +950,7 @@ def build_site() -> None:
             <p id="bnSpotDesc" style="margin:0;font-size:14.5px">{'1台 Mac 或 Windows 电脑 · 每年享 2 次免费换机重签 · 含全部 4.x 更新' if zh else '1 Mac or Windows machine · 2 free PC transfers/year · All 4.x updates'}</p>
           </div>
           <div style="display:flex;flex-direction:column;gap:12px;">
-            <a class="btn-white-pill magnetic" id="bnSpotCta" href="{pfx}/activate?plan=pro">{'立即激活专属授权码 →' if zh else 'Activate License Key →'}</a>
+            <a class="btn-white-pill magnetic" id="bnSpotCta" href="{pfx}/activate?plan=pro" data-direct-checkout="pro">{'立即一键购买 →' if zh else 'Buy Now (Instant Pass) →'}</a>
             <a class="btn btn-secondary" style="justify-content:center;background:rgba(255,255,255,0.09);color:#FFFFFF;border-color:rgba(255,255,255,0.2);" href="{pfx}/products/buyer-radar">{'免费下载试用（含3次免码试搜）' if zh else 'Download Free (3 Searches)'}</a>
           </div>
         </div>
@@ -1916,40 +1916,31 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">🔐 {'一机一码授权 · 购买与激活' if zh else 'HARDWARE LICENSE CHECKOUT & ACTIVATION'}</div>
-          <h1>{'在线购买 & 提交 BRM 机器码获取激活码' if zh else 'Order & Activate Your BRM Machine Code'}</h1>
-          <p>{'从软件激活页点击「去官网买码」会自动填好机器码。推荐使用下方在线收银台（支持支付宝、Apple Pay、Google Pay 与信用卡），付款完成后页面 3 秒内自动签发并显示 BRK1 注册码，全程无需等待人工。' if zh else 'Opening this page from the BuyerNova app fills in your BRM machine code automatically. Pay via our official Creem checkout (supporting Alipay, Apple Pay, Google Pay, and cards) and your signed BRK1 license key appears automatically within seconds.'}</p>
+          <div class="eyebrow">⚡ {'免填机器码 · 先一键购买，打开软件直接激活' if zh else 'INSTANT CHECKOUT · BUY FIRST, ACTIVATE IN 1 CLICK'}</div>
+          <h1>{'在线购买 BuyerNova 商业授权' if zh else 'Buy BuyerNova & Activate Instantly'}</h1>
+          <p>{'无需先查电脑机器码：选择套餐直接在线结账（支持支付宝、Apple Pay、Google Pay 与信用卡），付款成功页 3 秒内自动生成专属 BNO 激活口令并提供软件下载，打开软件粘贴口令即可一键激活。' if zh else 'No machine code required before checkout: pick your plan and pay via Alipay, Apple Pay, Google Pay, or card. Your BNO activation pass and download links appear in seconds—paste the pass inside BuyerNova to unlock in 1 click.'}</p>
         </div>
 
         <div class="checkout-grid">
           <div class="card">
-            <h2>{'第一步：核验本机 BRM 机器码并选择授权档位' if zh else 'Step 1: Verify BRM Machine Code & Select Plan'}</h2>
+            <h2>{'第一步：选择授权套餐并一键结账' if zh else 'Step 1: Choose Your Plan & Pay Online'}</h2>
             <form id="licenseOrderForm" data-wa="{esc(brand['whatsappNumber'])}" data-email="{esc(brand['supportEmail'])}" data-formspree="{esc(ck['formspreeEndpoint'])}">
               <div class="form-field">
-                <label for="orderPlan">{'选择授权套餐档位 *' if zh else 'Select License Tier *'}</label>
+                <label for="orderPlan">{'选择授权套餐档位 *' if zh else 'Select License Plan *'}</label>
                 <select id="orderPlan" name="plan" required>
                   <option value="trial">{'⚡ 24 小时极速实战体验卡 — ¥39 / $9（单机限领1次 · 48h内升年卡全额抵扣）' if zh else '⚡ 24-Hour Live Sprint Pass: $9 / ¥39 (1x per PC · Credited on upgrade)'}</option>
-                  <option value="pro" selected>{'🔥 专业出海商用版（年卡）— ¥1,280 / $199（含导出 + 2 次免费换机）' if zh else '🔥 Pro Commercial Annual: $199 / ¥1,280 (CSV export + 2 free transfers)'}</option>
-                  <option value="monthly">{'专业出海版（月卡 30天）— ¥199 / $29（含导出）' if zh else 'Pro Monthly (30 Days): $29 / ¥199'}</option>
-                  <option value="team">{'🏢 企业外贸团队版（5台电脑年卡）— ¥2,980 / $499（含 5 次换绑）' if zh else '🏢 Enterprise Team Suite (5 Machines Annual): $499 / ¥2,980'}</option>
+                  <option value="pro" selected>{'🔥 专业出海商用版（年卡）— ¥1,280 / $199（含导出 + 每年 2 次免费换机）' if zh else '🔥 Pro Commercial Annual: $199 / ¥1,280 (CSV export + 2 free PC transfers/yr)'}</option>
+                  <option value="monthly">{'专业出海版（月卡 30天）— ¥199 / $29（含导出 + 1 次免费换机）' if zh else 'Pro Monthly (30 Days): $29 / ¥199 (CSV export + 1 free transfer)'}</option>
+                  <option value="team">{'🏢 企业外贸团队版（5台电脑年卡）— ¥2,980 / $499（同一口令可激活 5 台电脑）' if zh else '🏢 Enterprise Team Suite (5 Machines Annual): $499 / ¥2,980 (1 pass unlocks 5 PCs)'}</option>
                 </select>
               </div>
               <div class="form-field">
-                <label for="machineCodeInput">{'本机 17 位硬件机器码（打开软件自动显示）*' if zh else '17-Character Hardware Machine Code *'}</label>
-                <input id="machineCodeInput" name="machine_code" type="text" required placeholder="BRM-8F2A-49C1-E07B" autocomplete="off" spellcheck="false" style="font-family:monospace;font-size:16px;letter-spacing:0.05em">
-                <div id="midStatusText" class="mid-status"></div>
+                <label for="orderEmail">{'接收收据与激活口令备份的邮箱（选填，收银台也可填写）' if zh else 'Receipt & Activation Pass Backup Email (Optional)'}</label>
+                <input id="orderEmail" name="email" type="email" placeholder="{'例如：sales@company.com（可留空直接在收银台填写）' if zh else 'you@company.com (optional — can also be entered at checkout)'}">
               </div>
-              <div class="form-field">
-                <label for="orderCompany">{'您的企业名称或称呼 *' if zh else 'Company or Full Name *'}</label>
-                <input id="orderCompany" name="company" type="text" required placeholder="{'例如：宁波锐达五金 / 李总' if zh else 'e.g. Apex Hardware Co., Ltd.'}">
-              </div>
-              <div class="form-field">
-                <label for="orderEmail">{'接收订单回执与授权备份的邮箱 *' if zh else 'Receipt & License Backup Email *'}</label>
-                <input id="orderEmail" name="email" type="email" required placeholder="{'例如：sales@company.com' if zh else 'you@company.com'}">
-              </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap">
-                <button type="button" id="btnOnlineCheckout" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px 20px;font-size:15.5px">
-                  💳 {'立即在线支付（支付宝 / Apple Pay / 信用卡 · 付款后秒发码）→' if zh else 'Pay Online Now (Card / Alipay / Apple Pay · Instant Auto Key) →'}
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+                <button type="button" id="btnOnlineCheckout" class="btn btn-primary" style="width:100%;justify-content:center;padding:15px 20px;font-size:16px">
+                  💳 {'立即在线支付（支付宝 / Apple Pay / 信用卡 · 买完直接激活）→' if zh else 'Pay Online Now (Card / Alipay / Apple Pay · Instant Pass) →'}
                 </button>
                 <div id="onlineCheckoutMsg" class="mid-status" style="width:100%"></div>
                 <a id="btnDirectIntlCheckout" class="btn btn-secondary" style="display:none;width:100%" href="#" target="_blank" rel="noopener"
@@ -1957,26 +1948,41 @@ def build_site() -> None:
                   💳 {'使用支付宝 / 国际信用卡 / Apple Pay 在线支付 ↗' if zh else 'Pay Online via Card / Alipay / Apple Pay ↗'}
                 </a>
               </div>
-              <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">{'一次性付款无自动续费 · 付款后 3 秒自动展示 BRK1 激活码 · 提交订单即表示同意 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">退款政策</a>。' if zh else 'One-time payment, zero auto-renewal · Instant BRK1 key on completion · By ordering you agree to our <a href="/terms">Terms</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">Refund Policy</a>.'}</p>
+
+              <details id="advMidDetails" style="margin:14px 0 6px;padding:10px 14px;border:1px dashed var(--border);border-radius:10px;background:rgba(15,23,42,0.02)">
+                <summary style="cursor:pointer;font-size:12.5px;color:var(--muted);font-weight:600">
+                  ⚙️ {'选填高级项：预先绑定本机 BRM 设备号 / 填写公司抬头 ▾' if zh else 'Optional: Pre-bind a BRM Machine ID or Company Name ▾'}
+                </summary>
+                <div class="form-field" style="margin-top:10px">
+                  <label for="machineCodeInput">{'本机 17 位设备号（选填，留空则付款后生成通用激活口令）' if zh else '17-Char Hardware Machine ID (Optional — leave blank for instant BNO pass)'}</label>
+                  <input id="machineCodeInput" name="machine_code" type="text" placeholder="{'选填：BRM-XXXX-XXXX-XXXX（可留空）' if zh else 'Optional: BRM-XXXX-XXXX-XXXX'}" autocomplete="off" spellcheck="false" style="font-family:monospace;font-size:15px;letter-spacing:0.04em">
+                  <div id="midStatusText" class="mid-status"></div>
+                </div>
+                <div class="form-field" style="margin-bottom:4px">
+                  <label for="orderCompany">{'企业名称或备注（选填）' if zh else 'Company Name (Optional)'}</label>
+                  <input id="orderCompany" name="company" type="text" placeholder="{'例如：宁波锐达五金' if zh else 'e.g. Apex Hardware Co., Ltd.'}">
+                </div>
+              </details>
+
+              <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">{'一次性付款无自动续费 · 授权时长从首次激活起算 · 下单即表示同意 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">退款政策</a>。' if zh else 'One-time payment, zero auto-renewal · Duration starts on first activation · By ordering you agree to our <a href="/terms">Terms</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">Refund Policy</a>.'}</p>
             </form>
           </div>
 
           <div class="card">
-            <span class="card-badge">⚡ {'官方自动收银台 · 3 秒秒发 BRK1 激活码' if zh else 'INSTANT AUTOMATED CHECKOUT · ZERO WAIT'}</span>
-            <h2 style="margin-top:10px">{'第二步：在线结账并自动领取激活码' if zh else 'Step 2: Instant Automated Key Delivery'}</h2>
-            <p style="font-size:14px;color:var(--ink-2)">{'所有档位均为一次性付款（无自动续费）。点击左侧「在线支付」进入官方 Creem 收银台，支持<strong>支付宝（Alipay）、Apple Pay、Google Pay、Visa / MasterCard</strong>，支付成功后浏览器自动跳转并立即显示专属 <code>BRK1</code> 注册码。' if zh else 'All plans are one-time payments with zero auto-renewal. Click Pay Online on the left to open our official Creem checkout supporting <strong>Alipay, Apple Pay, Google Pay, Visa &amp; Mastercard</strong>. Your signed <code>BRK1</code> key appears automatically right after payment.'}</p>
-            <ol style="margin:12px 0 18px;padding-left:20px;font-size:13.5px;line-height:1.7;color:var(--ink-2)">
-              <li>{'在左侧核对 17 位本机 <code>BRM</code> 机器码并选择授权档位；' if zh else 'Confirm your 17-char <code>BRM</code> machine code and plan on the left;'}</li>
-              <li>{'点击「在线支付」使用支付宝、Apple Pay 或信用卡结账；' if zh else 'Click Pay Online and complete checkout via Card, Alipay, or Apple Pay;'}</li>
-              <li>{'付款完成后自动弹出 <code>BRK1</code> 激活码，复制粘贴回桌面软件即可解锁。' if zh else 'Copy your automatically issued <code>BRK1</code> key directly into BuyerNova Desktop.'}</li>
+            <span class="card-badge">⚡ {'极简 2 步开通 · 全程无需查填机器码' if zh else '2-STEP ACTIVATION · ZERO MACHINE-CODE FRICTION'}</span>
+            <h2 style="margin-top:10px">{'第二步：复制口令，打开软件一键激活' if zh else 'Step 2: Paste Your Pass Inside BuyerNova'}</h2>
+            <p style="font-size:14px;color:var(--ink-2)">{'所有套餐均为一次性付款（无自动扣费）。付款完成后无需等待人工，页面立即显示您的专属 <code>BNO-XXXX-XXXX-XXXX</code> 激活口令与软件下载链接：' if zh else 'All plans are one-time payments with zero auto-renewal. Right after payment, your <code>BNO-XXXX-XXXX-XXXX</code> activation pass and app download links appear immediately:'}</p>
+            <ol style="margin:12px 0 18px;padding-left:20px;font-size:13.5px;line-height:1.75;color:var(--ink-2)">
+              <li>{'点击左侧<strong>「立即在线支付」</strong>，用支付宝、Apple Pay 或银行卡完成付款；' if zh else 'Click <strong>Pay Online Now</strong> on the left and pay via Card, Alipay, or Apple Pay;'}</li>
+              <li>{'打开 BuyerNova 桌面软件，粘贴付款成功页显示的 <code>BNO</code> 短口令点击<strong>「立即激活」</strong>，软件后台自动完成硬件绑定（5 席团队版同一口令可直接激活 5 台电脑，年卡支持自助免费换机）。' if zh else 'Open BuyerNova Desktop, paste your short <code>BNO</code> pass, and click <strong>Activate</strong>—hardware binding happens automatically in the background (Team passes unlock up to 5 PCs; Annual plans include free self-service PC transfers).'}</li>
             </ol>
 
             <details style="margin:14px 0 16px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:rgba(15,23,42,0.02)">
               <summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--ink)">
-                💬 {'仅方便使用微信扫码转账？点此展开微信人工领码通道 ▾' if zh else 'Need manual WeChat Pay / RMB QR transfer? Click to expand ▾'}
+                💬 {'仅方便使用微信扫码转账？点此展开微信人工开通通道 ▾' if zh else 'Prefer manual WeChat Pay / RMB QR transfer? Click to expand ▾'}
               </summary>
               <p style="font-size:13px;color:var(--muted);margin:10px 0 12px">
-                {'如您仅使用微信支付（¥39 体验卡 / ¥199 月卡 / ¥1,280 年卡 / ¥2,980 团队版）：① 扫下方码付款 → ② 在左侧填机器码点「生成领码凭证」或直接加客服微信发付款截图与机器码 → ③ 工作时间 10 分钟内为您人工签发 BRK1 注册码。' if zh else 'For manual RMB QR transfer: (1) scan below to pay, (2) click Validate & Generate Order Packet on the left or message support with your receipt + BRM code, (3) receive your signed BRK1 key from our team.'}
+                {'如您仅使用微信支付（¥39 体验卡 / ¥199 月卡 / ¥1,280 年卡 / ¥2,980 团队版）：扫码付款后加下方客服微信发送付款截图，工作时间 10 分钟内为您发放激活码。' if zh else 'For manual RMB QR transfer: scan below to pay and send your receipt via WeChat or support email to receive your activation key.'}
               </p>
               <div class="qr-box-3" style="margin-bottom:12px">
                 <div class="qr-card">
@@ -1996,11 +2002,11 @@ def build_site() -> None:
             </details>
 
             <ul class="check-list" style="margin-top:12px">
-              <li>{'还没安装？先免费下载打开即可免码试搜 3 次并查看机器码：' if zh else 'Need the app first? Download free (includes 3 free sandbox searches):'}<br>
+              <li>{'也可以先免费下载软件体验 3 次免码试搜：' if zh else 'Want to try 3 free sandbox searches before paying? Download free:'}<br>
                 <a href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">Windows (.zip)</a> · <a href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">macOS (.dmg)</a>
               </li>
-              <li>{'24h 体验卡每台电脑限领 1 次（48h 内升年卡全额抵扣）；年卡每年含 2 次免费换机迁移。' if zh else 'The 24h Sprint Pass is limited to 1 per machine (credited in full on upgrade within 48h); Pro includes 2 free PC transfers per year.'}</li>
-              <li>{'需要换机迁移或 5 席团队版协助？请通过 <a href="/zh/contact">联系我们页面</a> 咨询；激活后发信前可用 <a href="/zh/tools">免费邮箱合规工具箱</a> 自检域名。' if zh else 'Need a machine transfer or 5-seat team onboarding? Reach us on the <a href="/contact">Contact &amp; Support page</a>. Before sending, verify your domain with the <a href="/tools">Free Email Compliance Toolbox</a>.'}</li>
+              <li>{'24h 体验卡每台电脑限用 1 次（48h 内升年卡全额抵扣）；年卡每年含 2 次免费自助换机。' if zh else 'The 24h Sprint Pass is limited to 1 per machine (credited in full on upgrade within 48h); Pro Annual includes 2 free self-service PC transfers per year.'}</li>
+              <li>{'团队定制或发票咨询可通过 <a href="/zh/contact">联系我们页面</a> 提交；发信前可用 <a href="/zh/tools">免费邮箱合规工具箱</a> 自检企业邮域名。' if zh else 'Need team onboarding? Visit our <a href="/contact">Contact &amp; Support page</a>. Before sending, check your domain with the <a href="/tools">Free Email Compliance Toolbox</a>.'}</li>
             </ul>
           </div>
         </div>
@@ -2011,11 +2017,11 @@ def build_site() -> None:
         write_page(
             "/activate",
             zh,
-            f"{'在线购买与 BRM 机器码激活中心（国内/国际收银）' if zh else 'Buy License & BRM Machine-Code Activation'} | {bname}",
+            f"{'在线购买与一键激活中心（免机器码极速开通）' if zh else 'Instant Checkout & 1-Click License Activation'} | {bname}",
             (
-                "在线核验您的 BuyerNova 硬件机器码（BRM-XXXX-XXXX-XXXX），微信/支付宝扫码付款后领取 ECDSA 签名的 BRK1 注册码。"
+                "在线购买 BuyerNova 授权套餐（支持支付宝、Apple Pay 与信用卡），无需先填机器码，付款后秒发 BNO 激活口令，打开软件一键解锁。"
                 if zh
-                else "Validate your BuyerNova hardware Machine Code (BRM-XXXX-XXXX-XXXX) and order your 24h Sprint Pass, Pro Annual, or 5-Seat Team key."
+                else "Buy BuyerNova online with zero machine-code friction. Receive an instant BNO activation pass after checkout and unlock BuyerNova on Mac or Windows in 1 click."
             ),
             activate_body,
             [software_schema, faq_schema],
@@ -3495,29 +3501,48 @@ def build_site() -> None:
         support = esc(brand.get("supportEmail") or "")
         contact_line = (f'<a href="mailto:{support}">{support}</a>' if support else f'<a href="{pfx}/contact">{"联系我们" if zh else "contact us"}</a>')
 
-        # 9c. Payment success → shows the auto-issued BRK1 code (/activate/success)
+        # 9c. Payment success → shows the auto-issued BNO activation pass + app downloads (/activate/success)
         success_body = f"""
     <section class="section">
       <div class="container prose" id="orderSuccess" data-zh="{'1' if zh else '0'}">
-        <h1>{'付款成功，正在为您签发注册码…' if zh else 'Payment received — issuing your license…'}</h1>
-        <p id="orderStatusText" class="mid-status">{'通常 5–30 秒内完成，请不要关闭本页。' if zh else 'This usually takes 5–30 seconds. Please keep this page open.'}</p>
-        <div id="orderCodeBox" style="display:none">
-          <label for="orderCode">{'您的 BRK1 注册码（只能在付款时填写的这台电脑上激活）' if zh else 'Your BRK1 license code (activates only on the machine code you entered)'}</label>
-          <textarea id="orderCode" rows="5" readonly style="width:100%;font-family:monospace;font-size:12.5px"></textarea>
-          <button type="button" id="btnCopyCode" class="btn btn-primary btn-sm">📋 {'复制注册码' if zh else 'Copy code'}</button>
-          <ol style="margin-top:14px">
-            <li>{'打开 BuyerNova 软件，在激活页粘贴注册码并点「激活」。' if zh else 'Open BuyerNova and paste the code on the activation screen.'}</li>
-            <li>{'请把注册码保存好；付款收据也会发到您的邮箱。' if zh else 'Keep this code safe; your payment receipt is also sent to your email.'}</li>
+        <h1>{'🎉 付款成功，正在生成您的专属激活口令…' if zh else '🎉 Payment received — generating your activation pass…'}</h1>
+        <p id="orderStatusText" class="mid-status">{'通常 3–15 秒内自动显示，请稍候（请勿关闭本页）。' if zh else 'Usually ready within 3–15 seconds. Please keep this page open.'}</p>
+        <div id="orderCodeBox" style="display:none;margin-top:16px;padding:20px;border:1px solid rgba(13,148,136,0.35);border-radius:14px;background:rgba(13,148,136,0.05)">
+          <div id="orderPassWrap">
+            <label for="orderPassCode" style="font-weight:700;font-size:14px;display:block;margin-bottom:6px">{'您的专属激活口令（打开软件粘贴即可一键激活，无需填机器码）' if zh else 'Your Instant Activation Pass (paste inside BuyerNova to unlock in 1 click)'}</label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <input id="orderPassCode" type="text" readonly style="flex:1;min-width:230px;padding:11px 14px;font:800 18px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0.06em;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink)">
+              <button type="button" id="btnCopyPassCode" class="btn btn-primary">📋 {'一键复制激活口令' if zh else 'Copy Activation Pass'}</button>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border)">
+            <strong style="display:block;font-size:14px;margin-bottom:8px">{'还没安装客户端？点击下方直接下载最新版：' if zh else 'Need the desktop app? Download the latest installer:'}</strong>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇ {'下载 Windows 电脑版 (.zip)' if zh else 'Download for Windows (.zip)'}</a>
+              <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 苹果版 (.dmg)' if zh else 'Download for macOS (.dmg)'}</a>
+            </div>
+          </div>
+
+          <ol style="margin-top:16px;margin-bottom:4px;font-size:14px;line-height:1.7">
+            <li>{'下载并打开 BuyerNova 软件，在激活框中粘贴上方 <code>BNO-...</code> 激活口令并点击<strong>「立即激活」</strong>；' if zh else 'Open BuyerNova Desktop, paste your <code>BNO-...</code> pass above, and click <strong>Activate</strong>;'}</li>
+            <li>{'请妥善保存此激活口令（重装系统或免费换机时仍使用同一口令；5 席团队版可在 5 台电脑上分别输入此口令激活）。' if zh else 'Save this pass in a safe place (use the same pass for reinstalls, free PC transfers, or up to 5 machines on Team plans).'}</li>
           </ol>
+
+          <details id="orderLegacyCodeWrap" style="display:none;margin-top:14px;font-size:12.5px;color:var(--muted)">
+            <summary style="cursor:pointer">{'高级：查看已预签名的离线 BRK1 硬件证书（仅旧版或断网电脑需要）▾' if zh else 'Advanced: View pre-signed offline BRK1 certificate (for legacy/offline PCs) ▾'}</summary>
+            <textarea id="orderCode" rows="4" readonly style="width:100%;margin-top:8px;font-family:monospace;font-size:12px"></textarea>
+            <button type="button" id="btnCopyCode" class="btn btn-secondary btn-sm" style="margin-top:6px">📋 {'复制离线 BRK1 注册码' if zh else 'Copy offline BRK1 code'}</button>
+          </details>
         </div>
-        <p style="margin-top:18px;color:var(--muted)">{'超过 2 分钟仍未显示？请带上付款邮箱或订单号联系 ' if zh else 'Nothing after 2 minutes? Contact '}{contact_line}{'，我们会人工补发。' if zh else ' with your payment email or order ID and we will issue it manually.'}</p>
+        <p style="margin-top:18px;color:var(--muted)">{'超过 2 分钟仍未显示？请带上付款邮箱或订单号联系 ' if zh else 'Nothing after 2 minutes? Contact '}{contact_line}{'，我们会立即为您处理。' if zh else ' with your payment email or order ID and we will assist right away.'}</p>
       </div>
     </section>"""
         write_page(
             "/activate/success",
             zh,
-            f"{'付款成功 · 获取注册码' if zh else 'Payment successful · Your license'} | {bname}",
-            "BuyerNova 在线付款成功页：付款后自动为您填写的电脑机器码签发一机一码 BRK1 注册码，复制后在软件激活页粘贴即可使用。" if zh else "BuyerNova payment success page: your hardware-bound BRK1 license code is signed automatically for the machine code you entered at checkout.",
+            f"{'付款成功 · 获取激活口令与软件下载' if zh else 'Payment Successful · Your Activation Pass'} | {bname}",
+            "BuyerNova 在线付款成功页：自动生成 BNO 专属激活口令并提供客户端下载，打开软件粘贴口令即可一键激活。" if zh else "BuyerNova payment success page: copy your instant BNO activation pass, download BuyerNova Desktop, and unlock in 1 click.",
             success_body,
             [],
             indexable=False,

@@ -376,6 +376,8 @@
   }
   if (midParam && midInput) {
     midInput.value = midParam.trim().toUpperCase();
+    const advMid = document.getElementById('advMidDetails');
+    if (advMid) advMid.open = true;
   }
 
   function syncIntlPayButton() {
@@ -406,7 +408,7 @@
   }
 
   function checkMid() {
-    if (!midInput || !midStatus) return false;
+    if (!midInput || !midStatus) return true;
     const formatted = normalizeMid(midInput.value);
     if (formatted !== midInput.value && MID_RE.test(formatted)) {
       midInput.value = formatted;
@@ -414,21 +416,21 @@
     if (!formatted) {
       midStatus.className = 'mid-status';
       midStatus.textContent = isZh
-        ? '打开 BuyerNova 软件，点击复制屏幕上的 17 位机器码（或直接在软件激活屏点「去官网买码」自动带入）'
-        : 'Open BuyerNova on your Mac/PC and paste the 17-character code (e.g. BRM-8F2A-49C1-E07B)';
-      return false;
+        ? '✓ 可留空：直接付款后系统会自动生成 BNO 专属激活口令，打开软件粘贴口令即可自动激活'
+        : '✓ Optional: leave blank to receive an instant BNO activation pass after payment';
+      return true;
     }
     if (MID_RE.test(formatted)) {
       midStatus.className = 'mid-status ok';
       midStatus.textContent = isZh
-        ? `✓ 本机硬件机器码核验通过（${formatted}）· 支持签发 ECDSA P-256 一机一码专属授权`
-        : `✓ Valid hardware Machine Code (${formatted}) · Ready for ECDSA P-256 license signing`;
+        ? `✓ 本机设备号核验通过（${formatted}）· 将同时生成 BNO 激活口令与离线证书`
+        : `✓ Valid Machine ID (${formatted}) · Will issue both BNO pass & offline key`;
       return true;
     }
     midStatus.className = 'mid-status err';
     midStatus.textContent = isZh
-      ? '⚠️ 格式尚未匹配：应为 BRM-XXXX-XXXX-XXXX（由数字 0-9 与字母 A-F 组成）'
-      : '⚠️ Expected format: BRM-XXXX-XXXX-XXXX (hexadecimal characters 0-9, A-F)';
+      ? '⚠️ 设备号格式应为 BRM-XXXX-XXXX-XXXX（或清空此框直接购买通用激活口令）'
+      : '⚠️ Expected BRM-XXXX-XXXX-XXXX (or clear this field to buy an instant BNO pass)';
     return false;
   }
 
@@ -500,7 +502,58 @@
     });
   }
 
-  /* 6. Online checkout (Creem): pay by card / PayPal, license is issued automatically by the webhook */
+  /* 6. Online checkout (Creem): 1-click pay-first anywhere on site or on /activate */
+  async function launchDirectCheckout(planId, triggerEl, opts = {}) {
+    const cleanMid = opts.mid ? normalizeMid(opts.mid) : (midParam && MID_RE.test(normalizeMid(midParam)) ? normalizeMid(midParam) : '');
+    const origHtml = triggerEl ? triggerEl.innerHTML : '';
+    if (triggerEl) {
+      triggerEl.style.pointerEvents = 'none';
+      triggerEl.style.opacity = '0.75';
+      triggerEl.textContent = isZh ? '⏳ 正在跳转安全收银台…' : '⏳ Opening secure checkout…';
+    }
+    try {
+      const r = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          plan: planId,
+          mid: MID_RE.test(cleanMid) ? cleanMid : '',
+          email: opts.email || '',
+          company: opts.company || '',
+          lang: isZh ? 'zh' : 'en',
+        }),
+      });
+      const d = await r.json();
+      if (!r.ok || !d.checkout_url) throw new Error(d.error || 'checkout failed');
+      window.location.href = d.checkout_url;
+      return true;
+    } catch (err) {
+      if (triggerEl) {
+        triggerEl.style.pointerEvents = '';
+        triggerEl.style.opacity = '';
+        triggerEl.innerHTML = origHtml;
+      }
+      if (opts.onError) opts.onError(err);
+      return false;
+    }
+  }
+
+  document.querySelectorAll('[data-direct-checkout]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      let planId = btn.getAttribute('data-direct-checkout') || 'pro';
+      try {
+        const hrefPlan = new URL(btn.getAttribute('href') || '', window.location.origin).searchParams.get('plan');
+        if (hrefPlan) planId = hrefPlan;
+      } catch {}
+      if (planId === 'pro' && curCycle === 'monthly' && btn.closest('.price-card')) planId = 'monthly';
+      const fallbackHref = `${isZh ? '/zh' : ''}/activate?plan=${encodeURIComponent(planId)}`;
+      const ok = await launchDirectCheckout(planId, btn);
+      if (!ok) window.location.href = fallbackHref;
+    });
+  });
+
   const onlineBtn = document.getElementById('btnOnlineCheckout');
   const onlineMsg = document.getElementById('onlineCheckoutMsg');
   let onlinePlans = ['trial', 'monthly', 'pro', 'team'];
@@ -526,7 +579,9 @@
     }
     onlineBtn.addEventListener('click', async () => {
       if (!checkMid()) {
-        midInput.focus();
+        const advMid = document.getElementById('advMidDetails');
+        if (advMid) advMid.open = true;
+        if (midInput) midInput.focus();
         return;
       }
       onlineBtn.disabled = true;
@@ -534,36 +589,31 @@
         onlineMsg.className = 'mid-status';
         onlineMsg.textContent = isZh ? '正在打开安全支付页面…' : 'Opening secure checkout…';
       }
-      try {
-        const r = await fetch('/api/checkout', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            plan: planSel.value,
-            mid: midInput.value.trim(),
-            email: (document.getElementById('orderEmail') || {}).value || '',
-            company: (document.getElementById('orderCompany') || {}).value || '',
-            lang: isZh ? 'zh' : 'en'
-          })
-        });
-        const d = await r.json();
-        if (!r.ok || !d.checkout_url) throw new Error(d.error || 'checkout failed');
-        window.location.href = d.checkout_url;
-      } catch (err) {
-        if (onlineMsg) {
-          onlineMsg.className = 'mid-status err';
-          onlineMsg.textContent = (isZh ? '⚠️ 暂时无法在线支付：' : '⚠️ Online payment unavailable: ') + err.message;
-        }
-        onlineBtn.disabled = false;
-      }
+      const ok = await launchDirectCheckout(planSel.value, onlineBtn, {
+        mid: midInput ? midInput.value.trim() : '',
+        email: (document.getElementById('orderEmail') || {}).value || '',
+        company: (document.getElementById('orderCompany') || {}).value || '',
+        onError: (err) => {
+          if (onlineMsg) {
+            onlineMsg.className = 'mid-status err';
+            onlineMsg.textContent = (isZh ? '⚠️ 暂时无法在线支付：' : '⚠️ Online payment unavailable: ') + err.message;
+          }
+          onlineBtn.disabled = false;
+        },
+      });
+      if (!ok) onlineBtn.disabled = false;
     });
   }
 
-  /* 7. Payment success page: poll for the auto-issued BRK1 code */
+  /* 7. Payment success page: poll for the auto-issued BNO activation pass (and optional BRK1 code) */
   const successBox = document.getElementById('orderSuccess');
   if (successBox) {
     const statusEl = document.getElementById('orderStatusText');
     const codeBox = document.getElementById('orderCodeBox');
+    const passWrap = document.getElementById('orderPassWrap');
+    const passEl = document.getElementById('orderPassCode');
+    const copyPass = document.getElementById('btnCopyPassCode');
+    const legacyWrap = document.getElementById('orderLegacyCodeWrap');
     const codeEl = document.getElementById('orderCode');
     const copyCode = document.getElementById('btnCopyCode');
     let tries = 0;
@@ -576,23 +626,35 @@
           body: JSON.stringify({ query: window.location.search })
         });
         const d = await r.json();
-        if (r.ok && d.status === 'issued' && d.code) {
-          codeEl.value = d.code;
+        if (r.ok && (d.status === 'ready' || d.status === 'issued') && (d.pass_code || d.code)) {
           codeBox.style.display = 'block';
+          if (passEl && d.pass_code) {
+            passEl.value = d.pass_code;
+            if (passWrap) passWrap.style.display = 'block';
+          } else if (passWrap) {
+            passWrap.style.display = 'none';
+          }
+          if (codeEl && d.code) {
+            codeEl.value = d.code;
+            if (legacyWrap) legacyWrap.style.display = d.pass_code ? 'block' : 'open';
+          }
           statusEl.className = 'mid-status ok';
+          const seatTxt = Number(d.seats) > 1
+            ? (isZh ? `（可激活 ${d.seats} 台电脑）` : ` (unlocks up to ${d.seats} machines)`)
+            : '';
           statusEl.textContent = isZh
-            ? `✓ 注册码已签发（机器码 ${d.mid}，到期 ${String(d.exp || '').slice(0, 10)}）`
-            : `✓ License issued (machine ${d.mid}, valid until ${String(d.exp || '').slice(0, 10)})`;
+            ? `✓ 您的专属激活口令已生成${seatTxt}！复制口令并在软件内粘贴即可一键激活。`
+            : `✓ Your activation pass is ready${seatTxt}! Copy and paste it inside BuyerNova to unlock.`;
           return;
         }
         if (r.ok && d.status === 'refunded') {
           statusEl.className = 'mid-status err';
-          statusEl.textContent = isZh ? '这笔订单已退款，注册码已停用。' : 'This order was refunded and its license is no longer valid.';
+          statusEl.textContent = isZh ? '这笔订单已退款，激活口令已停用。' : 'This order was refunded and its pass is no longer valid.';
           return;
         }
         if (r.ok && d.status === 'manual') {
           statusEl.className = 'mid-status err';
-          statusEl.textContent = isZh ? '付款已收到，但需要人工签发注册码，请联系我们。' : 'Payment received; this order needs a manual license. Please contact us.';
+          statusEl.textContent = isZh ? '付款已收到，但需要人工协助发放激活口令，请联系我们。' : 'Payment received; please contact support for manual pass delivery.';
           return;
         }
         if (!r.ok) {
@@ -604,11 +666,19 @@
       if (tries < 40) setTimeout(poll, 3000);
       else {
         statusEl.className = 'mid-status err';
-        statusEl.textContent = isZh ? '签发时间比预期长，请联系我们人工补发。' : 'This is taking longer than expected. Please contact us.';
+        statusEl.textContent = isZh ? '生成时间比预期长，请带上付款邮箱联系客服补发。' : 'Taking longer than expected. Please contact support with your payment email.';
       }
     };
     poll();
-    if (copyCode) {
+    if (copyPass && passEl) {
+      copyPass.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(passEl.value);
+          copyPass.textContent = isZh ? '✓ 已复制激活口令' : '✓ Activation Pass Copied';
+        } catch {}
+      });
+    }
+    if (copyCode && codeEl) {
       copyCode.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(codeEl.value);

@@ -2422,9 +2422,9 @@ def build_site() -> None:
 
           <article class="tool-hub-card">
             <div>
-              <span class="tool-hub-step">🚀 {'开源插件 4 · Chrome 商店已上架' if zh else 'OPEN SOURCE 4 · LIVE ON CHROME WEB STORE'}</span>
+              <span class="tool-hub-step">🚀 {'开源插件 4 · Chrome & Edge 双商店已上架' if zh else 'OPEN SOURCE 4 · LIVE ON CHROME & EDGE STORES'}</span>
               <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'SEO & GEO 一键体检与整站 AI 增长插件 (v3.2)' if zh else 'SEO & GEO Auditor & Whole-Site AI Growth Kit (v3.2)'}</h2>
-              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'MIT 开源零依赖工具包：支持 Chrome 官方商店插件（EN/中文双语）、npx 命令行与 MCP Server。按 Google/Bing 官方 13 项标准体检单页或整站（10–100 页），直接展开修复代码并导出 30 天 AI 增长方案。' if zh else 'Zero-dependency MIT toolkit spanning the official Chrome Web Store extension (EN/ZH), npx CLI, and stdio MCP Server. Audits single pages or whole sites (10–100 pages) against 13 official Google & Microsoft standards with copy-paste fixes and a 30-day AI growth plan.'}</p>
+              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'MIT 开源零依赖工具包：支持 Chrome / Edge 官方商店插件（EN/中文双语）、npx 命令行与 MCP Server。按 Google/Bing 官方 13 项标准体检单页或整站（10–100 页），直接展开修复代码并导出 30 天 AI 增长方案。' if zh else 'Zero-dependency MIT toolkit spanning the official Chrome Web Store & Microsoft Edge Add-ons extension (EN/ZH), npx CLI, and stdio MCP Server. Audits single pages or whole sites (10–100 pages) against 13 official Google & Microsoft standards with copy-paste fixes and a 30-day AI growth plan.'}</p>
               <ul class="tool-hub-list">
                 <li>{'13 项 Google/微软官方 SEO & GEO 体检 + 每项标红直接展开修复代码' if zh else '13-point official Google & Microsoft SEO/GEO audit with inline Fix Code drawer'}</li>
                 <li>{'一键整站 5 维扫描（支持自选 10/25/50/100 页）+ /llms.txt 自动生成' if zh else '1-click whole-site 5-dimension scan (10/25/50/100 pages) + /llms.txt generator'}</li>
@@ -2433,7 +2433,10 @@ def build_site() -> None:
             </div>
             <div style="display:flex;flex-direction:column;gap:8px">
               <a class="btn btn-primary" style="width:100%;justify-content:center" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'免费安装 Chrome 官方插件 →' if zh else 'Add to Chrome — Free →'}</a>
-              <a style="text-align:center;font-size:13px;color:var(--muted);text-decoration:underline" href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'查看 GitHub 开源源码 / CLI / MCP ↗' if zh else 'View GitHub Source / CLI / MCP ↗'}</a>
+              <div style="display:flex;justify-content:center;gap:14px;font-size:13px">
+                <a style="color:var(--muted);text-decoration:underline" href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店安装 ↗' if zh else 'Edge Add-ons ↗'}</a>
+                <a style="color:var(--muted);text-decoration:underline" href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'GitHub 源码 / CLI / MCP ↗' if zh else 'GitHub / CLI / MCP ↗'}</a>
+              </div>
             </div>
           </article>
         </div>

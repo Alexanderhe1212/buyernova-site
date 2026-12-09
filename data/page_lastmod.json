@@ -1,14 +1,14 @@
 {
   "/": {
-    "fp": "76ef0ff2a2dbeb96",
+    "fp": "fc585753dd6eedc7",
     "lastmod": "2026-12-09"
   },
   "/activate": {
-    "fp": "8d6825058f66e039",
+    "fp": "f8840e5629c4889e",
     "lastmod": "2026-12-09"
   },
   "/activate/success": {
-    "fp": "56a76a2ea7fb21cd",
+    "fp": "72e9864764c74b2a",
     "lastmod": "2026-12-09"
   },
   "/changelog": {
@@ -20,7 +20,7 @@
     "lastmod": "2026-12-03"
   },
   "/docs": {
-    "fp": "11d2a0f749b362d8",
+    "fp": "b3e4a14337f5ee3f",
     "lastmod": "2026-12-09"
   },
   "/open-source": {
@@ -76,15 +76,15 @@
     "lastmod": "2026-12-08"
   },
   "/zh": {
-    "fp": "d11d1af5ec9d33b7",
+    "fp": "1239cbd4e78b898e",
     "lastmod": "2026-12-09"
   },
   "/zh/activate": {
-    "fp": "b6a19df8a46700b3",
+    "fp": "4b857e816ca1b5aa",
     "lastmod": "2026-12-09"
   },
   "/zh/activate/success": {
-    "fp": "041810069624abba",
+    "fp": "13e187ce6485c119",
     "lastmod": "2026-12-09"
   },
   "/zh/changelog": {
@@ -96,7 +96,7 @@
     "lastmod": "2026-12-03"
   },
   "/zh/docs": {
-    "fp": "2698c7a0cb5a18c0",
+    "fp": "7ad86f37125c135a",
     "lastmod": "2026-12-09"
   },
   "/zh/open-source": {

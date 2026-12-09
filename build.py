@@ -217,7 +217,7 @@ def build_site() -> None:
           <ul>
             <li><a href="{'/zh/pricing' if zh else '/pricing'}">{'版本对比与24h体验卡' if zh else 'Pricing & 24h Sprint Pass'}</a></li>
             <li><a href="{'/zh/activate' if zh else '/activate'}">{'在线购买与一键激活' if zh else 'Buy &amp; Instant Activation'}</a></li>
-            <li><a href="{'/zh/docs/quickstart-installation-and-machine-code-activation' if zh else '/docs/quickstart-installation-and-machine-code-activation'}">{'Windows / Mac 安装与放行' if zh else 'macOS & Windows Quickstart'}</a></li>
+            <li><a href="{'/zh/docs/quickstart-installation-and-machine-code-activation' if zh else '/docs/quickstart-installation-and-machine-code-activation'}">{'📖 激活与 7 大邮箱绑定教程' if zh else '📖 Activation &amp; 7-Mailbox Guide'}</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -2006,6 +2006,7 @@ def build_site() -> None:
                 <a href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">Windows (.zip)</a> · <a href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">macOS (.dmg)</a>
               </li>
               <li>{'24h 体验卡每台电脑限用 1 次（48h 内升年卡全额抵扣）；年卡每年含 2 次免费自助换机。' if zh else 'The 24h Sprint Pass is limited to 1 per machine (credited in full on upgrade within 48h); Pro Annual includes 2 free self-service PC transfers per year.'}</li>
+              <li>{'买完怎么激活、各家邮箱怎么拿专用密码？查看 <a href="/zh/docs/quickstart-installation-and-machine-code-activation"><strong>《3 分钟激活与 7 大外贸企业邮箱绑定完整教程》</strong></a>。' if zh else 'Need step-by-step mailbox setup? Read our <a href="/docs/quickstart-installation-and-machine-code-activation"><strong>1-Click Activation &amp; 7-Provider Business Email Setup Guide</strong></a>.'}</li>
               <li>{'团队定制或发票咨询可通过 <a href="/zh/contact">联系我们页面</a> 提交；发信前可用 <a href="/zh/tools">免费邮箱合规工具箱</a> 自检企业邮域名。' if zh else 'Need team onboarding? Visit our <a href="/contact">Contact &amp; Support page</a>. Before sending, check your domain with the <a href="/tools">Free Email Compliance Toolbox</a>.'}</li>
             </ul>
           </div>
@@ -3531,6 +3532,7 @@ def build_site() -> None:
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <a class="btn btn-secondary btn-sm" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇ {'下载 Windows 电脑版 (.zip)' if zh else 'Download for Windows (.zip)'}</a>
               <a class="btn btn-secondary btn-sm" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 苹果版 (.dmg)' if zh else 'Download for macOS (.dmg)'}</a>
+              <a class="btn btn-primary btn-sm" href="{pfx}/docs/quickstart-installation-and-machine-code-activation" target="_blank" rel="noopener">📖 {'查看《3 分钟激活与 7 大邮箱绑定教程》↗' if zh else 'Read 3-Min Activation &amp; 7-Mailbox Guide ↗'}</a>
             </div>
           </div>
 

@@ -1924,7 +1924,7 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">🔐 {'一机一码授权 · 购买与激活' if zh else 'HARDWARE LICENSE CHECKOUT & ACTIVATION'}</div>
           <h1>{'在线购买 & 提交 BRM 机器码获取激活码' if zh else 'Order & Activate Your BRM Machine Code'}</h1>
-          <p>{'从软件激活页点击「去官网买码」会自动填好机器码。在线刷卡 / PayPal 付款后自动显示 BRK1 注册码；扫码付款后点击生成凭证发给我们，我们会人工签发。' if zh else 'Opening this page from the BuyerNova app fills in your BRM machine code. Pay online by card or PayPal and your signed BRK1 key appears right after payment. If you pay by QR code, send us the order packet and we will issue it.'}</p>
+          <p>{'从软件激活页点击「去官网买码」会自动填好机器码。推荐使用下方在线收银台（支持支付宝、Apple Pay、Google Pay 与信用卡），付款完成后页面 3 秒内自动签发并显示 BRK1 注册码，全程无需等待人工。' if zh else 'Opening this page from the BuyerNova app fills in your BRM machine code automatically. Pay via our official Creem checkout (supporting Alipay, Apple Pay, Google Pay, and cards) and your signed BRK1 license key appears automatically within seconds.'}</p>
         </div>
 
         <div class="checkout-grid">
@@ -1959,14 +1959,14 @@ def build_site() -> None:
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
                 <button type="button" id="btnOnlineCheckout" class="btn btn-primary" style="display:none;width:100%">
-                  💳 {'在线刷卡 / PayPal 支付，付款后自动发码 →' if zh else 'Pay online (card / PayPal): license issued automatically →'}
+                  💳 {'在线支付（支付宝 / Apple Pay / 信用卡 · 付款后自动秒发码）→' if zh else 'Pay Online (Card / Alipay / Apple Pay · Instant Auto Key) →'}
                 </button>
                 <div id="onlineCheckoutMsg" class="mid-status" style="width:100%"></div>
                 <a id="btnDirectIntlCheckout" class="btn btn-secondary" style="display:none;width:100%" href="#" target="_blank" rel="noopener"
                    data-pay-trial="{esc(pay_trial)}" data-pay-monthly="{esc(pay_monthly)}" data-pay-pro="{esc(pay_pro)}" data-pay-team="{esc(pay_team)}">
-                  💳 {'使用国际信用卡 / PayPal 在线支付 ↗' if zh else 'Pay Online via Card / PayPal / Apple Pay ↗'}
+                  💳 {'使用支付宝 / 国际信用卡 / Apple Pay 在线支付 ↗' if zh else 'Pay Online via Card / Alipay / Apple Pay ↗'}
                 </a>
-                <button type="submit" class="btn btn-secondary" style="width:100%">{'已扫码付款？核验机器码并生成领码凭证 →' if zh else 'Paid by QR / transfer? Validate & generate order packet →'}</button>
+                <button type="submit" class="btn btn-secondary" style="width:100%">{'已通过微信人工扫码？核验机器码并生成领码凭证 →' if zh else 'Paid via manual QR transfer? Validate & generate order packet →'}</button>
               </div>
               <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">{'提交订单或在线付款即表示同意我们的 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">退款政策</a>。' if zh else 'By placing an order, you agree to our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">Refund Policy</a>.'}</p>
             </form>
@@ -1983,20 +1983,40 @@ def build_site() -> None:
           </div>
 
           <div class="card">
-            <h2>{'第二步：扫码付款' if zh else 'Step 2: Pay by QR Code'}</h2>
-            <p style="font-size:13.5px">{'支持微信 / 支付宝扫码付款（¥39 体验卡 / ¥1,280 年卡 / ¥2,980 团队版）。刷卡 / PayPal 请用左侧「在线支付」按钮，付款后自动发码。' if zh else 'Pay in RMB with WeChat Pay or Alipay. To pay by card or PayPal, use the online payment button on the left; the license is issued automatically.'}</p>
-            <div class="qr-box-3">
-              <div class="qr-card">
-                <img src="{esc(ck['wechatQrImage'])}" alt="WeChat Pay QR Code" width="145" height="145">
-                <strong>微信支付 (RMB)</strong>
-              </div>
-              <div class="qr-card">
-                <img src="{esc(ck['alipayQrImage'])}" alt="Alipay QR Code" width="145" height="145">
-                <strong>支付宝 (RMB)</strong>
-              </div>
+            <span class="card-badge">⚡ {'官方自动收银台 · 3 秒秒发 BRK1 激活码' if zh else 'INSTANT AUTOMATED CHECKOUT · ZERO WAIT'}</span>
+            <h2 style="margin-top:10px">{'第二步：在线结账并自动领取激活码' if zh else 'Step 2: Instant Automated Key Delivery'}</h2>
+            <p style="font-size:14px;color:var(--ink-2)">{'所有档位均为一次性付款（无自动续费）。点击左侧「在线支付」进入官方 Creem 收银台，支持<strong>支付宝（Alipay）、Apple Pay、Google Pay、Visa / MasterCard</strong>，支付成功后浏览器自动跳转并立即显示专属 <code>BRK1</code> 注册码。' if zh else 'All plans are one-time payments with zero auto-renewal. Click Pay Online on the left to open our official Creem checkout supporting <strong>Alipay, Apple Pay, Google Pay, Visa &amp; Mastercard</strong>. Your signed <code>BRK1</code> key appears automatically right after payment.'}</p>
+            <ol style="margin:12px 0 18px;padding-left:20px;font-size:13.5px;line-height:1.7;color:var(--ink-2)">
+              <li>{'在左侧核对 17 位本机 <code>BRM</code> 机器码并选择授权档位；' if zh else 'Confirm your 17-char <code>BRM</code> machine code and plan on the left;'}</li>
+              <li>{'点击「在线支付」使用支付宝、Apple Pay 或信用卡结账；' if zh else 'Click Pay Online and complete checkout via Card, Alipay, or Apple Pay;'}</li>
+              <li>{'付款完成后自动弹出 <code>BRK1</code> 激活码，复制粘贴回桌面软件即可解锁。' if zh else 'Copy your automatically issued <code>BRK1</code> key directly into BuyerNova Desktop.'}</li>
+            </ol>
+
+            <details style="margin:14px 0 16px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:rgba(15,23,42,0.02)">
+              <summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--ink)">
+                💬 {'仅方便使用微信扫码转账？点此展开微信人工领码通道 ▾' if zh else 'Need manual WeChat Pay / RMB QR transfer? Click to expand ▾'}
+              </summary>
+              <p style="font-size:13px;color:var(--muted);margin:10px 0 12px">
+                {'如您仅使用微信支付（¥39 体验卡 / ¥199 月卡 / ¥1,280 年卡 / ¥2,980 团队版）：① 扫下方码付款 → ② 在左侧填机器码点「生成领码凭证」或直接加客服微信发付款截图与机器码 → ③ 工作时间 10 分钟内为您人工签发 BRK1 注册码。' if zh else 'For manual RMB QR transfer: (1) scan below to pay, (2) click Validate & Generate Order Packet on the left or message support with your receipt + BRM code, (3) receive your signed BRK1 key from our team.'}
+              </p>
+              <div class="qr-box-3" style="margin-bottom:12px">
+                <div class="qr-card">
+                  <img src="{esc(ck['wechatQrImage'])}" alt="WeChat Pay QR Code" width="136" height="136">
+                  <strong>微信支付 (RMB)</strong>
+                </div>
+                <div class="qr-card">
+                  <img src="{esc(ck['alipayQrImage'])}" alt="Alipay QR Code" width="136" height="136">
+                  <strong>支付宝备用码 (RMB)</strong>
+                </div>
 {intl_qr_html}
-            </div>
-            <ul class="check-list" style="margin-top:16px">
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px">
+                <span>{'官方客服微信：' if zh else 'Support WeChat: '}<code>{esc(brand['wechatId'])}</code></span>
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 10px;font-size:12px" onclick="navigator.clipboard&&navigator.clipboard.writeText('{esc(brand['wechatId'])}').then(()=>{{this.textContent='{'已复制微信号 ✓' if zh else 'Copied ✓'}'}})">{'复制微信号' if zh else 'Copy WeChat ID'}</button>
+              </div>
+            </details>
+
+            <ul class="check-list" style="margin-top:12px">
               <li>{'还没安装？先免费下载打开即可免码试搜 3 次并查看机器码：' if zh else 'Need the app first? Download free (includes 3 free sandbox searches):'}<br>
                 <a href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">Windows (.zip)</a> · <a href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">macOS (.dmg)</a>
               </li>

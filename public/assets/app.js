@@ -503,20 +503,27 @@
   /* 6. Online checkout (Creem): pay by card / PayPal, license is issued automatically by the webhook */
   const onlineBtn = document.getElementById('btnOnlineCheckout');
   const onlineMsg = document.getElementById('onlineCheckoutMsg');
-  let onlinePlans = [];
+  let onlinePlans = ['trial', 'monthly', 'pro', 'team'];
   function syncOnlineBtn() {
     if (!onlineBtn || !planSel) return;
     onlineBtn.style.display = onlinePlans.includes(planSel.value) ? 'inline-flex' : 'none';
   }
   if (onlineBtn && planSel) {
+    syncOnlineBtn();
     fetch('/api/checkout', { headers: { Accept: 'application/json' } })
-      .then((r) => (r.ok ? r.json() : { plans: [] }))
+      .then((r) => (r.ok ? r.json() : { plans: onlinePlans }))
       .then((d) => {
-        onlinePlans = Array.isArray(d.plans) ? d.plans : [];
+        if (Array.isArray(d.plans) && d.plans.length) onlinePlans = d.plans;
         syncOnlineBtn();
       })
       .catch(() => {});
     planSel.addEventListener('change', syncOnlineBtn);
+    if (orderForm) {
+      orderForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        onlineBtn.click();
+      });
+    }
     onlineBtn.addEventListener('click', async () => {
       if (!checkMid()) {
         midInput.focus();

@@ -859,30 +859,24 @@ def build_site() -> None:
           <h2>{'4 步跑通外贸客户研究与安全触达，不用先填信用卡。' if zh else 'Go from download to verified buyer outreach in four clear steps.'}</h2>
           <p>{'无论从搜索、社媒还是同行推荐来到这里，您都可以按以下顺序零门槛验证软件是否适合自己的出口品类。' if zh else 'Test BuyerNova on your own product niche first, check your corporate domain DNS for free, then unlock a 24-Hour Pass or Annual license.'}</p>
         </div>
-        <div class="step-grid">
+        <div class="step-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
           <div class="step-card">
-            <span class="step-num">01 · {'下载与免码试搜' if zh else 'DOWNLOAD FREE'}</span>
-            <h3 style="margin:0 0 8px;font-size:18px">{'装好桌面端，直接试搜 3 次' if zh else 'Install Desktop & Run 3 Free Searches'}</h3>
-            <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">{'Windows (.zip) 与 macOS (.dmg) 均已内置运行环境，无需配置 Python，打开即可免码试用。' if zh else 'Standalone Windows (.zip) and macOS (.dmg) installers include the runtime. No Python or card needed.'}</p>
-            <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'查看安装包与 SHA-256 →' if zh else 'Download & Verify SHA-256 →'}</a>
+            <span class="step-num">01 · {'免费下载并看机器码' if zh else 'STEP 1 · DOWNLOAD FREE'}</span>
+            <h3 style="margin:0 0 8px;font-size:18px">{'装好桌面端，免码试搜 3 次' if zh else 'Install Desktop & Try 3 Free Searches'}</h3>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">{'下载 Windows (.zip) 或 macOS (.dmg) 直接打开（无需配 Python），自带 3 次免费沙盒试搜；在软件激活页可一键复制您的 17 位 BRM 机器码。' if zh else 'Install the standalone Windows (.zip) or macOS (.dmg) app (no Python needed). Run 3 free sandbox searches and copy your 17-char BRM machine code inside the app.'}</p>
+            <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载桌面端（v' + esc(dl['latestVersion']) + '）→' if zh else 'Free Download Desktop (v' + esc(dl['latestVersion']) + ') →'}</a>
           </div>
           <div class="step-card">
-            <span class="step-num">02 · {'免费域名体检' if zh else 'DOMAIN CHECK'}</span>
-            <h3 style="margin:0 0 8px;font-size:18px">{'3 秒核验企业邮 SPF / DKIM / DMARC' if zh else 'Check Corporate SPF, DKIM & DMARC'}</h3>
-            <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">{'发信前先用浏览器免费工具检测发件域名健康分，生成合规 DNS 记录，避免进垃圾箱。' if zh else 'Run our free live Cloudflare DoH scanner before sending to catch missing SPF or DMARC records.'}</p>
-            <a class="tool-inline-cta-link" href="{pfx}/tools/domain-health-checker">{'免费体检发件域名 →' if zh else 'Run Free Domain Check →'}</a>
+            <span class="step-num">02 · {'在线支付（无需等待）' if zh else 'STEP 2 · PAY ONLINE'}</span>
+            <h3 style="margin:0 0 8px;font-size:18px">{'选档位在线结账（支付宝 / 刷卡）' if zh else 'Checkout Online (Card / Alipay / Apple Pay)'}</h3>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">{'先用 ¥39（$9）24 小时体验卡真机跑满一天（48h 内升年卡 100% 全额抵扣），或直选 ¥1,280/年专业版。支持支付宝、Apple Pay 与信用卡一次性付款，无自动续费。' if zh else 'Start with the $9 (¥39) 24-Hour Pass (100% credited within 48h) or go straight to $199/yr Pro. One-time payment via Card, Alipay, or Apple Pay with zero auto-renewal.'}</p>
+            <a class="tool-inline-cta-link" href="{pfx}/activate?plan=trial">{'立即下单（¥39 体验 / ¥1,280 年卡）→' if zh else 'Order Now ($9 Pass / $199 Pro) →'}</a>
           </div>
           <div class="step-card">
-            <span class="step-num">03 · {'24 国母语研究' if zh else '24-LANG SEARCH'}</span>
-            <h3 style="margin:0 0 8px;font-size:18px">{'定位本土品牌官网并本地核验 MX' if zh else 'Research Local Brands & Check MX'}</h3>
-            <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">{'输入您的产品词，用德/法/西/意/日等母语研究海外买家官网，跳过客服与法务信箱，按 30 封/天（每周 +10）保守跟进。' if zh else 'Search in 24 native languages, skip retail support and legal inboxes, and pace approved sends at 30/day (+10/week).'}</p>
-            <a class="tool-inline-cta-link" href="{pfx}/tools/cold-email-deliverability-checker">{'免费检测开发信文案 →' if zh else 'Check Cold Email Copy Free →'}</a>
-          </div>
-          <div class="step-card">
-            <span class="step-num">04 · {'低门槛真机激活' if zh else 'ACTIVATE PASS'}</span>
-            <h3 style="margin:0 0 8px;font-size:18px">{'¥39 开通 24h 体验卡或直选年卡' if zh else 'Unlock $9 24-Hour Pass or Pro Annual'}</h3>
-            <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">{'24 小时体验卡在 48 小时内升年卡 100% 全额抵扣；在线刷卡/PayPal 即时出码，也支持微信与支付宝。' if zh else 'Test full 24h power for $9 (100% credited within 48h toward $199/yr Pro). Instant card/PayPal key issuance.'}</p>
-            <a class="tool-inline-cta-link" href="{pfx}/activate?plan=trial">{'立即开通 24h 体验卡 →' if zh else 'Start 24-Hour Pass ($9) →'}</a>
+            <span class="step-num">03 · {'3 秒自动发码解锁' if zh else 'STEP 3 · AUTO-UNLOCK'}</span>
+            <h3 style="margin:0 0 8px;font-size:18px">{'付款完成自动弹 BRK1 激活码' if zh else 'Instant BRK1 Key on Screen'}</h3>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">{'支付成功后 3 秒内页面自动签发专属 ECDSA 注册码（BRK1），复制粘贴回软件立刻解锁 24 国母语搜客、导出与 CRM 全功能。发信前也可顺手用免费工具测域名。' if zh else 'Within seconds of payment, your signed BRK1 license key appears automatically on screen. Paste it into BuyerNova Desktop to unlock full 24-language research, export, and CRM.'}</p>
+            <a class="tool-inline-cta-link" href="{pfx}/pricing">{'对比 4 档价格与免费换机保障 →' if zh else 'Compare All 4 Plans & Guarantees →'}</a>
           </div>
         </div>
       </div>
@@ -1950,36 +1944,21 @@ def build_site() -> None:
                 <input id="orderCompany" name="company" type="text" required placeholder="{'例如：宁波锐达五金 / 李总' if zh else 'e.g. Apex Hardware Co., Ltd.'}">
               </div>
               <div class="form-field">
-                <label for="orderEmail">{'接收 BRK1 注册码的微信或邮箱 *' if zh else 'Delivery Email or WhatsApp *'}</label>
-                <input id="orderEmail" name="email" type="text" required placeholder="{'例如：sales@company.com 或微信号' if zh else 'you@company.com'}">
-              </div>
-              <div class="form-field">
-                <label for="orderPayRef">{'付款渠道与单号后四位' if zh else 'Payment method / last 4 digits of the payment reference'}</label>
-                <input id="orderPayRef" name="payment_ref" type="text" placeholder="{'例如：微信已付 ¥1280 尾号 6821' if zh else 'e.g. Alipay, ref ending 6821'}">
+                <label for="orderEmail">{'接收订单回执与授权备份的邮箱 *' if zh else 'Receipt & License Backup Email *'}</label>
+                <input id="orderEmail" name="email" type="email" required placeholder="{'例如：sales@company.com' if zh else 'you@company.com'}">
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
-                <button type="button" id="btnOnlineCheckout" class="btn btn-primary" style="display:none;width:100%">
-                  💳 {'在线支付（支付宝 / Apple Pay / 信用卡 · 付款后自动秒发码）→' if zh else 'Pay Online (Card / Alipay / Apple Pay · Instant Auto Key) →'}
+                <button type="button" id="btnOnlineCheckout" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px 20px;font-size:15.5px">
+                  💳 {'立即在线支付（支付宝 / Apple Pay / 信用卡 · 付款后秒发码）→' if zh else 'Pay Online Now (Card / Alipay / Apple Pay · Instant Auto Key) →'}
                 </button>
                 <div id="onlineCheckoutMsg" class="mid-status" style="width:100%"></div>
                 <a id="btnDirectIntlCheckout" class="btn btn-secondary" style="display:none;width:100%" href="#" target="_blank" rel="noopener"
                    data-pay-trial="{esc(pay_trial)}" data-pay-monthly="{esc(pay_monthly)}" data-pay-pro="{esc(pay_pro)}" data-pay-team="{esc(pay_team)}">
                   💳 {'使用支付宝 / 国际信用卡 / Apple Pay 在线支付 ↗' if zh else 'Pay Online via Card / Alipay / Apple Pay ↗'}
                 </a>
-                <button type="submit" class="btn btn-secondary" style="width:100%">{'已通过微信人工扫码？核验机器码并生成领码凭证 →' if zh else 'Paid via manual QR transfer? Validate & generate order packet →'}</button>
               </div>
-              <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">{'提交订单或在线付款即表示同意我们的 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">退款政策</a>。' if zh else 'By placing an order, you agree to our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">Refund Policy</a>.'}</p>
+              <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">{'一次性付款无自动续费 · 付款后 3 秒自动展示 BRK1 激活码 · 提交订单即表示同意 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">退款政策</a>。' if zh else 'One-time payment, zero auto-renewal · Instant BRK1 key on completion · By ordering you agree to our <a href="/terms">Terms</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">Refund Policy</a>.'}</p>
             </form>
-
-            <div id="orderPacketBox" style="display:none;margin-top:20px;padding:16px;background:rgba(10,123,104,0.08);border:1px solid var(--accent);border-radius:14px">
-              <strong style="color:var(--accent);display:block;margin-bottom:8px">{'🎉 机器码核验通过！订单凭证已自动复制，点击下方一键发送即可极速领码：' if zh else '🎉 Machine Code Verified! Send your packet via WhatsApp or Email for rapid BRK1 key delivery:'}</strong>
-              <textarea id="orderPacketOutput" rows="6" readonly style="width:100%;background:#FFFFFF;color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:10px;font-family:monospace;font-size:12.5px;margin-bottom:10px"></textarea>
-              <div style="display:flex;gap:10px;flex-wrap:wrap">
-                <a id="btnSendWhatsAppOrder" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener">💬 {'一键拉起 WhatsApp 秒发领码 ↗' if zh else 'Send via WhatsApp Instant ↗'}</a>
-                <a id="btnSendEmailOrder" class="btn btn-secondary btn-sm" href="#">✉️ {'一键邮件发送领码' if zh else 'Send via Email'}</a>
-                <button type="button" id="btnCopyOrderPacket" class="btn btn-secondary btn-sm">📋 {'复制凭证发微信客服' if zh else 'Copy Order Packet'}</button>
-              </div>
-            </div>
           </div>
 
           <div class="card">

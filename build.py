@@ -1977,7 +1977,22 @@ def build_site() -> None:
         <div class="section-head">
           <div class="eyebrow">⭐ GitHub Official Binary Feed & Open-Source Tools</div>
           <h1>{'GitHub 官方安全安装包分发 & 开源工具中心' if zh else 'GitHub Official Installer Feed & Open-Source Hub'}</h1>
-          <p>{'BuyerNova 采用商业软件标准「核心源码私有保护 + 独立公开发行库（buyer-radar-releases）免登录高速下载 + SHA-256 哈希校验」架构，为外贸团队提供经过自动化 CI 回归测试的 macOS 与 Windows 安装包，并持续开源外贸基础工具组件。' if zh else 'BuyerNova distributes CI-verified macOS and Windows x64 desktop installers with public SHA-256 checksums through our login-free GitHub Releases feed, alongside open-source B2B trade utilities built for export teams to verify domains, shipping metrics, and multilingual buyer terminology.'}</p>
+          <p>{'BuyerNova 采用商业软件标准「核心源码私有保护 + 独立公开发行库（buyer-radar-releases）免登录高速下载 + SHA-256 哈希校验」架构，同时开源发布已上架 Chrome / Edge 双官方商店的 SEO & GEO Auditor v3.2 浏览器扩展、CLI 与 7 工具 MCP Server。' if zh else 'BuyerNova distributes CI-verified macOS and Windows x64 desktop installers with public SHA-256 checksums through our login-free GitHub Releases feed, alongside our MIT open-source SEO & GEO Auditor v3.2 live on Chrome Web Store and Microsoft Edge Add-ons plus a 7-tool MCP Server.'}</p>
+        </div>
+        <div class="card" style="margin-bottom:24px;border:1.5px solid var(--accent);background:linear-gradient(135deg,rgba(14,165,233,0.10),rgba(15,23,42,0.75))">
+          <span class="card-badge">{'🚀 开源旗舰 · LIVE ON CHROME & EDGE + 7-TOOL MCP SERVER' if zh else '🚀 FLAGSHIP OSS · LIVE ON CHROME & EDGE + 7-TOOL MCP SERVER'}</span>
+          <h2 style="margin-top:8px">{'SEO & GEO Auditor v3.2（Chrome / Edge 官方商店插件 + 7 工具 MCP Server）' if zh else 'SEO & GEO Auditor v3.2 (Chrome & Edge Store Extension + 7-Tool MCP Server)'}</h2>
+          <p>{'MIT 开源零依赖 SEO 与 AI 搜索（GEO）体检工具包，100% 本地运行不上传网页内容。支持 Chrome Web Store 与 Microsoft Edge Add-ons 双官方商店一键安装（中英双语）、npx 命令行整站扫描，以及专为 Claude Code / Cursor / Codex 等 AI 编程代理打造的 7 工具 stdio MCP Server。' if zh else 'Zero-dependency MIT toolkit for traditional SEO and AI search (GEO) audits, executing 100% locally with zero page uploads. Available live on both Chrome Web Store and Microsoft Edge Add-ons (EN/ZH), via npx CLI for whole-site crawls, and as a 7-tool stdio MCP Server for AI coding agents.'}</p>
+          <ul class="check-list">
+            <li>{'双官方商店已上线：Chrome Web Store 与 Microsoft Edge Add-ons 免费一键安装，即开即查单页或整站（10–100 页）。' if zh else 'Live on both official stores: install free from Chrome Web Store or Microsoft Edge Add-ons to audit single pages or whole sites (10–100 pages).'}</li>
+            <li>{'7 工具 MCP Server：向 AI 代理直接暴露单页体检、整站爬取、AI 爬虫 robots.txt 检查、Schema.org 校验、多语种 hreflang 检测与修复补丁生成能力。' if zh else '7-tool MCP Server: exposes page audits, whole-site crawls, AI-crawler robots.txt verification, Schema.org validation, hreflang checks, and copy-paste fix snippets directly to AI agents.'}</li>
+            <li>{'按 Google 与 Microsoft Bing 13 项官方规范评分，直接输出可执行代码补丁与 30 天 AI 可见度增长清单。' if zh else 'Scores against 13 official Google and Microsoft Bing standards with copy-paste code patches and a 30-day AI visibility checklist.'}</li>
+          </ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'安装 Chrome 官方商店版 v3.2 ↗' if zh else 'Add to Chrome (v3.2 Live) ↗'}</a>
+            <a class="btn btn-secondary btn-sm" href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'安装 Microsoft Edge 商店版 ↗' if zh else 'Add to Microsoft Edge ↗'}</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'GitHub 源码 / CLI / 7-Tool MCP ↗' if zh else 'GitHub Source / CLI / 7-Tool MCP ↗'}</a>
+          </div>
         </div>
         <div class="bento-grid">
           <div class="card">
@@ -1992,8 +2007,9 @@ def build_site() -> None:
           </div>
           <div class="card">
             <span class="card-badge">OPEN-SOURCE ECOSYSTEM</span>
-            <h2>{'面向全球开发者的开源引流组件计划' if zh else 'Open-Source Trade & AI Engineering Kits'}</h2>
+            <h2>{'面向全球开发者的开源外贸组件计划' if zh else 'Open-Source Trade & AI Engineering Kits'}</h2>
             <ul class="check-list">
+              <li>{'seo-geo-auditor（MIT）：Chrome/Edge 官方商店插件 + npx CLI + 7 工具 MCP Server' if zh else 'seo-geo-auditor (MIT): Chrome & Edge Store extension + npx CLI + 7-tool MCP Server'}</li>
               <li>{'b2b-multilingual-glossary：24 国外贸高频母语商业词裂变子集' if zh else 'b2b-multilingual-glossary: Idiomatic B2B search terms across 24 languages'}</li>
               <li>{'storefront-dna-check：识别真独立站买家 vs 媒体盘点水文检测器' if zh else 'storefront-dna-check: Detect real e-commerce/B2B sites vs. listicle blogs'}</li>
               <li>{'cbm-chargeable-weight：外箱 CBM 与空海运体积重/实重核验 CLI' if zh else 'cbm-chargeable-weight: Master-carton CBM & volumetric freight calculator'}</li>
@@ -2963,7 +2979,7 @@ def build_site() -> None:
             <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡 →' if zh else 'Try 24-Hour Pass ($9) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
           </div>
-          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套工具与实战教程：' if zh else 'Next free tools & playbooks: '}<a href="{pfx}/tools/spf-dmarc-record-generator">{'免费 SPF & DMARC 记录生成器' if zh else 'Free SPF & DMARC DNS Record Generator'}</a> · <a href="{pfx}/tools/cold-email-deliverability-checker">{'免费开发信送达率与垃圾词检测工具' if zh else 'Free Cold Email Copy & Spam-Trigger Checker'}</a> · <a href="{pfx}/docs/b2b-cold-email-domain-authentication-benchmark-2026">{'2026 域名认证与 SPF 10 次查询基准' if zh else '2026 Domain Authentication & SPF 10-Lookup Benchmark'}</a> · <a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里邮箱 SPF·DKIM·DMARC 配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a></p>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套工具、免费插件与实战教程：' if zh else 'Next free tools, extensions & playbooks: '}<a href="{pfx}/tools/spf-dmarc-record-generator">{'免费 SPF & DMARC 记录生成器' if zh else 'Free SPF & DMARC DNS Record Generator'}</a> · <a href="{pfx}/tools/cold-email-deliverability-checker">{'免费开发信送达率与垃圾词检测工具' if zh else 'Free Cold Email Copy & Spam-Trigger Checker'}</a> · <a href="{pfx}/docs/filter-generic-role-inboxes-find-b2b-decision-makers-guide">{'过滤泛用客服信箱与定位 B2B 决策人指南' if zh else 'Filter Generic Role Inboxes & Find B2B Decision-Makers'}</a> · <a href="{pfx}/docs/null-mx-catch-all-smtp-email-verification-guide">{'空 MX 与全收域 SMTP 邮箱核验指南' if zh else 'Null MX & Catch-All SMTP Verification Guide'}</a> · <a href="{pfx}/docs/b2b-cold-email-domain-authentication-benchmark-2026">{'2026 域名认证与 SPF 10 次查询基准' if zh else '2026 Domain Authentication & SPF 10-Lookup Benchmark'}</a> · <a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里邮箱 SPF·DKIM·DMARC 配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO & GEO Auditor Chrome 插件 ↗' if zh else 'SEO & GEO Auditor Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店版 ↗' if zh else 'Edge Add-ons ↗'}</a></p>
         </div>
 
         <div style="margin-top:42px;max-width:860px">
@@ -3169,7 +3185,7 @@ def build_site() -> None:
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'价格与即时开通 →' if zh else 'Pricing & Instant Checkout →'}</a>
             <a class="btn btn-secondary" href="{pfx}/tools/domain-health-checker">🛡️ {'免费检测域名 DNS →' if zh else 'Check Domain DNS Health →'}</a>
           </div>
-          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套实战教程：' if zh else 'Related technical playbooks: '}<a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a> · <a href="{pfx}/docs/cold-email-out-of-office-reply-handling">{'开发信遇到自动回复（OOO）如何专业跟进' if zh else 'Cold Email Out-of-Office (OOO) Reply Handling'}</a></p>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套实战教程：' if zh else 'Related technical playbooks: '}<a href="{pfx}/docs/handle-b2b-export-price-objections-without-discounting-guide">{'海外买家嫌报价太高不降价回复指南' if zh else 'Handle B2B Export Price Objections Without Discounting'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 选择题跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/filter-generic-role-inboxes-find-b2b-decision-makers-guide">{'过滤泛用客服信箱与定位 B2B 决策人指南' if zh else 'Filter Generic Role Inboxes & Find B2B Decision-Makers'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a> · <a href="{pfx}/docs/cold-email-out-of-office-reply-handling">{'开发信遇到自动回复（OOO）如何专业跟进' if zh else 'Cold Email Out-of-Office (OOO) Reply Handling'}</a></p>
         </div>
 
         <div style="margin-top:42px;max-width:860px">

@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "851bf2353cbd0e46",
+    "fp": "d0589a6bdea2d16f",
     "lastmod": "2026-12-10"
   },
   "/activate": {
@@ -20,12 +20,12 @@
     "lastmod": "2026-12-09"
   },
   "/docs": {
-    "fp": "329b82dc9065c400",
+    "fp": "e97e0104015f9624",
     "lastmod": "2026-12-10"
   },
   "/open-source": {
-    "fp": "b3d945a68cf93810",
-    "lastmod": "2026-12-09"
+    "fp": "953a353c389e2e6b",
+    "lastmod": "2026-12-10"
   },
   "/pricing": {
     "fp": "606a04673002c006",
@@ -64,19 +64,19 @@
     "lastmod": "2026-12-09"
   },
   "/tools/cold-email-deliverability-checker": {
-    "fp": "0b43572210fddfbd",
-    "lastmod": "2026-12-08"
+    "fp": "e047ba0a72424f2d",
+    "lastmod": "2026-12-10"
   },
   "/tools/domain-health-checker": {
-    "fp": "e15194127e1794cb",
-    "lastmod": "2026-12-08"
+    "fp": "dcb10aad00e998bb",
+    "lastmod": "2026-12-10"
   },
   "/tools/spf-dmarc-record-generator": {
     "fp": "9af921ff1668cca2",
     "lastmod": "2026-12-08"
   },
   "/zh": {
-    "fp": "4d05b6231a17b4e0",
+    "fp": "9f347b09a0c54ae5",
     "lastmod": "2026-12-10"
   },
   "/zh/activate": {
@@ -96,12 +96,12 @@
     "lastmod": "2026-12-09"
   },
   "/zh/docs": {
-    "fp": "88b3100dd7a18dfb",
+    "fp": "6496cc2eec6121b7",
     "lastmod": "2026-12-10"
   },
   "/zh/open-source": {
-    "fp": "47195322f16a27c4",
-    "lastmod": "2026-12-09"
+    "fp": "b0de8857778ca274",
+    "lastmod": "2026-12-10"
   },
   "/zh/pricing": {
     "fp": "99a448ebbb69511b",
@@ -140,12 +140,12 @@
     "lastmod": "2026-12-09"
   },
   "/zh/tools/cold-email-deliverability-checker": {
-    "fp": "ae0971b8328373d1",
-    "lastmod": "2026-12-08"
+    "fp": "8520d6f8115e105c",
+    "lastmod": "2026-12-10"
   },
   "/zh/tools/domain-health-checker": {
-    "fp": "8e60cad5e4560da3",
-    "lastmod": "2026-12-08"
+    "fp": "8ffc6724b4342103",
+    "lastmod": "2026-12-10"
   },
   "/zh/tools/spf-dmarc-record-generator": {
     "fp": "7f2d79f5043d028b",

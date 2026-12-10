@@ -1903,4 +1903,40 @@ Reply "no" if this is not relevant and I will not follow up.`,
     if (qDom) domainInput.value = qDom;
     render();
   }
+
+  /* Interactive 3-Step Product Preview Widget (Homepage Hero) */
+  const pwTabs = Array.from(document.querySelectorAll('[data-pw-tab]'));
+  const pwPanels = Array.from(document.querySelectorAll('[data-pw-panel]'));
+  if (pwTabs.length && pwPanels.length) {
+    function selectPwTab(key) {
+      pwTabs.forEach((t) => {
+        const active = t.getAttribute('data-pw-tab') === key;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      pwPanels.forEach((p) => {
+        const active = p.getAttribute('data-pw-panel') === key;
+        p.classList.toggle('active', active);
+      });
+      if (typeof window.gtag === 'function') {
+        try {
+          window.gtag('event', 'preview_tab_select', { tab_key: key, page_lang: isZh ? 'zh' : 'en' });
+        } catch (e) {}
+      }
+    }
+    pwTabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-pw-tab');
+        if (key) selectPwTab(key);
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : pwTabs.length - 1)) % pwTabs.length;
+        pwTabs[nextIdx].focus();
+        const key = pwTabs[nextIdx].getAttribute('data-pw-tab');
+        if (key) selectPwTab(key);
+      });
+    });
+  }
 })();

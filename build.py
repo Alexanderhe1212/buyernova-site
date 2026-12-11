@@ -2630,6 +2630,167 @@ def build_site() -> None:
                 ],
             },
         ]
+        playbook_filename = (
+            "buyernova-5-day-export-outreach-playbook-zh.md"
+            if zh
+            else "buyernova-5-day-export-outreach-playbook.md"
+        )
+        playbook_md = (
+            """# BuyerNova 免费 5 天 B2B 外贸开发信与送达率实战手册
+
+> 定位：Local-First B2B Buyer Research & Export CRM（本地优先 B2B 买家研究与外贸 CRM）
+> 官网工具箱：https://buyernova.com/zh/tools
+> 技术支持：support@buyernova.com
+
+---
+
+## 第 1 天：SPF / DKIM / DMARC 与 Null MX 发前自检
+
+**目标**：确保发件域名通过主流收件方身份认证，并在发信前剔除无 MX / 空 MX（RFC 7505）死地址。
+
+1. 使用 [SPF & DMARC 记录生成器](https://buyernova.com/zh/tools/spf-dmarc-record-generator) 合并腾讯企业邮、阿里企业邮、Google Workspace 或 Microsoft 365，确保 SPF DNS 查询次数 <= 10（RFC 7208）。
+2. 在域名后台开启 DKIM 签名，并发布 DMARC 监控记录：`v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com; pct=100`。
+3. 用 [域名邮箱健康体检](https://buyernova.com/zh/tools/domain-health-checker) 实测目标发件域达到 85+ 分。
+4. 发信前对收件人执行本地 MX + SMTP RCPT + Catch-All 校验，直接过滤 Null MX (`0 .`) 与明确不存在的收件箱。
+
+---
+
+## 第 2 天：24 语种原生买家搜索与欧洲 Impressum 公开信息核实
+
+**目标**：避开英文红海关键词，直接定位真实进口商、区域批发商与合规采购联系人。
+
+1. 用目标市场本地语言组合「产品品类名 + 商业角色词」（例如德语 `Großhandel` / `Importeur`、法语 `Grossiste`、西语 `Mayorista`、波兰语 `Hurtownia`）。
+2. 优先查阅欧洲企业官网的 `Impressum`、`Mentions légales`、`Aviso Legal`、`Contact` 页面，核对公司法定名称、业务范围与公开采购/销售邮箱。
+3. 剔除纯零售电商、目录聚合站与无关中介，保留有明确仓储/分销信号的 B2B 目标买家。
+
+---
+
+## 第 3 天：80 词无垃圾触发词首触开发信模板
+
+**目标**：用纯文本、低摩擦、具象业务场景的 50-125 词短邮件换取真实回复，不带附件、不用短链、不伪造 `Re:`。
+
+**英文首触示例（约 76 词）**：
+- Subject: `Quick question on [Product Category] supply for [Company Name]`
+- Body:
+  Hi [Name],
+  I noticed [Company Name] distributes [Product Line] in [Region].
+  We manufacture [Specific Product] with [Key Cert / Spec, e.g., CE / RoHS / ISO 9001] and low MOQ trial runs for regional wholesalers.
+  Would it make sense to send our 1-page spec sheet and FOB price range for Q2 comparison, or are you all set with current suppliers?
+  Best regards,
+  [Your Name] | [Company]
+
+写完后先贴入 [开发信垃圾词检测](https://buyernova.com/zh/tools/cold-email-deliverability-checker) 自测，确保无 35+ 垃圾触发词。
+
+---
+
+## 第 4 天：30 封/天（每周 +10）保守阶梯养号与 5% 硬退信熔断
+
+**目标**：保护自有企业邮域名信誉，杜绝一次性大批量群发导致的进垃圾箱或封号。
+
+| 阶段 | 每日建议上限 | 发送节奏 | 熔断红线 |
+| --- | --- | --- | --- |
+| 第 1 周 | 30 封/天 | 随机间隔 90-180 秒 | 硬退信率 >= 5% 立即暂停 |
+| 第 2 周 | 40 封/天 (+10/周) | 分时段小批次发送 | 复查退信原因并清洗名单 |
+| 第 3 周 | 50 封/天 (+10/周) | 优先跟进已互动线索 | 保持 DMARC 报告零异常 |
+| 第 4 周 | 60 封/天 (+10/周) | 稳定常态节奏 | 维持投诉率 < 0.1% |
+
+---
+
+## 第 5 天：A/B/C 选择题微回复跟进与本地 SQLite CRM 沉淀
+
+**目标**：降低买家回复门槛，并把客户资产 100% 留在团队本地。
+
+**第 3-5 天轻跟进示例（A/B/C 选择题）**：
+> Hi [Name], quick check-in on my note below. Which letter fits best right now?
+> A) Send the 1-page spec sheet and price range
+> B) Reach back out next quarter
+> C) Not a fit for [Company Name]
+> Just reply A, B, or C. Thanks!
+
+**本地 SQLite CRM 复盘清单**：
+1. 记录每家买家的国家、语种、MX/Catch-All 状态、首触日期与 A/B/C 回复状态。
+2. 所有客户名单、跟进日志与模板存储在本地 SQLite 数据库，不上传第三方共享云库，避免客户流失。
+3. 下载 BuyerNova 桌面端（免码试搜 3 次）：https://buyernova.com/zh/products/buyer-radar
+"""
+            if zh
+            else """# BuyerNova Free 5-Day B2B Export Outreach & Deliverability Playbook
+
+> Positioning: Local-First B2B Buyer Research & Export CRM
+> Free Toolkit: https://buyernova.com/tools
+> Support: support@buyernova.com
+
+---
+
+## Day 1: SPF, DKIM, DMARC & Null MX Pre-Check
+
+**Goal**: Authenticate your sending domain and filter dead or Null MX (RFC 7505) recipient domains before your first send.
+
+1. Use the [SPF & DMARC Record Generator](https://buyernova.com/tools/spf-dmarc-record-generator) to merge your mail providers (Google Workspace, Microsoft 365, Zoho, Tencent Exmail, or Alibaba Mail) while keeping SPF DNS lookups at or below 10 (RFC 7208).
+2. Enable DKIM signing in your mail admin console and publish a monitoring DMARC record: `v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com; pct=100`.
+3. Run the [Domain Email Health Checker](https://buyernova.com/tools/domain-health-checker) and confirm a score of 85+ before outreach.
+4. Run local MX + SMTP RCPT + Catch-All verification on your recipient list and remove Null MX (`0 .`) or invalid addresses.
+
+---
+
+## Day 2: 24-Language Buyer & EU Impressum Discovery
+
+**Goal**: Move beyond crowded English queries and find real regional wholesalers, importers, and distributors directly.
+
+1. Combine local-language product keywords with commercial role terms (for example: German `Großhandel` / `Importeur`, French `Grossiste`, Spanish `Mayorista`, Italian `Grossista`, Polish `Hurtownia`).
+2. Inspect official EU legal pages (`Impressum`, `Mentions légales`, `Aviso Legal`, `Contact`) to verify legal company names, distribution scope, and public business contact emails.
+3. Exclude retail-only shops and directory aggregators; prioritize accounts with clear B2B distribution or warehouse signals.
+
+---
+
+## Day 3: 80-Word First-Touch Email Without Spam Triggers
+
+**Goal**: Earn replies with a plain-text, 50-125 word email that avoids attachments, URL shorteners, fake `Re:` prefixes, and promotional hype.
+
+**Example First-Touch Draft (~76 words)**:
+- Subject: `Quick question on [Product Category] supply for [Company Name]`
+- Body:
+  Hi [Name],
+  I noticed [Company Name] distributes [Product Line] in [Region].
+  We manufacture [Specific Product] with [Key Cert / Spec, e.g., CE / RoHS / ISO 9001] and flexible trial MOQs for regional wholesalers.
+  Would it help if I sent our 1-page spec sheet and FOB price range for your next supplier review, or are you all set for this quarter?
+  Best regards,
+  [Your Name] | [Company]
+
+Before sending, paste your draft into the [Cold Email Deliverability Checker](https://buyernova.com/tools/cold-email-deliverability-checker) to clear all 35+ spam-trigger phrases.
+
+---
+
+## Day 4: Safe 30/day (+10/week) Ramp & 5% Hard-Bounce Guard
+
+**Goal**: Protect your corporate mailbox reputation with a conservative daily schedule and strict bounce protection.
+
+| Week | Daily Cap | Pacing | Safety Stop |
+| --- | --- | --- | --- |
+| Week 1 | 30/day | Staggered intervals (90-180s) | Auto-pause if hard bounces >= 5% |
+| Week 2 | 40/day (+10/week) | Split into morning/afternoon batches | Audit bounces and clean list |
+| Week 3 | 50/day (+10/week) | Prioritize verified & engaged domains | Review DMARC aggregate reports |
+| Week 4 | 60/day (+10/week) | Steady conservative cadence | Keep complaint rate < 0.1% |
+
+---
+
+## Day 5: A/B/C Micro-Reply Follow-Up & Local SQLite CRM Logging
+
+**Goal**: Make replying effortless for busy buyers and keep every customer record private on your own machine.
+
+**Day 4-5 Micro-Reply Follow-Up**:
+> Hi [Name], quick check-in on my note below. Which option fits best right now?
+> A) Send the 1-page spec sheet and FOB range
+> B) Follow up next quarter
+> C) Not a fit for [Company Name]
+> A quick letter reply is plenty. Thanks!
+
+**Local SQLite CRM Routine**:
+1. Log each buyer's country, language, MX/Catch-All status, first-touch date, and A/B/C response tag.
+2. Keep all buyer lists, notes, and outreach history inside a local-first SQLite database on your Mac or Windows machine instead of shared cloud lists.
+3. Download BuyerNova Desktop Free (3 Sandbox Searches): https://buyernova.com/products/buyer-radar
+"""
+        )
+        playbook_md_json = json.dumps(playbook_md, ensure_ascii=False)
         tools_hub_body = f"""
     <section class="section">
       <div class="container">
@@ -2724,7 +2885,7 @@ def build_site() -> None:
               </ul>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px">
-              <a class="btn btn-primary" style="width:100%;justify-content:center" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'免费安装 Chrome 官方插件 →' if zh else 'Add to Chrome — Free →'}</a>
+              <a class="btn btn-primary" style="width:100%;justify-content:center" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'免费安装 Chrome 官方插件 →' if zh else 'Add to Chrome (Free) →'}</a>
               <div style="display:flex;justify-content:center;gap:14px;font-size:13px">
                 <a style="color:var(--muted);text-decoration:underline" href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店安装 ↗' if zh else 'Edge Add-ons ↗'}</a>
                 <a style="color:var(--muted);text-decoration:underline" href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'GitHub 源码 / CLI / MCP ↗' if zh else 'GitHub / CLI / MCP ↗'}</a>
@@ -2756,6 +2917,50 @@ def build_site() -> None:
           </div>
         </div>
 
+        <section class="eec-playbook-card" id="export-outreach-playbook" aria-labelledby="eecPlaybookTitle">
+          <div class="eec-playbook-head">
+            <div style="max-width:820px">
+              <span class="card-badge">{'📘 免费 5 天实战手册 · 一键下载 MARKDOWN · 零注册零后端' if zh else '📘 FREE 5-DAY PLAYBOOK · 1-CLICK MARKDOWN · ZERO SIGNUP'}</span>
+              <h2 id="eecPlaybookTitle" style="margin:10px 0 8px;font-size:24px;line-height:1.25">{'免费 5 天 B2B 外贸开发信与送达率实战手册' if zh else 'Free 5-Day B2B Export Outreach & Deliverability Playbook'}</h2>
+              <p style="margin:0;color:var(--ink-2);font-size:15px;line-height:1.6">{'专为从 Chrome/Edge 插件与免费工具到访的外贸工厂、出口业务员与独立开发者整理。每天 15 分钟，按 5 步跑通企业邮认证、24 语种买家研究、80 词无垃圾词首触、30/day (+10/week) 安全爬坡与本地 SQLite CRM 沉淀。' if zh else 'Built for export teams and founders arriving from our Chrome/Edge extension and free tools. Spend 15 minutes a day across 5 practical lessons covering DNS authentication, 24-language buyer research, 80-word clean copy, safe 30/day (+10/week) ramp-up, and local SQLite CRM logging.'}</p>
+            </div>
+          </div>
+          <div class="eec-day-grid">
+            <article class="eec-day-item">
+              <span class="eec-day-tag">{'DAY 1 · 域名与退信底线' if zh else 'DAY 1 · DNS PRE-CHECK'}</span>
+              <h3>{'SPF / DKIM / DMARC 与 Null MX 自检' if zh else 'SPF/DKIM/DMARC & Null MX Pre-Check'}</h3>
+              <p>{'合并服务商控制在 10 次查询以内，发前剔除空 MX 死域名。' if zh else 'Stay under the RFC 7208 10-lookup cap and filter Null MX dead domains before sending.'}</p>
+            </article>
+            <article class="eec-day-item">
+              <span class="eec-day-tag">{'DAY 2 · 小语种买家研究' if zh else 'DAY 2 · BUYER RESEARCH'}</span>
+              <h3>{'24 语种买家与欧洲 Impressum 挖掘' if zh else '24-Language Buyer & EU Impressum Discovery'}</h3>
+              <p>{'用当地商业角色词定位真实进口商，通过法定 Impressum 核验公开采购邮箱。' if zh else 'Search native-language wholesaler terms and verify public contacts via EU Impressum pages.'}</p>
+            </article>
+            <article class="eec-day-item">
+              <span class="eec-day-tag">{'DAY 3 · 高回复首触文案' if zh else 'DAY 3 · CLEAN COPY'}</span>
+              <h3>{'80 词无垃圾触发词首触开发信' if zh else '80-Word First-Touch Email Without Spam Triggers'}</h3>
+              <p>{'纯文本低摩擦首触模板，避开 35+ 垃圾词、短链与附件，直指规格与试单场景。' if zh else 'Plain-text, low-friction opener free of 35+ spam phrases, URL shorteners, and attachments.'}</p>
+            </article>
+            <article class="eec-day-item">
+              <span class="eec-day-tag">{'DAY 4 · 安全养号节奏' if zh else 'DAY 4 · SAFE RAMP-UP'}</span>
+              <h3>{'30/day (+10/week) 爬坡与 5% 退信熔断' if zh else 'Safe 30/day (+10/week) Ramp & 5% Hard-Bounce Guard'}</h3>
+              <p>{'用自有企业邮稳步阶梯提量，硬退信达 5% 自动暂停，守住发件域名信誉。' if zh else 'Scale gradually from your own corporate mailbox and auto-pause at 5% hard bounces.'}</p>
+            </article>
+            <article class="eec-day-item">
+              <span class="eec-day-tag">{'DAY 5 · 跟进与私有沉淀' if zh else 'DAY 5 · FOLLOW-UP & CRM'}</span>
+              <h3>{'A/B/C 微回复跟进与本地 SQLite CRM' if zh else 'A/B/C Micro-Reply Follow-Up & Local SQLite CRM'}</h3>
+              <p>{'用单字母回复降低买家决策成本，将全部线索与日志私有沉淀在本地 SQLite。' if zh else 'Use single-letter replies to lift response rates and log every account in local SQLite.'}</p>
+            </article>
+          </div>
+          <div class="eec-actions">
+            <button type="button" class="btn btn-primary" id="bnPlaybookDownloadBtn">📥 {'一键下载完整 5 天实战手册 (.md)' if zh else '1-Click Download Full 5-Day Playbook (.md)'}</button>
+            <a class="btn btn-secondary" href="mailto:support@buyernova.com?subject=Send%205-Day%20Export%20Playbook">✉️ {'邮件发送 5 天模板到我邮箱' if zh else 'Send me the 5-Day Templates by Email'}</a>
+            <a class="btn btn-secondary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova（免码试搜 3 次）→' if zh else 'Download BuyerNova Free (3 Sandbox Searches) →'}</a>
+          </div>
+          <p class="eec-status" id="bnPlaybookStatus" aria-live="polite"></p>
+        </section>
+        <script>(function(){{var btn=document.getElementById('bnPlaybookDownloadBtn');var st=document.getElementById('bnPlaybookStatus');if(!btn)return;var md={playbook_md_json};var fn={json.dumps(playbook_filename)};var lang={' "zh" ' if zh else ' "en" '}.trim();btn.addEventListener('click',function(){{try{{var blob=new Blob([md],{{type:'text/markdown;charset=utf-8'}});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){{URL.revokeObjectURL(url);}},1000);if(typeof window.gtag==='function'){{window.gtag('event','playbook_download',{{playbook_id:'5-day-export-outreach-v1',file_name:fn,page_lang:lang}});}}if(st){{st.textContent={' "✓ 已开始下载完整 5 天实战手册（" + fn + "），可直接用任意 Markdown 编辑器或笔记软件打开。" ' if zh else ' "✓ Download started (" + fn + "). Open it in any Markdown reader, Notion, or Obsidian." '};}}}}catch(e){{if(st){{st.textContent={' "下载触发失败，请点击邮件按钮获取模板。" ' if zh else ' "Could not trigger download. Use the Email button to request the templates." '};}}}}}});}})();</script>
+
         <div class="dhc-cta-box">
           <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
           <h2 style="margin:10px 0 8px;font-size:24px">{'配置好 DNS 与开发信后，在 BuyerNova 桌面端一站式完成买家研究、本地邮箱校验与保守跟进。' if zh else 'Once your DNS and copy are ready, run buyer research, local email verification, and safe 30/day (+10/week) outreach inside BuyerNova Desktop.'}</h2>
@@ -2774,7 +2979,7 @@ def build_site() -> None:
             "/tools",
             zh,
             (
-                f"免费外贸邮箱送达率工具箱：DNS体检、开发信检测与记录生成 | {bname}"
+                f"免费外贸邮箱工具箱：DNS体检与开发信检测 | {bname}"
                 if zh
                 else f"Free B2B Email Deliverability Tools (DNS & Copy) | {bname}"
             ),

@@ -1837,3 +1837,79 @@ a.tools-funnel-item:hover {
   .bn-pw-tab { flex: 1 1 auto; text-align: center; padding: 8px 12px; font-size: 12.5px; }
   .bn-pw-footer { flex-direction: column; align-items: flex-start; }
 }
+
+/* 5-Day Export Outreach & Deliverability Playbook (EEC Lead Magnet) */
+.eec-playbook-card {
+  margin: 28px 0;
+  padding: 28px 30px;
+  border-radius: 24px;
+  border: 1.5px solid rgba(37, 99, 235, 0.28);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(239, 246, 255, 0.72) 55%, rgba(236, 253, 245, 0.72) 100%);
+  box-shadow: var(--shadow-sm);
+}
+.eec-playbook-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.eec-day-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+.eec-day-item {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.eec-day-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.eec-day-item h3 {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.eec-day-item p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.eec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.eec-status {
+  margin: 10px 0 0;
+  min-height: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+@media (max-width: 1024px) {
+  .eec-day-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .eec-playbook-card { padding: 20px 18px; }
+  .eec-day-grid { grid-template-columns: 1fr; }
+}

@@ -2095,4 +2095,24 @@ Reply "no" if this is not relevant and I will not follow up.`,
       });
     });
   }
+
+  /* Official 48-Second Product Film GA4 Play Event (guarded) */
+  const productFilm = document.getElementById('bnProductFilm');
+  if (productFilm) {
+    let filmPlayLogged = false;
+    productFilm.addEventListener('play', () => {
+      if (filmPlayLogged) return;
+      filmPlayLogged = true;
+      if (typeof window.gtag === 'function') {
+        try {
+          window.gtag('event', 'product_film_play', {
+            video_title: 'BuyerNova Official Product Commercial (48s)',
+            video_url: '/assets/buyernova-demo.mp4',
+            video_duration_sec: 48,
+            page_lang: isZh ? 'zh' : 'en',
+          });
+        } catch (e) {}
+      }
+    });
+  }
 })();

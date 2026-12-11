@@ -627,6 +627,54 @@ def build_site() -> None:
         )
         return f'<div class="trust-strip" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 22px">{pills}</div>'
 
+    def verified_trust_bar_html(zh: bool) -> str:
+        pfx_local = "/zh" if zh else ""
+        return f"""
+    <section class="bn-trust-bar-wrap container" aria-label="{'可核验的架构与合规背书' if zh else 'Verified Architecture and Compliance Bar'}">
+      <div class="bn-trust-bar">
+        <div class="bn-trust-bar-head">
+          <span class="bn-trust-bar-kicker">{'VERIFIED ARCHITECTURE &amp; COMPLIANCE' if not zh else '可核验架构与合规背书 · 100% 真实可查'}</span>
+        </div>
+        <div class="bn-trust-bar-grid">
+          <a class="bn-trust-item" href="{pfx_local}/privacy">
+            <span class="bn-trust-ico" aria-hidden="true">🔒</span>
+            <span class="bn-trust-copy">
+              <strong>{'100% 本地 SQLite 存储' if zh else '100% Local SQLite Storage'}</strong>
+              <span>{'绝不上传云端 · 数据留在本机' if zh else 'Zero cloud uploads · Stays on disk'}</span>
+            </span>
+          </a>
+          <a class="bn-trust-item" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">
+            <span class="bn-trust-ico" aria-hidden="true">🧩</span>
+            <span class="bn-trust-copy">
+              <strong>{'Chrome &amp; Edge 商店过审' if zh else 'Chrome &amp; Edge Store Approved'}</strong>
+              <span>{'官方 SEO &amp; GEO Auditor 插件 ↗' if zh else 'Companion SEO &amp; GEO Auditor ↗'}</span>
+            </span>
+          </a>
+          <a class="bn-trust-item" href="https://www.saashub.com/buyernova" target="_blank" rel="noopener">
+            <span class="bn-trust-ico" aria-hidden="true">✅</span>
+            <span class="bn-trust-copy">
+              <strong>{'SaaSHub 官方收录认证' if zh else 'SaaSHub Verified'}</strong>
+              <span>{'第三方软件目录公开可查 ↗' if zh else 'Independent software listing ↗'}</span>
+            </span>
+          </a>
+          <a class="bn-trust-item" href="{pfx_local}/activate">
+            <span class="bn-trust-ico" aria-hidden="true">💳</span>
+            <span class="bn-trust-copy">
+              <strong>{'Creem 安全国际结账' if zh else 'Creem Secure Checkout'}</strong>
+              <span>{'国际合规在线支付 · 自动发码' if zh else 'International checkout · Instant key'}</span>
+            </span>
+          </a>
+          <a class="bn-trust-item" href="{pfx_local}/tools/domain-health-checker">
+            <span class="bn-trust-ico" aria-hidden="true">🛡️</span>
+            <span class="bn-trust-copy">
+              <strong>{'RFC 7208 / 7489 发信风控' if zh else 'RFC 7208 / 7489 Guard'}</strong>
+              <span>{'30/天(+10/周)阶梯 · 5%硬退熔断' if zh else '30/day (+10/wk) ramp · 5% auto-pause'}</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>"""
+
     def pricing_cards_html(zh: bool) -> str:
         cards = []
         for p in pricing:
@@ -988,6 +1036,40 @@ def build_site() -> None:
         </div>
       </div>
     </section>
+{verified_trust_bar_html(zh)}
+
+    <section class="bn-film-section container" id="product-film" aria-label="{'BuyerNova 48 秒官方产品宣传片' if zh else 'BuyerNova 48-Second Official Product Commercial'}">
+      <div class="bn-film-shell">
+        <div class="bn-film-header">
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px">🎬 {'官方产品宣传片 · 48 秒实机演示' if zh else 'OFFICIAL PRODUCT FILM · 0:48'}</div>
+            <h2 class="bn-film-title">{'48 秒看懂 BuyerNova 本地优先外贸买家研究与 CRM 工作流' if zh else 'Watch the 48-Second BuyerNova Product Commercial'}</h2>
+            <p class="bn-film-sub">{'从 24 国母语精准发现海外买家官网、本机 MX/SMTP 核验，到 RFC 7208/7489 域名前置保护与本地 SQLite 客户归档，全流程一目了然。' if zh else 'See 24-language B2B buyer research, local SQLite storage with zero cloud uploads, pre-send MX/SMTP verification, and conservative 30/day follow-up in 48 seconds.'}</p>
+          </div>
+          <div class="bn-film-meta-badges">
+            <span class="bn-film-badge">1080p HD · 0:48</span>
+            <span class="bn-film-badge">{'零预加载流量消耗' if zh else 'Instant Load · Zero CLS'}</span>
+          </div>
+        </div>
+        <div class="bn-film-stage">
+          <video id="bnProductFilm" class="bn-film-video" controls playsinline preload="none" poster="/assets/buyernova-demo-poster.jpg" width="1280" height="720" aria-label="{'BuyerNova 48 秒官方产品宣传片播放器' if zh else 'BuyerNova 48-second official product commercial video player'}">
+            <source src="/assets/buyernova-demo.mp4" type="video/mp4">
+            {'您的浏览器暂不支持 HTML5 视频播放，请直接下载 <a href="/assets/buyernova-demo.mp4">BuyerNova 48 秒官方产品视频 (MP4)</a>。' if zh else 'Your browser does not support HTML5 video. You can download the <a href="/assets/buyernova-demo.mp4">BuyerNova 48-second product film (MP4)</a> directly.'}
+          </video>
+        </div>
+        <div class="bn-film-footer">
+          <div class="bn-film-highlights">
+            <span>✓ {'24 国母语官网研究' if zh else '24-Language Buyer Research'}</span>
+            <span>✓ {'100% 本地 SQLite 私有库' if zh else '100% Local SQLite Storage'}</span>
+            <span>✓ {'30/天(+10/周) + 5% 硬退信熔断' if zh else '30/day (+10/wk) + 5% Auto-Pause'}</span>
+          </div>
+          <div class="bn-film-ctas">
+            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'⬇️ 免费下载试用（3 次免码试搜）→' if zh else '⬇️ Download Free (3 Searches) →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">{'⚡ ¥39 开通 24h 体验卡' if zh else '⚡ 24-Hour Pass ($9)'}</a>
+          </div>
+        </div>
+      </div>
+    </section>
 {hero_preview_widget}
 
     <section class="stage-3d-outer container" id="stage">
@@ -1279,6 +1361,28 @@ def build_site() -> None:
 
     {faq_section_html(zh, faqs)}"""
 
+        video_schema = {
+            "@type": "VideoObject",
+            "@id": f"{site_url}{'/zh' if zh else ''}/#product-film",
+            "name": (
+                "BuyerNova 官方产品宣传片（48 秒）| 本地优先外贸买家研究与出口 CRM"
+                if zh
+                else "BuyerNova Official Product Commercial (48s) | Local-First B2B Buyer Research & Export CRM"
+            ),
+            "description": (
+                "观看 48 秒 BuyerNova 官方产品宣传片：24 国母语海外买家研究、100% 本地 SQLite 私有存储、发信前本机 MX/SMTP 核验，以及 RFC 7208/7489 域名前置风控。"
+                if zh
+                else "Watch the 48-second BuyerNova product film: 24-language B2B buyer research, local SQLite storage with zero cloud uploads, pre-send MX/SMTP checks, and RFC 7208/7489 deliverability guardrails."
+            ),
+            "thumbnailUrl": [f"{site_url}/assets/buyernova-demo-poster.jpg"],
+            "contentUrl": f"{site_url}/assets/buyernova-demo.mp4",
+            "embedUrl": f"{site_url}{'/zh' if zh else ''}/#product-film",
+            "uploadDate": "2026-12-11",
+            "duration": "PT48S",
+            "inLanguage": "zh-CN" if zh else "en",
+            "publisher": {"@id": f"{site_url}/#organization"},
+        }
+
         write_page(
             "/",
             zh,
@@ -1289,7 +1393,7 @@ def build_site() -> None:
                 else "Desktop software for export factories: research B2B buyers' public websites in 24 languages, check email domains before sending, and manage quotes locally."
             ),
             home_body,
-            [software_schema, faq_schema],
+            [software_schema, video_schema, faq_schema],
             active_nav="home",
         )
 
@@ -1310,6 +1414,7 @@ def build_site() -> None:
         {workbench_html(zh)}
       </div>
     </section>
+{verified_trust_bar_html(zh)}
 
     <section class="section">
       <div class="container">

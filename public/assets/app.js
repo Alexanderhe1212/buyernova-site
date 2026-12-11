@@ -344,6 +344,7 @@
     b.addEventListener('click', () => {
       curCurrency = b.getAttribute('data-currency');
       syncPricingUI();
+      if (typeof renderPlanMatcher === 'function') renderPlanMatcher(activeScenario, { syncCycle: false, highlightCards: matcherInteracted });
     })
   );
   document.querySelectorAll('[data-cycle]').forEach((b) =>
@@ -353,6 +354,161 @@
     })
   );
   syncPricingUI();
+
+  /* 3b. Interactive 3-Scenario Plan Matcher (/pricing & /zh/pricing) */
+  const planMatcher = document.getElementById('planMatcher');
+  let activeScenario = 'test';
+  let matcherInteracted = false;
+  let renderPlanMatcher = null;
+  if (planMatcher) {
+    const matcherBtns = Array.from(planMatcher.querySelectorAll('[data-scenario]'));
+    const badgeEl = document.getElementById('planMatcherBadge');
+    const reasonEl = document.getElementById('planMatcherReason');
+    const primaryCta = document.getElementById('planMatcherPrimaryCta');
+    const teamCta = document.getElementById('planMatcherTeamCta');
+    const jumpLink = document.getElementById('planMatcherJumpLink');
+    const priceCards = Array.from(document.querySelectorAll('.pricing-grid .price-card'));
+    const pfx = isZh ? '/zh' : '';
+
+    const SCENARIOS = {
+      test: {
+        plan: 'trial',
+        cards: ['trial'],
+        cycle: null,
+        jump: '#trial',
+        en: {
+          badgeUsd: 'MATCHED: 24-HOUR LIVE SPRINT PASS · $9 (CREDITED WITHIN 48H)',
+          badgeCny: 'MATCHED: 24-HOUR LIVE SPRINT PASS · ¥39 (CREDITED WITHIN 48H)',
+          reasonUsd: 'Best for a first-time test on your own keywords across 24 languages before committing. Includes up to 25 live test emails using our 30/day (+10/week) warm-up ramp and 5% hard-bounce auto-pause, with 100% of your $9 credited toward Pro Annual within 48h.',
+          reasonCny: 'Best for a first-time test on your own keywords across 24 languages before committing. Includes up to 25 live test emails using our 30/day (+10/week) warm-up ramp and 5% hard-bounce auto-pause, with 100% of your ¥39 credited toward Pro Annual within 48h.',
+          ctaUsd: '⚡ Start 24-Hour Pass ($9) →',
+          ctaCny: '⚡ Start 24-Hour Pass (¥39) →',
+        },
+        zh: {
+          badgeUsd: '推荐方案：24 小时极速实战体验卡 · $9（48h 升年卡全额抵扣）',
+          badgeCny: '推荐方案：24 小时极速实战体验卡 · ¥39（48h 升年卡全额抵扣）',
+          reasonUsd: '适合首次真机验证：用自己的真实产品词实测 24 国母语买家研究，含最多 25 封发信测试（遵循 30 封/天起、每周 +10 预热节奏与 5% 硬退信自动暂停），48 小时内升专业年卡全额抵扣 $9。',
+          reasonCny: '适合首次真机验证：用自己的真实产品词实测 24 国母语买家研究，含最多 25 封发信测试（遵循 30 封/天起、每周 +10 预热节奏与 5% 硬退信自动暂停），48 小时内升专业年卡全额抵扣 ¥39。',
+          ctaUsd: '⚡ 开通 24h 体验卡（$9）→',
+          ctaCny: '⚡ 开通 24h 体验卡（¥39）→',
+        },
+      },
+      solo: {
+        plan: 'monthly',
+        cards: ['pro'],
+        cycle: 'monthly',
+        jump: '#pro',
+        en: {
+          badgeUsd: 'MATCHED: PRO 30-DAY PASS · $29 (ONE-TIME, NO AUTO-RENEWAL)',
+          badgeCny: 'MATCHED: PRO 30-DAY PASS · ¥199 (ONE-TIME, NO AUTO-RENEWAL)',
+          reasonUsd: 'Built for a solo exporter running weekly buyer research and outreach from a corporate mailbox. Unlocks CSV/Excel export, local SQLite CRM, 30/day (+10/week) warm-up ramp, and 5% hard-bounce auto-pause with zero auto-renewal.',
+          reasonCny: 'Built for a solo exporter running weekly buyer research and outreach from a corporate mailbox. Unlocks CSV/Excel export, local SQLite CRM, 30/day (+10/week) warm-up ramp, and 5% hard-bounce auto-pause with zero auto-renewal.',
+          ctaUsd: 'Activate 30-Day Pass ($29) →',
+          ctaCny: 'Activate 30-Day Pass (¥199) →',
+        },
+        zh: {
+          badgeUsd: '推荐方案：专业版 30 天月卡 · $29（一次性付款，无自动续费）',
+          badgeCny: '推荐方案：专业版 30 天月卡 · ¥199（一次性付款，无自动续费）',
+          reasonUsd: '适合外贸 SOHO 或个人业务员每周持续开发客户：解锁完整 CSV/Excel 导出与本机 SQLite 客户档案，搭配 30 封/天起（每周 +10）保守预热节奏与 5% 硬退信自动暂停，一次性付款不自动扣费。',
+          reasonCny: '适合外贸 SOHO 或个人业务员每周持续开发客户：解锁完整 CSV/Excel 导出与本机 SQLite 客户档案，搭配 30 封/天起（每周 +10）保守预热节奏与 5% 硬退信自动暂停，一次性付款不自动扣费。',
+          ctaUsd: '开通 30 天月卡（$29）→',
+          ctaCny: '开通 30 天月卡（¥199）→',
+        },
+      },
+      team: {
+        plan: 'pro',
+        cards: ['pro', 'team'],
+        cycle: 'annual',
+        jump: '#pro',
+        showTeamCta: true,
+        en: {
+          badgeUsd: 'MATCHED: PRO ANNUAL ($199/YR) OR 5-SEAT TEAM ($499/YR)',
+          badgeCny: 'MATCHED: PRO ANNUAL (¥1,280/YR) OR 5-SEAT TEAM (¥2,980/YR)',
+          reasonUsd: 'Best value for a year-round export desk: Pro Annual ($199/yr) includes 2 free PC transfers/yr, while 5-Seat Team ($499/yr) gives each rep an isolated local CRM, 30/day (+10/week) warm-up ramp, 5% hard-bounce auto-pause, and custom 24-language glossary setup.',
+          reasonCny: 'Best value for a year-round export desk: Pro Annual (¥1,280/yr) includes 2 free PC transfers/yr, while 5-Seat Team (¥2,980/yr) gives each rep an isolated local CRM, 30/day (+10/week) warm-up ramp, 5% hard-bounce auto-pause, and custom 24-language glossary setup.',
+          ctaUsd: '🔥 Activate Pro Annual ($199/yr) →',
+          ctaCny: '🔥 Activate Pro Annual (¥1,280/yr) →',
+          teamUsd: '🏢 Activate 5-Seat Team ($499/yr) →',
+          teamCny: '🏢 Activate 5-Seat Team (¥2,980/yr) →',
+        },
+        zh: {
+          badgeUsd: '推荐方案：专业年卡（$199/年）或 5 席团队版（$499/年）',
+          badgeCny: '推荐方案：专业年卡（¥1,280/年）或 5 席团队版（¥2,980/年）',
+          reasonUsd: '适合全年持续出海的个人与外贸团队：专业年卡（$199/年）含每年 2 次免费换机；5 席团队版（$499/年）支持 5 台电脑独立本机 CRM 与企业邮，每席位均启用 30 封/天起（每周 +10）预热与 5% 硬退信自动暂停，并协助定制 24 国行业词库。',
+          reasonCny: '适合全年持续出海的个人与外贸团队：专业年卡（¥1,280/年）含每年 2 次免费换机；5 席团队版（¥2,980/年）支持 5 台电脑独立本机 CRM 与企业邮，每席位均启用 30 封/天起（每周 +10）预热与 5% 硬退信自动暂停，并协助定制 24 国行业词库。',
+          ctaUsd: '🔥 开通专业年卡（$199/年）→',
+          ctaCny: '🔥 开通专业年卡（¥1,280/年）→',
+          teamUsd: '🏢 开通 5 席团队版（$499/年）→',
+          teamCny: '🏢 开通 5 席团队版（¥2,980/年）→',
+        },
+      },
+    };
+
+    renderPlanMatcher = function (scenarioId, opts = {}) {
+      const cfg = SCENARIOS[scenarioId] || SCENARIOS.test;
+      activeScenario = scenarioId in SCENARIOS ? scenarioId : 'test';
+      const copy = isZh ? cfg.zh : cfg.en;
+      const isCny = curCurrency === 'CNY';
+
+      matcherBtns.forEach((b) => {
+        const isOn = b.getAttribute('data-scenario') === activeScenario;
+        b.classList.toggle('active', isOn);
+        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        const scent = b.querySelector('.plan-matcher-scent');
+        if (scent) {
+          const nextScent = scent.getAttribute(isCny ? 'data-scent-cny' : 'data-scent-usd');
+          if (nextScent) scent.textContent = nextScent;
+        }
+      });
+
+      if (badgeEl) badgeEl.textContent = isCny ? copy.badgeCny : copy.badgeUsd;
+      if (reasonEl) reasonEl.textContent = isCny ? copy.reasonCny : copy.reasonUsd;
+      if (primaryCta) {
+        primaryCta.textContent = isCny ? copy.ctaCny : copy.ctaUsd;
+        primaryCta.setAttribute('data-direct-checkout', cfg.plan);
+        primaryCta.setAttribute('href', `${pfx}/activate?plan=${encodeURIComponent(cfg.plan)}`);
+      }
+      if (teamCta) {
+        teamCta.hidden = !cfg.showTeamCta;
+        if (cfg.showTeamCta) {
+          teamCta.textContent = isCny ? copy.teamCny : copy.teamUsd;
+        }
+      }
+      if (jumpLink) {
+        jumpLink.hidden = Boolean(cfg.showTeamCta);
+        jumpLink.setAttribute('href', cfg.jump);
+      }
+
+      if (opts.syncCycle && cfg.cycle && curCycle !== cfg.cycle) {
+        curCycle = cfg.cycle;
+        syncPricingUI();
+      }
+
+      if (opts.highlightCards && priceCards.length) {
+        priceCards.forEach((card) => {
+          const matched = cfg.cards.includes(card.id);
+          card.classList.toggle('scenario-match', matched);
+          card.classList.toggle('scenario-dim', !matched);
+        });
+      }
+    };
+
+    matcherBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const scenarioId = btn.getAttribute('data-scenario') || 'test';
+        matcherInteracted = true;
+        renderPlanMatcher(scenarioId, { syncCycle: true, highlightCards: true });
+        if (typeof window.gtag === 'function') {
+          const cfg = SCENARIOS[scenarioId] || SCENARIOS.test;
+          window.gtag('event', 'pricing_scenario_select', {
+            scenario_id: scenarioId,
+            recommended_plan: cfg.plan,
+            page_lang: isZh ? 'zh' : 'en',
+          });
+        }
+      });
+    });
+  }
 
   /* 4. Pre-select plan & auto-fill Machine Code from URL (?plan=trial&mid=BRM-XXXX-XXXX-XXXX) */
   const params = new URLSearchParams(window.location.search);

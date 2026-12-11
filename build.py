@@ -2063,21 +2063,41 @@ def build_site() -> None:
           </div>
         </div>
         {trust_strip_html(zh)}
-        <div class="bento-grid" style="margin:20px 0 24px">
-          <div class="card" style="padding:16px 18px">
-            <span class="card-badge">{'低门槛实测' if zh else 'LOW-FRICTION TRIAL'}</span>
-            <strong style="display:block;margin:8px 0 4px;font-size:16px">{'24h 体验卡 · ¥39（$9）' if zh else '24-Hour Pass · $9 (¥39)'}</strong>
-            <p style="margin:0;font-size:13px;color:var(--muted)">{'单机真机跑满 24 小时，48 小时内升专业年卡 100% 全额抵扣。' if zh else 'Full 24h live run on your own keywords; 100% credited toward Pro Annual within 48h.'}</p>
+        <div class="plan-matcher" id="planMatcher" data-lang="{'zh' if zh else 'en'}">
+          <div class="plan-matcher-head">
+            <div>
+              <span class="plan-matcher-eyebrow">⚡ {'10 秒方案匹配 · 按需高亮' if zh else '10-SECOND PLAN MATCHER'}</span>
+              <h2 class="plan-matcher-title">{'按当前外贸节奏快速选型' if zh else 'Pick Your Export Workflow'}</h2>
+            </div>
+            <p class="plan-matcher-sub">{'点击最贴近你的场景，下方卡片即时高亮对应授权与一次性价格。' if zh else 'Choose the workflow closest to your desk to highlight the right one-time license below.'}</p>
           </div>
-          <div class="card" style="padding:16px 18px;border-color:rgba(10,123,104,0.32)">
-            <span class="card-badge">{'个人/SOHO 主推' if zh else 'MOST POPULAR'}</span>
-            <strong style="display:block;margin:8px 0 4px;font-size:16px">{'专业商用年卡 · ¥1,280/年（$199）' if zh else 'Pro Annual · $199/yr (¥1,280)'}</strong>
-            <p style="margin:0;font-size:13px;color:var(--muted)">{'折合约 ¥3.5/天，一次性付费无自动续费，含 CSV 导出与每年 2 次免费换机。' if zh else 'One-time annual payment ($199/yr) with no auto-renewal, CSV/Excel export, and 2 free PC transfers/year.'}</p>
+          <div class="plan-matcher-grid" role="group" aria-label="{'外贸场景选型' if zh else 'Export workflow scenarios'}">
+            <button type="button" class="plan-matcher-btn active" data-scenario="test" aria-pressed="true">
+              <span class="plan-matcher-scent" data-scent-usd="$9 · 24h Pass" data-scent-cny="¥39 · 24h 体验卡">{'¥39 · 24h 体验卡' if zh else '$9 · 24h Pass'}</span>
+              <span class="plan-matcher-btn-title">{'先用真实产品词实测一个市场' if zh else 'Verify one market first'}</span>
+              <span class="plan-matcher-btn-desc">{'装在自己电脑跑满 24 小时，验证 24 国母语买家与联系方式质量。' if zh else 'Test 24-language buyer research on your own product keywords for 24 hours.'}</span>
+            </button>
+            <button type="button" class="plan-matcher-btn" data-scenario="solo" aria-pressed="false">
+              <span class="plan-matcher-scent" data-scent-usd="$29 · 30-Day Pass" data-scent-cny="¥199 · 30 天月卡">{'¥199 · 30 天月卡' if zh else '$29 · 30-Day Pass'}</span>
+              <span class="plan-matcher-btn-title">{'外贸 SOHO / 个人每周持续开发' if zh else 'Solo weekly buyer outreach'}</span>
+              <span class="plan-matcher-btn-desc">{'按月灵活推进每周找客、本机 CRM 跟进与 CSV/Excel 导出。' if zh else 'Run steady weekly research, local CRM follow-ups, and CSV/Excel exports.'}</span>
+            </button>
+            <button type="button" class="plan-matcher-btn" data-scenario="team" aria-pressed="false">
+              <span class="plan-matcher-scent" data-scent-usd="$199 Pro · $499 Team" data-scent-cny="¥1,280 年卡 · ¥2,980 团队版">{'¥1,280 年卡 · ¥2,980 团队版' if zh else '$199 Pro · $499 Team'}</span>
+              <span class="plan-matcher-btn-title">{'全年外贸开发或多人业务团队' if zh else 'Year-round desk or 5-seat team'}</span>
+              <span class="plan-matcher-btn-desc">{'全年高频找客与本地 SQLite 资产沉淀，支持多席位独立邮箱与免费换机。' if zh else 'Full-year Local-First B2B Buyer Research &amp; Export CRM with free PC transfers.'}</span>
+            </button>
           </div>
-          <div class="card" style="padding:16px 18px">
-            <span class="card-badge">{'外贸团队降本' if zh else 'EXPORT TEAM VALUE'}</span>
-            <strong style="display:block;margin:8px 0 4px;font-size:16px">{'5 席团队版 · ¥2,980/年（$499）' if zh else '5-Seat Team · $499/yr (¥2,980)'}</strong>
-            <p style="margin:0;font-size:13px;color:var(--muted)">{'一次含 5 套硬件授权与每年 5 次换绑，客户档案留在公司本机。' if zh else 'Includes 5 hardware licenses and 5 free annual re-bindings with local SQLite data ownership.'}</p>
+          <div class="plan-matcher-result" id="planMatcherResult" aria-live="polite">
+            <div class="plan-matcher-result-copy">
+              <span class="plan-matcher-badge" id="planMatcherBadge">{'推荐方案：24 小时极速实战体验卡 · ¥39（48h 升年卡全额抵扣）' if zh else 'MATCHED: 24-HOUR LIVE SPRINT PASS · $9 (CREDITED WITHIN 48H)'}</span>
+              <p class="plan-matcher-reason" id="planMatcherReason">{'适合首次真机验证：用自己的真实产品词实测 24 国母语买家研究，含最多 25 封发信测试（遵循 30 封/天起、每周 +10 预热节奏与 5% 硬退信自动暂停），48 小时内升专业年卡全额抵扣 ¥39。' if zh else 'Best for a first-time test on your own keywords across 24 languages before committing. Includes up to 25 live test emails using our 30/day (+10/week) warm-up ramp and 5% hard-bounce auto-pause, with 100% of your $9 credited toward Pro Annual within 48h.'}</p>
+            </div>
+            <div class="plan-matcher-actions">
+              <a class="btn btn-primary btn-sm" id="planMatcherPrimaryCta" href="{pfx}/activate?plan=trial" data-direct-checkout="trial">{'⚡ 开通 24h 体验卡（¥39）→' if zh else '⚡ Start 24-Hour Pass ($9) →'}</a>
+              <a class="btn btn-secondary btn-sm" id="planMatcherTeamCta" href="{pfx}/activate?plan=team" data-direct-checkout="team" hidden>{'🏢 开通 5 席团队版（¥2,980/年）→' if zh else '🏢 Activate 5-Seat Team ($499/yr) →'}</a>
+              <a class="btn btn-secondary btn-sm" id="planMatcherJumpLink" href="#trial">{'查看下方方案详情 ↓' if zh else 'Inspect plan below ↓'}</a>
+            </div>
           </div>
         </div>
         <h2 style="text-align:center;font-size:22px;margin:28px 0 14px">{'对比授权方案与价格' if zh else 'Compare License Plans and Pricing'}</h2>

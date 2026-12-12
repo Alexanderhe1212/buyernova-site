@@ -2115,4 +2115,520 @@ Reply "no" if this is not relevant and I will not follow up.`,
       }
     });
   }
+
+  /* 1-Second Cold Email Spam-Risk & AI-Slop Checker (#email-copy-checker on /tools) */
+  const qecRoot = document.getElementById('email-copy-checker');
+  if (qecRoot) {
+    const qecZh = qecRoot.getAttribute('data-zh') === '1';
+    const subjEl = document.getElementById('qecSubject');
+    const bodyEl = document.getElementById('qecBody');
+    const runBtn = document.getElementById('qecAnalyzeBtn');
+    const sampleBtn = document.getElementById('qecSampleBtn');
+    const cleanBtn = document.getElementById('qecCleanBtn');
+    const exportBtn = document.getElementById('qecExportPngBtn');
+    const scoreNumEl = document.getElementById('qecScoreNum');
+    const gradeEl = document.getElementById('qecGradePill');
+    const mSpam = document.getElementById('qecMetricSpam');
+    const mAi = document.getElementById('qecMetricAi');
+    const mWords = document.getElementById('qecMetricWords');
+    const mLinks = document.getElementById('qecMetricLinks');
+    const flagsEl = document.getElementById('qecFlags');
+    const statusEl = document.getElementById('qecStatus');
+
+    const SPAM_PHRASES = [
+      'guaranteed',
+      '100% free',
+      'act now',
+      'urgent',
+      'click here',
+      'risk-free',
+      'limited time',
+      'buy now',
+      'free offer',
+      'special promotion',
+      'no obligation',
+      'best price',
+      'lowest price',
+      'act fast',
+      'winner',
+      'double your',
+    ];
+    const AI_SLOP_PHRASES = [
+      'delve',
+      'elevate',
+      'seamless',
+      'game-changer',
+      'synergy',
+      'hope this email finds you well',
+      'unlock your potential',
+      'i hope you are doing well',
+      'leverage',
+      'streamline',
+      'revolutionize',
+      'cutting-edge',
+      'tapestry',
+      'testament',
+      'paradigm',
+      'in today\'s fast-paced',
+    ];
+    const B2B_ACRONYMS = new Set([
+      'OEM', 'ODM', 'ISO', 'FOB', 'MOQ', 'CIF', 'DDP', 'EXW', 'CRM', 'DNS',
+      'SPF', 'DKIM', 'DMARC', 'CNC', 'PCB', 'LED', 'USD', 'EUR', 'GBP', 'CNY',
+      'B2B', 'RFQ', 'ROHS', 'REACH', 'FDA', 'ASTM', 'ANSI', 'HVAC', 'SKU', 'HTML',
+    ]);
+    const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'rb.gy', 'is.gd', 'cutt.ly'];
+
+    const SAMPLE_RISKY = {
+      subject: 'URGENT: Act Now for 100% FREE Seamless Supply Chain Synergy!',
+      body: 'Hi Lukas,\n\nI hope this email finds you well! Let us delve into how our cutting-edge factory can elevate your business and unlock your potential with a game-changer sourcing solution.\n\nWe offer the best price and a risk-free, guaranteed limited time offer for your team. Click here to see our catalog: https://bit.ly/promo-offer and https://example.com/catalog and https://example.com/pricing.\n\nACT NOW before this special promotion expires!',
+    };
+    const SAMPLE_CLEAN = {
+      subject: 'Quick question on CNC aluminum housings for NordWerk',
+      body: 'Hi Lukas,\n\nI noticed NordWerk distributes industrial enclosures across Bavaria.\n\nWe manufacture ISO 9001 CNC aluminum housings with 15-day sample lead times and flexible trial MOQs for regional distributors.\n\nWould it make sense to send our 1-page spec sheet and FOB price range for your Q3 supplier review, or are you all set right now?\n\nBest regards,\nAlex | Precision Metal Works',
+    };
+
+    function countEmailWords(text) {
+      const cleaned = String(text || '').trim();
+      if (!cleaned) return 0;
+      const latin = cleaned.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || [];
+      const cjk = cleaned.match(/[\u4E00-\u9FFF]/g) || [];
+      return latin.length + Math.ceil(cjk.length / 2);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function evaluateCopy(subject, body) {
+      const combined = (subject + '\n' + body).trim();
+      const lower = combined.toLowerCase();
+      const words = countEmailWords(body);
+
+      if (!combined) {
+        return {
+          empty: true,
+          score: 0,
+          grade: 'empty',
+          spamHits: [],
+          capsHits: [],
+          aiHits: [],
+          words: 0,
+          linkCount: 0,
+          hasShortener: false,
+          hasCta: false,
+          subject: '',
+        };
+      }
+
+      const spamHits = [];
+      SPAM_PHRASES.forEach((p) => {
+        if (lower.includes(p)) spamHits.push(p);
+      });
+
+      const capsMatches = combined.match(/\b[A-Z]{4,}\b/g) || [];
+      const capsHits = Array.from(new Set(capsMatches.filter((w) => !B2B_ACRONYMS.has(w))));
+
+      const aiHits = [];
+      AI_SLOP_PHRASES.forEach((p) => {
+        if (lower.includes(p)) aiHits.push(p);
+      });
+
+      const urlMatches = combined.match(/https?:\/\/[^\s)>"']+/gi) || [];
+      const linkCount = urlMatches.length;
+      const hasShortener = urlMatches.some((u) => {
+        const lu = u.toLowerCase();
+        return SHORTENERS.some((s) => lu.includes(s));
+      });
+
+      const bodyLower = String(body || '').toLowerCase();
+      const hasCta =
+        bodyLower.includes('?') ||
+        /\b(worth|open to|make sense|would you|can i send|spec sheet|price range|interested|reply)\b/.test(bodyLower) ||
+        /[？吗呢]/.test(bodyLower);
+
+      let score = 100;
+      const spamCount = spamHits.length + capsHits.length;
+      score -= Math.min(40, spamCount * 11);
+      score -= Math.min(30, aiHits.length * 9);
+
+      if (words === 0) score -= 25;
+      else if (words < 35) score -= 14;
+      else if (words < 50) score -= 6;
+      else if (words > 150) score -= 16;
+      else if (words > 110) score -= 7;
+
+      if (hasShortener) score -= 18;
+      if (linkCount >= 3) score -= 14;
+      else if (linkCount === 2) score -= 7;
+      if (!hasCta) score -= 8;
+
+      score = Math.max(0, Math.min(100, Math.round(score)));
+      const grade = score >= 82 ? 'ready' : score >= 58 ? 'warn' : 'risk';
+
+      return {
+        empty: false,
+        score,
+        grade,
+        spamHits,
+        capsHits,
+        aiHits,
+        words,
+        linkCount,
+        hasShortener,
+        hasCta,
+        subject: subject.trim(),
+      };
+    }
+
+    function setMetric(cardEl, status, valText, subText) {
+      if (!cardEl) return;
+      cardEl.classList.remove('is-pass', 'is-warn', 'is-fail');
+      if (status) cardEl.classList.add('is-' + status);
+      const valNode = cardEl.querySelector('.qec-metric-val');
+      const subNode = cardEl.querySelector('.qec-metric-sub');
+      if (valNode) valNode.textContent = valText;
+      if (subNode) subNode.textContent = subText;
+    }
+
+    let lastResult = evaluateCopy(subjEl ? subjEl.value : '', bodyEl ? bodyEl.value : '');
+
+    function renderResult(res) {
+      lastResult = res;
+      if (!scoreNumEl || !gradeEl) return;
+
+      if (res.empty) {
+        scoreNumEl.textContent = '--';
+        scoreNumEl.style.color = 'var(--muted)';
+        gradeEl.className = 'qec-grade-pill';
+        gradeEl.textContent = qecZh ? '等待输入开发信' : 'Waiting for copy';
+        setMetric(mSpam, '', '0', qecZh ? '粘贴文案后立即扫描' : 'Paste copy to scan');
+        setMetric(mAi, '', '0', qecZh ? '识别 AI 模板腔与高频套话' : 'Detects AI-slop clichés');
+        setMetric(mWords, '', '0', qecZh ? '推荐 B2B 黄金篇幅 50-110 词' : 'Sweet spot: 50-110 words');
+        setMetric(mLinks, '', '0', qecZh ? '建议 <=1 条干净链接 + 轻提问' : 'Target <=1 link + soft CTA');
+        if (flagsEl) {
+          flagsEl.innerHTML =
+            '<span class="qec-flag-chip ok">' +
+            (qecZh ? '点击「一键加载示例开发信」1 秒体验评分与 PNG 报告导出' : 'Click "Load Sample Email" to preview instant scoring & PNG scorecard export') +
+            '</span>';
+        }
+        return;
+      }
+
+      scoreNumEl.textContent = String(res.score);
+      if (res.grade === 'ready') {
+        scoreNumEl.style.color = '#0A7B68';
+        gradeEl.className = 'qec-grade-pill';
+        gradeEl.textContent = qecZh ? '高送达 · 真人语气' : 'Ready to Send';
+      } else if (res.grade === 'warn') {
+        scoreNumEl.style.color = '#B45309';
+        gradeEl.className = 'qec-grade-pill is-warn';
+        gradeEl.textContent = qecZh ? '中风险 · 建议微调' : 'Needs Polish';
+      } else {
+        scoreNumEl.style.color = '#B91C1C';
+        gradeEl.className = 'qec-grade-pill is-risk';
+        gradeEl.textContent = qecZh ? '高垃圾风险 · 需重写' : 'High Spam Risk';
+      }
+
+      const spamTotal = res.spamHits.length + res.capsHits.length;
+      setMetric(
+        mSpam,
+        spamTotal === 0 ? 'pass' : spamTotal === 1 ? 'warn' : 'fail',
+        qecZh ? spamTotal + ' 处命中' : spamTotal + (spamTotal === 1 ? ' trigger' : ' triggers'),
+        spamTotal === 0
+          ? (qecZh ? '无垃圾促销词或全大写词' : 'Zero spam phrases or ALL CAPS')
+          : (qecZh ? '含促销垃圾词或全大写词' : 'Risky promo words or ALL CAPS found')
+      );
+
+      setMetric(
+        mAi,
+        res.aiHits.length === 0 ? 'pass' : res.aiHits.length === 1 ? 'warn' : 'fail',
+        qecZh ? res.aiHits.length + ' 处 AI 腔' : res.aiHits.length + (res.aiHits.length === 1 ? ' AI tell' : ' AI tells'),
+        res.aiHits.length === 0
+          ? (qecZh ? '自然人工商务表达' : 'Natural human B2B tone')
+          : (qecZh ? '含高频 AI 套话，易被秒删' : 'Generic AI phrasing hurts reply rate')
+      );
+
+      const wordStatus =
+        res.words >= 50 && res.words <= 110
+          ? 'pass'
+          : (res.words >= 35 && res.words <= 150 ? 'warn' : 'fail');
+      setMetric(
+        mWords,
+        qecZh ? res.words + ' 词' : res.words + ' words',
+        wordStatus === 'pass'
+          ? (qecZh ? '命中 50-110 词黄金区间' : 'Inside 50-110 word sweet spot')
+          : res.words < 50
+            ? (qecZh ? '偏短，建议补充具体产品/场景' : 'Too short (target 50-110 words)')
+            : (qecZh ? '偏长，建议精简至 50-110 词' : 'Too long (trim to 50-110 words)')
+      );
+
+      const linkStatus =
+        !res.hasShortener && res.linkCount <= 1 && res.hasCta
+          ? 'pass'
+          : (res.hasShortener || res.linkCount >= 3 ? 'fail' : 'warn');
+      setMetric(
+        mLinks,
+        qecZh
+          ? res.linkCount + ' 链接 · ' + (res.hasCta ? '有轻 CTA' : '缺提问')
+          : res.linkCount + (res.linkCount === 1 ? ' link' : ' links') + ' · ' + (res.hasCta ? 'Soft CTA' : 'No CTA'),
+        res.hasShortener
+          ? (qecZh ? '检测到短链（高风险）' : 'URL shortener detected (high risk)')
+          : res.linkCount > 1
+            ? (qecZh ? '首触建议不超过 1 条链接' : 'Keep first-touch links <= 1')
+            : !res.hasCta
+              ? (qecZh ? '结尾缺少低门槛提问 CTA' : 'Add a low-friction question CTA')
+              : (qecZh ? '链接克制且 CTA 清晰' : 'Clean links & low-friction CTA')
+      );
+
+      if (flagsEl) {
+        const chips = [];
+        res.spamHits.forEach((w) => {
+          chips.push('<span class="qec-flag-chip spam">SPAM: ' + escapeHtml(w) + '</span>');
+        });
+        res.capsHits.forEach((w) => {
+          chips.push('<span class="qec-flag-chip spam">ALL CAPS: ' + escapeHtml(w) + '</span>');
+        });
+        res.aiHits.forEach((w) => {
+          chips.push('<span class="qec-flag-chip ai">AI-SLOP: ' + escapeHtml(w) + '</span>');
+        });
+        if (!chips.length) {
+          chips.push(
+            '<span class="qec-flag-chip ok">' +
+              (qecZh ? '✓ 未发现垃圾触发词与 AI 模板套话' : '✓ Zero spam triggers & zero AI-slop tells detected') +
+              '</span>'
+          );
+        }
+        flagsEl.innerHTML = chips.join('');
+      }
+    }
+
+    function runCheck(triggerSource) {
+      const res = evaluateCopy(subjEl ? subjEl.value : '', bodyEl ? bodyEl.value : '');
+      renderResult(res);
+      if (!res.empty && typeof window.gtag === 'function') {
+        try {
+          window.gtag('event', 'email_checker_run', {
+            score: res.score,
+            grade: res.grade,
+            spam_hits: res.spamHits.length + res.capsHits.length,
+            ai_slop_hits: res.aiHits.length,
+            word_count: res.words,
+            trigger: triggerSource || 'manual',
+            page_lang: qecZh ? 'zh' : 'en',
+          });
+        } catch (e) {}
+      }
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function exportScorecardPng() {
+      if (lastResult.empty) {
+        if (subjEl && bodyEl) {
+          subjEl.value = SAMPLE_RISKY.subject;
+          bodyEl.value = SAMPLE_RISKY.body;
+          runCheck('auto_sample_for_export');
+        }
+      }
+      const res = lastResult;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 630;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 1200, 630);
+      bgGrad.addColorStop(0, '#F8FAFC');
+      bgGrad.addColorStop(0.55, '#ECFDF5');
+      bgGrad.addColorStop(1, '#EFF6FF');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      drawRoundRect(ctx, 44, 38, 1112, 554, 28);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(11, 13, 18, 0.1)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#0B0D12';
+      ctx.font = '800 26px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+      ctx.fillText('BuyerNova', 84, 96);
+      ctx.fillStyle = '#0A7B68';
+      ctx.font = '700 16px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText('COLD EMAIL SPAM-RISK & AI-SLOP SCORECARD', 238, 95);
+
+      const accentColor = res.grade === 'ready' ? '#0A7B68' : res.grade === 'warn' ? '#D97706' : '#DC2626';
+      drawRoundRect(ctx, 84, 130, 260, 210, 22);
+      ctx.fillStyle = res.grade === 'ready' ? '#ECFDF5' : res.grade === 'warn' ? '#FFFBEB' : '#FEF2F2';
+      ctx.fill();
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = accentColor;
+      ctx.font = '900 88px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+      ctx.fillText(String(res.score), 124, 240);
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+      ctx.fillStyle = '#5C6475';
+      ctx.fillText('/ 100', 248, 240);
+
+      const gradeText =
+        res.grade === 'ready'
+          ? 'READY TO SEND'
+          : res.grade === 'warn'
+            ? 'NEEDS POLISH'
+            : 'HIGH SPAM RISK';
+      ctx.fillStyle = accentColor;
+      ctx.font = '800 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(gradeText, 124, 296);
+
+      const cards = [
+        {
+          title: 'SPAM TRIGGERS & CAPS',
+          val: String(res.spamHits.length + res.capsHits.length) + ' flagged',
+          sub: res.spamHits.length + res.capsHits.length === 0 ? 'Clean corporate tone' : 'Remove promo words / ALL CAPS',
+        },
+        {
+          title: 'AI-SLOP TELLS',
+          val: String(res.aiHits.length) + ' detected',
+          sub: res.aiHits.length === 0 ? 'Sounds human & direct' : 'Cut generic AI filler phrases',
+        },
+        {
+          title: 'WORD COUNT (TARGET 50-110)',
+          val: String(res.words) + ' words',
+          sub: res.words >= 50 && res.words <= 110 ? 'Inside B2B sweet spot' : 'Aim for 50-110 words',
+        },
+        {
+          title: 'LINKS & LOW-FRICTION CTA',
+          val: String(res.linkCount) + ' links | ' + (res.hasCta ? 'CTA OK' : 'No CTA'),
+          sub: res.hasShortener ? 'Remove URL shorteners' : 'Keep <=1 link + soft question',
+        },
+      ];
+
+      cards.forEach((c, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const cx = 374 + col * 378;
+        const cy = 130 + row * 112;
+        drawRoundRect(ctx, cx, cy, 358, 96, 16);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(11, 13, 18, 0.08)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#5C6475';
+        ctx.font = '700 12px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText(c.title, cx + 18, cy + 28);
+        ctx.fillStyle = '#0B0D12';
+        ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+        ctx.fillText(c.val, cx + 18, cy + 58);
+        ctx.fillStyle = '#5C6475';
+        ctx.font = '500 13px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+        ctx.fillText(c.sub, cx + 18, cy + 80);
+      });
+
+      const subjPreview = (res.subject || '(No subject line)').slice(0, 74);
+      ctx.fillStyle = '#3A3F4B';
+      ctx.font = '700 15px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+      ctx.fillText('Subject: ' + subjPreview, 84, 392);
+
+      const allFlags = []
+        .concat(res.spamHits.map((w) => 'SPAM:' + w))
+        .concat(res.capsHits.map((w) => 'CAPS:' + w))
+        .concat(res.aiHits.map((w) => 'AI:' + w));
+      const flagSummary = allFlags.length
+        ? 'Flagged: ' + allFlags.slice(0, 7).join('  |  ') + (allFlags.length > 7 ? ' ...' : '')
+        : 'Flagged: None - Zero spam triggers & zero AI-slop clichés detected.';
+      ctx.fillStyle = allFlags.length ? '#B91C1C' : '#047857';
+      ctx.font = '600 15px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(flagSummary.slice(0, 96), 84, 434);
+
+      ctx.strokeStyle = 'rgba(11, 13, 18, 0.09)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(84, 492);
+      ctx.lineTo(1116, 492);
+      ctx.stroke();
+
+      ctx.fillStyle = '#0B0D12';
+      ctx.font = '800 18px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+      ctx.fillText('Local-First B2B Buyer Research & Export CRM  |  30/day (+10/week) Safe Ramp', 84, 540);
+      ctx.fillStyle = '#0A7B68';
+      ctx.font = '800 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText('buyernova.com/tools', 886, 540);
+
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = 'buyernova-email-scorecard.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        if (statusEl) {
+          statusEl.textContent = qecZh
+            ? '✓ 已导出高清 PNG 体检评分卡（buyernova-email-scorecard.png）'
+            : '✓ Exported PNG scorecard (buyernova-email-scorecard.png)';
+        }
+        if (typeof window.gtag === 'function') {
+          try {
+            window.gtag('event', 'email_scorecard_export', {
+              score: res.score,
+              grade: res.grade,
+              page_lang: qecZh ? 'zh' : 'en',
+            });
+          } catch (e) {}
+        }
+      } catch (e) {
+        if (statusEl) {
+          statusEl.textContent = qecZh ? '导出 PNG 失败，请重试。' : 'Could not export PNG. Please try again.';
+        }
+      }
+    }
+
+    if (runBtn) runBtn.addEventListener('click', () => runCheck('button'));
+    if (sampleBtn) {
+      sampleBtn.addEventListener('click', () => {
+        if (subjEl) subjEl.value = SAMPLE_RISKY.subject;
+        if (bodyEl) bodyEl.value = SAMPLE_RISKY.body;
+        if (statusEl) statusEl.textContent = '';
+        runCheck('load_sample');
+      });
+    }
+    if (cleanBtn) {
+      cleanBtn.addEventListener('click', () => {
+        if (subjEl) subjEl.value = SAMPLE_CLEAN.subject;
+        if (bodyEl) bodyEl.value = SAMPLE_CLEAN.body;
+        if (statusEl) statusEl.textContent = '';
+        runCheck('load_clean');
+      });
+    }
+    if (exportBtn) exportBtn.addEventListener('click', exportScorecardPng);
+
+    let liveTimer = null;
+    function scheduleLive() {
+      if (liveTimer) clearTimeout(liveTimer);
+      liveTimer = setTimeout(() => {
+        renderResult(evaluateCopy(subjEl ? subjEl.value : '', bodyEl ? bodyEl.value : ''));
+      }, 120);
+    }
+    if (subjEl) subjEl.addEventListener('input', scheduleLive);
+    if (bodyEl) bodyEl.addEventListener('input', scheduleLive);
+
+    renderResult(lastResult);
+  }
 })();

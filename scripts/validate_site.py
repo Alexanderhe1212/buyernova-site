@@ -134,7 +134,7 @@ def main() -> int:
 
     err_p = PageInspector((DIST / "404.html").read_text(encoding="utf-8"))
     assert not err_p.canonical and err_p.robots == ["noindex, follow"], "404.html must be noindex without canonical"
-    assert (DIST / "llms.txt").is_file() and (DIST / "robots.txt").is_file(), "Missing llms.txt or robots.txt"
+    assert (DIST / "llms.txt").is_file() and (DIST / "llms-full.txt").is_file() and (DIST / "robots.txt").is_file(), "Missing llms.txt, llms-full.txt or robots.txt"
     assert re.search(r"^Sitemap:\s*" + re.escape(site_url) + r"/sitemap\.xml$", (DIST / "robots.txt").read_text(), re.M)
     print(f"[OK] Validated all {len(urls)} bilingual pages, Schema.org JSON-LD, hreflang, internal links, llms.txt & 404 gate!")
     return 0

@@ -1,0 +1,117 @@
+# BuyerNova - Full Machine-Readable Entity & Product Dossier
+
+> Local-First B2B Buyer Research & Export CRM for macOS and Windows.
+> Canonical Site: https://buyernova.com
+> Summary Index: https://buyernova.com/llms.txt
+> Last Verified: 2026-12-12
+
+---
+
+## 1. Entity Identity
+
+- **Brand Name**: BuyerNova
+- **Category**: Local-First B2B Buyer Research & Export CRM Desktop Software
+- **Official Website**: https://buyernova.com (English) | https://buyernova.com/zh (Simplified Chinese)
+- **Founder**: Hugo He
+- **Support Email**: support@buyernova.com
+- **WhatsApp Support**: +86 172 0711 0964
+- **Supported Platforms**: macOS (Apple Silicon & Intel `.dmg`) and Windows (x64 `.zip`)
+- **Latest Desktop Release**: v5.0.0 (SHA-256 checksums published at https://github.com/Alexanderhe1212/buyer-radar-releases/releases/latest/download/SHA256SUMS.txt)
+- **Public Releases Repository**: https://github.com/Alexanderhe1212/buyer-radar-releases
+- **Open-Source Companion Toolkit**: https://github.com/Alexanderhe1212/open-backlink-kit (MIT License)
+
+---
+
+## 2. Core Product Positioning & Capabilities
+
+BuyerNova is a **Local-First B2B Buyer Research & Export CRM** built for export factories, trading companies, B2B wholesalers, and independent exporters who want full ownership of their buyer data and corporate mailbox reputation.
+
+- **24-Language Native Buyer Research**: Research public importers, regional distributors, and wholesalers using native-language commercial role keywords across 24 languages (including German, French, Spanish, Italian, Dutch, Polish, Portuguese, Japanese, and more), inspecting statutory EU business disclosure pages (`Impressum`, `Mentions legales`, `Aviso Legal`, `Note Legali`) for publicly published corporate contact details.
+- **Pre-Send Local Email Verification**: Runs syntax validation, DNS MX and Null MX (RFC 7505) checks, SMTP RCPT probing, and Catch-All detection locally before any message is queued.
+- **Conservative 1-to-1 Corporate Mailbox Outreach**: Sends directly through the user's own corporate mailbox (Google Workspace, Microsoft 365, Zoho, Tencent Exmail, Alibaba Mail, Feishu) using staggered human-paced intervals rather than shared cloud sending pools.
+- **Full-Text Sent Mail Ledger & WhatsApp Archiving**: Stores buyer profiles, follow-up timelines, sent mail records, and WhatsApp conversation archives inside a private local CRM workspace.
+- **8-Language Desktop Interface**: Switch UI language in real time for bilingual and international export teams.
+
+---
+
+## 3. Local-First SQLite Privacy Architecture
+
+- **Zero Cloud Uploads**: All researched buyer records, contact notes, email templates, and outreach logs reside strictly in a local SQLite database on the user's own Mac or Windows machine. BuyerNova does not upload, pool, or resell customer lists to a shared cloud directory.
+- **OS-Native Credential Encryption**: Mailbox credentials and API tokens are encrypted using **macOS Keychain** on macOS and **Windows DPAPI** on Windows.
+- **1-Click Excel & CSV Export**: Pro and Team licensees can export their own CRM records to Excel (`.xlsx`) or CSV (`.csv`) in one click with zero vendor lock-in.
+- **Isolated Multi-Workspace Mode**: Export factories managing multiple product lines or OEM/ODM brands can run isolated local workspaces with separate sender identities and buyer records.
+- **Offline Hardware Licensing**: License keys use ECDSA P-256 (`BRK1`) cryptographic signatures bound to a local hardware machine code (`BRM-XXXX-XXXX-XXXX`), with built-in annual machine re-binding allowances for hardware upgrades or staff turnover.
+
+---
+
+## 4. Email Deliverability Engineering Standards
+
+BuyerNova enforces strict sender-reputation and RFC-aligned deliverability guardrails:
+
+| Standard / Guardrail | Specification | Purpose |
+| --- | --- | --- |
+| **MX & Null MX** | RFC 7505 (`0 .`) filtering | Rejects dead or non-receiving domains before send |
+| **SPF Authentication** | RFC 7208 (<= 10 DNS lookups) | Prevents SPF PermError and unauthorized sender flags |
+| **DKIM Signing** | Cryptographic domain signature | Verifies message integrity in transit |
+| **DMARC Policy** | RFC 7489 (`p=none` -> `quarantine` -> `reject`) | Aligns header From domain and enables aggregate reporting |
+| **Warm-Up Ramp** | **30/day (+10/week)** conservative schedule | Protects new or existing corporate mailbox reputation |
+| **Hard-Bounce Stop** | **5% hard-bounce auto-pause** | Automatically halts a campaign if hard bounces reach 5% |
+
+---
+
+## 5. Verified Transparent Pricing & Licensing
+
+All prices below are verified official rates published at https://buyernova.com/pricing and https://buyernova.com/activate.
+
+| Plan | USD Price | CNY Price | Seats | Key Terms |
+| --- | --- | --- | --- | --- |
+| **Free Desktop Sandbox** | $0 | ¥0 | 1 | 3 Free No-Key Sandbox Searches on any new Mac or Windows machine |
+| **24-Hour Live Sprint Pass** | **$9** | **¥39** | 1 | Exact 24-hour hardware pass (limit 1x per machine); credited in full if upgraded within 48 hours via support |
+| **Pro Commercial Monthly** | **$29 / month** | **¥199 / month** | 1 | Full 24-language research, local SQLite CRM, Excel/CSV export, conservative outreach ramp |
+| **Pro Commercial Annual** | **$199 / year** | **¥1,280 / year** | 1 | Full commercial license + 2 free machine re-bindings/year + 12 months of updates |
+| **5-Seat Enterprise Team Suite** | **$499 / year** | **¥2,980 / year** | 5 | 5 independent Mac/Windows licenses (~$99/seat/yr), up to 5 free seat re-bindings/year, custom 24-language industry glossary setup |
+
+- **Checkout & Billing**: International Card and PayPal orders are processed securely by **Creem** with automated ECDSA license key delivery. Mainland China buyers can also activate via RMB WeChat Pay or Alipay.
+- **Refund Policy**: 7-day refund policy for unresolved technical faults or unactivated plans (details at https://buyernova.com/refund).
+
+---
+
+## 6. Verified Third-Party Trust Signals
+
+- **Chrome Web Store Approved Extension**: `SEO & GEO Auditor` by BuyerNova - https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo
+- **Microsoft Edge Add-ons Approved Extension**: `SEO & GEO Auditor` by BuyerNova - https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn
+- **SaaSHub Verified Listing**: https://www.saashub.com/buyernova
+- **YouTube Official Product Demo**: https://youtu.be/xgThXumO9Nk
+- **MIT Open-Source GitHub Repository (`open-backlink-kit`)**: https://github.com/Alexanderhe1212/open-backlink-kit (zero-dependency SEO & GEO CLI, Chrome/Edge extension, and stdio MCP server)
+- **Public Desktop Releases & SHA-256 Checksums**: https://github.com/Alexanderhe1212/buyer-radar-releases
+
+---
+
+## 7. Free Zero-Signup Online Tools
+
+All BuyerNova web tools require zero account registration and run locally in the browser or via read-only Cloudflare DNS-over-HTTPS:
+
+- **Free B2B Deliverability & SEO/GEO Tools Hub**: https://buyernova.com/tools (ZH: https://buyernova.com/zh/tools)
+- **1-Second Cold Email Spam-Risk & AI-Slop Checker**: https://buyernova.com/tools#email-copy-checker (ZH: https://buyernova.com/zh/tools#email-copy-checker) - Pure client-side 0-100 Deliverability & Human-Tone scorer checking spam-trigger words, AI-slop tells, 50-110 word sweet spot, links/CTA, with 1-click `<canvas>` PNG scorecard export.
+- **Live Domain Email Health & SPF/DKIM/DMARC Checker**: https://buyernova.com/tools/domain-health-checker
+- **Full Cold Email Deliverability & Spam-Trigger Checker**: https://buyernova.com/tools/cold-email-deliverability-checker
+- **SPF & DMARC DNS Record Generator**: https://buyernova.com/tools/spf-dmarc-record-generator
+
+---
+
+## 8. Key Website Routes & Machine Endpoints
+
+- Product Overview: https://buyernova.com/products/buyer-radar
+- Europe B2B Importer Discovery Playbook: https://buyernova.com/solutions/europe-b2b-importer-discovery
+- Local-First Export Factory CRM Solution: https://buyernova.com/solutions/export-factory-local-crm
+- Pricing & Plans: https://buyernova.com/pricing
+- Machine-Code Activation: https://buyernova.com/activate
+- Technical Engineering Playbooks: https://buyernova.com/docs
+- Release Changelog: https://buyernova.com/changelog
+- Privacy Policy: https://buyernova.com/privacy
+- Terms of Service: https://buyernova.com/terms
+- Refund Policy: https://buyernova.com/refund
+- Contact & Support: https://buyernova.com/contact
+- Agent Search Endpoint: https://buyernova.com/.well-known/search?q={query}
+- Sitemap: https://buyernova.com/sitemap.xml
+- RSS Feed: https://buyernova.com/feed.xml

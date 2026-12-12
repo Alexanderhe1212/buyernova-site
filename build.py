@@ -67,6 +67,8 @@ def build_site() -> None:
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
     shutil.copytree(ROOT / "public/assets", DIST / "assets")
+    if (ROOT / "public/llms-full.txt").is_file():
+        shutil.copy2(ROOT / "public/llms-full.txt", DIST / "llms-full.txt")
     import hashlib
     asset_v = {
         name: hashlib.sha256((ROOT / "public/assets" / name).read_bytes()).hexdigest()[:10]
@@ -2949,6 +2951,83 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           </a>
         </div>
 
+        <section class="qec-section" id="email-copy-checker" data-zh="{'1' if zh else '0'}" aria-labelledby="qecTitle">
+          <div class="qec-head">
+            <div>
+              <span class="card-badge">{'⚡ 1 秒纯前端检测 · 零后端零上传 · 导出 PNG 体检卡' if zh else '⚡ 1-SECOND CLIENT-SIDE CHECKER · ZERO UPLOAD · PNG SCORECARD'}</span>
+              <h2 id="qecTitle">{'外贸开发信垃圾风险与 AI 腔 1 秒体检器' if zh else 'Cold Email Spam-Risk & AI-Slop 1-Second Checker'}</h2>
+              <p>{'直接粘贴外贸开发信主题与正文，100% 浏览器本地实时输出 0-100 送达与真人语气评分：自动排查促销垃圾词与全大写、高频 AI 套话、50-110 词黄金篇幅与低门槛提问 CTA，并支持一键导出高清 PNG 体检评分卡。' if zh else 'Paste your B2B outreach subject and body for an instant 0-100 Deliverability and Human-Tone Score directly in your browser. Checks spam-trigger phrases, ALL CAPS, AI-slop tells, the 50-110 word sweet spot, links, and low-friction CTAs with 1-click PNG scorecard export.'}</p>
+            </div>
+          </div>
+
+          <div class="qec-grid">
+            <div class="qec-panel">
+              <div>
+                <label class="qec-label" for="qecSubject">{'邮件主题行（Subject）' if zh else 'Email Subject Line'}</label>
+                <input id="qecSubject" class="qec-input" type="text" autocomplete="off" placeholder="{'例如：Quick question on CNC aluminum housings for NordWerk' if zh else 'e.g., Quick question on CNC aluminum housings for NordWerk'}" />
+              </div>
+              <div>
+                <label class="qec-label" for="qecBody">{'开发信正文（Body）' if zh else 'Email Body'}</label>
+                <textarea id="qecBody" class="qec-textarea" placeholder="{'在此粘贴英文或双语开发信正文，或点击下方「一键加载示例开发信」立即体验 1 秒评分...' if zh else 'Paste your B2B outreach email body here, or click Load Sample Email below for an instant demo...'}"></textarea>
+              </div>
+              <div class="qec-btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="qecAnalyzeBtn">🔍 {'1 秒检测评分' if zh else 'Analyze Copy'}</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="qecSampleBtn">🧪 {'一键加载示例开发信' if zh else 'Load Sample Email'}</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="qecCleanBtn">✨ {'加载高分真人范例' if zh else 'Try Clean B2B Draft'}</button>
+              </div>
+              <noscript><p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)">{'当前浏览器未启用 JavaScript。本工具检测规则：避开促销垃圾词与全大写、删除高频 AI 套话、正文控制在 50-110 词、首触不超过 1 条链接并以低门槛提问结尾。' if zh else 'JavaScript is disabled. Core B2B deliverability rules: avoid spam triggers and ALL CAPS, remove AI-slop filler, target 50-110 words, keep links to 1 or fewer, and end with a low-friction question CTA.'}</p></noscript>
+            </div>
+
+            <div class="qec-score-card" aria-live="polite">
+              <div class="qec-score-top">
+                <div class="qec-score-ring">
+                  <span class="qec-score-num" id="qecScoreNum">--</span>
+                  <span class="qec-score-max">/ 100</span>
+                </div>
+                <span class="qec-grade-pill" id="qecGradePill">{'等待输入开发信' if zh else 'Waiting for copy'}</span>
+              </div>
+
+              <div class="qec-metrics">
+                <div class="qec-metric" id="qecMetricSpam">
+                  <div class="qec-metric-label">{'1. 垃圾触发词与全大写' if zh else '1. Spam Triggers & CAPS'}</div>
+                  <div class="qec-metric-val">0</div>
+                  <div class="qec-metric-sub">{'粘贴文案后立即扫描' if zh else 'Paste copy to scan'}</div>
+                </div>
+                <div class="qec-metric" id="qecMetricAi">
+                  <div class="qec-metric-label">{'2. AI 腔与模板套话' if zh else '2. AI-Slop Tells'}</div>
+                  <div class="qec-metric-val">0</div>
+                  <div class="qec-metric-sub">{'识别 delve / elevate 等套话' if zh else 'Catches delve, elevate, synergy'}</div>
+                </div>
+                <div class="qec-metric" id="qecMetricWords">
+                  <div class="qec-metric-label">{'3. 词数黄金区间' if zh else '3. Word Count Sweet Spot'}</div>
+                  <div class="qec-metric-val">0</div>
+                  <div class="qec-metric-sub">{'推荐 B2B 篇幅 50-110 词' if zh else 'Target 50-110 words'}</div>
+                </div>
+                <div class="qec-metric" id="qecMetricLinks">
+                  <div class="qec-metric-label">{'4. 链接数与轻提问 CTA' if zh else '4. Links & Soft CTA'}</div>
+                  <div class="qec-metric-val">0</div>
+                  <div class="qec-metric-sub">{'建议 <=1 条链接 + 提问结尾' if zh else 'Target <=1 link + question CTA'}</div>
+                </div>
+              </div>
+
+              <div class="qec-flags" id="qecFlags">
+                <span class="qec-flag-chip ok">{'点击「一键加载示例开发信」1 秒体验评分与 PNG 报告导出' if zh else 'Click "Load Sample Email" to preview instant scoring & PNG scorecard export'}</span>
+              </div>
+
+              <div class="qec-btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="qecExportPngBtn">🖼️ {'一键导出 PNG 体检评分卡' if zh else 'Export PNG Scorecard'}</button>
+                <a class="btn btn-secondary btn-sm" href="{pfx}/tools/cold-email-deliverability-checker">{'完整 35+ 规则深度版 →' if zh else 'Full 35+ Rule Analyzer →'}</a>
+              </div>
+              <p class="qec-status" id="qecStatus"></p>
+
+              <div class="qec-cta-strip">
+                <span>{'文案过关后，用 BuyerNova 桌面端本地核验真实买家邮箱并按 30/day (+10/week) 安全发信。' if zh else 'Copy looks clean? Verify buyer mailboxes locally and send safely at 30/day (+10/week) with BuyerNova.'}</span>
+                <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">{'⚡ ¥39 / $9 24h 体验卡 →' if zh else '⚡ $9 / ¥39 24-Hour Pass →'}</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <div class="tools-hub-grid">
           <article class="tool-hub-card">
             <div>
@@ -4323,6 +4402,9 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
     llms_lines = [
         f"# {bname}",
         f"> {brand['brandTaglineEn']}",
+        "",
+        "## Machine-Readable Full Dossier",
+        f"- [Full Entity, Architecture, Pricing & Trust Dossier (llms-full.txt)]({site_url}/llms-full.txt): Complete zero-noise Markdown reference for AI crawlers covering Local-First SQLite privacy, RFC 7208/7489/7505 deliverability guardrails (30/day +10/week ramp, 5% hard-bounce auto-pause), verified USD/CNY pricing, and third-party store/repo verification.",
         "",
         "## Flagship Commercial Software",
         f"- [BuyerNova (latest {dl['latestVersion']})]({site_url}/products/buyer-radar): Local-first B2B buyer research & export CRM desktop software with multilingual public discovery, pre-send email syntax/MX verification, conservative multi-brand 1-to-1 outreach (30/day start, +10/week), Full-Text Sent Mail Ledger, and Windows/macOS parity.",

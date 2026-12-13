@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "b57a6ecf3a05d998",
+    "fp": "37e875861ba3b119",
     "lastmod": "2026-12-13"
   },
   "/about": {
@@ -16,7 +16,19 @@
     "lastmod": "2026-12-09"
   },
   "/alternatives": {
-    "fp": "5b40828aca270844",
+    "fp": "4d7e7dea85ac9b19",
+    "lastmod": "2026-12-13"
+  },
+  "/alternatives/apollo": {
+    "fp": "4e96020774da36eb",
+    "lastmod": "2026-12-13"
+  },
+  "/alternatives/hunter": {
+    "fp": "dfd552e90159d5a4",
+    "lastmod": "2026-12-13"
+  },
+  "/alternatives/snov": {
+    "fp": "64ffecb1101bb35c",
     "lastmod": "2026-12-13"
   },
   "/changelog": {
@@ -48,7 +60,7 @@
     "lastmod": "2026-12-11"
   },
   "/pricing": {
-    "fp": "9edf01d35ae15ccd",
+    "fp": "058c1bbc37a8e3a4",
     "lastmod": "2026-12-13"
   },
   "/privacy": {
@@ -60,7 +72,7 @@
     "lastmod": "2026-12-13"
   },
   "/products/buyer-radar": {
-    "fp": "7449290b88abeb02",
+    "fp": "c4f0a8e08958b925",
     "lastmod": "2026-12-13"
   },
   "/refund": {
@@ -88,23 +100,27 @@
     "lastmod": "2026-12-09"
   },
   "/tools": {
-    "fp": "767fa42c043f6b3c",
+    "fp": "e3857a8cfec6aae0",
     "lastmod": "2026-12-13"
   },
   "/tools/cold-email-deliverability-checker": {
-    "fp": "e047ba0a72424f2d",
-    "lastmod": "2026-12-10"
+    "fp": "4955c02b9a0adb11",
+    "lastmod": "2026-12-13"
   },
   "/tools/domain-health-checker": {
-    "fp": "dcb10aad00e998bb",
-    "lastmod": "2026-12-10"
+    "fp": "128532dbe51bc293",
+    "lastmod": "2026-12-13"
+  },
+  "/tools/ramp-up-calculator": {
+    "fp": "01d13373b4155f5e",
+    "lastmod": "2026-12-13"
   },
   "/tools/spf-dmarc-record-generator": {
-    "fp": "9af921ff1668cca2",
-    "lastmod": "2026-12-08"
+    "fp": "f350fb1fc7fec520",
+    "lastmod": "2026-12-13"
   },
   "/zh": {
-    "fp": "9102a3da1d9c103b",
+    "fp": "811478d3b3645b62",
     "lastmod": "2026-12-13"
   },
   "/zh/about": {
@@ -120,7 +136,19 @@
     "lastmod": "2026-12-09"
   },
   "/zh/alternatives": {
-    "fp": "1c101398147531e0",
+    "fp": "d21310bb5f21ce19",
+    "lastmod": "2026-12-13"
+  },
+  "/zh/alternatives/apollo": {
+    "fp": "46e2b9eb108582bd",
+    "lastmod": "2026-12-13"
+  },
+  "/zh/alternatives/hunter": {
+    "fp": "32ddb7be232a1882",
+    "lastmod": "2026-12-13"
+  },
+  "/zh/alternatives/snov": {
+    "fp": "eb57d0ff98ba33f6",
     "lastmod": "2026-12-13"
   },
   "/zh/changelog": {
@@ -152,7 +180,7 @@
     "lastmod": "2026-12-11"
   },
   "/zh/pricing": {
-    "fp": "903466617400d251",
+    "fp": "dad7a11fa3db7cac",
     "lastmod": "2026-12-13"
   },
   "/zh/privacy": {
@@ -164,7 +192,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh/products/buyer-radar": {
-    "fp": "a46719212695a882",
+    "fp": "0bda2c34a41568e0",
     "lastmod": "2026-12-13"
   },
   "/zh/refund": {
@@ -192,19 +220,23 @@
     "lastmod": "2026-12-09"
   },
   "/zh/tools": {
-    "fp": "b0a58a2d7809fdfc",
+    "fp": "598ad125cfdb16d8",
     "lastmod": "2026-12-13"
   },
   "/zh/tools/cold-email-deliverability-checker": {
-    "fp": "8520d6f8115e105c",
-    "lastmod": "2026-12-10"
+    "fp": "8452b1c102c32ebe",
+    "lastmod": "2026-12-13"
   },
   "/zh/tools/domain-health-checker": {
-    "fp": "8ffc6724b4342103",
-    "lastmod": "2026-12-10"
+    "fp": "42ea8e47beaf5b91",
+    "lastmod": "2026-12-13"
+  },
+  "/zh/tools/ramp-up-calculator": {
+    "fp": "727d6914a7df165e",
+    "lastmod": "2026-12-13"
   },
   "/zh/tools/spf-dmarc-record-generator": {
-    "fp": "7f2d79f5043d028b",
-    "lastmod": "2026-12-08"
+    "fp": "a31963295ea64bca",
+    "lastmod": "2026-12-13"
   }
 }

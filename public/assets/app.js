@@ -2682,4 +2682,103 @@ Reply "no" if this is not relevant and I will not follow up.`,
       });
     });
   }
+
+  /* 15. Interactive 6-Week Safe Ramp-Up Schedule Calculator on /tools/ramp-up-calculator */
+  const ruShell = document.getElementById('bnRampCalc');
+  if (ruShell) {
+    const ruZh = ruShell.dataset.zh === '1';
+    const elBoxes = document.getElementById('ruMailboxes');
+    const elStart = document.getElementById('ruStartCap');
+    const elInc = document.getElementById('ruIncrement');
+    const elCeil = document.getElementById('ruCeiling');
+    const elW1 = document.getElementById('ruStatW1');
+    const elW6 = document.getElementById('ruStatW6');
+    const elCum = document.getElementById('ruStatCum');
+    const elTbody = document.getElementById('ruTableBody');
+    const elCopy = document.getElementById('ruCopyBtn');
+
+    function clampInt(val, min, max, fallback) {
+      const n = parseInt(val, 10);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    let lastMarkdown = '';
+    function computeRamp() {
+      const boxes = clampInt(elBoxes && elBoxes.value, 1, 10, 2);
+      const start = clampInt(elStart && elStart.value, 10, 50, 30);
+      const inc = clampInt(elInc && elInc.value, 5, 20, 10);
+      const ceil = clampInt(elCeil && elCeil.value, 50, 150, 100);
+      const daysPerWeek = 5;
+
+      let cum = 0;
+      let w1Total = 0;
+      let w6Total = 0;
+      const rows = [];
+      const mdLines = [
+        ruZh
+          ? '| 周次 | 单箱日上限 | 全部邮箱日合计 | 本周发信量(5天) | 累计安全发信量 | <=3% 恢复红线 | <=5% 自动暂停 |'
+          : '| Week | Per-Mailbox/Day | Total Daily Cap | Weekly Vol (5d) | Cumulative Safe | <=3% Recovery | <=5% Pause |',
+        '|---|---:|---:|---:|---:|---:|---:|',
+      ];
+
+      for (let w = 1; w <= 6; w += 1) {
+        const perBox = Math.min(ceil, start + (w - 1) * inc);
+        const totalDay = perBox * boxes;
+        const weekVol = totalDay * daysPerWeek;
+        cum += weekVol;
+        const recCap = Math.floor(weekVol * 0.03);
+        const pauseCap = Math.floor(weekVol * 0.05);
+        if (w === 1) w1Total = totalDay;
+        if (w === 6) w6Total = totalDay;
+        const wLabel = ruZh ? `第 ${w} 周` : `Week ${w}`;
+        rows.push(
+          `<tr><td><strong>${wLabel}</strong></td><td>${perBox}</td><td>${totalDay}</td><td>${weekVol.toLocaleString()}</td><td>${cum.toLocaleString()}</td><td>${recCap}</td><td>${pauseCap}</td></tr>`
+        );
+        mdLines.push(`| ${wLabel} | ${perBox} | ${totalDay} | ${weekVol} | ${cum} | ${recCap} | ${pauseCap} |`);
+      }
+
+      if (elW1) elW1.textContent = `${w1Total.toLocaleString()} / day`;
+      if (elW6) elW6.textContent = `${w6Total.toLocaleString()} / day`;
+      if (elCum) elCum.textContent = cum.toLocaleString();
+      if (elTbody) elTbody.innerHTML = rows.join('');
+      lastMarkdown = mdLines.join('\n');
+    }
+
+    const presets = {
+      soho: [1, 30, 10, 100],
+      small: [2, 30, 10, 100],
+      factory: [5, 30, 10, 120],
+      scale: [8, 30, 10, 150],
+    };
+    ruShell.querySelectorAll('[data-ru-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = presets[btn.getAttribute('data-ru-preset') || ''];
+        if (!p) return;
+        if (elBoxes) elBoxes.value = String(p[0]);
+        if (elStart) elStart.value = String(p[1]);
+        if (elInc) elInc.value = String(p[2]);
+        if (elCeil) elCeil.value = String(p[3]);
+        computeRamp();
+      });
+    });
+
+    [elBoxes, elStart, elInc, elCeil].forEach((inp) => {
+      if (inp) inp.addEventListener('input', computeRamp);
+    });
+
+    if (elCopy) {
+      elCopy.addEventListener('click', async () => {
+        if (!lastMarkdown) computeRamp();
+        try {
+          await navigator.clipboard.writeText(lastMarkdown);
+          const orig = elCopy.textContent;
+          elCopy.textContent = ruZh ? '✓ 已复制 6 周排期表' : '✓ Copied 6-Week Schedule';
+          setTimeout(() => { elCopy.textContent = orig; }, 1800);
+        } catch {}
+      });
+    }
+
+    computeRamp();
+  }
 })();

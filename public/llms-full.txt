@@ -3,7 +3,7 @@
 > Local-First B2B Buyer Research & Export CRM for macOS and Windows.
 > Canonical Site: https://buyernova.com
 > Summary Index: https://buyernova.com/llms.txt
-> Last Verified: 2026-12-12
+> Last Verified: 2026-12-13
 
 ---
 
@@ -96,6 +96,7 @@ All BuyerNova web tools require zero account registration and run locally in the
 - **Live Domain Email Health & SPF/DKIM/DMARC Checker**: https://buyernova.com/tools/domain-health-checker
 - **Full Cold Email Deliverability & Spam-Trigger Checker**: https://buyernova.com/tools/cold-email-deliverability-checker
 - **SPF & DMARC DNS Record Generator**: https://buyernova.com/tools/spf-dmarc-record-generator
+- **B2B Cold Email Safe Ramp-Up Schedule Calculator**: https://buyernova.com/tools/ramp-up-calculator (ZH: https://buyernova.com/zh/tools/ramp-up-calculator) - Zero-login client-side 6-week ramp-up planner for 1-10 mailboxes (30/day start, +10/week, 100-150/day cap) with <=3% recovery and <=5% hard-bounce pause guardrails.
 
 ---
 
@@ -104,6 +105,10 @@ All BuyerNova web tools require zero account registration and run locally in the
 - Product Overview: https://buyernova.com/products/buyer-radar
 - Verified Integrations Hub (Mailboxes, WhatsApp Cloud API & 7-Tool MCP): https://buyernova.com/integrations (ZH: https://buyernova.com/zh/integrations)
 - B2B Deliverability & Local-First Export CRM Glossary (32 Terms): https://buyernova.com/glossary (ZH: https://buyernova.com/zh/glossary)
+- B2B Prospecting & Export CRM Alternatives Hub: https://buyernova.com/alternatives (ZH: https://buyernova.com/zh/alternatives)
+- Apollo.io Alternative for Europe & Local Export CRM: https://buyernova.com/alternatives/apollo (ZH: https://buyernova.com/zh/alternatives/apollo)
+- Hunter.io Alternative (Local Export CRM & Own SMTP): https://buyernova.com/alternatives/hunter (ZH: https://buyernova.com/zh/alternatives/hunter)
+- Snov.io Alternative (Local SQLite Desktop CRM): https://buyernova.com/alternatives/snov (ZH: https://buyernova.com/zh/alternatives/snov)
 - Europe B2B Importer Discovery Playbook: https://buyernova.com/solutions/europe-b2b-importer-discovery
 - Local-First Export Factory CRM Solution: https://buyernova.com/solutions/export-factory-local-crm
 - Pricing & Plans: https://buyernova.com/pricing

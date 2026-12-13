@@ -236,11 +236,12 @@ def build_site() -> None:
             <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
-            <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费工具箱与 Chrome/Edge 插件（4 款）' if zh else 'Free Tools &amp; Chrome/Edge Extension (4)'}</a></li>
+            <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费工具箱与 Chrome/Edge 插件（5 款）' if zh else 'Free Tools &amp; Chrome/Edge Extension (5)'}</a></li>
             <li><a href="{'/zh/glossary' if zh else '/glossary'}">{'外贸开发信送达率与本地 CRM 术语表（32 项）' if zh else 'B2B Deliverability &amp; Local CRM Glossary (32)'}</a></li>
             <li><a href="{'/zh/tools/domain-health-checker' if zh else '/tools/domain-health-checker'}">{'免费域名邮箱 SPF/DKIM/DMARC 体检' if zh else 'Free Domain Email Health Checker'}</a></li>
             <li><a href="{'/zh/tools/cold-email-deliverability-checker' if zh else '/tools/cold-email-deliverability-checker'}">{'免费开发信送达率与垃圾词检测' if zh else 'Free Cold Email Spam-Trigger Checker'}</a></li>
             <li><a href="{'/zh/tools/spf-dmarc-record-generator' if zh else '/tools/spf-dmarc-record-generator'}">{'免费 SPF & DMARC DNS 记录生成器' if zh else 'Free SPF & DMARC Record Generator'}</a></li>
+            <li><a href="{'/zh/tools/ramp-up-calculator' if zh else '/tools/ramp-up-calculator'}">{'免费 B2B 开发信安全养号排期计算器' if zh else 'Free Cold Email Safe Ramp-Up Calculator'}</a></li>
             <li><a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">GitHub Releases ↗</a></li>
           </ul>
         </div>
@@ -1349,7 +1350,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">32 项外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">外贸获客与 CRM 竞品对比枢纽</a>、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a> 或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a> and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">32-Term Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">B2B CRM &amp; Prospecting Alternatives Hub</a>, inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">32 项外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">竞品对比枢纽</a>（<a href="/zh/alternatives/apollo">Apollo 替代</a> · <a href="/zh/alternatives/hunter">Hunter 替代</a> · <a href="/zh/alternatives/snov">Snov 替代</a>）、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">免费外贸邮箱合规工具箱</a>（含 <a href="/zh/tools/ramp-up-calculator">安全养号计算器</a>）或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a> and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">32-Term Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">Alternatives Hub</a> (<a href="/alternatives/apollo">Apollo</a>, <a href="/alternatives/hunter">Hunter</a>, <a href="/alternatives/snov">Snov</a>), inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> (including the <a href="/tools/ramp-up-calculator">Safe Ramp-Up Calculator</a>) or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
         </div>
       </div>
@@ -1481,7 +1482,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'Apollo / Hunter / Snov 替代方案对比枢纽' if zh else 'B2B CRM &amp; Prospecting Alternatives Hub'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
@@ -2131,7 +2132,7 @@ def build_site() -> None:
                 <td>{'云端 B2B 联系人库 + 云端销售序列' if zh else 'Cloud B2B contact database + cloud sequences'}</td>
                 <td>{'云端托管（按席位与积分计费）' if zh else 'Cloud-hosted (per-seat + credits)'}</td>
                 <td>{'主攻北美/英文大型企业，需要庞大现成联系人库、云端拨号与 Salesforce/HubSpot 原生双向同步的团队。' if zh else 'Teams targeting English-speaking North American enterprises that need a large pre-built contact database, cloud dialer, and native Salesforce/HubSpot sync.'}</td>
-                <td><a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">apollo.io ↗</a></td>
+                <td><a href="{pfx}/alternatives/apollo">{'Apollo 替代对比 →' if zh else 'Apollo Alternative →'}</a> · <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">apollo.io ↗</a></td>
               </tr>
               <tr>
                 <td><strong>BuyerNova</strong></td>
@@ -2145,14 +2146,14 @@ def build_site() -> None:
                 <td>{'云端域名查邮 + API 邮箱验证' if zh else 'Cloud domain search + email verification API'}</td>
                 <td>{'云端托管（按月度搜索/验证配额）' if zh else 'Cloud-hosted (monthly search/verify quotas)'}</td>
                 <td>{'已有明确目标公司域名清单、只需在浏览器插件或 API 中快速查找并批量核验企业邮箱的轻量化团队。' if zh else 'Teams that already have a target company domain list and want fast browser-extension domain lookup or API-based email verification without desktop setup.'}</td>
-                <td><a href="https://hunter.io/pricing" target="_blank" rel="noopener">hunter.io ↗</a></td>
+                <td><a href="{pfx}/alternatives/hunter">{'Hunter 替代对比 →' if zh else 'Hunter Alternative →'}</a> · <a href="https://hunter.io/pricing" target="_blank" rel="noopener">hunter.io ↗</a></td>
               </tr>
               <tr>
                 <td><strong>Snov.io</strong></td>
                 <td>{'云端找邮 + 云端多步滴灌与预热' if zh else 'Cloud email finder + drip campaigns &amp; warm-up'}</td>
                 <td>{'云端托管（按积分与收件人阶梯）' if zh else 'Cloud-hosted (credits + recipient tiers)'}</td>
                 <td>{'偏好纯浏览器协作、希望在同一云端后台集中管理多个发件箱预热与自动化滴灌活动的中小出海团队。' if zh else 'Browser-first teams wanting cloud-hosted multi-user drip sequences, built-in cloud warm-up, and Chrome-extension prospecting inside one web dashboard.'}</td>
-                <td><a href="https://snov.io/pricing" target="_blank" rel="noopener">snov.io ↗</a></td>
+                <td><a href="{pfx}/alternatives/snov">{'Snov 替代对比 →' if zh else 'Snov Alternative →'}</a> · <a href="https://snov.io/pricing" target="_blank" rel="noopener">snov.io ↗</a></td>
               </tr>
             </tbody>
           </table>
@@ -2196,16 +2197,19 @@ def build_site() -> None:
             <span class="card-badge">CHOOSE APOLLO.IO WHEN</span>
             <h3>{'需要海量英文企业联系人库与云端拨号' if zh else 'You Need a Hosted US Contact Database'}</h3>
             <p>{'如果贵司主要开发北美软件/科技或英文大型采购商，且团队依赖云端多人共享视图、内置电话拨号与 HubSpot/Salesforce 实时同步，Apollo.io 的预建数据库比实时搜网更省时间。' if zh else 'Choose Apollo.io when your pipeline focuses on English-speaking North American mid-market or enterprise accounts and your reps rely on pre-built contact directories, cloud dialers, and native Salesforce or HubSpot sync.'}</p>
+            <p style="margin:12px 0 0"><a href="{pfx}/alternatives/apollo" style="font-weight:600">{'查看 Apollo.io vs BuyerNova 详细对比 →' if zh else 'Read Apollo.io vs BuyerNova Comparison →'}</a></p>
           </div>
           <div class="card">
             <span class="card-badge">CHOOSE HUNTER.IO WHEN</span>
             <h3>{'已有明确域名清单且只需轻量 API 核验' if zh else 'You Already Have Domains &amp; Want API Verification'}</h3>
             <p>{'如果您已经通过展会名录或行业协会拿到了几百个目标域名，只希望在浏览器里按域名反查邮箱或接入自动化验证 API，而不需要本地 CRM 管理报价和跟进，Hunter.io 更轻快。' if zh else 'Choose Hunter.io when you already own a curated list of buyer domains from trade shows and simply need fast browser lookups or API email verification without adopting a full desktop CRM.'}</p>
+            <p style="margin:12px 0 0"><a href="{pfx}/alternatives/hunter" style="font-weight:600">{'查看 Hunter.io vs BuyerNova 详细对比 →' if zh else 'Read Hunter.io vs BuyerNova Comparison →'}</a></p>
           </div>
           <div class="card">
             <span class="card-badge">CHOOSE SNOV.IO WHEN</span>
             <h3>{'团队分布多地、要求纯浏览器云端协作' if zh else 'You Want Browser-Only Cloud Drip Sequences'}</h3>
             <p>{'如果您的外贸业务员分布在不同城市且经常更换电脑，必须在任何浏览器登录云端后台统一管理多账号滴灌序列，Snov.io 的云端 SaaS 模式比本机桌面软件更方便跨设备协同。' if zh else 'Choose Snov.io when distributed reps switch computers frequently and need a browser-only workspace with hosted multi-step drip campaigns and cloud mailbox warm-up.'}</p>
+            <p style="margin:12px 0 0"><a href="{pfx}/alternatives/snov" style="font-weight:600">{'查看 Snov.io vs BuyerNova 详细对比 →' if zh else 'Read Snov.io vs BuyerNova Comparison →'}</a></p>
           </div>
         </div>
 
@@ -2254,6 +2258,491 @@ def build_site() -> None:
             [alternatives_schema, alternatives_breadcrumb],
             active_nav="alternatives",
         )
+
+        # 3A-4b. DEDICATED COMPETITOR ALTERNATIVE PAGES (G-B4): /alternatives/apollo, /hunter, /snov
+        alt_pages_spec = [
+            {
+                "slug": "/alternatives/apollo",
+                "comp_name": "Apollo.io",
+                "comp_url": "https://www.apollo.io/pricing",
+                "title_en": f"Apollo.io Alternative for Europe & Export CRM | {bname}",
+                "title_zh": f"Apollo.io 替代方案：欧洲外贸与本地优先 CRM 对比 | {bname}",
+                "desc_en": "Objective Apollo.io alternative comparison for European B2B prospecting (Verified 2026-12-13): cloud credit database vs local-first desktop export CRM.",
+                "desc_zh": "2026-12-13 核验：客观对比 Apollo.io 云端按席位积分库与 BuyerNova 本地优先桌面外贸 CRM，涵盖欧洲小语种开发与明确选型边界。",
+                "crumb_en": "Apollo.io Alternative",
+                "crumb_zh": "Apollo.io 替代方案",
+                "h1_en": "Apollo.io Alternative for European B2B Prospecting &amp; Local Export CRM",
+                "h1_zh": "Apollo.io 替代方案：面向欧洲小语种外贸与本地优先 CRM 的客观对比",
+                "quick_en": (
+                    "Looking for an Apollo.io alternative in Europe? Apollo.io is a cloud-hosted B2B contact database billed per seat with monthly credit pools, "
+                    "built for English-speaking enterprise sales teams that need direct dials and Salesforce sync. BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM "
+                    "running on macOS and Windows with local SQLite storage, 24-language public website research across EU Impressum pages, flat annual licensing ($199/yr), "
+                    "and conservative 30/day (+10/week) corporate mailbox pacing. Neither tool ranks #1 for every team."
+                ),
+                "quick_zh": (
+                    "在欧洲市场评估 Apollo.io 替代方案时，核心分水岭在于云端积分库与本地桌面架构的取舍。Apollo.io 按席位与月度积分计费，适合主攻北美英文中大企业、需要云端拨号与 Salesforce 同步的团队；"
+                    "BuyerNova 是运行在 macOS 与 Windows 的本地优先 B2B 买家研究与出口 CRM，数据存于本地 SQLite，支持 24 国母语检索欧洲 Impressum 法定页，年费 US$199（¥1,280）并按 30 封/天（每周 +10）保守升温。两者各有边界，不设统一第一名。"
+                ),
+                "pricing_intro_en": (
+                    "Verified 2026-12-13 against <a href=\"https://www.apollo.io/pricing\" target=\"_blank\" rel=\"noopener\">Apollo.io official pricing</a> "
+                    "and BuyerNova published rates<!-- kb:BN-F-0014 BN-F-0019 -->. Apollo.io requires every seat on an account to share the same paid tier, "
+                    "and unused monthly credits expire at the end of each billing cycle without rollover."
+                ),
+                "pricing_intro_zh": (
+                    "以下公开套餐与限额已于 <strong>2026-12-13 核验</strong>，来源为 <a href=\"https://www.apollo.io/pricing\" target=\"_blank\" rel=\"noopener\">Apollo.io 官方定价页</a> "
+                    "与 BuyerNova 官方定价<!-- kb:BN-F-0014 BN-F-0019 -->。Apollo.io 要求同账号所有成员使用同一付费档位，且未用完的月度积分在计费周期末清零不结转。"
+                ),
+                "pricing_rows_en": [
+                    ("Free / Sandbox", "$0/mo (~75 credits/mo, 2 sequences, 250 daily emails, 1 Gmail mailbox)", "$0 (3 free live sandbox searches on any new Mac or Windows machine, no key needed)"),
+                    ("Entry Paid Tier", "Basic: $49/user/mo billed annually ($65/mo monthly), 2,500 credits/user/mo, 1 mailbox", "24-Hour Live Sprint Pass: $9 (¥39) one-time; Pro Monthly: $29/mo; Pro Annual: $199/yr (1 machine)"),
+                    ("Mid / Team Tier", "Professional: $79/user/mo annually ($99/mo monthly), 4,000 credits/user/mo, unlimited mailboxes, dialer", "5-Seat Enterprise Team Suite: $499/yr (¥2,980/yr) for 5 independent Mac/Windows machines (~$99/seat/yr)"),
+                    ("Enterprise Tier", "Organization: $119+/user/mo annual only (3-seat minimum), ~6,000 credits/user/mo, SSO", "Isolated multi-workspace desktop deployments with annual hardware re-binding allowances"),
+                    ("Data Ownership", "Cloud-hosted contact directory; credits consumed per email reveal or export", "100% local SQLite WAL file on your computer; zero cloud upload; 1-click CSV/Excel export"),
+                    ("EU &amp; Multilingual Research", "Strongest on US/UK English SaaS and enterprise records; static database refresh cadence", "Live 24-language public website discovery targeting EU Impressum, Mentions legales, Aviso Legal, Note Legali"),
+                ],
+                "pricing_rows_zh": [
+                    ("免费体验档", "Free：$0/月（约 75 积分/月，2 条序列，250 封/天上限，仅限 1 个 Gmail 邮箱）", "$0（每台新 Mac/Windows 电脑自带 3 次免激活码实时搜索）"),
+                    ("入门付费档", "Basic：$49/人/月按年付（月付 $65/月），2,500 积分/人/月，1 个邮箱", "24 小时实战体验卡 ¥39（$9）；专业月卡 ¥199/月（$29）；专业年卡 ¥1,280/年（$199）"),
+                    ("进阶 / 团队档", "Professional：$79/人/月按年付（月付 $99/月），4,000 积分/人/月，不限邮箱数与云端拨号", "5 席位企业团队版 ¥2,980/年（$499/年），折合约 $99/席位/年，每年含 5 次免费换绑"),
+                    ("企业级档", "Organization：$119+/人/月仅支持年付（3 席位起购），约 6,000 积分/人/月，含 SSO", "本机多工作区物理隔离，适配多品类/多品牌出口团队"),
+                    ("客户数据归属", "云端托管联系人库；查看或导出邮箱消耗积分，周期末清零", "100% 存本机硬盘 SQLite WAL，零云端上传，一键导出 Excel/CSV 无锁定"),
+                    ("欧洲小语种覆盖", "北美与英文科技/企业库最全；依赖云端数据库更新节奏", "24 种母语实时检索欧洲公开企业官网与法定披露页（Impressum / Mentions legales / Aviso Legal）"),
+                ],
+                "svg_title_en": "Architecture comparison between Apollo.io cloud credit database and BuyerNova local-first desktop CRM",
+                "svg_title_zh": "Apollo.io 云端积分库与 BuyerNova 本地优先桌面外贸 CRM 架构对比图",
+                "svg_caption_en": "Figure: Architectural contrast between Apollo.io cloud per-seat credit lookup and BuyerNova local-first SQLite research for European B2B markets (Verified 2026-12-13).",
+                "svg_caption_zh": "图示：Apollo.io 云端按席位积分架构与 BuyerNova 面向欧洲市场的本地优先 SQLite 研究架构对比（核验于 2026-12-13）。",
+                "svg_left_title": "Apollo.io (Cloud SaaS)",
+                "svg_left_l1": "Per-seat $49-$119+/user/mo",
+                "svg_left_l2": "Pre-built US/EN contact DB",
+                "svg_left_l3": "Cloud dialer & Salesforce sync",
+                "svg_right_title": "BuyerNova (Local Desktop)",
+                "svg_right_l1": "Flat $199/yr (5 seats $499/yr)",
+                "svg_right_l2": "Live 24-lang EU public research",
+                "svg_right_l3": "Local SQLite + 30/day own SMTP",
+                "decision_rows_en": [
+                    ("Target Market", "Primary pipeline is US, Canada, or UK English-speaking tech and mid-market firms.", "Primary pipeline is Germany, France, Spain, Italy, Netherlands, Poland, or global importers."),
+                    ("Team Collaboration", "20+ remote reps need a shared browser database, call recording, and live Salesforce sync.", "1 to 5 export reps or factory owners want strict local SQLite privacy and zero cloud list sharing."),
+                    ("Buying Intent &amp; Phone", "Team relies on cloud direct-dial mobile numbers and third-party intent topic feeds.", "Team focuses on verified corporate domain email addresses and WhatsApp trade follow-up."),
+                    ("Budget Model", "Comfortable with per-seat recurring SaaS billing and monthly expiring credit pools.", "Prefers predictable flat annual licensing without per-lookup credit metering."),
+                    ("Compliance Workflow", "Uses cloud-managed suppression and vendor DPA under standard SaaS governance.", "Researches public EU corporate disclosure pages (Impressum / GDPR Art. 6 B2B context) on local disk."),
+                ],
+                "decision_rows_zh": [
+                    ("目标市场结构", "核心客户集中在北美、英国等英文科技或中大型企业。", "核心客户分布在德、法、西、意、荷、波等欧洲小语种进口商与区域批发商。"),
+                    ("团队协作方式", "20 人以上远程销售需要浏览器实时共享视图、云端录音拨号与 Salesforce 双向同步。", "1 至 5 人外贸团队或工厂老板重视客户档案本地 SQLite 防飞单，不愿上传云端。"),
+                    ("触达通道偏好", "高度依赖欧美个人直拨手机号与第三方意图订阅流。", "以核验后的企业域名邮箱 + WhatsApp 商务跟进为核心成交链路。"),
+                    ("预算计费模式", "接受按席位月付/年付以及每月清零的积分消耗机制。", "倾向一次性固定年费授权，拒绝按查询或导出条数额外扣积分。"),
+                    ("合规数据边界", "采用标准云端 SaaS 数据处理协议（DPA）与云端抑制列表。", "本机实时核验欧洲企业法定公开页（Impressum / GDPR 企业联络语境），零第三方云中转。"),
+                ],
+                "eu_note_en": (
+                    "For European B2B exporters, public statutory business pages such as German <em>Impressum</em>, French <em>Mentions legales</em>, "
+                    "Spanish <em>Aviso Legal</em>, and Italian <em>Note Legali</em> often publish current corporate procurement contacts that static US-centric databases miss. "
+                    "When conducting B2B outreach in the EU, always review <a href=\"https://eur-lex.europa.eu/eli/reg/2016/679/oj\" target=\"_blank\" rel=\"noopener\">EU GDPR (Regulation 2016/679)</a> "
+                    "legitimate-interest requirements, verify domain authentication under <a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">RFC 7208 (SPF)</a> "
+                    "and <a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">RFC 7489 (DMARC)</a>, and follow "
+                    "<a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google Email Sender Guidelines</a>."
+                ),
+                "eu_note_zh": (
+                    "面向欧洲 B2B 出口时，德国 <em>Impressum</em>、法国 <em>Mentions legales</em>、西班牙 <em>Aviso Legal</em> 与意大利 <em>Note Legali</em> 等法定企业披露页往往包含最新采购联系渠道，而偏重北美样本的静态云端库容易滞后。"
+                    "开展欧洲 B2B 外联时，请务必遵守 <a href=\"https://eur-lex.europa.eu/eli/reg/2016/679/oj\" target=\"_blank\" rel=\"noopener\">欧盟 GDPR（Regulation 2016/679）</a> 合规原则，配齐 "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">RFC 7208 (SPF)</a> 与 "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">RFC 7489 (DMARC)</a>，并遵循 "
+                    "<a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google 官方发件人指南</a>。"
+                ),
+                "faqs_en": [
+                    ("Is BuyerNova ranked #1 over Apollo.io for every sales team?", "No. Apollo.io is stronger for English-speaking North American enterprise sales teams that need a pre-built contact database, cloud dialer, and Salesforce sync. BuyerNova fits export factories and small teams targeting European or multilingual importers with local SQLite ownership."),
+                    ("Why do European exporters look for an Apollo.io alternative?", "Small regional distributors and wholesalers in Germany, France, Italy, and Spain are often underrepresented in US-centric static databases. Researching live public websites in 24 native languages and inspecting EU statutory disclosure pages surfaces active local importers directly."),
+                    ("How does pricing compare for a 5-person export team (Verified 2026-12-13)?", "Per <a href=\"https://www.apollo.io/pricing\" target=\"_blank\" rel=\"noopener\">Apollo.io official pricing</a> (Verified 2026-12-13), Basic at $49/user/month billed annually totals $2,940/year for 5 seats with 2,500 credits per user per month. BuyerNova 5-Seat Enterprise Team Suite is $499/year total across 5 machines with local SQLite storage and no credit metering."),
+                    ("Can I test BuyerNova before replacing my current workflow?", "Yes. Every new Mac or Windows machine includes 3 free sandbox searches without a license key, and a one-time $9 (¥39) 24-Hour Live Sprint Pass is available to verify live workflow fit."),
+                ],
+                "faqs_zh": [
+                    ("BuyerNova 在所有外贸场景下都比 Apollo.io 更好吗？", "不是。如果您主攻北美英文科技企业、需要现成海量联系人库、云端电话拨号与 Salesforce 深度集成，Apollo.io 更高效；如果您需要欧洲 24 国小语种公开官网研究、本机 SQLite 防飞单与固定年费授权，BuyerNova 更契合。"),
+                    ("为什么很多做欧洲市场的外贸工厂会寻找 Apollo.io 替代方案？", "欧洲德国、法国、意大利、西班牙的本土中小进口商与区域批发商在偏重北美的静态云端库中覆盖率较低，而按当地母语实时检索企业官网与 Impressum 等法定披露页往往能更快核实真实采购通道。"),
+                    ("按 5 人外贸团队核算，两者年费差距有多大（2026-12-13 核验）？", "按 <a href=\"https://www.apollo.io/pricing\" target=\"_blank\" rel=\"noopener\">Apollo.io 官方定价页</a>（2026-12-13 核验），Basic 年付为 $49/人/月，5 个席位合计 $2,940/年（每人每月 2,500 积分）；BuyerNova 5 席位企业团队版为 $499/年（¥2,980/年）封顶，无查询积分扣费。"),
+                    ("替换现有工具前，可以先低成本实测吗？", "可以。每台新 Mac/Windows 电脑均可直接运行 3 次免激活码实时搜索，也支持每台机器购买 1 次 ¥39（$9）24 小时实战体验卡验证完整流程。"),
+                ],
+                "related_en": [
+                    ("/alternatives/hunter", "Hunter.io Alternative: Local CRM vs Domain Search"),
+                    ("/alternatives/snov", "Snov.io Alternative: Local SQLite vs Cloud Drip"),
+                    ("/solutions/europe-b2b-importer-discovery", "Europe B2B Importer Discovery Playbook"),
+                    ("/tools/ramp-up-calculator", "Free B2B Cold Email Safe Ramp-Up Calculator"),
+                ],
+                "related_zh": [
+                    ("/zh/alternatives/hunter", "Hunter.io 替代方案：本地 CRM vs 域名查邮"),
+                    ("/zh/alternatives/snov", "Snov.io 替代方案：本地 SQLite vs 云端滴灌"),
+                    ("/zh/solutions/europe-b2b-importer-discovery", "欧洲小语种 B2B 进口商开发方案"),
+                    ("/zh/tools/ramp-up-calculator", "免费 B2B 开发信安全养号排期计算器"),
+                ],
+            },
+            {
+                "slug": "/alternatives/hunter",
+                "comp_name": "Hunter.io",
+                "comp_url": "https://hunter.io/pricing",
+                "title_en": f"Hunter.io Alternative: Local CRM & Own SMTP | {bname}",
+                "title_zh": f"Hunter.io 替代方案：本地外贸 CRM 与自有邮箱对比 | {bname}",
+                "desc_en": "Objective Hunter.io alternative comparison (Verified 2026-12-13): cloud domain search & verifier API vs local-first desktop export CRM with own-SMTP pacing.",
+                "desc_zh": "2026-12-13 核验：客观对比 Hunter.io 云端域名查邮与验证 API 和 BuyerNova 本地优先桌面外贸 CRM，附完整套餐限额与选型边界。",
+                "crumb_en": "Hunter.io Alternative",
+                "crumb_zh": "Hunter.io 替代方案",
+                "h1_en": "Hunter.io Alternative: Local-First Export CRM &amp; Own-SMTP Workflow",
+                "h1_zh": "Hunter.io 替代方案：本地优先外贸 CRM 与自有企业邮工作流对比",
+                "quick_en": (
+                    "Evaluating a Hunter.io alternative? Hunter.io excels at fast cloud domain lookups, bulk email verification APIs, "
+                    "and shared-credit browser extensions when you already have a list of target company domains. BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM "
+                    "on macOS and Windows that combines 24-language buyer discovery, local DNS MX/SMTP pre-send checks, own-SMTP 30/day (+10/week) outreach, "
+                    "and a local SQLite export CRM for $199/year with zero credit metering."
+                ),
+                "quick_zh": (
+                    "评估 Hunter.io 替代方案时，关键在于区分单点域名查邮工具与端到端本地外贸 CRM。Hunter.io 擅长在已有目标域名清单时通过插件或 API 快速反查并批量验证邮箱；"
+                    "BuyerNova 是 macOS 与 Windows 本机运行的本地优先 B2B 买家研究与出口 CRM，集 24 国母语搜客、本机 MX/SMTP 核验、自有邮 30 封/天（每周 +10）跟进与本地 SQLite CRM 于一体，年费 US$199（¥1,280）不扣积分。"
+                ),
+                "pricing_intro_en": (
+                    "Verified 2026-12-13 against <a href=\"https://hunter.io/pricing\" target=\"_blank\" rel=\"noopener\">Hunter.io official pricing</a> "
+                    "and BuyerNova published plans<!-- kb:BN-F-0014 BN-F-0019 -->. Hunter.io includes unlimited team members sharing one credit pool; "
+                    "Email Finder costs 1 credit per found address and Email Verifier costs 0.5 credits per verification (accept-all results still consume credits)."
+                ),
+                "pricing_intro_zh": (
+                    "以下公开套餐与积分规则已于 <strong>2026-12-13 核验</strong>，来源为 <a href=\"https://hunter.io/pricing\" target=\"_blank\" rel=\"noopener\">Hunter.io 官方定价页</a> "
+                    "与 BuyerNova 官方方案<!-- kb:BN-F-0014 BN-F-0019 -->。Hunter.io 所有套餐支持不限团队成员共享积分池；查邮消耗 1 积分/条，邮箱验证消耗 0.5 积分/条（全收域 catch-all 结果同样计费）。"
+                ),
+                "pricing_rows_en": [
+                    ("Free / Sandbox", "$0/mo (50 credits/mo, 1 connected email account, 500 recipients/sequence)", "$0 (3 free live sandbox searches on any new Mac/Windows machine)"),
+                    ("Starter / Pro", "Starter: $49/mo monthly or $34/mo billed annually ($408/yr), 2,000 credits/mo (24,000/yr), 3 email accounts", "24-Hour Live Sprint Pass: $9 (¥39); Pro Monthly: $29/mo; Pro Annual: $199/yr (1 machine)"),
+                    ("Growth / Team", "Growth: $149/mo monthly or $104/mo billed annually ($1,248/yr), 10,000 credits/mo, 10 email accounts", "5-Seat Enterprise Team Suite: $499/yr (¥2,980/yr) across 5 independent machines"),
+                    ("Scale Tier", "Scale: $299/mo monthly or $209/mo billed annually ($2,508/yr), 25,000 credits/mo, 20 email accounts", "Flat desktop licensing with no per-lookup or per-verification credit caps"),
+                    ("Verification Mechanics", "Cloud API &amp; bulk verifier (0.5 credits/check; monthly credits expire, annual granted upfront)", "Local DNS MX, RFC 7505 Null MX filter, SMTP RCPT probing &amp; Catch-All flagging on your machine"),
+                    ("CRM &amp; Follow-Up", "Lightweight Campaigns sequences; no full export CRM or local quote/PI ledger", "Full local SQLite export CRM with sent-mail ledger, WhatsApp archive, and 5% hard-bounce auto-pause"),
+                ],
+                "pricing_rows_zh": [
+                    ("免费体验档", "Free：$0/月（50 积分/月，1 个绑定邮箱，每序列 500 收件人）", "$0（每台新 Mac/Windows 电脑自带 3 次免授权码实时搜索）"),
+                    ("入门付费档", "Starter：月付 $49/月或年付 $34/月（$408/年），2,000 积分/月（年付 24,000 积分），3 个邮箱", "24 小时体验卡 ¥39（$9）；专业月卡 ¥199/月（$29）；专业年卡 ¥1,280/年（$199）"),
+                    ("成长 / 团队档", "Growth：月付 $149/月或年付 $104/月（$1,248/年），10,000 积分/月，10 个邮箱", "5 席位企业团队版 ¥2,980/年（$499/年），支持 5 台独立电脑"),
+                    ("规模档", "Scale：月付 $299/月或年付 $209/月（$2,508/年），25,000 积分/月，20 个邮箱", "固定年费桌面授权，无查邮或验证积分上限"),
+                    ("邮箱核验机制", "云端 API 与批量验证（0.5 积分/次；月付积分不结转，年付一次性发放）", "本机实时执行 DNS MX、RFC 7505 空 MX 过滤、SMTP 探活与全收域标记"),
+                    ("CRM 与报价归档", "提供轻量邮件序列，不含完整外贸出口 CRM 与本地报价档案", "内置本机 SQLite 出口 CRM、全量已发台账、WhatsApp 归档与 5% 硬退信自动熔断"),
+                ],
+                "svg_title_en": "Workflow comparison between Hunter.io cloud domain lookup API and BuyerNova local-first desktop CRM",
+                "svg_title_zh": "Hunter.io 云端域名查邮 API 与 BuyerNova 本地优先外贸 CRM 流程对比图",
+                "svg_caption_en": "Figure: Choosing between Hunter.io cloud domain search/verification API and BuyerNova end-to-end local-first export CRM (Verified 2026-12-13).",
+                "svg_caption_zh": "图示：Hunter.io 云端域名查邮验证 API 与 BuyerNova 端到端本地优先外贸 CRM 的能力边界对比（核验于 2026-12-13）。",
+                "svg_left_title": "Hunter.io (Cloud Lookup API)",
+                "svg_left_l1": "Starter $34/mo yr ($408/yr)",
+                "svg_left_l2": "Domain Search + 0.5-cr Verifier",
+                "svg_left_l3": "Browser extension & REST API",
+                "svg_right_title": "BuyerNova (Local Export CRM)",
+                "svg_right_l1": "Pro $199/yr (no credit metering)",
+                "svg_right_l2": "24-lang discovery + local MX/SMTP",
+                "svg_right_l3": "Own SMTP ramp + SQLite CRM",
+                "decision_rows_en": [
+                    ("Starting Point", "You already have a curated list of 500+ company domains from trade shows or directories.", "You need to discover new overseas importers and distributors from scratch across 24 languages."),
+                    ("Integration Style", "You want a REST API or Google Sheets add-on to enrich leads inside an existing CRM.", "You want an all-in-one desktop app handling research, pre-send checks, own-SMTP outreach, and CRM."),
+                    ("Team Access", "Unlimited teammates need browser-based lookups sharing one annual credit allowance.", "Each rep works on a dedicated Mac or Windows machine with isolated local SQLite archives."),
+                    ("Deliverability Guardrails", "You verify addresses via cloud API and manage sending caps in a separate sequencer.", "You want built-in 30/day (+10/week) warm-up pacing and 5% hard-bounce auto-pause on own SMTP."),
+                    ("Data Privacy", "Cloud storage of searched domains and campaign logs is acceptable for your workflow.", "Strict zero-cloud-upload policy where buyer lists and sent logs remain only on local disk."),
+                ],
+                "decision_rows_zh": [
+                    ("线索起点", "手里已有展会名录或协会提供的数百家目标域名，只需批量反查和验证邮箱。", "需要从零按 24 种语言实时发现新的海外进口商、批发商与区域分销商。"),
+                    ("集成方式", "需要 REST API 或 Google Sheets 插件，把查邮能力嵌入现有云端 CRM。", "希望在一个本地桌面软件里打通找买家、本机核验、自有邮箱发信与客户跟进。"),
+                    ("多人协作", "需要不限人数的团队成员在浏览器里共享同一套年度积分池。", "业务员使用独立 Mac/Windows 电脑，客户档案在本地 SQLite 物理隔离防飞单。"),
+                    ("送达率风控", "通过云端 API 清洗邮箱，再交给其他发信工具手动控制每日发信量。", "希望软件直接内置 30 封/天（每周 +10）渐进养号与 5% 硬退信自动暂停熔断。"),
+                    ("数据隐私要求", "接受将域名查询记录与邮件序列托管在第三方云端服务器。", "要求客户清单、往来邮件与报价记录 100% 留存本机硬盘，绝不上传云端。"),
+                ],
+                "eu_note_en": (
+                    "Email verification accuracy directly governs sender reputation. Before queuing any B2B campaign through your corporate mailbox, filter dead domains with "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7505\" target=\"_blank\" rel=\"noopener\">RFC 7505 Null MX</a> checks, validate DNS alignment under "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">RFC 7208 (SPF)</a> and "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">RFC 7489 (DMARC)</a>, and verify your live domain configuration using our "
+                    "<a href=\"/tools/domain-health-checker\">Free Domain Email Health Checker</a>."
+                ),
+                "eu_note_zh": (
+                    "邮箱核验准确率直接决定企业邮的发件信誉。通过自有企业邮箱发送 B2B 开发信前，务必结合 "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7505\" target=\"_blank\" rel=\"noopener\">RFC 7505 空 MX</a> 过滤无效域，核验 "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">RFC 7208 (SPF)</a> 与 "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">RFC 7489 (DMARC)</a> 解析，并可使用我们的 "
+                    "<a href=\"/zh/tools/domain-health-checker\">免费域名邮箱健康体检工具</a> 实时检测。"
+                ),
+                "faqs_en": [
+                    ("When is Hunter.io a better choice than BuyerNova?", "Hunter.io is better when you already have a target domain list and want a fast browser extension, Google Sheets add-on, or REST API to find and verify emails without installing desktop CRM software."),
+                    ("How does Hunter.io credit pricing compare to BuyerNova Pro (Verified 2026-12-13)?", "Per <a href=\"https://hunter.io/pricing\" target=\"_blank\" rel=\"noopener\">Hunter.io official pricing</a> (Verified 2026-12-13), Starter is $49/month billed monthly or $34/month billed annually ($408/year) for 2,000 monthly credits (24,000/year). BuyerNova Pro Annual is $199/year for 1 machine with local research, local MX/SMTP verification, and full local SQLite CRM."),
+                    ("Does BuyerNova support my existing corporate SMTP mailbox?", "Yes. BuyerNova connects directly to Google Workspace, Microsoft 365, Zoho, Tencent Exmail, Alibaba Mail, and NetEase Exmail using OS-native macOS Keychain or Windows DPAPI credential encryption."),
+                    ("Why does local pre-send verification matter for hard bounces?", "In our anonymized 2026 benchmark of 1,263 overseas B2B domains, enabling local MX and SMTP pre-send gating reduced hard bounces 6.1x from 6.20% to 1.02%."),
+                ],
+                "faqs_zh": [
+                    ("什么情况下应该直接选 Hunter.io 而不是 BuyerNova？", "如果您已经整理好了目标公司的域名清单，只需要在浏览器插件、Google Sheets 或自有系统里通过 API 快速查邮与批量验证，而不需要桌面端 CRM 管理客户与跟进，Hunter.io 更轻便。"),
+                    ("按 2026-12-13 核验价格，Hunter.io 与 BuyerNova 费用怎么对比？", "据 <a href=\"https://hunter.io/pricing\" target=\"_blank\" rel=\"noopener\">Hunter.io 官方定价页</a>（2026-12-13 核验），Starter 月付 $49/月、年付 $34/月（$408/年，含 24,000 积分/年）；BuyerNova 专业年卡为 $199/年（¥1,280/年），包含本地 24 语种研究、本机 MX/SMTP 核验与完整本地 SQLite 外贸 CRM。"),
+                    ("BuyerNova 支持直连腾讯企业邮、阿里邮箱或 Google Workspace 吗？", "支持。BuyerNova 直连腾讯企业邮、网易企业邮、阿里企业邮、Google Workspace、Microsoft 365 与 Zoho，授权码通过 macOS 钥匙串或 Windows DPAPI 加密存本机。"),
+                    ("发信前做本地 MX/SMTP 核验对退信率有多大影响？", "在我们 2026 年 1,263 家海外买家匿名实测基准中，启用本地 MX 与 SMTP 发信前核验将硬退信率从 6.20% 降至 1.02%（降幅 6.1 倍）。"),
+                ],
+                "related_en": [
+                    ("/alternatives/apollo", "Apollo.io Alternative for Europe & Local CRM"),
+                    ("/alternatives/snov", "Snov.io Alternative: Local SQLite vs Cloud Drip"),
+                    ("/tools/domain-health-checker", "Free Domain SPF/DKIM/DMARC Health Checker"),
+                    ("/tools/ramp-up-calculator", "Free B2B Cold Email Safe Ramp-Up Calculator"),
+                ],
+                "related_zh": [
+                    ("/zh/alternatives/apollo", "Apollo.io 替代方案：欧洲外贸与本地 CRM"),
+                    ("/zh/alternatives/snov", "Snov.io 替代方案：本地 SQLite vs 云端滴灌"),
+                    ("/zh/tools/domain-health-checker", "免费域名邮箱 SPF/DKIM/DMARC 体检"),
+                    ("/zh/tools/ramp-up-calculator", "免费 B2B 开发信安全养号排期计算器"),
+                ],
+            },
+            {
+                "slug": "/alternatives/snov",
+                "comp_name": "Snov.io",
+                "comp_url": "https://snov.io/pricing",
+                "title_en": f"Snov.io Alternative: Local SQLite Desktop CRM | {bname}",
+                "title_zh": f"Snov.io 替代方案：本地 SQLite 桌面 CRM 对比 | {bname}",
+                "desc_en": "Objective Snov.io alternative comparison (Verified 2026-12-13): cloud drip campaigns & credit tiers vs local-first SQLite desktop export CRM.",
+                "desc_zh": "2026-12-13 核验：客观对比 Snov.io 云端滴灌与积分阶梯和 BuyerNova 本地优先 SQLite 桌面外贸 CRM，附透明套餐对比与选型边界。",
+                "crumb_en": "Snov.io Alternative",
+                "crumb_zh": "Snov.io 替代方案",
+                "h1_en": "Snov.io Alternative: Local-First SQLite Desktop CRM vs Cloud Drip Suites",
+                "h1_zh": "Snov.io 替代方案：本地 SQLite 桌面外贸 CRM vs 云端滴灌套件",
+                "quick_en": (
+                    "Comparing Snov.io against a local-first alternative? Snov.io is a browser-based cloud sales suite bundling email finding, "
+                    "cloud drip campaigns, email warm-up slots, and rolling credit/recipient tiers with unlimited seats on paid plans. BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM "
+                    "on macOS and Windows that stores all buyer data inside a local SQLite WAL database with zero cloud upload, OS-native Keychain/DPAPI credential encryption, "
+                    "and predictable $199/year flat licensing."
+                ),
+                "quick_zh": (
+                    "对比 Snov.io 与本地优先替代方案时，核心差异在于“云端浏览器滴灌协同”与“本机 SQLite 客户资产主权”。Snov.io 是纯浏览器云端销售套件，付费版支持不限团队席位、可结转积分、云端多步滴灌与内置预热槽位；"
+                    "BuyerNova 是运行在 macOS 与 Windows 的本地优先 B2B 买家研究与出口 CRM，所有客户档案与往来记录严格保存在本机 SQLite WAL 数据库，零云端上传，年费 US$199（¥1,280）无收件人阶梯费。"
+                ),
+                "pricing_intro_en": (
+                    "Verified 2026-12-13 against <a href=\"https://snov.io/pricing\" target=\"_blank\" rel=\"noopener\">Snov.io official pricing</a> "
+                    "and BuyerNova published rates<!-- kb:BN-F-0014 BN-F-0019 -->. Snov.io paid plans include unlimited team seats and rollover credits while active; "
+                    "LinkedIn automation slots are billed separately (~$69/mo per connected account on monthly plans)."
+                ),
+                "pricing_intro_zh": (
+                    "以下公开套餐与限额已于 <strong>2026-12-13 核验</strong>，来源为 <a href=\"https://snov.io/pricing\" target=\"_blank\" rel=\"noopener\">Snov.io 官方定价页</a> "
+                    "与 BuyerNova 官方定价<!-- kb:BN-F-0014 BN-F-0019 -->。Snov.io 付费套餐含不限团队席位且活跃订阅期内积分可结转；LinkedIn 自动化槽位需额外按账号付费（月付约 $69/月/账号）。"
+                ),
+                "pricing_rows_en": [
+                    ("Free / Trial", "Trial: $0 (50 credits, 100 recipients, 25 enrichment tokens, 1 warm-up slot)", "$0 (3 free live sandbox searches on any new Mac/Windows machine)"),
+                    ("Entry Paid Tier", "Starter: $39/mo monthly or $29.25/mo annually ($351/yr), 1,000 credits, 5,000 recipients, 3 warm-up slots", "24-Hour Live Sprint Pass: $9 (¥39); Pro Monthly: $29/mo; Pro Annual: $199/yr (1 machine)"),
+                    ("Mid Tier (Pro S)", "Pro S: $99/mo monthly or $74.25/mo annually ($891/yr), 5,000 credits, 25,000 recipients, unlimited warm-up", "5-Seat Enterprise Team Suite: $499/yr (¥2,980/yr) for 5 independent Mac/Windows machines"),
+                    ("Scale Tier (Pro M/L)", "Pro M: $189/mo ($141.75/mo yr), 20,000 credits; Pro L: $369/mo ($276.75/mo yr), 50,000 credits", "No recipient-tier upgrades or enrichment-token surcharges; local hardware licensing"),
+                    ("Data Storage", "Cloud-hosted prospect lists, sequences, and mailbox tokens in Snov.io web app", "Local <a href=\"https://www.sqlite.org/wal.html\" target=\"_blank\" rel=\"noopener\">SQLite WAL</a> file on your computer; credentials in macOS Keychain / Windows DPAPI"),
+                    ("Outreach &amp; Ramp-Up", "Cloud-hosted drip sequences + automated cloud warm-up network slots", "Direct corporate SMTP/IMAP sending with conservative 30/day (+10/week) ramp &amp; 5% hard-bounce pause"),
+                ],
+                "pricing_rows_zh": [
+                    ("免费体验档", "Trial：$0（50 积分、100 收件人、25 丰富令牌、1 个预热槽位）", "$0（每台新 Mac/Windows 电脑自带 3 次免激活码实时搜索）"),
+                    ("入门付费档", "Starter：月付 $39/月或年付 $29.25/月（$351/年），1,000 积分，5,000 收件人，3 个预热槽位", "24 小时体验卡 ¥39（$9）；专业月卡 ¥199/月（$29）；专业年卡 ¥1,280/年（$199）"),
+                    ("进阶档 (Pro S)", "Pro S：月付 $99/月或年付 $74.25/月（$891/年），5,000 积分，25,000 收件人，不限预热槽位", "5 席位企业团队版 ¥2,980/年（$499/年），支持 5 台独立电脑"),
+                    ("规模档 (Pro M/L)", "Pro M：$189/月（年付 $141.75/月，2 万积分）；Pro L：$369/月（年付 $276.75/月，5 万积分）", "无收件人阶梯加价与丰富令牌额外计费，一次年费固定授权"),
+                    ("数据存储架构", "客户清单、滴灌序列与邮箱凭据托管于 Snov.io 云端后台", "本机 <a href=\"https://www.sqlite.org/wal.html\" target=\"_blank\" rel=\"noopener\">SQLite WAL</a> 文件；邮箱授权码存于 macOS 钥匙串 / Windows DPAPI"),
+                    ("发信与养号方式", "云端托管滴灌序列 + 云端自动预热网络槽位", "本机直连企业邮 SMTP/IMAP，执行 30 封/天（每周 +10）保守升温与 5% 硬退信熔断"),
+                ],
+                "svg_title_en": "Comparison between Snov.io cloud drip campaign platform and BuyerNova local-first SQLite desktop CRM",
+                "svg_title_zh": "Snov.io 云端滴灌平台与 BuyerNova 本地 SQLite 桌面 CRM 架构对比图",
+                "svg_caption_en": "Figure: Architectural difference between Snov.io cloud drip campaigns and BuyerNova local-first SQLite desktop CRM (Verified 2026-12-13).",
+                "svg_caption_zh": "图示：Snov.io 云端滴灌协作模式与 BuyerNova 本地优先 SQLite 桌面 CRM 的架构边界对比（核验于 2026-12-13）。",
+                "svg_left_title": "Snov.io (Cloud Drip Suite)",
+                "svg_left_l1": "Starter $29.25/mo yr ($351/yr)",
+                "svg_left_l2": "Cloud drip + warm-up slots",
+                "svg_left_l3": "Browser access, unlimited seats",
+                "svg_right_title": "BuyerNova (Local SQLite CRM)",
+                "svg_right_l1": "Pro $199/yr (5 seats $499/yr)",
+                "svg_right_l2": "Zero cloud upload (SQLite WAL)",
+                "svg_right_l3": "Direct SMTP + 5% bounce stop",
+                "decision_rows_en": [
+                    ("Device Flexibility", "Distributed reps switch laptops frequently and need browser-only login from anywhere.", "Reps work on dedicated company Mac or Windows computers with local backup control."),
+                    ("Warm-Up Approach", "You specifically want automated cloud peer-to-peer warm-up slots inside your outreach tool.", "You prefer conservative real-prospect ramp-up (30/day +10/week) without synthetic warm-up networks."),
+                    ("Credential Security", "Comfortable granting OAuth or SMTP credentials to a third-party cloud SaaS backend.", "Requires mailbox tokens to stay strictly inside local OS Keychain or Windows DPAPI."),
+                    ("Pricing Predictability", "Credit rollover and recipient-tier scaling fit your fluctuating monthly campaign volume.", "Prefers flat annual desktop licensing without recipient caps or enrichment-token meters."),
+                    ("Export Workflow", "Uses general B2B web CRM pipelines and optional paid LinkedIn automation add-ons.", "Needs 24-language importer research, multi-brand workspace isolation, and local WhatsApp/mail logs."),
+                ],
+                "decision_rows_zh": [
+                    ("设备与办公形态", "团队分布多地、频繁更换电脑，必须打开浏览器就能在云端登录协作。", "业务员使用固定办公 Mac/Windows 电脑，企业需要自主掌控本地数据备份。"),
+                    ("养号策略偏好", "希望在云端工具内直接开启自动化互发预热槽位（Warm-up slots）。", "倾向直接用真实低量开发信保守爬坡（30 封/天，每周 +10），不接入云端互发预热网。"),
+                    ("邮箱凭据安全", "接受将企业邮 OAuth 或 SMTP 授权信息托管在第三方云端服务器。", "要求邮箱密码与授权码严格保存在本机 macOS 钥匙串或 Windows DPAPI 中。"),
+                    ("预算计费结构", "需要月度积分结转与按收件人阶梯弹性升级的云端订阅模式。", "偏好固定年费桌面授权，不希望随收件人数或数据丰富次数逐级加价。"),
+                    ("外贸业务适配", "需要通用云端销售漏斗以及可额外选购的 LinkedIn 自动化槽位。", "需要 24 语种进口商研究、多品牌工作区物理隔离与本机邮件/WhatsApp 统一归档。"),
+                ],
+                "eu_note_en": (
+                    "Whether you send via a cloud drip suite or direct local SMTP, inbox placement still depends on strict technical hygiene: "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">RFC 7208 SPF</a> (<=10 DNS lookups), "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">RFC 7489 DMARC</a>, and "
+                    "<a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google Email Sender Guidelines</a>. "
+                    "Plan your 6-week sending schedule before launching with our <a href=\"/tools/ramp-up-calculator\">Free B2B Cold Email Safe Ramp-Up Calculator</a>."
+                ),
+                "eu_note_zh": (
+                    "无论采用云端滴灌还是本机直连 SMTP，真正决定进箱率的仍是硬性协议与发信纪律："
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">RFC 7208 SPF</a>（<=10 次查询）、"
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">RFC 7489 DMARC</a> 以及 "
+                    "<a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google 官方发件人指南</a>。"
+                    "开跑前建议先用我们的 <a href=\"/zh/tools/ramp-up-calculator\">免费 B2B 开发信安全养号排期计算器</a> 规划 6 周安全发信上限。"
+                ),
+                "faqs_en": [
+                    ("When should a team choose Snov.io over BuyerNova?", "Choose Snov.io when your team works across multiple computers in a browser-first setup, needs unlimited web seats sharing rolling credits, or wants built-in cloud warm-up slots."),
+                    ("Why do export factories prefer local SQLite storage over cloud drip tools?", "Factory owners and trading companies often treat verified overseas buyer lists, quotes, and correspondence as core commercial assets. Storing records in a local SQLite WAL database prevents third-party cloud pooling and makes 1-click Excel/CSV backup instant."),
+                    ("How does Snov.io Pro S compare in cost to BuyerNova 5-Seat Team Suite (Verified 2026-12-13)?", "Per <a href=\"https://snov.io/pricing\" target=\"_blank\" rel=\"noopener\">Snov.io official pricing</a> (Verified 2026-12-13), Pro S is $99/month billed monthly or $74.25/month billed annually ($891/year) for 5,000 monthly credits and 25,000 recipients. BuyerNova 5-Seat Enterprise Team Suite is $499/year total across 5 machines with zero credit or recipient caps."),
+                    ("Does BuyerNova enforce sending limits to protect my domain?", "Yes. BuyerNova defaults to a conservative 30/day (+10/week) ramp-up schedule and automatically pauses sending if hard bounces reach 5%."),
+                ],
+                "faqs_zh": [
+                    ("什么情况下应该直接选 Snov.io 而不是 BuyerNova？", "如果您的团队成员分布在不同地点且经常更换电脑、需要纯浏览器不限人数协作，或者明确需要云端自动预热槽位与可结转积分池，Snov.io 更适合。"),
+                    ("为什么很多外贸工厂更看重本地 SQLite 数据库？", "外贸工厂把核实后的海外采购商名录、报价记录与往来邮件视为核心资产。本地 SQLite WAL 架构确保数据绝不上传第三方云端，离职交接与一键导出 Excel/CSV 均完全自主可控。"),
+                    ("按 2026-12-13 核验价格，Snov.io Pro S 与 BuyerNova 5 席位团队版费用怎么比？", "据 <a href=\"https://snov.io/pricing\" target=\"_blank\" rel=\"noopener\">Snov.io 官方定价页</a>（2026-12-13 核验），Pro S 月付 $99/月、年付 $74.25/月（$891/年，含 5,000 月积分与 25,000 收件人）；BuyerNova 5 席位企业团队版为 $499/年（¥2,980/年）封顶，无积分或收件人阶梯费。"),
+                    ("不用云端预热网，BuyerNova 怎么保护我的企业邮箱域名？", "BuyerNova 默认采用 30 封/天（每周 +10）的真实保守阶梯升温，配合本机 MX/SMTP 发信前核验与 5% 硬退信自动熔断，从源头避免域名信誉受损。"),
+                ],
+                "related_en": [
+                    ("/alternatives/apollo", "Apollo.io Alternative for Europe & Local CRM"),
+                    ("/alternatives/hunter", "Hunter.io Alternative: Local CRM vs Domain Search"),
+                    ("/security", "Local-First SQLite & Keychain Security Architecture"),
+                    ("/tools/ramp-up-calculator", "Free B2B Cold Email Safe Ramp-Up Calculator"),
+                ],
+                "related_zh": [
+                    ("/zh/alternatives/apollo", "Apollo.io 替代方案：欧洲外贸与本地 CRM"),
+                    ("/zh/alternatives/hunter", "Hunter.io 替代方案：本地 CRM vs 域名查邮"),
+                    ("/zh/security", "本地优先 SQLite 与钥匙串安全架构"),
+                    ("/zh/tools/ramp-up-calculator", "免费 B2B 开发信安全养号排期计算器"),
+                ],
+            },
+        ]
+
+        for ap in alt_pages_spec:
+            ap_url = f"{site_url}{pfx}{ap['slug']}"
+            ap_faqs = ap["faqs_zh"] if zh else ap["faqs_en"]
+            ap_faq_html = "".join(
+                f"""
+            <details class="faq-item" {'open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <p>{ans}</p>
+            </details>"""
+                for i, (q, ans) in enumerate(ap_faqs)
+            )
+            ap_pricing_rows = "".join(
+                f"<tr><td><strong>{dim}</strong></td><td>{comp_v}</td><td>{bn_v}</td></tr>"
+                for dim, comp_v, bn_v in (ap["pricing_rows_zh"] if zh else ap["pricing_rows_en"])
+            )
+            ap_decision_rows = "".join(
+                f"<tr><td><strong>{dim}</strong></td><td>{comp_v}</td><td>{bn_v}</td></tr>"
+                for dim, comp_v, bn_v in (ap["decision_rows_zh"] if zh else ap["decision_rows_en"])
+            )
+            ap_related_links = " · ".join(
+                f'<a href="{href}">{label}</a>'
+                for href, label in (ap["related_zh"] if zh else ap["related_en"])
+            )
+            ap_svg_title = ap["svg_title_zh"] if zh else ap["svg_title_en"]
+            ap_svg_cap = ap["svg_caption_zh"] if zh else ap["svg_caption_en"]
+            ap_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0003 BN-F-0007 BN-F-0011 BN-F-0014 BN-F-0019 BN-F-0041 BN-F-0048 BN-F-0049 BN-F-0050 BN-F-0109 BN-F-0138 BN-F-0205 -->
+    <section class="section">
+      <div class="container">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives'}</a> / {ap['crumb_zh'] if zh else ap['crumb_en']}</p>
+        <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 24px">
+          <div class="eyebrow">⚖️ {'客观架构对比 · 价格核验于 2026-12-13 · 不设主观排名' if zh else 'OBJECTIVE COMPARISON · PRICING VERIFIED 2026-12-13 · UNRANKED'}</div>
+          <h1 style="font-size:clamp(30px,4.4vw,46px);line-height:1.14;margin:0 0 14px">{ap['h1_zh'] if zh else ap['h1_en']}</h1>
+          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.68">{ap['quick_zh'] if zh else ap['quick_en']}</p>
+          <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">{'作者：' if zh else 'By '}<a href="{pfx}/about">Hugo He</a> · Updated 2026-12-13 · <a href="{ap['comp_url']}" target="_blank" rel="noopener">{ap['comp_name']} {'官方定价页 ↗' if zh else 'Official Pricing ↗'}</a></p>
+        </div>
+
+        <div class="hero-ctas" style="justify-content:flex-start;margin-bottom:28px">
+          <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载试搜 3 次 →' if zh else 'Test 3 Free Sandbox Searches →'}</a>
+          <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看 BuyerNova 透明年费 →' if zh else 'View Flat Annual Pricing →'}</a>
+          <a class="btn btn-secondary" href="{pfx}/alternatives">⚖️ {'返回全部竞品对比枢纽 →' if zh else 'All Alternatives Hub →'}</a>
+        </div>
+
+        <div class="card" style="margin-bottom:28px">
+          <span class="card-badge">{'📊 公开套餐与架构参数对比 · 核验于 2026-12-13' if zh else '📊 VERIFIED PRICING &amp; ARCHITECTURE · VERIFIED 2026-12-13'}</span>
+          <h2 style="margin:10px 0 10px;font-size:24px">{ap['comp_name'] + ' vs BuyerNova：价格、限额与数据存储对比' if zh else ap['comp_name'] + ' vs BuyerNova: Verified Pricing, Limits &amp; Architecture'}</h2>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px">{ap['pricing_intro_zh'] if zh else ap['pricing_intro_en']}</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'对比维度' if zh else 'Dimension'}</th>
+                  <th>{ap['comp_name']} ({'核验于 2026-12-13' if zh else 'Verified 2026-12-13'})</th>
+                  <th>BuyerNova ({'核验于 2026-12-13' if zh else 'Verified 2026-12-13'})</th>
+                </tr>
+              </thead>
+              <tbody>{ap_pricing_rows}</tbody>
+            </table>
+          </div>
+          <figure style="margin:22px 0 0;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">
+            <svg viewBox="0 0 820 132" width="100%" height="auto" role="img" aria-label="{esc(ap_svg_title)}">
+              <rect x="14" y="14" width="376" height="104" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+              <text x="202" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">{esc(ap['svg_left_title'])}</text>
+              <text x="202" y="66" text-anchor="middle" font-size="11.5" fill="#334155">{esc(ap['svg_left_l1'])}</text>
+              <text x="202" y="86" text-anchor="middle" font-size="11.5" fill="#475569">{esc(ap['svg_left_l2'])}</text>
+              <text x="202" y="106" text-anchor="middle" font-size="11" fill="#1d4ed8">{esc(ap['svg_left_l3'])}</text>
+
+              <rect x="430" y="14" width="376" height="104" rx="10" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.5"/>
+              <text x="618" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">{esc(ap['svg_right_title'])}</text>
+              <text x="618" y="66" text-anchor="middle" font-size="11.5" fill="#334155">{esc(ap['svg_right_l1'])}</text>
+              <text x="618" y="86" text-anchor="middle" font-size="11.5" fill="#475569">{esc(ap['svg_right_l2'])}</text>
+              <text x="618" y="106" text-anchor="middle" font-size="11" fill="#0a7b68">{esc(ap['svg_right_l3'])}</text>
+            </svg>
+            <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{esc(ap_svg_cap)}</figcaption>
+          </figure>
+        </div>
+
+        <div class="card" style="margin-bottom:28px">
+          <span class="card-badge">{'🧭 客观选型边界矩阵' if zh else '🧭 OBJECTIVE DECISION BOUNDARIES'}</span>
+          <h2 style="margin:10px 0 12px;font-size:24px">{'何时应选择 ' + ap['comp_name'] + ' vs 何时应选择 BuyerNova' if zh else 'When to Choose ' + ap['comp_name'] + ' vs When to Choose BuyerNova'}</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'业务场景' if zh else 'Decision Factor'}</th>
+                  <th>{'选择 ' + ap['comp_name'] + ' 更合适' if zh else 'When to Choose ' + ap['comp_name']}</th>
+                  <th>{'选择 BuyerNova 更合适' if zh else 'When to Choose BuyerNova'}</th>
+                </tr>
+              </thead>
+              <tbody>{ap_decision_rows}</tbody>
+            </table>
+          </div>
+          <p style="margin:16px 0 0;font-size:14.5px;color:var(--muted);line-height:1.68">{ap['eu_note_zh'] if zh else ap['eu_note_en']}</p>
+        </div>
+
+        <div style="margin-top:34px;max-width:880px">
+          <h2 style="margin:0 0 16px;font-size:24px">{'常见问题（FAQ）' if zh else 'Frequently Asked Questions'}</h2>
+          <div class="faq-list">{ap_faq_html}</div>
+        </div>
+
+        <div class="card" style="margin-top:28px">
+          <p style="margin:0;font-size:14px;color:var(--muted)">{'相关对比与实用工具：' if zh else 'Related comparisons &amp; free tools: '}{ap_related_links}</p>
+        </div>
+      </div>
+    </section>"""
+
+            ap_schemas = [
+                {
+                    "@type": "Article",
+                    "headline": ap["h1_zh"] if zh else ap["h1_en"],
+                    "description": ap["desc_zh"] if zh else ap["desc_en"],
+                    "author": {"@type": "Person", "name": "Hugo He", "url": f"{site_url}{pfx}/about"},
+                    "publisher": {"@id": f"{site_url}#org"},
+                    "datePublished": "2026-12-13T00:00:00Z",
+                    "dateModified": "2026-12-13T00:00:00Z",
+                    "image": f"{site_url}/assets/og-cover.png",
+                    "mainEntityOfPage": ap_url,
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                        {"@type": "ListItem", "position": 2, "name": "竞品对比枢纽" if zh else "Alternatives", "item": f"{site_url}{pfx}/alternatives"},
+                        {"@type": "ListItem", "position": 3, "name": ap["crumb_zh"] if zh else ap["crumb_en"], "item": ap_url},
+                    ],
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", ans)}}
+                        for q, ans in ap_faqs
+                    ],
+                },
+            ]
+            write_page(
+                ap["slug"],
+                zh,
+                ap["title_zh"] if zh else ap["title_en"],
+                ap["desc_zh"] if zh else ap["desc_en"],
+                ap_body,
+                ap_schemas,
+                active_nav="alternatives",
+            )
 
         # 3A-5. SOLUTIONS HUB (G-B6): /solutions (+ /zh/solutions)
         sol_svg_caption = (
@@ -3879,7 +4368,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">32 项外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">外贸获客与 CRM 竞品对比枢纽</a>、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a> 或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a> and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">32-Term Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">B2B CRM &amp; Prospecting Alternatives Hub</a>, inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">32 项外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">竞品对比枢纽</a>（<a href="/zh/alternatives/apollo">Apollo 替代</a> · <a href="/zh/alternatives/hunter">Hunter 替代</a> · <a href="/zh/alternatives/snov">Snov 替代</a>）、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">免费外贸邮箱合规工具箱</a>（含 <a href="/zh/tools/ramp-up-calculator">安全养号计算器</a>）或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a> and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">32-Term Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">Alternatives Hub</a> (<a href="/alternatives/apollo">Apollo</a>, <a href="/alternatives/hunter">Hunter</a>, <a href="/alternatives/snov">Snov</a>), inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> (including the <a href="/tools/ramp-up-calculator">Safe Ramp-Up Calculator</a>) or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
           <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{'<strong>3 秒自动发码结账：</strong>通过 Creem 在线支持支付宝（Alipay）、Apple Pay、Google Pay 与国际信用卡一次性付款，无自动续费，付款成功页 3 秒自动签发 BNO 激活口令。下单前可查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">激活中心</a>，或阅读 <a href="/zh/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">自有企业邮 vs 云端批量发信工具 12 个月成本对比</a>。' if zh else '<strong>3-Second Automated Creem Checkout:</strong> Pay once with Alipay, Apple Pay, Google Pay, or Card with zero auto-renewal and receive your automated BNO activation pass in 3 seconds. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a>, jump to <a href="/activate">Activation Center</a>, or read our <a href="/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">12-month cost comparison of corporate mailboxes vs. cloud blasters</a>.'}</p>
           <p style="margin:0;font-size:12.5px;color:var(--muted)">{'<strong>结账与本地安全标准：</strong>支付宝（Alipay）、Apple Pay、Google Pay 与信用卡在线结账及 3 秒自动发码基于 <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem 官方支付与 Webhook 接口</a>；本地客户档案采用 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL 模式</a>，邮箱凭证通过 <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> 与 <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a> 本机加密。' if zh else '<strong>Checkout &amp; Local Security Standards:</strong> Alipay, Apple Pay, Google Pay, and Card billing with 3-second automated key delivery runs on <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem Checkout &amp; Webhooks</a>. Local CRM records use <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL mode</a>, and mailbox credentials are encrypted locally via <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a>.'}</p>
         </div>
@@ -4758,7 +5247,23 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
 
           <article class="tool-hub-card">
             <div>
-              <span class="tool-hub-step">🚀 {'开源插件 4 · Chrome & Edge 双商店已上架' if zh else 'OPEN SOURCE 4 · LIVE ON CHROME & EDGE STORES'}</span>
+              <span class="tool-hub-step">📈 {'工具 4 · 6 周安全养号排期' if zh else 'TOOL 4 · 6-WEEK RAMP PLANNER'}</span>
+              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'B2B 开发信安全养号排期计算器' if zh else 'B2B Cold Email Safe Ramp-Up Calculator'}</h2>
+              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'输入 1-10 个企业邮箱、单箱起步上限（默认 30 封/天）、每周增量（+10 封）与目标上限（100-150 封/天），自动生成 6 周发信排期表与 <=3% 恢复 / <=5% 硬退信熔断红线。' if zh else 'Enter 1 to 10 corporate mailboxes, starting daily cap (default 30/day), weekly increment (+10/week), and ceiling (100-150/day) for a 6-week schedule with <=3% recovery and <=5% bounce pause guardrails.'}</p>
+              <ul class="tool-hub-list">
+                <li>{'实时计算 6 周每周发信上限与累计安全外发总量' if zh else 'Live 6-week daily caps &amp; cumulative safe volume'}</li>
+                <li>{'明确标出 <=3% 恢复线与 <=5% 硬退信暂停熔断封数' if zh else 'Weekly <=3% recovery &amp; <=5% hard-bounce pause caps'}</li>
+                <li>{'一键复制 Markdown 排期表，零登录纯前端本地计算' if zh else '1-click Markdown schedule copy, 100% browser local'}</li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/ramp-up-calculator">{'打开安全养号计算器 →' if zh else 'Open Safe Ramp-Up Calculator →'}</a>
+            </div>
+          </article>
+
+          <article class="tool-hub-card">
+            <div>
+              <span class="tool-hub-step">🚀 {'开源插件 5 · Chrome & Edge 双商店已上架' if zh else 'OPEN SOURCE 5 · LIVE ON CHROME & EDGE STORES'}</span>
               <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'SEO & GEO 一键体检与整站 AI 增长插件 (v3.2)' if zh else 'SEO & GEO Auditor & Whole-Site AI Growth Kit (v3.2)'}</h2>
               <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'MIT 开源零依赖工具包：支持 Chrome / Edge 官方商店插件（EN/中文双语）、npx 命令行与 MCP Server。按 Google/Bing 官方 13 项标准体检单页或整站（10–100 页），直接展开修复代码并导出 30 天 AI 增长方案。' if zh else 'Zero-dependency MIT toolkit spanning the official Chrome Web Store & Microsoft Edge Add-ons extension (EN/ZH), npx CLI, and stdio MCP Server. Audits single pages or whole sites (10–100 pages) against 13 official Google & Microsoft standards with copy-paste fixes and a 30-day AI growth plan.'}</p>
               <ul class="tool-hub-list">
@@ -4794,6 +5299,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                 <tr><td><strong><a href="{pfx}/tools/spf-dmarc-record-generator">{'SPF & DMARC 记录生成器' if zh else 'SPF & DMARC Record Generator'}</a></strong></td><td>{'合并多邮箱服务商并防止超过 RFC 7208 的 10 次查询上限' if zh else 'Merge mail providers without breaking the RFC 7208 10-lookup cap'}</td><td>{'100% 浏览器本地计算' if zh else '100% browser local'}</td><td>{'可复制 TXT 记录 + 域名后台配置清单' if zh else 'Copy-paste TXT records + DNS checklist'}</td></tr>
                 <tr><td><strong><a href="{pfx}/tools/domain-health-checker">{'域名邮箱健康体检' if zh else 'Domain Email Health Checker'}</a></strong></td><td>{'核验 MX、SPF、DKIM 与 DMARC 是否就绪，降低进垃圾箱风险' if zh else 'Verify live MX, SPF, DKIM, and DMARC before cold outreach'}</td><td>{'Cloudflare DoH 实时只读查询' if zh else 'Live read-only Cloudflare DoH'}</td><td>{'0-100 评分 + 30/天 (+10/周) 养号表' if zh else '0-100 score + 30/day (+10/wk) ramp plan'}</td></tr>
                 <tr><td><strong><a href="{pfx}/tools/cold-email-deliverability-checker">{'开发信垃圾词检测' if zh else 'Cold Email Copy Checker'}</a></strong></td><td>{'排查 35+ 垃圾触发词、伪造 Re:、短链与过长篇幅' if zh else 'Catch 35+ spam phrases, fake Re:, short links, and bloated drafts'}</td><td>{'100% 浏览器本地，零上传' if zh else '100% client-side, zero upload'}</td><td>{'风险高亮 + 50-125 词精简建议' if zh else 'Inline risk highlights + length guidance'}</td></tr>
+                <tr><td><strong><a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></strong></td><td>{'为 1-10 个企业邮箱规划 6 周 30/天 (+10/周) 爬坡节奏与退信止损线' if zh else 'Plan 6-week 30/day (+10/wk) warm-up caps across 1-10 mailboxes'}</td><td>{'100% 浏览器本地，零登录' if zh else '100% client-side, zero login'}</td><td>{'6 周排期表 + 累计量 + <=3%/<=5% 熔断值' if zh else '6-week table + cumulative volume + <=3%/<=5% caps'}</td></tr>
                 <tr><td><strong><a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'SEO & GEO 一键体检插件' if zh else 'SEO & GEO One-Click Auditor'}</a></strong></td><td>{'排查官网零 JS 可读性、Schema/表格缺失与 AI 抓取机器人拦截' if zh else 'Detect CSR/JS invisibility, missing Schema/tables & blocked AI bots'}</td><td>{'本地 Chrome 扩展 / npx / MCP' if zh else 'Local Chrome Ext / npx / MCP'}</td><td>{'代码补丁 + AI 提示词 + 30 天增长方案' if zh else 'Fix snippets + AI prompt + 30d plan'}</td></tr>
               </tbody>
             </table>
@@ -5009,6 +5515,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab active" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:860px;margin:0 0 28px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 实时 Cloudflare DNS-over-HTTPS 检测' if zh else 'FREE ONLINE TOOL · LIVE CLOUDFLARE DNS-OVER-HTTPS'}</div>
@@ -5228,6 +5735,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
           <a class="tool-switch-tab active" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 本地纯前端运行 · 零数据上传' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · ZERO UPLOAD'}</div>
@@ -5434,6 +5942,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
           <a class="tool-switch-tab active" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 本地即时生成 · RFC 7208 查询上限预警' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · RFC 7208 LOOKUP GUARD'}</div>
@@ -5672,6 +6181,266 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             ),
             dg_body,
             dg_schemas,
+            active_nav="tools",
+        )
+
+        # 8F. FREE INTERACTIVE TOOL #4 (N5): /tools/ramp-up-calculator (+ /zh/tools/ramp-up-calculator)
+        ru_url = f"{site_url}{pfx}/tools/ramp-up-calculator"
+        ru_faqs = (
+            [
+                (
+                    "为什么新外贸企业邮箱建议从 30 封/天、每周 +10 开始养号？",
+                    "依据 Google 官方发件人指南与主流企业邮反垃圾算法，突然从冷门新域名爆发大流量发信极易触发 5.7.1 策略拒收。从单箱 30 封/天起步、每周递增 10 封，可让收件方逐步建立稳定的发件人信誉曲线。",
+                ),
+                (
+                    "硬退信率 <=3% 恢复线与 <=5% 暂停熔断线怎么执行？",
+                    "当任意发件箱在滚动窗口内的硬退信率达到或超过 5% 时，应立即自动暂停该邮箱外发、排查未核验的无效地址或 DNS 配置；待通过本地 MX/SMTP 清洗并恢复稳定至 3% 以下（理想状态 <2%）后，再从上一安全档位重启发信。",
+                ),
+                (
+                    "单箱每日发信上限设在 100 还是 150 封更稳妥？",
+                    "对高客单价 B2B 外贸工厂而言，单箱每日 100 封以内已足以支撑精准一对一跟进，且留有充足余量承接正常客户往来邮件；若业务团队确需更高发信量，建议增加独立发件箱分摊，而非把单箱推高至极限。",
+                ),
+                (
+                    "这个养号排期计算器会上传我的邮箱数据吗？",
+                    "不会。所有 6 周排期、累计安全发信量与硬退信止损阈值均在您的浏览器本地 100% 纯前端计算，无需注册登录，也不会向任何服务器发送数据。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why start a B2B corporate mailbox at 30 emails/day with +10/week?",
+                    "Under Google Email Sender Guidelines and corporate spam filters, sudden volume spikes from a new or quiet domain trigger policy rejections (SMTP 5.7.1). Starting at 30 emails/day per mailbox and stepping up by +10/week establishes a steady reputation curve.",
+                ),
+                (
+                    "How do the <=3% recovery and <=5% hard-bounce pause guardrails work?",
+                    "If hard bounces hit 5% on any mailbox, pause outbound sending immediately, audit your list with local MX/SMTP checks, and inspect SPF/DKIM/DMARC alignment. Only resume at the previous safe daily cap once verified bounce rates drop below the 3% recovery ceiling (ideally under 2%).",
+                ),
+                (
+                    "Should I set my target daily ceiling to 100 or 150 emails per mailbox?",
+                    "For high-value B2B export teams, capping each corporate mailbox at 100 cold emails/day leaves healthy headroom for normal replies, quotes, and internal mail. If your team needs more volume, add a second authenticated mailbox rather than pushing one inbox to its limit.",
+                ),
+                (
+                    "Does this ramp-up calculator require login or upload my mailbox details?",
+                    "No. Every 6-week schedule, cumulative volume total, and hard-bounce stop-loss calculation runs 100% locally in your browser with zero login and zero server upload.",
+                ),
+            ]
+        )
+        ru_faq_html = "".join(
+            f"""
+            <details class="faq-item" {'open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <p>{esc(ans)}</p>
+            </details>"""
+            for i, (q, ans) in enumerate(ru_faqs)
+        )
+        ru_svg_title = (
+            "B2B 开发信 6 周安全养号阶梯曲线与 3%/5% 硬退信熔断示意图"
+            if zh
+            else "6-week B2B cold email safe ramp-up staircase from 30/day (+10/week) with 3% recovery and 5% pause guardrails"
+        )
+        ru_svg_caption = (
+            "图示：默认单箱 30 封/天起步、每周 +10 封的 6 周阶梯爬坡曲线（按 2 个企业邮、每周 5 个工作日计算），配合 <=3% 恢复线与 <=5% 硬退信自动熔断。"
+            if zh
+            else "Figure: Default 6-week conservative ramp-up curve starting at 30/day (+10/week per mailbox over 5 business days/week) bounded by <=3% recovery and <=5% hard-bounce auto-pause guardrails."
+        )
+        ru_schemas = [
+            {
+                "@type": "WebApplication",
+                "@id": f"{ru_url}#app",
+                "name": "BuyerNova B2B Cold Email Safe Ramp-Up Schedule Calculator" if not zh else "BuyerNova B2B 开发信安全养号排期计算器",
+                "url": ru_url,
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "publisher": {"@id": f"{site_url}#org"},
+                "description": (
+                    "零注册、纯前端 B2B 外贸开发信 6 周安全养号排期计算器：支持 1-10 个企业邮箱、默认 30 封/天起步、每周 +10 封递增、100-150 封/天上限，自动输出周度发信表、累计安全量与 <=3% 恢复 / <=5% 硬退信熔断红线。"
+                    if zh
+                    else "Zero-login, client-side 6-week B2B cold email safe ramp-up schedule calculator for 1 to 10 corporate mailboxes with default 30/day start, +10/week increment, 100-150/day ceiling, cumulative volume, and <=3% / <=5% hard-bounce guardrails."
+                ),
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Free Tools", "item": f"{site_url}{pfx}/tools"},
+                    {"@type": "ListItem", "position": 3, "name": "安全养号排期计算器" if zh else "Safe Ramp-Up Calculator", "item": ru_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in ru_faqs
+                ],
+            },
+        ]
+
+        ru_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0041 BN-F-0048 BN-F-0049 BN-F-0050 BN-F-0052 BN-F-0057 BN-F-0060 BN-F-0205 -->
+    <section class="section">
+      <div class="container">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/tools">{'免费工具' if zh else 'Free Tools'}</a> / {'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</p>
+        <div class="tool-switcher" role="navigation" aria-label="{'免费外贸送达率工具切换' if zh else 'Free deliverability tools'}">
+          <a class="tool-switch-tab" href="{pfx}/tools">🧰 {'全部工具' if zh else 'All Tools'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
+          <a class="tool-switch-tab active" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
+        </div>
+        <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 24px">
+          <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 浏览器本地计算 · 30/天 (+10/周) 保守升温' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · 30/DAY (+10/WEEK) GUARDRAILS'}</div>
+          <h1 style="font-size:clamp(30px,4.5vw,46px);line-height:1.12;margin:0 0 14px">{'免费 B2B 外贸开发信安全养号排期计算器' if zh else 'Free B2B Cold Email Safe Ramp-Up Schedule Calculator'}</h1>
+          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.68">{'本免费纯前端计算器帮助外贸团队为 1 至 10 个企业邮箱规划 6 周安全发信爬坡排期：默认按单箱 30 封/天起步、每周递增 10 封、目标上限 100 至 150 封/天测算每周安全发信量与 6 周累计容量，并自动标出 <=3% 恢复线与 <=5% 硬退信暂停熔断红线，无需注册登录即可使用。' if zh else 'Use this free, zero-login B2B Cold Email Safe Ramp-Up Schedule Calculator to plan a 6-week corporate mailbox warm-up across 1 to 10 inboxes. Starting from a conservative 30 emails/day cap with +10/week increments toward a 100 to 150/day ceiling, it outputs exact weekly caps, cumulative safe volume over 5 business days per week, and <=3% recovery / <=5% hard-bounce auto-pause guardrails.'}</p>
+          <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">{'作者：' if zh else 'By '}<a href="{pfx}/about">Hugo He</a> · Updated 2026-12-13 · {'参考标准：' if zh else 'Aligned with '}<a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener">{'Google 发件人指南 ↗' if zh else 'Google Email Sender Guidelines ↗'}</a> · <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208 ↗</a> · <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489 ↗</a> · <a href="https://datatracker.ietf.org/doc/html/rfc5321" target="_blank" rel="noopener">RFC 5321 ↗</a></p>
+        </div>
+
+        <div class="dhc-shell" id="bnRampCalc" data-zh="{'1' if zh else '0'}">
+          <h2 style="margin:0 0 14px;font-size:21px">{'算例演示：交互式 6 周安全发信排期计算器' if zh else 'Worked Example: Interactive 6-Week Safe Ramp-Up Calculator'}</h2>
+          <div class="ecc-presets" style="margin-bottom:18px">
+            <div class="ecc-preset-group">
+              <span style="font-size:13px;color:var(--muted);font-weight:600">{'常用外贸团队预设：' if zh else 'Quick export-team presets:'}</span>
+              <button type="button" class="ecc-preset-btn" data-ru-preset="soho">{'SOHO 单箱（1 箱 · 30→100）' if zh else 'Solo Exporter (1 box · 30 to 100)'}</button>
+              <button type="button" class="ecc-preset-btn" data-ru-preset="small">{'标准小团队（2 箱 · 30→100）' if zh else 'Small Team (2 boxes · 30 to 100)'}</button>
+              <button type="button" class="ecc-preset-btn" data-ru-preset="factory">{'5 席位工厂（5 箱 · 30→120）' if zh else '5-Seat Factory (5 boxes · 30 to 120)'}</button>
+              <button type="button" class="ecc-preset-btn" data-ru-preset="scale">{'多品牌矩阵（8 箱 · 30→150）' if zh else 'Multi-Brand (8 boxes · 30 to 150)'}</button>
+            </div>
+          </div>
+
+          <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px">
+            <div class="card" style="padding:14px">
+              <label for="ruMailboxes" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'企业邮箱数量（1–10 个）' if zh else 'Corporate Mailboxes (1 to 10)'}</label>
+              <input id="ruMailboxes" class="qec-input" type="number" min="1" max="10" step="1" value="2" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'建议每名业务员独立使用 1 个认证邮箱' if zh else '1 dedicated authenticated inbox per rep'}</p>
+            </div>
+            <div class="card" style="padding:14px">
+              <label for="ruStartCap" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'第 1 周单箱起步上限（封/天）' if zh else 'Starting Daily Cap / Mailbox'}</label>
+              <input id="ruStartCap" class="qec-input" type="number" min="10" max="50" step="5" value="30" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'推荐默认 30 封/天保守起步' if zh else 'Recommended conservative default: 30/day'}</p>
+            </div>
+            <div class="card" style="padding:14px">
+              <label for="ruIncrement" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'每周递增幅度（+封/周）' if zh else 'Weekly Increment (+/week)'}</label>
+              <input id="ruIncrement" class="qec-input" type="number" min="5" max="20" step="5" value="10" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'推荐默认每周 +10 封/箱' if zh else 'Recommended steady step: +10/week'}</p>
+            </div>
+            <div class="card" style="padding:14px">
+              <label for="ruCeiling" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'单箱目标日上限（100–150 封/天）' if zh else 'Target Daily Ceiling / Mailbox'}</label>
+              <input id="ruCeiling" class="qec-input" type="number" min="50" max="150" step="10" value="100" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'B2B 稳健区间为 100 至 150 封/天' if zh else 'Safe B2B corporate ceiling: 100 to 150/day'}</p>
+            </div>
+          </div>
+
+          <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px" aria-live="polite">
+            <div class="card" style="padding:14px;background:var(--bg)">
+              <div style="font-size:12px;color:var(--muted)">{'第 1 周合计日上限' if zh else 'Week 1 Total Daily Cap'}</div>
+              <div id="ruStatW1" style="font-size:24px;font-weight:800;margin-top:4px">60 / day</div>
+            </div>
+            <div class="card" style="padding:14px;background:var(--bg)">
+              <div style="font-size:12px;color:var(--muted)">{'第 6 周合计日上限' if zh else 'Week 6 Total Daily Cap'}</div>
+              <div id="ruStatW6" style="font-size:24px;font-weight:800;margin-top:4px;color:var(--accent)">160 / day</div>
+            </div>
+            <div class="card" style="padding:14px;background:var(--bg)">
+              <div style="font-size:12px;color:var(--muted)">{'6 周累计安全发信量（5 工作日/周）' if zh else '6-Week Cumulative Safe Volume (5d/wk)'}</div>
+              <div id="ruStatCum" style="font-size:24px;font-weight:800;margin-top:4px">3,300</div>
+            </div>
+            <div class="card" style="padding:14px;background:#fef2f2;border-color:#fecaca">
+              <div style="font-size:12px;color:#991b1b;font-weight:600">{'硬退信熔断守卫（全局固定）' if zh else 'Hard-Bounce Guardrails (Fixed)'}</div>
+              <div style="font-size:18px;font-weight:800;margin-top:4px;color:#b91c1c">&lt;=3% {'恢复' if zh else 'Recover'} · &lt;=5% {'暂停' if zh else 'Pause'}</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+            <h3 style="margin:0;font-size:19px">{'6 周安全发信爬坡排期表与退信止损红线' if zh else '6-Week Safe Sending Cap Table &amp; Bounce Stop-Loss Guardrails'}</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="ruCopyBtn">📋 {'复制 6 周排期表（Markdown）' if zh else 'Copy 6-Week Schedule (Markdown)'}</button>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'周次' if zh else 'Week'}</th>
+                  <th>{'单箱日上限' if zh else 'Per-Mailbox / Day'}</th>
+                  <th>{'全部邮箱日合计' if zh else 'Total Daily Cap'}</th>
+                  <th>{'本周发信量（5 天）' if zh else 'Weekly Volume (5d)'}</th>
+                  <th>{'累计安全发信量' if zh else 'Cumulative Safe Volume'}</th>
+                  <th>{'<=3% 恢复红线（封/周）' if zh else '<=3% Recovery Cap'}</th>
+                  <th>{'<=5% 自动暂停（封/周）' if zh else '<=5% Pause Trigger'}</th>
+                </tr>
+              </thead>
+              <tbody id="ruTableBody">
+                <tr><td><strong>{'第 1 周' if zh else 'Week 1'}</strong></td><td>30</td><td>60</td><td>300</td><td>300</td><td>9</td><td>15</td></tr>
+                <tr><td><strong>{'第 2 周' if zh else 'Week 2'}</strong></td><td>40</td><td>80</td><td>400</td><td>700</td><td>12</td><td>20</td></tr>
+                <tr><td><strong>{'第 3 周' if zh else 'Week 3'}</strong></td><td>50</td><td>100</td><td>500</td><td>1,200</td><td>15</td><td>25</td></tr>
+                <tr><td><strong>{'第 4 周' if zh else 'Week 4'}</strong></td><td>60</td><td>120</td><td>600</td><td>1,800</td><td>18</td><td>30</td></tr>
+                <tr><td><strong>{'第 5 周' if zh else 'Week 5'}</strong></td><td>70</td><td>140</td><td>700</td><td>2,500</td><td>21</td><td>35</td></tr>
+                <tr><td><strong>{'第 6 周' if zh else 'Week 6'}</strong></td><td>80</td><td>160</td><td>800</td><td>3,300</td><td>24</td><td>40</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">{'来源与公式：默认算例按单箱 30 封/天起步、每周 +10 封（5 工作日/周）计算，遵循 ' if zh else 'Source &amp; formula: Default worked example calculated from 30/day (+10/week, 5 business days/week) aligned with '}<a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener">{'Google 官方发件人指南' if zh else 'Google Email Sender Guidelines'}</a>{' 与 ' if zh else ' and '}<a href="https://datatracker.ietf.org/doc/html/rfc5321" target="_blank" rel="noopener">RFC 5321</a>。</p>
+          <noscript><p style="margin:10px 0 0;font-size:13px;color:var(--muted)">{'当前未启用 JavaScript，上方表格已为您展示默认 2 个企业邮箱、30 封/天起步、每周 +10 封的完整 6 周安全排期。' if zh else 'JavaScript is disabled. The table above shows the default 6-week safe schedule for 2 mailboxes starting at 30/day (+10/week, 5 business days/week).'}</p></noscript>
+
+          <div class="card" style="margin-top:20px;background:var(--bg)">
+            <h3 style="margin:0 0 8px;font-size:17px">{'硬退信止损执行协议（<=3% 恢复 / <=5% 自动暂停）' if zh else 'Hard-Bounce Stop-Loss Protocol (<=3% Recovery / <=5% Auto-Pause)'}</h3>
+            <ul class="check-list" style="margin:0">
+              <li>{'<strong>正常爬坡区（硬退信 <2%）：</strong>按表定节奏每周递增 +10 封/箱，直到达到 100 至 150 封/天的单箱目标上限。' if zh else '<strong>Green Zone (&lt;2% hard bounces):</strong> Advance +10/week per mailbox on schedule until reaching your 100 to 150/day corporate ceiling.'}</li>
+              <li>{'<strong>观察与恢复线（2% 至 3%）：</strong>冻结当周提量，复查新增客户名单的本地 MX/SMTP 核验状态，确认回到 <=3% 以下再恢复递增。' if zh else '<strong>Recovery Ceiling (2% to 3%):</strong> Hold daily volume flat, re-verify newly added addresses locally via MX/SMTP, and confirm bounces stay below 3% before stepping up.'}</li>
+              <li>{'<strong>强制暂停熔断（>=5%）：</strong>立即暂停该邮箱所有外发序列，使用域名体检工具核查 SPF/DKIM/DMARC 并清除无效 5xx 域名后，退回上一安全档位重启。' if zh else '<strong>Hard Auto-Pause (&gt;=5%):</strong> Pause the affected mailbox immediately, audit SPF/DKIM/DMARC alignment, purge 5xx domains, and restart one tier lower.'}</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure style="margin:24px 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 820 190" width="100%" height="auto" role="img" aria-label="{esc(ru_svg_title)}">
+            <rect x="10" y="10" width="800" height="170" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="28" y="34" font-size="13" font-weight="700" fill="#0f172a">6-Week Safe Ramp-Up Curve (Default: 30/day +10/week per Mailbox)</text>
+            <rect x="44" y="116" width="86" height="36" rx="5" fill="#0ea5e9"/><text x="87" y="109" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">W1: 30</text>
+            <rect x="150" y="104" width="86" height="48" rx="5" fill="#0ea5e9"/><text x="193" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">W2: 40</text>
+            <rect x="256" y="92" width="86" height="60" rx="5" fill="#0284c7"/><text x="299" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">W3: 50</text>
+            <rect x="362" y="80" width="86" height="72" rx="5" fill="#0d9488"/><text x="405" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">W4: 60</text>
+            <rect x="468" y="68" width="86" height="84" rx="5" fill="#0a7b68"/><text x="511" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">W5: 70</text>
+            <rect x="574" y="56" width="86" height="96" rx="5" fill="#059669"/><text x="617" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">W6: 80</text>
+            <rect x="680" y="46" width="114" height="106" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="737" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Guardrails</text>
+            <text x="737" y="96" text-anchor="middle" font-size="11" fill="#b45309">&lt;=3% Recover</text>
+            <text x="737" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">&lt;=5% Pause</text>
+            <text x="737" y="140" text-anchor="middle" font-size="10" fill="#475569">Cap 100-150/d</text>
+          </svg>
+          <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{esc(ru_svg_caption)}</figcaption>
+        </figure>
+
+        <div class="card" style="margin-top:24px">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载 BuyerNova（内置 30/天 +10/周）→' if zh else 'Download BuyerNova (Built-In 30/day Ramp) →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/tools/domain-health-checker">🛡️ {'先测发件域名 DNS 健康 →' if zh else 'Check Domain DNS Health First →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">📊 {'查看 1,263 家实测基准 →' if zh else 'Read 1,263-Domain Benchmark →'}</a>
+          </div>
+          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与指南：' if zh else 'Next tools &amp; guides: '}<a href="{pfx}/tools/spf-dmarc-record-generator">{'SPF &amp; DMARC 记录生成器' if zh else 'SPF &amp; DMARC Record Generator'}</a> · <a href="{pfx}/tools/cold-email-deliverability-checker">{'开发信垃圾词检测' if zh else 'Cold Email Copy Checker'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 熔断规则' if zh else 'Hard Bounce vs Soft Bounce: 5% Rule'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a></p>
+        </div>
+
+        <div style="margin-top:38px;max-width:860px">
+          <h2 style="margin:0 0 16px;font-size:24px">{'常见问题（FAQ）' if zh else 'Frequently Asked Questions'}</h2>
+          <div class="faq-list">{ru_faq_html}</div>
+        </div>
+      </div>
+    </section>"""
+
+        write_page(
+            "/tools/ramp-up-calculator",
+            zh,
+            (
+                f"免费 B2B 开发信安全养号排期计算器 | {bname}"
+                if zh
+                else f"Free B2B Cold Email Safe Ramp-Up Calculator | {bname}"
+            ),
+            (
+                "零注册纯前端 B2B 外贸开发信 6 周安全养号排期计算器：支持 1-10 个企业邮箱、30 封/天起步（每周 +10），输出累计安全发信量与 <=3% 恢复 / <=5% 硬退信熔断红线。"
+                if zh
+                else "Zero-login 6-week B2B cold email safe ramp-up calculator (1-10 mailboxes, 30/day start, +10/week) with <=3% recovery and <=5% bounce pause guardrails."
+            ),
+            ru_body,
+            ru_schemas,
             active_nav="tools",
         )
 
@@ -6223,6 +6992,9 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [Verified Integrations Hub (EN)]({site_url}/integrations): Verified live integrations in BuyerNova v{dl['latestVersion']} (Tencent Exmail, Gmail OAuth/IMAP, Outlook/M365, NetEase Exmail, self-hosted WhatsApp Business Cloud API + Cloudflare Workers template) and the MIT open-backlink-kit v3.2.0 7-tool MCP Server.",
         f"- [B2B Deliverability & Local-First Export CRM Glossary (EN)]({site_url}/glossary): 32 citation-ready RFC and engineering definitions covering SPF 10-Lookup Limit, DKIM, DMARC, Hard/Soft Bounce, Catch-All, MX, Null MX, BIMI, List-Unsubscribe, Domain Ramp-Up, Local-First CRM, SQLite WAL, Keychain/DPAPI, Impressum, Incoterms, MOQ, RFQ, GEO, llms.txt, and MCP Server.",
         f"- [B2B Prospecting & Export CRM Alternatives Hub (EN)]({site_url}/alternatives): Objective workflow comparison of cloud contact databases (Apollo.io, Hunter.io, Snov.io) vs. local-first desktop export CRM with explicit when-to-choose-competitor boundaries.",
+        f"- [Apollo.io Alternative for Europe & Local Export CRM (EN)]({site_url}/alternatives/apollo): Verified 2026-12-13 comparison of Apollo.io per-seat cloud credits vs. BuyerNova local-first desktop CRM for European multilingual B2B prospecting.",
+        f"- [Hunter.io Alternative: Local Export CRM & Own SMTP (EN)]({site_url}/alternatives/hunter): Verified 2026-12-13 comparison of Hunter.io cloud domain search/verifier API vs. BuyerNova local MX/SMTP verification and SQLite CRM.",
+        f"- [Snov.io Alternative: Local SQLite Desktop CRM (EN)]({site_url}/alternatives/snov): Verified 2026-12-13 comparison of Snov.io cloud drip campaigns vs. BuyerNova local-first SQLite WAL desktop CRM.",
         f"- [Export Solutions Hub (EN)]({site_url}/solutions): Directory of BuyerNova industry and regional export workflows linking to Europe B2B Importer Discovery and Local-First Export Factory CRM playbooks.",
         f"- [Europe B2B Importer Discovery (EN)]({site_url}/solutions/europe-b2b-importer-discovery): Flagship use-case page for finding European B2B importers and wholesalers in 24 native languages with a 6-country keyword and statutory legal-notice table (Impressum, Mentions légales, Aviso Legal, Note Legali), local MX/SMTP pre-check, and SQLite export CRM.",
         f"- [欧洲小语种外贸客户开发方案 (ZH)]({site_url}/zh/solutions/europe-b2b-importer-discovery): 面向中国外贸工厂与 SOHO 的欧洲德/法/西/意/荷/波本土进口商与区域批发商开发方案。",
@@ -6241,6 +7013,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [免费外贸开发信送达率与垃圾词检测工具 (ZH)]({site_url}/zh/tools/cold-email-deliverability-checker): 中文版纯前端本地外贸开发信 0-100 送达评分、高风险促销词高亮与优化清单工具。",
         f"- [Free SPF & DMARC DNS Record Generator (EN)]({site_url}/tools/spf-dmarc-record-generator): 100% client-side generator producing copy-paste SPF and DMARC TXT records for Tencent Exmail, Alibaba Mail, Google Workspace, Microsoft 365, Zoho, and Feishu with live RFC 7208 10-lookup warnings.",
         f"- [免费外贸邮箱 SPF & DMARC DNS 记录生成器 (ZH)]({site_url}/zh/tools/spf-dmarc-record-generator): 中文版一键合并多服务商 SPF 与 DMARC 记录生成工具，含 Cloudflare/DNSPod/阿里云配置清单与 RFC 7208 10 次查询预警。",
+        f"- [Free B2B Cold Email Safe Ramp-Up Schedule Calculator (EN)]({site_url}/tools/ramp-up-calculator): Zero-login client-side 6-week warm-up schedule planner for 1-10 corporate mailboxes (30/day start, +10/week, 100-150/day ceiling) with <=3% recovery and <=5% hard-bounce pause guardrails.",
+        f"- [免费 B2B 开发信安全养号排期计算器 (ZH)]({site_url}/zh/tools/ramp-up-calculator): 中文版纯前端 6 周外贸开发信安全爬坡排期计算器（1-10 邮箱、30/天起步、每周 +10、<=3% 恢复 / <=5% 硬退信熔断）。",
         "",
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],

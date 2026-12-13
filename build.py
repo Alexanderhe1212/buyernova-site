@@ -4374,9 +4374,9 @@ def build_site() -> None:
     <!-- kb:BN-F-0001 BN-F-0028 BN-F-0040 BN-F-0048 BN-F-0070 BN-F-0072 BN-F-0073 BN-F-0081 BN-F-0082 BN-F-0123 BN-F-0125 BN-F-0133 BN-F-0138 BN-F-0197 BN-F-0205 BN-F-0206 -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">🇩🇪 {'DACH 德奥瑞市场专项方案 · 更新于 ' + LASTMOD_TOKEN + ' · 本地优先桌面端' if zh else 'DACH REGIONAL PLAYBOOK · Updated ' + LASTMOD_TOKEN + ' · LOCAL-FIRST DESKTOP'}</div>
+        <div class="eyebrow">🇩🇪 {'DACH 德奥瑞市场专项方案 · 更新于 ' + LASTMOD_TOKEN + ' · 作者：Hugo He' if zh else 'DACH REGIONAL PLAYBOOK · Updated ' + LASTMOD_TOKEN + ' · By Hugo He'}</div>
         <h1>{'德语区 DACH（德奥瑞）B2B 经销商开发与 Impressum 合规外联方案' if zh else 'DACH B2B Distributor Discovery &amp; Impressum-Compliant Outreach'}</h1>
-        <p class="hero-sub">{'面向德国（.de）、奥地利（.at）与瑞士（.ch）B2B 经销商与区域批发商，直接套用英文模板往往石沉大海。在我们公开的 <a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 匿名外贸实测基准（1,263 家域名）</a> 中，采用德语母语与法定 Impressum 核验联系的 121 家德国 .de 买家取得了 <strong>2.48% 真人商业意向账号率</strong>（3 家买家产生 11 封多轮沟通，高于英文 .com 的 0.46%）。BuyerNova 通过 TLD 语种校准、原生德语落款与本机 SQLite 档案帮您稳定落地 DACH 市场。' if zh else 'Reaching B2B distributors in Germany (.de), Austria (.at), and Switzerland (.ch) with generic English templates rarely works. In our anonymized <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 B2B Cold Email Benchmark (1,263 domains)</a>, native German outreach to 121 .de prospects achieved a <strong>2.48% unique human-intent account rate</strong> (3 commercial accounts and 11 multi-turn messages, over 5x higher than English .com at 0.46%). BuyerNova combines TLD language calibration, statutory Impressum verification, and a native German sign-off engine inside a local-first desktop CRM.'}</p>
+        <p class="hero-sub">{'开发德国（.de）、奥地利（.at）与瑞士（.ch）B2B 经销商时，直接套用英文模板往往效果不佳。在我们的 <a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 匿名外贸实测基准（1,263 家域名）</a> 中，121 家德国 .de 买家取得了 <strong>2.48% 真人商业意向账号率</strong>（3 家买家往返 11 封邮件，高于英文 .com 的 0.46%）。BuyerNova 结合 TLD 语种校准、法定 Impressum 核验与原生德语落款，帮您稳健落地 DACH 市场。' if zh else 'Reaching B2B distributors in Germany (.de), Austria (.at), and Switzerland (.ch) with generic English templates rarely works. In our anonymized <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 B2B Cold Email Benchmark (1,263 domains)</a>, native German outreach to 121 .de prospects achieved a <strong>2.48% unique human-intent account rate</strong> (3 commercial accounts and 11 multi-turn messages, over 5x higher than English .com at 0.46%). BuyerNova combines TLD language calibration, statutory Impressum verification, and a native German sign-off engine inside a local-first desktop CRM.'}</p>
         <div class="hero-ctas">
           <a class="btn btn-primary btn-lg" href="{pfx}/download">{'⬇️ 免费下载桌面端（免码试搜 3 次）' if zh else '⬇️ Free Download (3 Sandbox Searches)'}</a>
           <a class="btn btn-secondary btn-lg" href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'📊 查看 1,263 家实测基准' if zh else '📊 Read 1,263-Domain Benchmark'}</a>
@@ -4457,22 +4457,22 @@ def build_site() -> None:
           <div class="step-card">
             <div class="step-num">01</div>
             <h3>{'TLD 与正文双层语种校准' if zh else 'Dual-Layer TLD &amp; Copy Calibration'}</h3>
-            <p>{'传统工具常把瑞士 .ch 网站一刀切当成英文或单一德语。BuyerNova 按国家后缀（.de / .at / .ch）结合页面正文自动识别德语与瑞士法语，避免语言错配导致的第一眼删除。' if zh else 'Generic databases misclassify Swiss .ch domains as English-only. BuyerNova maps .de and .at to German and calibrates .ch dynamically across de+fr from live page copy, preventing instant first-glance deletes.'}</p>
+            <p>{'传统工具常把瑞士 .ch 网站误判为英文或单一德语。BuyerNova 按国家后缀（.de / .at / .ch）结合页面正文自动识别德语与瑞士法语。这能避免语言错配导致的第一眼删除。' if zh else 'Generic databases misclassify Swiss .ch domains as English-only. BuyerNova maps .de and .at to German and calibrates .ch dynamically across de+fr from live page copy, preventing instant first-glance deletes.'}</p>
           </div>
           <div class="step-card">
             <div class="step-num">02</div>
             <h3>{'法定 Impressum 精准提取与法务隔离' if zh else 'Impressum Parsing with Legal Filtering'}</h3>
-            <p>{'系统优先核查目标经销商的 /impressum 与 /kontakt 页面，记录法定实体名称与采购邮箱（einkauf@、vertrieb@），同时严格跳过 datenschutz@、dsgvo@、recht@ 等隐私合规信箱与 kundenservice@ 零售售后信箱。' if zh else 'BuyerNova checks /impressum and /kontakt pages to log company identity and procurement addresses (einkauf@, vertrieb@) while blocking privacy/legal prefixes (datenschutz@, dsgvo@, recht@) and retail kundenservice@ desks.'}</p>
+            <p>{'系统优先核查目标经销商的 /impressum 与 /kontakt 页面，记录法定实体名称与采购邮箱（einkauf@、vertrieb@）。同时严格跳过 datenschutz@、dsgvo@、recht@ 等隐私信箱与 kundenservice@ 售后信箱。' if zh else 'BuyerNova checks /impressum and /kontakt pages to log company identity and procurement addresses (einkauf@, vertrieb@) while blocking privacy/legal prefixes (datenschutz@, dsgvo@, recht@) and retail kundenservice@ desks.'}</p>
           </div>
           <div class="step-card">
             <div class="step-num">03</div>
             <h3>{'德语正式称呼、落款与退订本土化' if zh else 'Native German Sign-Off &amp; Opt-Out Engine'}</h3>
-            <p>{'德国 B2B 采购高度看重商务礼仪。BuyerNova 自动匹配正式德语敬称（Sie 体系）、标准落款（Mit freundlichen Grüßen）与清晰德语退订说明，杜绝“正文德语、落款英文 Best regards”的机翻破绽。' if zh else 'German procurement teams expect formal Sie etiquette. BuyerNova aligns formal greetings, standard closings (Mit freundlichen Grüßen), and localized German opt-out footers so your emails never mix German body text with an English sign-off.'}</p>
+            <p>{'德国 B2B 采购高度看重商务礼仪。BuyerNova 自动匹配正式德语敬称（Sie 体系）、标准落款（Mit freundlichen Grüßen）与德语退订提示。绝不出现“正文德语、落款英文”的机翻破绽。' if zh else 'German procurement teams expect formal Sie etiquette. BuyerNova aligns formal greetings, standard closings (Mit freundlichen Grüßen), and localized German opt-out footers so your emails never mix German body text with an English sign-off.'}</p>
           </div>
           <div class="step-card">
             <div class="step-num">04</div>
             <h3>{'本机 5 道门禁与 CET 时区匀速投递' if zh else '5-Gate Verification &amp; CET Send Window'}</h3>
-            <p>{'发信前在本机依次执行语法清洗、34 个一次性域拦截、DNS MX（含 <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505 空 MX</a>）与 SMTP RCPT 探针。通过后按 30 封/天（每周 +10、上限 150 封/天）与 18-30 秒间隔在欧洲 08:30-17:30 投递，7 天硬退信超 5% 自动暂停。' if zh else 'Every contact passes syntax checks, 34 disposable-domain filters, DNS MX (<a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505 Null MX</a>), and SMTP RCPT probing locally. Approved emails send at 30/day (+10/week, max 150/day) with 18-30s spacing inside 08:30-17:30 CET/CEST hours and a 5% hard-bounce auto-pause.'}</p>
+            <p>{'发信前在本机执行语法清洗、34 个一次性域拦截、DNS MX（含 <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505 空 MX</a>）与 SMTP RCPT 探针。通过后按 30 封/天（每周 +10、上限 150 封/天）在欧洲 08:30-17:30 投递。7 天硬退信超 5% 即自动暂停。' if zh else 'Every contact passes syntax checks, 34 disposable-domain filters, DNS MX (<a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505 Null MX</a>), and SMTP RCPT probing locally. Approved emails send at 30/day (+10/week, max 150/day) with 18-30s spacing inside 08:30-17:30 CET/CEST hours and a 5% hard-bounce auto-pause.'}</p>
           </div>
         </div>
       </div>
@@ -4487,7 +4487,7 @@ def build_site() -> None:
             <ul class="check-list">
               <li>{'主攻德国、奥地利、瑞士区域批发商、专业渠道代理（Fachgroßhandel）与工业品进口商的制造工厂与出口商。' if zh else 'Export factories and B2B suppliers targeting regional wholesalers, Fachgroßhandel distributors, and importers across Germany, Austria, and Switzerland.'}</li>
               <li>{'希望直接从自有企业邮发信，并把所有德语客户档案与报价单保存在本机 SQLite 数据库的 1-5 人外贸团队。' if zh else '1-5 rep export teams sending from corporate mailboxes who require local SQLite CRM ownership and zero cloud contact uploads.'}</li>
-              <li>{'注重合规边界、拒绝盲目群发、希望以 30 封/天（每周 +10）稳健建立发件域名信誉的长期主义卖家。' if zh else 'Long-term exporters who enforce conservative 30/day (+10/week) pacing, RFC 7208/7489 authentication, and explicit opt-out compliance.'}</li>
+              <li>{'注重合规边界、拒绝高并发盲发、希望以 30 封/天（每周 +10）稳健建立发件域名信誉的长期主义卖家。' if zh else 'Long-term exporters who enforce conservative 30/day (+10/week) pacing, <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">SPF</a>/<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">DMARC</a> authentication, and explicit opt-out compliance.'}</li>
             </ul>
           </div>
           <div class="card">
@@ -4519,6 +4519,16 @@ def build_site() -> None:
 
         dach_sol_graph = [
             software_schema,
+            {
+                "@type": "Article",
+                "headline": "德语区 DACH 经销商开发与 Impressum 合规外联方案" if zh else "DACH B2B Distributor Discovery & Impressum-Compliant Outreach",
+                "author": {"@type": "Person", "name": brand["founderName"], "url": f"{site_url}{pfx}/about"},
+                "publisher": {"@id": f"{site_url}/#organization"},
+                "datePublished": "2026-12-13T00:00:00+08:00",
+                "dateModified": f"{LASTMOD_TOKEN}T00:00:00+08:00",
+                "image": f"{site_url}/assets/og-cover.png",
+                "mainEntityOfPage": dach_sol_url,
+            },
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
@@ -4583,7 +4593,7 @@ def build_site() -> None:
                 ),
                 (
                     "发信前如何排查英美买家最反感的垃圾词和 AI 腔模板句？",
-                    "英美采购经理每天收到大量群发模板。发信前建议先用免费的 1 秒开发信防垃圾箱与去 AI 味体检器检查字数（建议控制在 50-110 词）、垃圾触发词、外链数量与低摩擦 CTA，确保首封信像真人同行沟通而非促销广告。",
+                    "英美采购经理每天收到大量套模板推销信。发信前建议先用免费的 1 秒开发信防垃圾箱与去 AI 味体检器检查正文篇幅、垃圾触发词、外链数量与低摩擦提问，确保首封信像真人同行沟通而非促销广告。",
                 ),
                 (
                     "BuyerNova 如何把英美真实的 B2B 批发商和纯零售网店区分开？",
@@ -4602,7 +4612,7 @@ def build_site() -> None:
                 ),
                 (
                     "How do I catch spam-trigger words and AI-slop phrasing before emailing US/UK buyers?",
-                    "UK and US wholesale buyers delete hype-heavy templates immediately. Run drafts through our free 1-second Cold Email Spam-Risk & AI-Slop Checker to keep copy within 50-110 words, strip promotional spam triggers and AI clichés, limit links, and end with a low-friction question.",
+                    "UK and US wholesale buyers delete hype-heavy templates immediately. Run drafts through our free 1-second Cold Email Spam-Risk & AI-Slop Checker to keep copy concise, strip promotional spam triggers and AI clichés, limit links, and end with a low-friction question.",
                 ),
                 (
                     "How does BuyerNova separate real UK/US wholesalers from consumer retail shops?",
@@ -4618,9 +4628,9 @@ def build_site() -> None:
     <!-- kb:BN-F-0001 BN-F-0028 BN-F-0040 BN-F-0048 BN-F-0049 BN-F-0050 BN-F-0070 BN-F-0072 BN-F-0073 BN-F-0081 BN-F-0135 BN-F-0138 BN-F-0197 BN-F-0205 BN-F-0207 -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">🇬🇧🇺🇸 {'英美批发商与进口商专项方案 · 更新于 ' + LASTMOD_TOKEN + ' · 直接企业邮安全养号' if zh else 'UK &amp; US WHOLESALE PLAYBOOK · Updated ' + LASTMOD_TOKEN + ' · DIRECT SMTP RAMP'}</div>
+        <div class="eyebrow">🇬🇧🇺🇸 {'英美批发商与进口商专项方案 · 更新于 ' + LASTMOD_TOKEN + ' · 作者：Hugo He' if zh else 'UK &amp; US WHOLESALE PLAYBOOK · Updated ' + LASTMOD_TOKEN + ' · By Hugo He'}</div>
         <h1>{'英国与美国 B2B 批发商开发与企业邮安全养号工作流' if zh else 'UK &amp; US Wholesale Buyer Discovery &amp; Direct SMTP Ramp-Up'}</h1>
-        <p class="hero-sub">{'英国（.uk / .co.uk）与美国（.com / .us）是全球竞争最激烈的英文 B2B 市场：收件箱高度集中在 Google Workspace 与 Microsoft 365，任何未经核验的退信或 AI 腔模板都会直接触发过滤。在我们的 <a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 匿名 1,263 家外贸实测基准</a>（含 649 家 .com 与 125 家 .uk/.co.uk）中，本地 MX/SMTP 核验将硬退信率降低 <strong>6.1 倍</strong>（从 6.20% 降至 1.02%，SMTP 有效组 0.00%）。BuyerNova 以 <strong>30 封/天（每周 +10）</strong> 渐进升温、RFC 7208/6376/7489 认证与发信前文案体检帮您安全开发英美批发买家。' if zh else 'The UK (.uk / .co.uk) and US (.com / .us) are the most heavily filtered English B2B markets, dominated by Google Workspace and Microsoft 365 gateways. In our anonymized <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Benchmark (1,263 domains, including 649 .com and 125 .uk/.co.uk)</a>, local MX and SMTP verification cut hard bounces <strong>6.1x</strong> from 6.20% to 1.02% (0.00% on 248 SMTP-valid addresses). BuyerNova pairs trade-page buyer discovery with a <strong>30/day (+10/week)</strong> direct SMTP ramp, RFC 7208/6376/7489 alignment, and pre-send copy linting.'}</p>
+        <p class="hero-sub">{'英美 B2B 买家广泛使用 Google Workspace 与 Microsoft 365，未核验退信极易伤及主域名。在我们的 <a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 匿名 1,263 家实测基准</a>（含 649 家 .com 与 125 家 .uk）中，本地 MX/SMTP 核验将硬退信率降幅达 <strong>6.1 倍</strong>（6.20% 降至 1.02%，SMTP 有效组 0.00%）。BuyerNova 以 <strong>30 封/天（每周 +10）</strong> 升温与 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">SPF</a>/<a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">DKIM</a>/<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">DMARC</a> 认证保护发件信誉。' if zh else 'The UK (.uk / .co.uk) and US (.com / .us) are the most heavily filtered English B2B markets, dominated by Google Workspace and Microsoft 365 gateways. In our anonymized <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Benchmark (1,263 domains, including 649 .com and 125 .uk/.co.uk)</a>, local MX and SMTP verification cut hard bounces <strong>6.1x</strong> from 6.20% to 1.02% (0.00% on 248 SMTP-valid addresses). BuyerNova pairs trade-page buyer discovery with a <strong>30/day (+10/week)</strong> direct SMTP ramp, <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">SPF</a>/<a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">DKIM</a>/<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">DMARC</a> alignment, and pre-send copy linting.'}</p>
         <div class="hero-ctas">
           <a class="btn btn-primary btn-lg" href="{pfx}/download">{'⬇️ 免费下载桌面端（免码试搜 3 次）' if zh else '⬇️ Free Download (3 Sandbox Searches)'}</a>
           <a class="btn btn-secondary btn-lg" href="{pfx}/tools/ramp-up-calculator">{'📈 规划 6 周安全养号排期' if zh else '📈 Open 6-Week Ramp Calculator'}</a>
@@ -4717,7 +4727,7 @@ def build_site() -> None:
           <div class="step-card">
             <div class="step-num">03</div>
             <h3>{'发信前防垃圾箱与去 AI 味文案体检' if zh else 'Pre-Send Spam &amp; AI-Slop Copy Linting'}</h3>
-            <p>{'英美买家对夸张促销词与 AI 模板句极度敏感。发送前通过 <a href="/zh/tools/cold-email-deliverability-checker">开发信送达率与垃圾词检测器</a> 将正文收敛到 50-110 词、零堆砌外链与低摩擦提问，提高人工阅读与回复概率。' if zh else 'UK and US buyers flag hype phrases immediately. Lint drafts with our <a href="/tools/cold-email-deliverability-checker">Cold Email Deliverability Checker</a> to keep emails within 50-110 words, remove spam triggers and AI clichés, and close with one clear question.'}</p>
+            <p>{'英美买家对夸张促销词与 AI 模板句极度敏感。发送前通过 <a href="/zh/tools/cold-email-deliverability-checker">开发信送达率与垃圾词检测器</a> 精简正文篇幅、清除高风险促销词与冗余外链，以低摩擦提问结尾，提高人工阅读与回复概率。' if zh else 'UK and US buyers flag hype phrases immediately. Lint drafts with our <a href="/tools/cold-email-deliverability-checker">Cold Email Deliverability Checker</a> to keep copy concise, remove spam triggers and AI clichés, limit links, and close with one clear question.'}</p>
           </div>
           <div class="step-card">
             <div class="step-num">04</div>
@@ -4736,7 +4746,7 @@ def build_site() -> None:
             <h3>{'✅ 适合本方案的英美出口团队' if zh else '✅ Who Should Use This UK &amp; US Workflow'}</h3>
             <ul class="check-list">
               <li>{'主攻英国独立批发商、品牌代理商与美国区域进口商、OEM/ODM 买家的制造工厂与外贸公司。' if zh else 'Export factories and suppliers targeting UK stockists, wholesale distributors, and US regional importers or private-label buyers.'}</li>
-              <li>{'重视企业邮域名长期资产，拒绝共享 IP 群发、坚持 RFC 7208/6376/7489 认证与保守养号的 1-5 人团队。' if zh else '1-5 rep teams protecting corporate domain reputation with RFC 7208/6376/7489 alignment and conservative 30/day (+10/week) pacing.'}</li>
+              <li>{'重视企业邮域名长期资产，拒绝共享 IP 批量外发、坚持 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">SPF</a>/<a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">DKIM</a>/<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">DMARC</a> 认证与保守养号的 1-5 人团队。' if zh else '1-5 rep teams protecting corporate domain reputation with <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">SPF</a>/<a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">DKIM</a>/<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">DMARC</a> alignment and conservative 30/day (+10/week) pacing.'}</li>
               <li>{'希望以一次性透明授权（专业年卡 ¥1,280 / $199，5 席团队版 ¥2,980 / $499）沉淀本机 SQLite 客户资产的团队。' if zh else 'Teams preferring one-time transparent licensing ($199/yr Pro, $499/yr 5-seat Team) with local SQLite ownership and CSV/Excel export.'}</li>
             </ul>
           </div>
@@ -4769,6 +4779,16 @@ def build_site() -> None:
 
         ukus_sol_graph = [
             software_schema,
+            {
+                "@type": "Article",
+                "headline": "英国与美国 B2B 批发商开发与企业邮安全养号工作流" if zh else "UK & US Wholesale Buyer Discovery & Direct SMTP Ramp-Up",
+                "author": {"@type": "Person", "name": brand["founderName"], "url": f"{site_url}{pfx}/about"},
+                "publisher": {"@id": f"{site_url}/#organization"},
+                "datePublished": "2026-12-13T00:00:00+08:00",
+                "dateModified": f"{LASTMOD_TOKEN}T00:00:00+08:00",
+                "image": f"{site_url}/assets/og-cover.png",
+                "mainEntityOfPage": ukus_sol_url,
+            },
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [

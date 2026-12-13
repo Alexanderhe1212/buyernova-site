@@ -212,6 +212,7 @@ def build_site() -> None:
             <li><a href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">{'BuyerNova 核心功能页' if zh else 'BuyerNova Desktop Features'}</a></li>
             <li><a href="{'/zh/products' if zh else '/products'}">{'产品总览' if zh else 'Product Overview'}</a></li>
             <li><a href="{'/zh/security' if zh else '/security'}">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a></li>
+            <li><a href="{'/zh/about' if zh else '/about'}">{'关于 BuyerNova（本地优先理念）' if zh else 'About BuyerNova (Local-First)'}</a></li>
             <li><a href="{'/zh/open-source' if zh else '/open-source'}">{'GitHub 开源与下载中心' if zh else 'GitHub Open-Source Hub'}</a></li>
             <li><a href="{'/zh/changelog' if zh else '/changelog'}">{'版本迭代日志 (Changelog)' if zh else 'Release Changelog'}</a></li>
           </ul>
@@ -220,6 +221,7 @@ def build_site() -> None:
           <p class="footer-h">{'商业授权与保障' if zh else 'Licensing & Trust'}</p>
           <ul>
             <li><a href="{'/zh/pricing' if zh else '/pricing'}">{'版本对比与24h体验卡' if zh else 'Pricing & 24h Sprint Pass'}</a></li>
+            <li><a href="{'/zh/alternatives' if zh else '/alternatives'}">{'外贸获客与 CRM 竞品对比枢纽' if zh else 'B2B CRM &amp; Prospecting Alternatives'}</a></li>
             <li><a href="{'/zh/activate' if zh else '/activate'}">{'在线购买与一键激活' if zh else 'Buy &amp; Instant Activation'}</a></li>
             <li><a href="{'/zh/docs/quickstart-installation-and-machine-code-activation' if zh else '/docs/quickstart-installation-and-machine-code-activation'}">{'📖 激活与 7 大邮箱绑定教程' if zh else '📖 Activation &amp; 7-Mailbox Guide'}</a></li>
           </ul>
@@ -227,8 +229,10 @@ def build_site() -> None:
         <div class="footer-col">
           <p class="footer-h">{'外贸获客工程专栏' if zh else 'Growth Playbooks'}</p>
           <ul>
+            <li><a href="{'/zh/solutions' if zh else '/solutions'}">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a></li>
             <li><a href="{'/zh/solutions/europe-b2b-importer-discovery' if zh else '/solutions/europe-b2b-importer-discovery'}">{'欧洲小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery'}</a></li>
             <li><a href="{'/zh/solutions/export-factory-local-crm' if zh else '/solutions/export-factory-local-crm'}">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a></li>
+            <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
             <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费工具箱与 Chrome/Edge 插件（4 款）' if zh else 'Free Tools &amp; Chrome/Edge Extension (4)'}</a></li>
@@ -241,7 +245,7 @@ def build_site() -> None:
       </div>
       <div style="border-top:1px solid rgba(148,163,184,0.14);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
         <span>© 2026 {esc(bname)} · {'运营者：Hugo He（中国常州）' if zh else 'Operated by Hugo He, Changzhou, China'}. {'本地 SQLite 私有架构 · 一机一码 ECDSA 数字签名 · 年卡免费换机保障。' if zh else 'Local-First Privacy Architecture · ECDSA Hardware Licensing.'}</span>
-        <span><a href="{switch_href}">{switch_label}</a> · <a href="{'/zh/security' if zh else '/security'}">{'数据安全' if zh else 'Security'}</a> · <a href="{'/zh/privacy' if zh else '/privacy'}">{'隐私政策' if zh else 'Privacy'}</a> · <a href="{'/zh/terms' if zh else '/terms'}">{'服务条款' if zh else 'Terms'}</a> · <a href="{'/zh/refund' if zh else '/refund'}">{'退款政策' if zh else 'Refunds'}</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
+        <span><a href="{switch_href}">{switch_label}</a> · <a href="{'/zh/about' if zh else '/about'}">{'关于我们' if zh else 'About'}</a> · <a href="{'/zh/security' if zh else '/security'}">{'数据安全' if zh else 'Security'}</a> · <a href="{'/zh/privacy' if zh else '/privacy'}">{'隐私政策' if zh else 'Privacy'}</a> · <a href="{'/zh/terms' if zh else '/terms'}">{'服务条款' if zh else 'Terms'}</a> · <a href="{'/zh/refund' if zh else '/refund'}">{'退款政策' if zh else 'Refunds'}</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
       </div>
     </div>
   </footer>"""
@@ -1343,7 +1347,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>主攻欧洲德法西意荷波小语种市场？查看 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商与区域批发商开发方案</a>；外贸工厂与工贸一体团队想防止业务员离职带走客户名单并隔离多条产线，查看 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 与客户开发方案</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a>；需要 5 席团队版演示欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Use-case playbooks &amp; pre-send tools:</strong> Targeting Europe? Read our <a href="/solutions/europe-b2b-importer-discovery">Europe B2B Importer Discovery playbook</a>. Running an OEM/ODM manufacturing sales team? See our <a href="/solutions/export-factory-local-crm">Local-First Export Factory CRM &amp; Buyer Research solution</a>. Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox</a>, or <a href="/contact">request a 5-seat team walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/alternatives">外贸获客与 CRM 竞品对比枢纽</a>、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a> 或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a> and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), compare cloud models in our <a href="/alternatives">B2B CRM &amp; Prospecting Alternatives Hub</a>, inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
         </div>
       </div>
@@ -1475,7 +1479,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/null-mx-catch-all-smtp-email-verification-guide">{'空 MX 与全收域 SMTP 核验指南' if zh else 'Null MX &amp; Catch-All SMTP Verification Guide'}</a> · <a href="{pfx}/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">{'自有企业邮 vs 云端批量发信工具对比' if zh else 'Corporate Mailbox vs. Cloud Blaster Guide'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/alternatives">{'Apollo / Hunter / Snov 替代方案对比枢纽' if zh else 'B2B CRM &amp; Prospecting Alternatives Hub'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
@@ -1929,6 +1933,474 @@ def build_site() -> None:
             security_body,
             [security_schema, security_faq_schema, security_breadcrumb],
             active_nav="security",
+        )
+
+        # 3A-3. ABOUT PAGE (G-B1): /about (+ /zh/about)
+        about_svg_caption = (
+            "BuyerNova 产品架构原则：桌面端本地 SQLite 客户资产、自有企业邮直连发信、透明一次性授权与 MIT 开源 SEO/GEO 伴随工具。"
+            if zh
+            else "BuyerNova product architecture pillars: local SQLite CRM ownership, direct user-owned SMTP/IMAP, transparent one-time licensing, and MIT open-source SEO/GEO companion tools."
+        )
+        about_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0002 BN-F-0003 BN-F-0007 BN-F-0010 BN-F-0012 BN-F-0013 BN-F-0041 BN-F-0048 BN-F-0205 -->
+    <section class="hero" style="padding-bottom:24px">
+      <div class="container">
+        <div class="eyebrow">🧭 {'关于 BuyerNova · 更新于 ' + LASTMOD_TOKEN + ' · 维护者：Hugo He' if zh else 'About BuyerNova · Updated ' + LASTMOD_TOKEN + ' · Maintained by Hugo He'}</div>
+        <h1>{'关于 BuyerNova：为什么我们坚持做本地优先外贸 CRM' if zh else 'About BuyerNova: Why We Built a Local-First Export CRM'}</h1>
+        <p class="hero-sub">{'BuyerNova 是一款面向外贸工厂、工贸一体团队与独立出口商的本地优先（Local-First）B2B 买家研究与出口 CRM 桌面软件，由独立开发者 Hugo He 在中国江苏常州长期维护。我们把客户名单留在您的本机 SQLite 硬盘，发信直连您自己的企业邮箱，不绑架数据、不按席位月付续费，并配套 MIT 开源 SEO &amp; GEO 体检工具生态。' if zh else 'BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM desktop application for macOS and Windows, built and maintained by independent developer Hugo He in Changzhou, China. We built BuyerNova so export teams can research overseas buyers in 24 languages, keep every CRM record in local SQLite files on their own disk, send directly from their own corporate mailboxes without cloud lock-in, and verify their own websites with our MIT open-source SEO &amp; GEO companion toolkit.'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="{pfx}/download">⬇️ {'下载官方安装包（免码试搜 3 次）→' if zh else 'Download Official Installer (3 Free Searches) →'}</a>
+          <a class="btn btn-secondary" href="{pfx}/security">🔒 {'查看代码级安全架构 →' if zh else 'Inspect Security Architecture →'}</a>
+          <a class="btn btn-secondary" href="{pfx}/open-source">🛠️ {'浏览 MIT 开源工具中心 →' if zh else 'Explore MIT Open-Source Hub →'}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>{'我们的四条工程原则（无云端锁定、无黑盒承诺）' if zh else 'Four Engineering Principles Behind BuyerNova'}</h2>
+          <p>{'外贸 B2B 团队最昂贵的资产不是软件订阅，而是经过多年积累的海外买家档案、报价历史与企业域名信誉。下表对比了我们的设计取舍与底层公开标准。' if zh else "An export team's most valuable assets are its verified buyer relationships, quote history, and corporate domain reputation. Here is how our desktop architecture protects all three."}</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{'核心原则' if zh else 'Principle'}</th>
+                <th>{'BuyerNova 的具体做法' if zh else 'How BuyerNova Implements It'}</th>
+                <th>{'参考标准与公开验证' if zh else 'Public Standard / Verification'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>{'1. 本地 SQLite 数据主权' if zh else '1. Local SQLite Data Ownership'}</strong></td>
+                <td>{'所有买家研究档案、跟进记录、报价附件均写入本机独立工作区的 SQLite 数据库（WAL 模式），零云端 CRM 服务器上传，随时可导出 CSV/Excel。' if zh else 'All buyer profiles, follow-up logs, and quote attachments are written to per-workspace SQLite WAL databases on your Mac or Windows disk with zero cloud CRM upload and instant CSV/Excel export.'}</td>
+                <td><a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> · <a href="{pfx}/security">{'安全架构页' if zh else 'Security Architecture'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'2. 自有企业邮直发与护域' if zh else '2. Direct SMTP/IMAP Without Cloud Lock-In'}</strong></td>
+                <td>{'直接通过您自己的企业邮箱 SMTP/IMAP 发信与同步回信，不经过共享云端发信池；默认 30 封/天（每周 +10）保守养号与 5% 硬退信自动暂停保护域名信誉。' if zh else 'Sends directly through your own corporate SMTP/IMAP server rather than a shared SaaS relay, with default 30/day (+10/week) warm-up pacing and automatic 5% hard-bounce pause.'}</td>
+                <td><a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> · <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'3. 透明一次性 / 年卡授权' if zh else '3. Transparent One-Time &amp; Annual Pricing'}</strong></td>
+                <td>{'新机免激活码免费试搜 3 次；24 小时体验卡（$9 / ¥39，48 小时内升年卡全额抵扣）；单机专业年卡 $199 / ¥1,280（含 2 次免费换机）；5 席团队版 $499 / ¥2,980。绝无隐形自动续费。' if zh else '3 free no-key sandbox searches per machine, $9 / ¥39 24-Hour Live Sprint Pass (credited on upgrade within 48h), $199 / ¥1,280 Pro Annual (2 free machine transfers/yr), and $499 / ¥2,980 5-Seat Team. Zero auto-renewal.'}</td>
+                <td><a href="{pfx}/pricing">{'完整价格表' if zh else 'Pricing &amp; Licensing'}</a> · <a href="{pfx}/refund">{'7 天退款政策' if zh else '7-Day Refund Policy'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'4. MIT 开源 SEO/GEO 伴随工具' if zh else '4. MIT Open-Source SEO &amp; GEO Companion Toolkit'}</strong></td>
+                <td>{'除了桌面端核心软件，我们还维护完全免费、MIT 协议开源的 open-backlink-kit（v3.2.0）及 Chrome / Microsoft Edge 官方商店上架的 SEO &amp; GEO Auditor 扩展，帮助独立站外贸人零成本完成站点健康体检。' if zh else 'Alongside BuyerNova Desktop, we maintain the MIT-licensed open-backlink-kit (v3.2.0) CLI, MCP server, and official Chrome &amp; Microsoft Edge extensions so exporters can audit their own websites free of charge.'}</td>
+                <td><a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">GitHub (MIT)</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">Chrome</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">Edge</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 820 140" width="100%" height="auto" role="img" aria-label="{esc(about_svg_caption)}">
+            <rect x="12" y="16" width="184" height="106" rx="10" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.5"/>
+            <text x="104" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Local SQLite CRM</text>
+            <text x="104" y="70" text-anchor="middle" font-size="11" fill="#475569">Your Mac / Windows disk</text>
+            <text x="104" y="90" text-anchor="middle" font-size="11" fill="#0a7b68">Zero cloud lock-in</text>
+
+            <rect x="216" y="16" width="184" height="106" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="308" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Direct SMTP / IMAP</text>
+            <text x="308" y="70" text-anchor="middle" font-size="11" fill="#475569">30/day (+10/wk) ramp</text>
+            <text x="308" y="90" text-anchor="middle" font-size="11" fill="#1d4ed8">5% hard-bounce pause</text>
+
+            <rect x="420" y="16" width="184" height="106" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="512" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Flat License Pricing</text>
+            <text x="512" y="70" text-anchor="middle" font-size="11" fill="#475569">$9 Pass / $199 Pro</text>
+            <text x="512" y="90" text-anchor="middle" font-size="11" fill="#b45309">Offline ECDSA BRK1</text>
+
+            <rect x="624" y="16" width="184" height="106" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="716" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">MIT Open-Source Kit</text>
+            <text x="716" y="70" text-anchor="middle" font-size="11" fill="#475569">Chrome &amp; Edge v3.2.0</text>
+            <text x="716" y="90" text-anchor="middle" font-size="11" fill="#334155">CLI + MCP + Web Tools</text>
+          </svg>
+          <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{esc(about_svg_caption)}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="bento-grid">
+          <div class="card">
+            <span class="card-badge">01 · MAINTAINER</span>
+            <h3>{'谁在开发与维护 BuyerNova' if zh else 'Who Builds &amp; Maintains BuyerNova'}</h3>
+            <p>{'BuyerNova 由独立软件工程师 Hugo He（中国江苏常州）设计与维护。每次桌面版本发布都在公开仓库提供 SHA-256 哈希值与完整变更日志，客服支持直接由开发者本人通过邮件与 WhatsApp 回复，不外包给脚本机器人。' if zh else 'BuyerNova is designed and maintained by independent software engineer Hugo He in Changzhou, China. Every desktop release publishes public SHA-256 checksums and changelogs on GitHub, and technical support is answered directly by the maintainer via email and WhatsApp.'}</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">02 · HONEST BOUNDARIES</span>
+            <h3>{'哪些团队不适合 BuyerNova' if zh else 'When BuyerNova Is Not the Right Fit'}</h3>
+            <p>{'如果您需要覆盖全球上亿条北美个人手机号码的云端托管数据库、或需要几十名远程销售在浏览器里实时多人编辑同一条线索，云端 SaaS 工具会更契合您的需求。欢迎查看我们的 ' if zh else 'If your team needs a hosted multi-million North American direct-dial database or real-time browser collaboration across dozens of remote reps, a cloud SaaS platform is a better match. Compare workflow trade-offs honestly on our '}<a href="{pfx}/alternatives">{'客观竞品替代对比枢纽' if zh else 'objective Alternatives Hub'}</a>。</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">03 · EMPIRICAL DATA</span>
+            <h3>{'用可复现数据代替营销口号' if zh else 'Reproducible Benchmarks Over Marketing Claims'}</h3>
+            <p>{'我们不承诺“100% 进收件箱”或虚高回复率。相反，我们公开了基于 1,263 家海外买家匿名汇总的 ' if zh else 'We never promise "100% inbox placement." Instead, we publish verifiable engineering guides and our anonymized 1,263-domain '}<a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 外贸开发信送达率与回复实测基准' if zh else '2026 B2B Cold Email Deliverability &amp; Reply Benchmark'}</a>{'，让团队在发信前用真实数字做决策。' if zh else ' so teams can benchmark bounce rates and reply noise with real numbers.'}</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <span class="card-badge">{'📬 联系与透明验证' if zh else '📬 DIRECT CONTACT &amp; VERIFICATION'}</span>
+          <h2 style="margin:8px 0 10px;font-size:22px">{'直接联系维护者或核验公开仓库' if zh else 'Reach the Maintainer or Inspect Public Releases'}</h2>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px">{'电子邮箱：' if zh else 'Support Email: '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a> · WhatsApp: <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">{esc(brand['whatsappDisplay'])}</a> · GitHub: <a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">Alexanderhe1212/buyer-radar-releases</a></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary btn-sm" href="{pfx}/solutions">{'🧭 浏览外贸行业解决方案 →' if zh else '🧭 Explore Export Solutions →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/alternatives">{'⚖️ 对比 Apollo / Hunter / Snov →' if zh else '⚖️ Compare Cloud Alternatives →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/contact">{'💬 预约 5 席团队演示 →' if zh else '💬 Request Team Walkthrough →'}</a>
+          </div>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'作者与维护：Hugo He · 更新日期：' + LASTMOD_TOKEN if zh else 'Author: Hugo He · Updated ' + LASTMOD_TOKEN}</p>
+        </div>
+      </div>
+    </section>"""
+
+        about_schema = {
+            "@type": "AboutPage",
+            "name": "关于 BuyerNova" if zh else "About BuyerNova",
+            "url": f"{site_url}{pfx}/about",
+            "about": {"@id": f"{site_url}/#organization"},
+            "mainEntity": {"@id": f"{site_url}/#organization"},
+        }
+        about_breadcrumb = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                {"@type": "ListItem", "position": 2, "name": "关于我们" if zh else "About", "item": f"{site_url}{pfx}/about"},
+            ],
+        }
+        write_page(
+            "/about",
+            zh,
+            f"{'关于 BuyerNova：本地优先外贸 B2B 买家研究与 CRM' if zh else 'About BuyerNova: Local-First B2B Export CRM'} | {bname}",
+            (
+                "了解独立开发者 Hugo He 打造 BuyerNova 本地优先外贸 CRM 的初衷：本机 SQLite 数据主权、自有邮箱直连护域、透明一次性授权与 MIT 开源 SEO/GEO 工具。"
+                if zh
+                else "Why Hugo He built BuyerNova as a Local-First B2B Export CRM: local SQLite ownership, direct SMTP/IMAP, flat annual pricing, and MIT open-source tools."
+            ),
+            about_body,
+            [about_schema, about_breadcrumb],
+            active_nav="about",
+        )
+
+        # 3A-4. ALTERNATIVES HUB (G-B4): /alternatives (+ /zh/alternatives)
+        alt_svg_caption = (
+            "B2B 外贸获客工具选型决策路径：根据是否需要云端海量联系人库、轻量化邮箱 API、云端多用户序列或本机 SQLite 数据主权选择最合适的方案。"
+            if zh
+            else "B2B prospecting and export CRM selection framework: match your workflow to a cloud contact database, lightweight email finder API, cloud sequence suite, or local-first desktop CRM."
+        )
+        alternatives_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0007 BN-F-0011 BN-F-0041 BN-F-0048 BN-F-0205 -->
+    <section class="hero" style="padding-bottom:24px">
+      <div class="container">
+        <div class="eyebrow">⚖️ {'客观选型枢纽 · 核验于 ' + LASTMOD_TOKEN + ' · 维护者：Hugo He' if zh else 'OBJECTIVE COMPARISON HUB · Verified ' + LASTMOD_TOKEN + ' · Maintained by Hugo He'}</div>
+        <h1>{'B2B 外贸获客与出口 CRM 替代方案对比枢纽' if zh else 'B2B Prospecting &amp; Export CRM Alternatives Hub'}</h1>
+        <p class="hero-sub">{'市面上没有适合所有外贸团队的“第一名”工具。本页客观对比云端联系人数据库（Apollo.io）、轻量化域名查邮工具（Hunter.io）、云端多渠道序列工具（Snov.io）与本地优先桌面出口 CRM（BuyerNova）的架构边界，明确列出何时应该选择竞品而非 BuyerNova，并汇总全部深度评测文档。' if zh else 'No single prospecting tool ranks #1 for every export team. This hub objectively compares cloud contact databases (Apollo.io), lightweight domain email finders (Hunter.io), cloud outreach suites (Snov.io), and local-first desktop export CRMs (BuyerNova) by architecture, data ownership, and exact when-to-choose-each-tool boundaries.'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="{pfx}/docs/buyernova-vs-apollo-hunter-snov-comparison">📊 {'阅读四方深度对比报告 →' if zh else 'Read Full 4-Way Comparison →'}</a>
+          <a class="btn btn-secondary" href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">🧮 {'查看 3 年总拥有成本测算 →' if zh else 'Compare 3-Year CRM TCO →'}</a>
+          <a class="btn btn-secondary" href="{pfx}/download">⬇️ {'免费下载试搜 3 次 →' if zh else 'Test 3 Free Sandbox Searches →'}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>{'按架构模型客观对比（字母序排列，不设主观排名）' if zh else 'Objective Workflow Comparison by Architecture (Alphabetical, Unranked)'}</h2>
+          <p>{'价格与套餐条款以各厂商官网公开页面为准（核验日期：2026-12）。下表聚焦影响外贸出口团队的核心工程差异：数据存放位置、小语种覆盖、发信方式与计费模式。' if zh else "Pricing and credit policies are subject to each vendor's official pricing page (verified Dec 2026). The matrix below compares structural workflow differences that matter most to export teams."}</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{'工具（字母序）' if zh else 'Tool (Alphabetical)'}</th>
+                <th>{'架构模型' if zh else 'Architecture Model'}</th>
+                <th>{'客户数据存放' if zh else 'Data Storage'}</th>
+                <th>{'最适合的团队场景' if zh else 'Best-Fit Export Use Case'}</th>
+                <th>{'官方参考' if zh else 'Official Source'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Apollo.io</strong></td>
+                <td>{'云端 B2B 联系人库 + 云端销售序列' if zh else 'Cloud B2B contact database + cloud sequences'}</td>
+                <td>{'云端托管（按席位与积分计费）' if zh else 'Cloud-hosted (per-seat + credits)'}</td>
+                <td>{'主攻北美/英文大型企业，需要庞大现成联系人库、云端拨号与 Salesforce/HubSpot 原生双向同步的团队。' if zh else 'Teams targeting English-speaking North American enterprises that need a large pre-built contact database, cloud dialer, and native Salesforce/HubSpot sync.'}</td>
+                <td><a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">apollo.io ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>BuyerNova</strong></td>
+                <td>{'本地优先桌面端买家研究 + 出口 CRM' if zh else 'Local-first desktop buyer research + export CRM'}</td>
+                <td>{'本机硬盘 SQLite WAL（零云端上传）' if zh else 'Local disk SQLite WAL (zero cloud upload)'}</td>
+                <td>{'重视客户资产防飞单、需用 24 国母语实时研究海外公开官网并直连自有企业邮保守跟进的外贸工厂与 SOHO。' if zh else 'Export factories and SOHO teams prioritizing local SQLite data ownership, live 24-language public website research, flat annual pricing, and direct corporate SMTP/IMAP.'}</td>
+                <td><a href="{pfx}/pricing">{'官方价格页' if zh else 'Pricing'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>Hunter.io</strong></td>
+                <td>{'云端域名查邮 + API 邮箱验证' if zh else 'Cloud domain search + email verification API'}</td>
+                <td>{'云端托管（按月度搜索/验证配额）' if zh else 'Cloud-hosted (monthly search/verify quotas)'}</td>
+                <td>{'已有明确目标公司域名清单、只需在浏览器插件或 API 中快速查找并批量核验企业邮箱的轻量化团队。' if zh else 'Teams that already have a target company domain list and want fast browser-extension domain lookup or API-based email verification without desktop setup.'}</td>
+                <td><a href="https://hunter.io/pricing" target="_blank" rel="noopener">hunter.io ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Snov.io</strong></td>
+                <td>{'云端找邮 + 云端多步滴灌与预热' if zh else 'Cloud email finder + drip campaigns &amp; warm-up'}</td>
+                <td>{'云端托管（按积分与收件人阶梯）' if zh else 'Cloud-hosted (credits + recipient tiers)'}</td>
+                <td>{'偏好纯浏览器协作、希望在同一云端后台集中管理多个发件箱预热与自动化滴灌活动的中小出海团队。' if zh else 'Browser-first teams wanting cloud-hosted multi-user drip sequences, built-in cloud warm-up, and Chrome-extension prospecting inside one web dashboard.'}</td>
+                <td><a href="https://snov.io/pricing" target="_blank" rel="noopener">snov.io ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 820 145" width="100%" height="auto" role="img" aria-label="{esc(alt_svg_caption)}">
+            <rect x="12" y="18" width="186" height="108" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="105" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Need US Direct Dials</text>
+            <text x="105" y="66" text-anchor="middle" font-size="11" fill="#475569">&amp; Salesforce Sync?</text>
+            <text x="105" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Pick Apollo.io</text>
+
+            <rect x="216" y="18" width="186" height="108" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="309" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Have Domain List,</text>
+            <text x="309" y="66" text-anchor="middle" font-size="11" fill="#475569">Need Fast Verify API?</text>
+            <text x="309" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Pick Hunter.io</text>
+
+            <rect x="420" y="18" width="186" height="108" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="513" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Want Cloud Web</text>
+            <text x="513" y="66" text-anchor="middle" font-size="11" fill="#475569">Drip + Warm-Up UI?</text>
+            <text x="513" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Pick Snov.io</text>
+
+            <rect x="624" y="18" width="184" height="108" rx="10" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.5"/>
+            <text x="716" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Need Local SQLite</text>
+            <text x="716" y="66" text-anchor="middle" font-size="11" fill="#475569">&amp; 24-Lang Research?</text>
+            <text x="716" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0a7b68">Pick BuyerNova</text>
+          </svg>
+          <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{esc(alt_svg_caption)}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <h2>{'何时应直接选择竞品（明确边界）' if zh else 'When to Choose a Competitor Instead'}</h2>
+          <p>{'清楚了解工具边界可以帮外贸团队少走弯路、避免为用不上的云端积分或本地部署买单。' if zh else 'Clear decision boundaries help export teams avoid paying for cloud credits or desktop workflows they do not need.'}</p>
+        </div>
+        <div class="bento-grid">
+          <div class="card">
+            <span class="card-badge">CHOOSE APOLLO.IO WHEN</span>
+            <h3>{'需要海量英文企业联系人库与云端拨号' if zh else 'You Need a Hosted US Contact Database'}</h3>
+            <p>{'如果贵司主要开发北美软件/科技或英文大型采购商，且团队依赖云端多人共享视图、内置电话拨号与 HubSpot/Salesforce 实时同步，Apollo.io 的预建数据库比实时搜网更省时间。' if zh else 'Choose Apollo.io when your pipeline focuses on English-speaking North American mid-market or enterprise accounts and your reps rely on pre-built contact directories, cloud dialers, and native Salesforce or HubSpot sync.'}</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">CHOOSE HUNTER.IO WHEN</span>
+            <h3>{'已有明确域名清单且只需轻量 API 核验' if zh else 'You Already Have Domains &amp; Want API Verification'}</h3>
+            <p>{'如果您已经通过展会名录或行业协会拿到了几百个目标域名，只希望在浏览器里按域名反查邮箱或接入自动化验证 API，而不需要本地 CRM 管理报价和跟进，Hunter.io 更轻快。' if zh else 'Choose Hunter.io when you already own a curated list of buyer domains from trade shows and simply need fast browser lookups or API email verification without adopting a full desktop CRM.'}</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">CHOOSE SNOV.IO WHEN</span>
+            <h3>{'团队分布多地、要求纯浏览器云端协作' if zh else 'You Want Browser-Only Cloud Drip Sequences'}</h3>
+            <p>{'如果您的外贸业务员分布在不同城市且经常更换电脑，必须在任何浏览器登录云端后台统一管理多账号滴灌序列，Snov.io 的云端 SaaS 模式比本机桌面软件更方便跨设备协同。' if zh else 'Choose Snov.io when distributed reps switch computers frequently and need a browser-only workspace with hosted multi-step drip campaigns and cloud mailbox warm-up.'}</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:28px">
+          <span class="card-badge">{'📚 深度对比文档索引' if zh else '📚 IN-DEPTH COMPARISON PLAYBOOKS'}</span>
+          <h2 style="margin:8px 0 12px;font-size:22px">{'全部已发布的竞品替代与成本测算指南' if zh else 'All Published Alternative &amp; TCO Comparison Guides'}</h2>
+          <ul class="check-list" style="margin:0 0 16px">
+            <li><a href="{pfx}/docs/buyernova-vs-apollo-hunter-snov-comparison">{'BuyerNova vs Apollo、Hunter 与 Snov.io：外贸工厂如何选型' if zh else 'BuyerNova vs Apollo, Hunter and Snov.io: Which One Fits an Export Factory?'}</a></li>
+            <li><a href="{pfx}/docs/best-apollo-io-alternatives-for-export-factories-local-crm">{'2026 外贸工厂 Apollo.io 替代方案（本地 CRM 与多语种开发）' if zh else 'Best Apollo.io Alternatives for Export Factories &amp; Local CRM'}</a></li>
+            <li><a href="{pfx}/docs/hunter-io-vs-snov-io-vs-buyernova-b2b-buyer-research-comparison">{'Hunter.io vs Snov.io vs BuyerNova：B2B 买家研究与核验对比' if zh else 'Hunter.io vs Snov.io vs BuyerNova: B2B Buyer Research Comparison'}</a></li>
+            <li><a href="{pfx}/docs/best-lusha-alternatives-for-small-export-sales-teams-2026">{'2026 小型外贸团队 Lusha 替代方案对比' if zh else 'Best Lusha Alternatives for Small Export Sales Teams (2026)'}</a></li>
+            <li><a href="{pfx}/docs/apollo-vs-zoominfo-vs-buyernova-for-small-export-teams-2026">{'Apollo vs ZoomInfo vs BuyerNova：小团队外贸获客预算对比' if zh else 'Apollo vs ZoomInfo vs BuyerNova for Small Export Teams (2026)'}</a></li>
+            <li><a href="{pfx}/docs/best-7-local-first-b2b-crm-tools-for-export-sales-teams-2026">{'2026 年 7 款适合外贸团队的本地优先 B2B CRM 工具盘点' if zh else 'Best 7 Local-First B2B CRM Tools for Export Sales Teams (2026)'}</a></li>
+            <li><a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总拥有成本（TCO）测算：本地桌面 vs 云端 SaaS' if zh else 'Export CRM 3-Year TCO: Local Desktop vs Cloud SaaS'}</a></li>
+            <li><a href="{pfx}/docs/local-desktop-outreach-vs-cloud-email-blasters">{'自有企业邮本地桌面发信 vs 云端批量发信工具送达率对比' if zh else 'Local Desktop Outreach vs Cloud Email Blasters'}</a></li>
+          </ul>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸实证：' if zh else 'Empirical benchmark &amp; trust links: '}<a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达与回复实测基准（1,263 家）' if zh else '2026 Cold Email Deliverability Benchmark (1,263 Domains)'}</a> · <a href="{pfx}/security">{'本地优先安全架构' if zh else 'Local-First Security'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a> · <a href="{pfx}/solutions">{'外贸行业解决方案总览' if zh else 'Export Solutions Hub'}</a></p>
+          <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">{'作者与维护：Hugo He · 更新日期：' + LASTMOD_TOKEN if zh else 'Author: Hugo He · Updated ' + LASTMOD_TOKEN}</p>
+        </div>
+      </div>
+    </section>"""
+
+        alternatives_schema = {
+            "@type": "CollectionPage",
+            "name": "B2B 外贸获客与出口 CRM 替代方案对比枢纽" if zh else "B2B Prospecting & Export CRM Alternatives Hub",
+            "url": f"{site_url}{pfx}/alternatives",
+            "about": {"@id": f"{site_url}/#organization"},
+        }
+        alternatives_breadcrumb = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                {"@type": "ListItem", "position": 2, "name": "竞品对比枢纽" if zh else "Alternatives", "item": f"{site_url}{pfx}/alternatives"},
+            ],
+        }
+        write_page(
+            "/alternatives",
+            zh,
+            f"{'B2B 外贸获客与 CRM 竞品替代方案对比枢纽' if zh else 'B2B Prospecting & Export CRM Alternatives'} | {bname}",
+            (
+                "客观对比 Apollo.io、Hunter.io、Snov.io 与本地优先外贸 CRM BuyerNova 的数据存储、小语种覆盖与选型边界，汇总全部深度评测与 3 年 TCO 测算。"
+                if zh
+                else "Objective comparison of Apollo.io, Hunter.io, Snov.io, and local-first export CRM BuyerNova with clear when-to-choose-competitor boundaries and TCO guides."
+            ),
+            alternatives_body,
+            [alternatives_schema, alternatives_breadcrumb],
+            active_nav="alternatives",
+        )
+
+        # 3A-5. SOLUTIONS HUB (G-B6): /solutions (+ /zh/solutions)
+        sol_svg_caption = (
+            "BuyerNova 外贸场景方案矩阵：从欧洲小语种进口商开发与工厂本地 CRM 两大核心方案出发，覆盖化妆品、五金工具、独立站 DTC 与外贸 SOHO 工作流。"
+            if zh
+            else "BuyerNova export solution map: core playbooks for European multilingual importer discovery and local-first factory CRM, plus vertical workflows for cosmetics, hardware, indie DTC, and solo exporters."
+        )
+        solutions_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0007 BN-F-0036 BN-F-0041 BN-F-0048 BN-F-0070 BN-F-0205 -->
+    <section class="hero" style="padding-bottom:24px">
+      <div class="container">
+        <div class="eyebrow">🧭 {'外贸行业与市场方案总览 · 更新于 ' + LASTMOD_TOKEN + ' · 维护者：Hugo He' if zh else 'EXPORT SOLUTIONS HUB · Updated ' + LASTMOD_TOKEN + ' · Maintained by Hugo He'}</div>
+        <h1>{'B2B 外贸买家研究与本地化出口 CRM 解决方案' if zh else 'B2B Buyer Research &amp; Local-First Export CRM Solutions'}</h1>
+        <p class="hero-sub">{'不同出口团队面临完全不同的获客瓶颈：开发欧洲德法西意荷波小语种进口商，难点在母语关键词与法定主体页核验；而 OEM/ODM 工厂与多产线外贸团队，难点在防止离职飞单、多品牌隔离发信与保守养号。以下汇总 BuyerNova 全部已验证的地域与行业落地工作流。' if zh else 'Different export teams face different bottlenecks. Finding European regional importers requires native-language queries and statutory legal-notice verification, while OEM/ODM factories need local SQLite asset ownership, multi-brand workspace isolation, and conservative mailbox pacing. Browse our flagship regional and operational export playbooks below.'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="{pfx}/solutions/europe-b2b-importer-discovery">🇪🇺 {'欧洲小语种进口商开发方案 →' if zh else 'Europe B2B Importer Discovery →'}</a>
+          <a class="btn btn-secondary" href="{pfx}/solutions/export-factory-local-crm">🏭 {'外贸工厂本地化 CRM 方案 →' if zh else 'Export Factory Local-First CRM →'}</a>
+          <a class="btn btn-secondary" href="{pfx}/download">⬇️ {'免费下载试搜 3 次 →' if zh else 'Download Free (3 Searches) →'}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>{'两大旗舰解决方案' if zh else 'Two Flagship Export Solutions'}</h2>
+          <p>{'每套方案均包含真实工作流步骤、参数核验表、发信护域规则与可直接在桌面端复现的本地配置。' if zh else 'Each flagship solution includes verified workflow steps, decision tables, deliverability guardrails, and local desktop configuration guides.'}</p>
+        </div>
+        <div class="bento-grid">
+          <div class="card" style="border:1.5px solid var(--accent)">
+            <span class="card-badge">SOLUTION 01 · REGIONAL MARKETS</span>
+            <h3><a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与区域批发商开发方案' if zh else 'Europe B2B Importer &amp; Wholesaler Discovery'}</a></h3>
+            <p>{'覆盖德国、法国、西班牙、意大利、荷兰与波兰 6 大市场。用 24 国母语检索本土批发商公开官网，结合欧盟法定信息页（Impressum、Mentions legales、Aviso Legal、Note Legali）提取决策人，并在本机完成 MX/SMTP 核验。' if zh else 'Built for Germany, France, Spain, Italy, the Netherlands, and Poland. Research regional wholesalers in 24 native languages, verify decision-makers via statutory legal-notice pages (Impressum, Mentions legales, Aviso Legal, Note Legali), and run local MX/SMTP checks before sending.'}</p>
+            <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/europe-b2b-importer-discovery">{'进入欧洲小语种开发方案 →' if zh else 'Open Europe Discovery Playbook →'}</a></p>
+          </div>
+          <div class="card" style="border:1.5px solid var(--accent)">
+            <span class="card-badge">SOLUTION 02 · OEM / ODM FACTORIES</span>
+            <h3><a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM &amp; Multi-Workspace'}</a></h3>
+            <p>{'面向制造型工厂与工贸一体团队。所有买家档案、报价与附件留在公司本机 SQLite 硬盘（零云端上传防飞单），支持多品牌独立工作区与发件抬头隔离、8 语种实时界面切换，以及 30 封/天（每周 +10）保守养号。' if zh else 'Designed for OEM/ODM manufacturers and trading teams. Keep buyer dossiers, quotes, and attachments inside local SQLite WAL databases on company hardware, isolate multiple product lines across separate workspaces, and enforce 30/day (+10/week) mailbox protection.'}</p>
+            <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/export-factory-local-crm">{'进入工厂本地 CRM 方案 →' if zh else 'Open Factory Local CRM Playbook →'}</a></p>
+          </div>
+        </div>
+
+        <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 820 140" width="100%" height="auto" role="img" aria-label="{esc(sol_svg_caption)}">
+            <rect x="12" y="20" width="184" height="98" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="104" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1. Native Research</text>
+            <text x="104" y="76" text-anchor="middle" font-size="11" fill="#475569">24 languages + EU Impressum</text>
+
+            <rect x="216" y="20" width="184" height="98" rx="10" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.5"/>
+            <text x="308" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2. Local Pre-Check</text>
+            <text x="308" y="76" text-anchor="middle" font-size="11" fill="#475569">MX + SMTP + RFC 7505 Null MX</text>
+
+            <rect x="420" y="20" width="184" height="98" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="512" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3. Safe Outreach</text>
+            <text x="512" y="76" text-anchor="middle" font-size="11" fill="#475569">30/day (+10/wk) + 5% pause</text>
+
+            <rect x="624" y="20" width="184" height="98" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="716" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">4. Local SQLite CRM</text>
+            <text x="716" y="76" text-anchor="middle" font-size="11" fill="#475569">Quotes + IMAP + Audit Log</text>
+          </svg>
+          <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{esc(sol_svg_caption)}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <h2>{'按团队规模与垂直行业匹配指南' if zh else 'Match Your Team Size &amp; Export Vertical'}</h2>
+          <p>{'遵循 <a href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32000L0031" target="_blank" rel="noopener">EU e-Commerce Directive (2000/31/EC)</a> 公开商事透明原则与 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> 邮件认证标准，选择最契合贵司业务线的实战指南。' if zh else 'Grounded in <a href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32000L0031" target="_blank" rel="noopener">EU e-Commerce Directive (2000/31/EC)</a> public business disclosures and <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> email authentication standards.'}</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{'团队类型 / 行业' if zh else 'Team / Export Vertical'}</th>
+                <th>{'核心痛点' if zh else 'Primary Bottleneck'}</th>
+                <th>{'推荐方案与指南' if zh else 'Recommended Playbook'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>{'欧洲小语种 B2B 开发' if zh else 'European Multilingual B2B'}</strong></td>
+                <td>{'英文大词竞争饱和，德法西意本土进口商难触达' if zh else 'Saturated English queries miss regional EU importers'}</td>
+                <td><a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'OEM / ODM 制造工厂' if zh else 'OEM / ODM Export Factories'}</strong></td>
+                <td>{'多条产线防串号、业务员离职防带走客户资产' if zh else 'Preventing CRM data loss and isolating product lines'}</td>
+                <td><a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂本地化 CRM 与多工作区方案' if zh else 'Export Factory Local-First CRM'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'化妆品与护肤品出口' if zh else 'Cosmetics &amp; Skincare Exporters'}</strong></td>
+                <td>{'独立品牌与区域代理商筛选、合规邮件触达' if zh else 'Finding indie beauty brands and regional distributors'}</td>
+                <td><a href="{pfx}/docs/cosmetics-skincare-export-buyer-discovery-guide">{'美妆护肤品外贸买家开发指南' if zh else 'Cosmetics &amp; Skincare Buyer Discovery Guide'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'五金工具与工业经销' if zh else 'Hardware &amp; Industrial Tools'}</strong></td>
+                <td>{'区域五金批发商与渠道代理多步专业跟进' if zh else 'Reaching regional hardware distributors cleanly'}</td>
+                <td><a href="{pfx}/docs/hardware-tools-b2b-distributor-outreach-guide">{'五金工具 B2B 经销商开发指南' if zh else 'Hardware Tools Distributor Outreach Guide'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'独立站 DTC / Shopify 品牌开发' if zh else 'Indie DTC &amp; Shopify Brands'}</strong></td>
+                <td>{'绕过平台内卷，直接联系海外成长型 DTC 品牌创始人' if zh else 'Connecting with growing overseas DTC brands directly'}</td>
+                <td><a href="{pfx}/docs/find-indie-dtc-shopify-buyers-for-export-factories">{'外贸工厂开发海外独立站 DTC 买家指南' if zh else 'Find Indie DTC &amp; Shopify Buyers Guide'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'1 人外贸 SOHO 团队' if zh else '1-Person Export SOHO'}</strong></td>
+                <td>{'低预算兼顾客户研究、发信保护与日常跟进台账' if zh else 'Running research, safe sending, and CRM on a lean budget'}</td>
+                <td><a href="{pfx}/docs/export-soho-1-person-crm-and-outreach-system">{'外贸 SOHO 1 人本地化 CRM 与获客系统搭建指南' if zh else 'Export SOHO 1-Person CRM &amp; Outreach System'}</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <span class="card-badge">{'📊 实证与延伸入口' if zh else '📊 BENCHMARKS &amp; NEXT STEPS'}</span>
+          <p style="margin:8px 0 12px;font-size:14.5px;color:var(--muted)">{'发信前可先对照我们的 ' if zh else 'Before launching your first campaign, review our '}<a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 B2B 外贸开发信送达率与回复实测基准（1,263 家）' if zh else '2026 B2B Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)'}</a>{'，或在 ' if zh else ', compare cloud options in the '}<a href="{pfx}/alternatives">{'竞品替代方案对比枢纽' if zh else 'Alternatives Hub'}</a>{' 与 ' if zh else ' and '}<a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a>{' 中核验架构边界。' if zh else ' before downloading.'}</p>
+          <p style="margin:0;font-size:12.5px;color:var(--muted)">{'作者与维护：Hugo He · 更新日期：' + LASTMOD_TOKEN if zh else 'Author: Hugo He · Updated ' + LASTMOD_TOKEN}</p>
+        </div>
+      </div>
+    </section>"""
+
+        solutions_schema = {
+            "@type": "CollectionPage",
+            "name": "B2B 外贸买家研究与本地化出口 CRM 解决方案" if zh else "B2B Buyer Research & Local-First Export CRM Solutions",
+            "url": f"{site_url}{pfx}/solutions",
+            "about": {"@id": f"{site_url}/#organization"},
+        }
+        solutions_breadcrumb = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                {"@type": "ListItem", "position": 2, "name": "解决方案" if zh else "Solutions", "item": f"{site_url}{pfx}/solutions"},
+            ],
+        }
+        write_page(
+            "/solutions",
+            zh,
+            f"{'B2B 外贸获客与本地化出口 CRM 解决方案总览' if zh else 'B2B Export Buyer Research & Local CRM Solutions'} | {bname}",
+            (
+                "浏览 BuyerNova 全部外贸 B2B 解决方案：欧洲 6 国小语种进口商开发、外贸工厂本地 SQLite CRM 多工作区隔离，以及美妆、五金与 SOHO 行业实战工作流。"
+                if zh
+                else "Explore BuyerNova B2B export solutions: Europe multilingual importer discovery, local-first export factory SQLite CRM, and vertical export workflows."
+            ),
+            solutions_body,
+            [solutions_schema, solutions_breadcrumb],
+            active_nav="solutions",
         )
 
         # 3B. FLAGSHIP USE-CASE LANDING PAGE: /solutions/europe-b2b-importer-discovery
@@ -2625,7 +3097,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>主攻欧洲德法西意荷波小语种市场？查看 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商与区域批发商开发方案</a>；外贸工厂与工贸一体团队想防止业务员离职带走客户名单并隔离多条产线，查看 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 与客户开发方案</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a>；需要 5 席团队版演示欢迎前往 <a href="/zh/contact">联系我们与预约演示页</a>。' if zh else '<strong>Use-case playbooks &amp; pre-send tools:</strong> Targeting Europe? Read our <a href="/solutions/europe-b2b-importer-discovery">Europe B2B Importer Discovery playbook</a>. Running an OEM/ODM manufacturing sales team? See our <a href="/solutions/export-factory-local-crm">Local-First Export Factory CRM &amp; Buyer Research solution</a>. Checking your sending domain first? Run our <a href="/tools">Free B2B Email Compliance Toolbox</a>, or <a href="/contact">request a 5-seat team walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/alternatives">外贸获客与 CRM 竞品对比枢纽</a>、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a> 或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a> and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), compare cloud models in our <a href="/alternatives">B2B CRM &amp; Prospecting Alternatives Hub</a>, inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
           <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{'<strong>3 秒自动发码结账：</strong>通过 Creem 在线支持支付宝（Alipay）、Apple Pay、Google Pay 与国际信用卡一次性付款，无自动续费，付款成功页 3 秒自动签发 BNO 激活口令。下单前可查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">激活中心</a>，或阅读 <a href="/zh/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">自有企业邮 vs 云端批量发信工具 12 个月成本对比</a>。' if zh else '<strong>3-Second Automated Creem Checkout:</strong> Pay once with Alipay, Apple Pay, Google Pay, or Card with zero auto-renewal and receive your automated BNO activation pass in 3 seconds. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a>, jump to <a href="/activate">Activation Center</a>, or read our <a href="/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">12-month cost comparison of corporate mailboxes vs. cloud blasters</a>.'}</p>
           <p style="margin:0;font-size:12.5px;color:var(--muted)">{'<strong>结账与本地安全标准：</strong>支付宝（Alipay）、Apple Pay、Google Pay 与信用卡在线结账及 3 秒自动发码基于 <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem 官方支付与 Webhook 接口</a>；本地客户档案采用 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL 模式</a>，邮箱凭证通过 <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> 与 <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a> 本机加密。' if zh else '<strong>Checkout &amp; Local Security Standards:</strong> Alipay, Apple Pay, Google Pay, and Card billing with 3-second automated key delivery runs on <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem Checkout &amp; Webhooks</a>. Local CRM records use <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL mode</a>, and mailbox credentials are encrypted locally via <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a>.'}</p>
         </div>
@@ -3095,7 +3567,7 @@ def build_site() -> None:
           </div>
         </div>
         <div class="card" style="margin-bottom:24px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
-          <p style="margin:0;font-size:14px">{'<strong>旗舰行业实战方案：</strong>' if zh else '<strong>Flagship Industry Solutions: </strong>'}<a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与区域批发商开发方案' if zh else 'Europe B2B Importer Discovery (24 Native Languages & EU Legal Notice Pages)'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Buyer Research (SQLite + Multi-Workspace)'}</a></p>
+          <p style="margin:0;font-size:14px">{'<strong>旗舰方案与研究枢纽：</strong>' if zh else '<strong>Flagship Hubs &amp; Research: </strong>'}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/alternatives">{'Apollo / Hunter / Snov 竞品对比枢纽' if zh else 'B2B CRM &amp; Prospecting Alternatives Hub'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达与回复实测基准（1,263 家）' if zh else '2026 Cold Email Deliverability Benchmark (1,263 Domains)'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
         </div>
         <div class="bento-grid">{doc_cards}</div>
       </div>
@@ -4488,13 +4960,14 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             art_url = f"{site_url}{pfx}/docs/{a['slug']}"
             art_schema = [
                 {
-                    "@type": "TechArticle",
+                    "@type": "Article" if a["slug"] == "b2b-cold-email-real-world-deliverability-reply-benchmark-2026" else "TechArticle",
                     "headline": a["titleZh"] if zh else a["titleEn"],
                     "description": a["summaryZh"] if zh else a["summaryEn"],
-                    "datePublished": a["datePublished"],
-                    "dateModified": a["dateModified"],
-                    "author": {"@type": "Person", "name": brand["founderName"]},
+                    "datePublished": f"{a['datePublished']}T00:00:00+08:00",
+                    "dateModified": f"{a['dateModified']}T00:00:00+08:00",
+                    "author": {"@type": "Person", "name": brand["founderName"], "url": f"{site_url}{pfx}/about"},
                     "publisher": {"@id": f"{site_url}/#organization"},
+                    "image": f"{site_url}/assets/og-card.svg",
                     "mainEntityOfPage": art_url,
                 },
                 {
@@ -4506,6 +4979,85 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                     ],
                 },
             ]
+            if a["slug"] == "b2b-cold-email-real-world-deliverability-reply-benchmark-2026":
+                art_schema.append(
+                    {
+                        "@type": "Dataset",
+                        "name": (
+                            "2026 B2B 外贸开发信匿名汇总送达与回复基准数据集（1,263 家海外买家域名）"
+                            if zh
+                            else "2026 Anonymized B2B Export Cold Email Deliverability & Reply Benchmark Dataset (1,263 Buyer Domains)"
+                        ),
+                        "description": a["summaryZh"] if zh else a["summaryEn"],
+                        "url": art_url,
+                        "creator": {"@id": f"{site_url}/#organization"},
+                        "temporalCoverage": "2026-11-30/2026-12-13",
+                        "measurementTechnique": "Read-only SQLite aggregate COUNT and GROUP BY queries over anonymized B2B manufacturing export outreach logs.",
+                        "variableMeasured": [
+                            "Hard bounce rate by local DNS MX and SMTP verification tier",
+                            "Inbound reply classification (human commercial intent, out-of-office auto-reply, opt-out, helpdesk bot)",
+                            "SMTP 5xx enhanced status code distribution (RFC 3463)",
+                            "Top-level domain geographic response patterns",
+                        ],
+                        "isAccessibleForFree": True,
+                        "license": "https://creativecommons.org/licenses/by/4.0/",
+                    }
+                )
+                art_schema.append(
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "2026 年外贸 B2B 开发信的硬退信率控制在多少才安全？" if zh else "What is a healthy hard bounce rate for B2B cold email in 2026?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": (
+                                        "经核验后的发信硬退信率应控制在 2% 以内，并设置 5% 硬退信自动熔断暂停。在本次 1,263 家实测中，未核验发信的硬退信率高达 6.20%，而启用本地 MX 与 SMTP 核验后降至 1.02%（SMTP 有效确认组为 0.00%）。"
+                                        if zh
+                                        else "Keep hard bounces below 2% on verified sends and enforce an automatic pause at 5%. In our 1,263-domain dataset, unverified sends bounced at 6.20%, while local MX and SMTP verification reduced the combined post-gate hard bounce rate to 1.02% (and 0.00% on SMTP-confirmed valid addresses)."
+                                    ),
+                                },
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "为什么消息级意向回复率（1.58%）高于独立账号意向率（0.71%）？" if zh else "Why is there a gap between message-level reply rate (1.58%) and unique account reply rate (0.71%)?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": (
+                                        "高意向外贸买家在同一商机中通常会往返多封邮件沟通规格与报价。同时披露消息级（20/1,263 = 1.58%）与独立账号级（9/1,263 = 0.71%）可以避免虚高指标误导判断。"
+                                        if zh
+                                        else "Engaged B2B buyers frequently send multiple replies in the same negotiation thread. Reporting both metrics prevents inflated benchmarks: 9 distinct commercial accounts generated 20 human-intent messages across 1,263 initial contacts within 14 days."
+                                    ),
+                                },
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "外贸开发信收到的回信里，自动回复和噪声占多大比例？" if zh else "How much of B2B cold email reply volume is actually automated noise?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": (
+                                        "在 36 条入站回信中，25.0% 为非真人自动消息（7 条 OOO 休假自动回复 + 2 条工单机器人），19.4%（7 条）为明确退订或礼貌婉拒，55.6%（20 条）为真实商业意向。"
+                                        if zh
+                                        else "Exactly 25.0% of the 36 inbound replies in this dataset were non-human (7 out-of-office auto-replies and 2 automated helpdesk bots), while 19.4% (7 messages) were explicit opt-outs or polite declines and 55.6% (20 messages) were genuine commercial inquiries."
+                                    ),
+                                },
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "外贸团队如何在自己电脑上复现这套送达率保护流程？" if zh else "How can an export team reproduce these deliverability guardrails locally?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": (
+                                        "先用免费域名邮箱健康体检工具核验 SPF/DKIM/DMARC，再用开发信垃圾词检测器检查正文，最后在 BuyerNova 桌面端开启本地 MX/SMTP 核验与 30 封/天（每周 +10）保守阶梯养号。"
+                                        if zh
+                                        else "Validate SPF, DKIM, and DMARC with our Free Domain Health Checker, audit copy with the Cold Email Deliverability Checker, and run local MX/SMTP verification with conservative 30/day (+10/week) pacing inside BuyerNova Desktop."
+                                    ),
+                                },
+                            },
+                        ],
+                    }
+                )
 
             same_cat = [x for x in articles if x["slug"] != a["slug"] and x["categoryEn"] == a["categoryEn"]]
             others = [x for x in articles if x["slug"] != a["slug"] and x not in same_cat]
@@ -4516,9 +5068,9 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                 for x in related
             )
             share_takeaway = (
-                f"{a['titleZh']} — {a['summaryZh']} ({art_url})"
+                f"{a['titleZh']} - {a['summaryZh']} ({art_url})"
                 if zh
-                else f"{a['titleEn']} — {a['summaryEn']} ({art_url})"
+                else f"{a['titleEn']} - {a['summaryEn']} ({art_url})"
             )
             art_body = f"""
     <article class="section">
@@ -4824,6 +5376,9 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [BuyerNova (latest {dl['latestVersion']})]({site_url}/products/buyer-radar): Local-first B2B buyer research & export CRM desktop software with multilingual public discovery, pre-send email syntax/MX verification, conservative multi-brand 1-to-1 outreach (30/day start, +10/week), Full-Text Sent Mail Ledger, and Windows/macOS parity.",
         f"- [Official Download & Install Guide (v{dl['latestVersion']})]({site_url}/download): OS auto-detection, direct macOS (.dmg) and Windows x64 (.zip) GitHub Releases installers, SHA-256 checksums, system requirements, and Gatekeeper / SmartScreen first-launch steps.",
         f"- [Local-First Data & Security Architecture]({site_url}/security): Code-verified local SQLite WAL storage, zero cloud CRM upload, 127.0.0.1 loopback server, macOS Keychain & Windows DPAPI credential storage, direct SMTP/IMAP warm-up guardrails, and offline ECDSA P-256 licensing.",
+        f"- [About BuyerNova (EN)]({site_url}/about): Why BuyerNova is built as a Local-First B2B Buyer Research & Export CRM with local SQLite ownership, direct SMTP/IMAP sending, transparent one-time pricing, and the MIT open-source open-backlink-kit companion toolkit.",
+        f"- [B2B Prospecting & Export CRM Alternatives Hub (EN)]({site_url}/alternatives): Objective workflow comparison of cloud contact databases (Apollo.io, Hunter.io, Snov.io) vs. local-first desktop export CRM with explicit when-to-choose-competitor boundaries.",
+        f"- [Export Solutions Hub (EN)]({site_url}/solutions): Directory of BuyerNova industry and regional export workflows linking to Europe B2B Importer Discovery and Local-First Export Factory CRM playbooks.",
         f"- [Europe B2B Importer Discovery (EN)]({site_url}/solutions/europe-b2b-importer-discovery): Flagship use-case page for finding European B2B importers and wholesalers in 24 native languages with a 6-country keyword and statutory legal-notice table (Impressum, Mentions légales, Aviso Legal, Note Legali), local MX/SMTP pre-check, and SQLite export CRM.",
         f"- [欧洲小语种外贸客户开发方案 (ZH)]({site_url}/zh/solutions/europe-b2b-importer-discovery): 面向中国外贸工厂与 SOHO 的欧洲德/法/西/意/荷/波本土进口商与区域批发商开发方案。",
         f"- [Local-First Export Factory CRM & Buyer Research (EN)]({site_url}/solutions/export-factory-local-crm): Flagship use-case page for manufacturing and OEM/ODM export sales teams covering local SQLite ownership, macOS Keychain / Windows DPAPI encryption, isolated multi-workspace daemon, 50% new-buyer quota guard, 8-language UI switcher, and 30/day (+10/week) outreach pacing.",

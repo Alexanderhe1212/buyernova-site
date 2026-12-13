@@ -1409,6 +1409,7 @@ def build_site() -> None:
         <div class="hero-ctas">
           <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'免费下载 Windows 10/11 (.zip)' if zh else 'Free Download Windows x64 (.zip)'}</a>
           <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'免费下载 macOS (.dmg)' if zh else 'Free Download macOS (.dmg)'}</a>
+          <a class="btn btn-secondary" href="https://youtu.be/xgThXumO9Nk" target="_blank" rel="noopener">🎬 {'观看 48 秒官方演示 ↗' if zh else 'Watch 48s Official Demo ↗'}</a>
           <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 开通 24h 体验卡' if zh else '24-Hour Pass ($9)'}</a>
           <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格方案 →' if zh else 'Compare Pricing →'}</a>
         </div>
@@ -1458,18 +1459,21 @@ def build_site() -> None:
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
             <a class="btn btn-primary btn-sm" href="{pfx}/activate?plan=trial">⚡ {'¥39 开通 24h 体验卡（48h 全额抵扣）→' if zh else 'Start 24-Hour Pass ($9, 48h Credit) →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/pricing">💳 {'查看专业年卡与 5 席团队版 →' if zh else 'Compare Pro & 5-Seat Team Plans →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">📊 {'查看 1-10 人团队 3 年 TCO 实算表 →' if zh else 'See 3-Year TCO Math (1-10 Reps) →'}</a>
           </div>
         </div>
 
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.28);background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(37,99,235,0.04))">
-          <span class="card-badge">{'🧰 发信前免费自检 · 合规与激活路径' if zh else '🧰 FREE PRE-SEND CHECKLIST & VERIFIED PATHS'}</span>
-          <h3 style="margin:8px 0 6px">{'先用免费工具自检域名，再下载或开通正式授权' if zh else 'Check Your Domain Free, Then Download or Activate'}</h3>
-          <p style="margin:0 0 12px;color:var(--muted);font-size:14px">{'发信前建议先通过我们的 3 合 1 免费外贸邮箱合规工具箱核验企业邮 SPF / DKIM / DMARC 与开发信文案；需要直接开通授权、核验安装包哈希或查阅本地数据隐私承诺，请按需直达：' if zh else 'Before sending your first outreach sequence, verify your corporate SPF / DKIM / DMARC records and draft copy with our free browser toolbox, or jump directly to activation and release verification:'}</p>
+          <span class="card-badge">{'🧰 发信前 1 秒体检 · 48 秒视频演示与合规路径' if zh else '🧰 1-SECOND PRE-SEND CHECK · 48S DEMO & VERIFIED PATHS'}</span>
+          <h3 style="margin:8px 0 6px">{'先看 48 秒实机演示、用 1 秒开发信体检器查文案，再下载或开通授权' if zh else 'Watch the 48s Demo, Run the 1s Cold Email Checker, Then Download'}</h3>
+          <p style="margin:0 0 12px;color:var(--muted);font-size:14px">{'发信前建议先用新上线的 1 秒开发信防垃圾箱与去 AI 味体检器排查文案风险，并核验企业邮 SPF / DKIM / DMARC 记录；想先看软件真实工作流，可点开 48 秒官方演示视频：' if zh else 'Before sending your first sequence, run your draft through our new 1-second Cold Email Spam-Risk & AI-Slop Checker, verify corporate SPF / DKIM / DMARC records, or preview the workflow in our 48-second official demo video:'}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-            <a class="btn btn-primary btn-sm" href="{pfx}/tools">🧰 {'使用 3 合 1 免费外贸邮箱合规工具箱 →' if zh else 'Open 3-in-1 Free Email Compliance Toolbox →'}</a>
+            <a class="btn btn-primary btn-sm" href="{pfx}/tools#email-copy-checker">⚡ {'打开 1 秒开发信防垃圾箱与去 AI 味体检器 →' if zh else 'Run 1-Second Cold Email Spam-Risk &amp; AI-Slop Checker →'}</a>
+            <a class="btn btn-secondary btn-sm" href="https://youtu.be/xgThXumO9Nk" target="_blank" rel="noopener">🎬 {'观看 48 秒官方产品演示 (YouTube) ↗' if zh else 'Watch 48s Official Demo Video (YouTube) ↗'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/null-mx-catch-all-smtp-email-verification-guide">{'空 MX 与全收域 SMTP 核验指南' if zh else 'Null MX &amp; Catch-All SMTP Verification Guide'}</a> · <a href="{pfx}/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">{'自有企业邮 vs 云端批量发信工具对比' if zh else 'Corporate Mailbox vs. Cloud Blaster Guide'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/null-mx-catch-all-smtp-email-verification-guide">{'空 MX 与全收域 SMTP 核验指南' if zh else 'Null MX &amp; Catch-All SMTP Verification Guide'}</a> · <a href="{pfx}/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">{'自有企业邮 vs 云端批量发信工具对比' if zh else 'Corporate Mailbox vs. Cloud Blaster Guide'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>

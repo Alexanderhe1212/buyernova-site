@@ -109,8 +109,10 @@ All BuyerNova web tools require zero account registration and run locally in the
 - Apollo.io Alternative for Europe & Local Export CRM: https://buyernova.com/alternatives/apollo (ZH: https://buyernova.com/zh/alternatives/apollo)
 - Hunter.io Alternative (Local Export CRM & Own SMTP): https://buyernova.com/alternatives/hunter (ZH: https://buyernova.com/zh/alternatives/hunter)
 - Snov.io Alternative (Local SQLite Desktop CRM): https://buyernova.com/alternatives/snov (ZH: https://buyernova.com/zh/alternatives/snov)
-- Europe B2B Importer Discovery Playbook: https://buyernova.com/solutions/europe-b2b-importer-discovery
-- Local-First Export Factory CRM Solution: https://buyernova.com/solutions/export-factory-local-crm
+- Europe B2B Importer Discovery Playbook: https://buyernova.com/solutions/europe-b2b-importer-discovery (ZH: https://buyernova.com/zh/solutions/europe-b2b-importer-discovery)
+- DACH B2B Distributor Outreach & Impressum Guide: https://buyernova.com/solutions/dach-b2b-distributor-outreach (ZH: https://buyernova.com/zh/solutions/dach-b2b-distributor-outreach)
+- UK & US Wholesale Buyer Discovery & Direct SMTP Ramp: https://buyernova.com/solutions/uk-us-wholesale-buyer-discovery (ZH: https://buyernova.com/zh/solutions/uk-us-wholesale-buyer-discovery)
+- Local-First Export Factory CRM Solution: https://buyernova.com/solutions/export-factory-local-crm (ZH: https://buyernova.com/zh/solutions/export-factory-local-crm)
 - Pricing & Plans: https://buyernova.com/pricing
 - Machine-Code Activation: https://buyernova.com/activate
 - Technical Engineering Playbooks: https://buyernova.com/docs

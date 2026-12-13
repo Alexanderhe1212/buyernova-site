@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "37e875861ba3b119",
+    "fp": "d103ba27e7178780",
     "lastmod": "2026-12-13"
   },
   "/about": {
@@ -60,7 +60,7 @@
     "lastmod": "2026-12-11"
   },
   "/pricing": {
-    "fp": "058c1bbc37a8e3a4",
+    "fp": "eb428c1e084c5080",
     "lastmod": "2026-12-13"
   },
   "/privacy": {
@@ -72,7 +72,7 @@
     "lastmod": "2026-12-13"
   },
   "/products/buyer-radar": {
-    "fp": "c4f0a8e08958b925",
+    "fp": "e8a35a949551c532",
     "lastmod": "2026-12-13"
   },
   "/refund": {
@@ -84,7 +84,11 @@
     "lastmod": "2026-12-13"
   },
   "/solutions": {
-    "fp": "baa3769b8bd5df77",
+    "fp": "4847def4f2fe4b19",
+    "lastmod": "2026-12-13"
+  },
+  "/solutions/dach-b2b-distributor-outreach": {
+    "fp": "bac86ea7e4325847",
     "lastmod": "2026-12-13"
   },
   "/solutions/europe-b2b-importer-discovery": {
@@ -94,6 +98,10 @@
   "/solutions/export-factory-local-crm": {
     "fp": "8c21f652c6b2d7d2",
     "lastmod": "2026-12-10"
+  },
+  "/solutions/uk-us-wholesale-buyer-discovery": {
+    "fp": "24f333ed0b5cefe5",
+    "lastmod": "2026-12-13"
   },
   "/terms": {
     "fp": "227463cdda890beb",
@@ -120,7 +128,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh": {
-    "fp": "811478d3b3645b62",
+    "fp": "47b6021c319eb7dd",
     "lastmod": "2026-12-13"
   },
   "/zh/about": {
@@ -180,7 +188,7 @@
     "lastmod": "2026-12-11"
   },
   "/zh/pricing": {
-    "fp": "dad7a11fa3db7cac",
+    "fp": "9ab00b5172fb4077",
     "lastmod": "2026-12-13"
   },
   "/zh/privacy": {
@@ -192,7 +200,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh/products/buyer-radar": {
-    "fp": "0bda2c34a41568e0",
+    "fp": "c0030e5749777b7d",
     "lastmod": "2026-12-13"
   },
   "/zh/refund": {
@@ -204,7 +212,11 @@
     "lastmod": "2026-12-13"
   },
   "/zh/solutions": {
-    "fp": "64efbcad0e973546",
+    "fp": "056437f147dc4a12",
+    "lastmod": "2026-12-13"
+  },
+  "/zh/solutions/dach-b2b-distributor-outreach": {
+    "fp": "4d3d0123dab9f338",
     "lastmod": "2026-12-13"
   },
   "/zh/solutions/europe-b2b-importer-discovery": {
@@ -214,6 +226,10 @@
   "/zh/solutions/export-factory-local-crm": {
     "fp": "ed95aa98fb485c49",
     "lastmod": "2026-12-10"
+  },
+  "/zh/solutions/uk-us-wholesale-buyer-discovery": {
+    "fp": "8604cb2aaad3e89f",
+    "lastmod": "2026-12-13"
   },
   "/zh/terms": {
     "fp": "32b7b0979784ad71",

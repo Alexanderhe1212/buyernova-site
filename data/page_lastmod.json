@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "8909d6717521e6ea",
+    "fp": "49132aa92bad6876",
     "lastmod": "2026-12-13"
   },
   "/activate": {
@@ -23,29 +23,37 @@
     "fp": "6285e9283eae9197",
     "lastmod": "2026-12-13"
   },
+  "/download": {
+    "fp": "35dd7aea8356359e",
+    "lastmod": "2026-12-13"
+  },
   "/open-source": {
     "fp": "3dc4c3c17395513a",
     "lastmod": "2026-12-11"
   },
   "/pricing": {
-    "fp": "c1743831362f9aab",
-    "lastmod": "2026-12-11"
+    "fp": "36de6404c93145b2",
+    "lastmod": "2026-12-13"
   },
   "/privacy": {
     "fp": "b5610d21203befba",
     "lastmod": "2026-12-09"
   },
   "/products": {
-    "fp": "8ee793406a8f210b",
-    "lastmod": "2026-12-09"
+    "fp": "7900ac1ab0b1a3a0",
+    "lastmod": "2026-12-13"
   },
   "/products/buyer-radar": {
-    "fp": "24a6013183fcfb71",
+    "fp": "70dd19cc1c8c872a",
     "lastmod": "2026-12-13"
   },
   "/refund": {
     "fp": "f24f3877ae1e4240",
     "lastmod": "2026-12-09"
+  },
+  "/security": {
+    "fp": "537ef005a1b177d7",
+    "lastmod": "2026-12-13"
   },
   "/solutions/europe-b2b-importer-discovery": {
     "fp": "590a241c7272a087",
@@ -76,7 +84,7 @@
     "lastmod": "2026-12-08"
   },
   "/zh": {
-    "fp": "4a671d36f9a0a16d",
+    "fp": "db58fdf15595bda9",
     "lastmod": "2026-12-13"
   },
   "/zh/activate": {
@@ -99,29 +107,37 @@
     "fp": "696cfe4be3aca5bb",
     "lastmod": "2026-12-13"
   },
+  "/zh/download": {
+    "fp": "be69c25d200c890b",
+    "lastmod": "2026-12-13"
+  },
   "/zh/open-source": {
     "fp": "07f1d76cac03b1a1",
     "lastmod": "2026-12-11"
   },
   "/zh/pricing": {
-    "fp": "2d118573b52af0d3",
-    "lastmod": "2026-12-11"
+    "fp": "8ca7c6259e23535c",
+    "lastmod": "2026-12-13"
   },
   "/zh/privacy": {
     "fp": "226c0038d5460e5f",
     "lastmod": "2026-12-09"
   },
   "/zh/products": {
-    "fp": "db2ee670c784d264",
-    "lastmod": "2026-12-09"
+    "fp": "fbf8356e6c2cc783",
+    "lastmod": "2026-12-13"
   },
   "/zh/products/buyer-radar": {
-    "fp": "5c622d37b13d799d",
+    "fp": "092e9375da26ca10",
     "lastmod": "2026-12-13"
   },
   "/zh/refund": {
     "fp": "086f08800d549c9e",
     "lastmod": "2026-12-09"
+  },
+  "/zh/security": {
+    "fp": "3668b79529410e3f",
+    "lastmod": "2026-12-13"
   },
   "/zh/solutions/europe-b2b-importer-discovery": {
     "fp": "36d16b452b2b1891",

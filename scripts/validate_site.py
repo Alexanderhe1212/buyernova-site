@@ -79,8 +79,8 @@ def main() -> int:
     lastmods = [n.findtext("s:lastmod", "", ns) for n in sm_root.findall("s:url", ns)]
     url_lastmod = dict(zip(urls, lastmods))
     articles = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
-    # 18 bilingual static route pairs (payment success page is noindex and excluded) + articles
-    expected_urls = 36 + 2 * len(articles)
+    # 20 bilingual static route pairs (payment success page is noindex and excluded) + articles
+    expected_urls = 40 + 2 * len(articles)
     assert len(urls) == expected_urls and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm) for lm in lastmods), (
         f"Expected {expected_urls} YYYY-MM-DD sitemap URLs, got {len(urls)}"
     )
@@ -135,6 +135,14 @@ def main() -> int:
     err_p = PageInspector((DIST / "404.html").read_text(encoding="utf-8"))
     assert not err_p.canonical and err_p.robots == ["noindex, follow"], "404.html must be noindex without canonical"
     assert (DIST / "llms.txt").is_file() and (DIST / "llms-full.txt").is_file() and (DIST / "robots.txt").is_file(), "Missing llms.txt, llms-full.txt or robots.txt"
+    assert (DIST / "_redirects").is_file(), "Missing _redirects file"
+    redir_txt = (DIST / "_redirects").read_text(encoding="utf-8")
+    for req_rule in (
+        "/docs/best-apollo-io-alternatives /docs/best-apollo-io-alternatives-for-export-factories-local-crm 301",
+        "/blog /docs 301",
+        "/zh/blog /zh/docs 301",
+    ):
+        assert req_rule in redir_txt, f"Missing redirect rule in _redirects: {req_rule}"
     assert re.search(r"^Sitemap:\s*" + re.escape(site_url) + r"/sitemap\.xml$", (DIST / "robots.txt").read_text(), re.M)
     print(f"[OK] Validated all {len(urls)} bilingual pages, Schema.org JSON-LD, hreflang, internal links, llms.txt & 404 gate!")
     return 0

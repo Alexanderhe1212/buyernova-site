@@ -160,7 +160,7 @@ def build_site() -> None:
 
         nav_items = (
             [
-                ("/zh/products/buyer-radar", "下载软件", "radar"),
+                ("/zh/download", "下载软件", "download"),
                 ("/zh/pricing", "价格与授权", "pricing"),
                 ("/zh/docs", "实战教程", "docs"),
                 ("/zh/tools", "免费工具", "tools"),
@@ -169,7 +169,7 @@ def build_site() -> None:
             ]
             if zh
             else [
-                ("/products/buyer-radar", "Download", "radar"),
+                ("/download", "Download", "download"),
                 ("/pricing", "Pricing", "pricing"),
                 ("/docs", "Playbooks", "docs"),
                 ("/tools", "Free Tools", "tools"),
@@ -208,8 +208,10 @@ def build_site() -> None:
         <div class="footer-col">
           <p class="footer-h">{'软件' if zh else 'Software'}</p>
           <ul>
-            <li><a href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">{'下载 BuyerNova' if zh else 'Download BuyerNova'}</a></li>
-            <li><a href="{'/zh/products' if zh else '/products'}">{'产品介绍' if zh else 'Product Overview'}</a></li>
+            <li><a href="{'/zh/download' if zh else '/download'}">{'下载与安装指南 (macOS / Win)' if zh else 'Download &amp; Install Guide'}</a></li>
+            <li><a href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">{'BuyerNova 核心功能页' if zh else 'BuyerNova Desktop Features'}</a></li>
+            <li><a href="{'/zh/products' if zh else '/products'}">{'产品总览' if zh else 'Product Overview'}</a></li>
+            <li><a href="{'/zh/security' if zh else '/security'}">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a></li>
             <li><a href="{'/zh/open-source' if zh else '/open-source'}">{'GitHub 开源与下载中心' if zh else 'GitHub Open-Source Hub'}</a></li>
             <li><a href="{'/zh/changelog' if zh else '/changelog'}">{'版本迭代日志 (Changelog)' if zh else 'Release Changelog'}</a></li>
           </ul>
@@ -239,7 +241,7 @@ def build_site() -> None:
       </div>
       <div style="border-top:1px solid rgba(148,163,184,0.14);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
         <span>© 2026 {esc(bname)} · {'运营者：Hugo He（中国常州）' if zh else 'Operated by Hugo He, Changzhou, China'}. {'本地 SQLite 私有架构 · 一机一码 ECDSA 数字签名 · 年卡免费换机保障。' if zh else 'Local-First Privacy Architecture · ECDSA Hardware Licensing.'}</span>
-        <span><a href="{switch_href}">{switch_label}</a> · <a href="{'/zh/privacy' if zh else '/privacy'}">{'隐私政策' if zh else 'Privacy'}</a> · <a href="{'/zh/terms' if zh else '/terms'}">{'服务条款' if zh else 'Terms'}</a> · <a href="{'/zh/refund' if zh else '/refund'}">{'退款政策' if zh else 'Refunds'}</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
+        <span><a href="{switch_href}">{switch_label}</a> · <a href="{'/zh/security' if zh else '/security'}">{'数据安全' if zh else 'Security'}</a> · <a href="{'/zh/privacy' if zh else '/privacy'}">{'隐私政策' if zh else 'Privacy'}</a> · <a href="{'/zh/terms' if zh else '/terms'}">{'服务条款' if zh else 'Terms'}</a> · <a href="{'/zh/refund' if zh else '/refund'}">{'退款政策' if zh else 'Refunds'}</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
       </div>
     </div>
   </footer>"""
@@ -1022,16 +1024,16 @@ def build_site() -> None:
         <p class="hero-sub">{('本地优先 B2B 买家研究与外贸 CRM（macOS / Windows 桌面端）。用 24 国母语研究海外买家公开官网，本机完成 MX/SMTP 核验，按 30 封/天（每周 +10）保守阶梯与 5% 硬退信自动熔断安全跟进。' if zh else 'Local-First B2B Buyer Research & Export CRM for Mac and Windows. Search overseas buyers in 24 languages, verify DNS MX and SMTP locally, and run safe 30/day (+10/week) follow-ups with 5% hard-bounce auto-pause.')}</p>
         <div class="hero-ctas" id="bn-hero-ctas">
           <div class="shimmer-wrap magnetic" id="bn-cta-primary-wrap">
-            <a class="btn btn-primary btn-lg" href="{pfx}/products/buyer-radar">⬇️ {'免费下载体验（免激活码试搜 3 次）→' if zh else 'Download Free (3 Sandbox Searches - No Code Needed) →'}</a>
+            <a class="btn btn-primary btn-lg" href="{pfx}/download">⬇️ {'免费下载体验（免激活码试搜 3 次）→' if zh else 'Download Free (3 Sandbox Searches - No Code Needed) →'}</a>
           </div>
           <a class="btn btn-secondary btn-lg magnetic" href="{pfx}/tools">🧰 {'免费工具与 Chrome/Edge 插件 →' if zh else 'Free Tools &amp; Chrome/Edge Extension →'}</a>
           <a class="btn btn-secondary btn-lg magnetic" href="{pfx}/activate?plan=trial" data-direct-checkout="trial">⚡ {'¥39 开通 24h 体验卡' if zh else '24-Hour Pass ($9)'}</a>
         </div>
         <div class="hero-meta">
-          <span>✓ {'Windows 10/11 & macOS 12+ 独立安装包' if zh else 'Windows 10/11 & macOS 12+ Installers'}</span>
+          <span>✓ <a href="{pfx}/download" style="color:inherit;text-decoration:underline">{'Windows 10/11 & macOS 12+ 安装与校验指南' if zh else 'Windows 10/11 &amp; macOS 12+ Installers'}</a></span>
           <span>✓ {'30封/天 (+10/周) 保守阶梯养号' if zh else '30/day (+10/week) Safe Ramp'}</span>
           <span>✓ {'5% 硬退信自动熔断停发' if zh else '5% Hard-Bounce Auto-Pause'}</span>
-          <span>✓ {'本地 SQLite 私有存储' if zh else 'Local SQLite Storage'}</span>
+          <span>✓ <a href="{pfx}/security" style="color:inherit;text-decoration:underline">{'本地 SQLite 与安全架构说明' if zh else 'Local SQLite &amp; Security Architecture'}</a></span>
         </div>
         <div>
           <div class="live-ticker" id="bnLiveTicker">{'示例：🇩🇪 einkauf@kerzenhaus.example · MX 核验通过 → 已入本地 CRM' if zh else 'Example: 🇩🇪 einkauf@kerzenhaus.example · MX verified → added to local CRM'}</div>
@@ -1474,7 +1476,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
           <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/null-mx-catch-all-smtp-email-verification-guide">{'空 MX 与全收域 SMTP 核验指南' if zh else 'Null MX &amp; Catch-All SMTP Verification Guide'}</a> · <a href="{pfx}/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">{'自有企业邮 vs 云端批量发信工具对比' if zh else 'Corporate Mailbox vs. Cloud Blaster Guide'}</a></p>
-          <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
+          <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
     </section>
@@ -1511,6 +1513,10 @@ def build_site() -> None:
           <div class="eyebrow">🧩 {'产品' if zh else 'PRODUCT'}</div>
           <h1>{'BuyerNova：外贸买家研究与 CRM 桌面软件' if zh else 'BuyerNova: B2B Buyer Research & Export CRM'}</h1>
           <p>{'BuyerNova 是我们专注打造的外贸买家研究与出口 CRM 桌面软件，支持 macOS 与 Windows。所有买家档案、报价单与跟进记录均保存在本机 SQLite 数据库，按电脑机器码授权，新机免码试搜 3 次，无按月按席位续费锁定。' if zh else 'BuyerNova is our flagship local-first B2B buyer research and export CRM desktop application for macOS and Windows. All buyer records, quotes, and outreach notes stay in your local SQLite database, licensed per machine with 3 free sandbox searches and no monthly seat lock-in.'}</p>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+            <a class="btn btn-primary btn-sm" href="{pfx}/download">⬇️ {'下载安装包与安装指南 (macOS / Win) →' if zh else 'Download &amp; Install Guide (macOS / Win) →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/security">🔒 {'查看本地优先数据与安全架构 →' if zh else 'Read Local-First Data &amp; Security →'}</a>
+          </div>
         </div>
         <div class="bento-grid">{prod_cards}</div>
       </div>
@@ -1529,6 +1535,400 @@ def build_site() -> None:
             matrix_body,
             [software_schema],
             active_nav="products",
+        )
+
+        # 3A-1. OFFICIAL DOWNLOAD & INSTALL HUB: /download (+ /zh/download)
+        dl_mac_sha = dl.get("macosSha256", "")
+        dl_win_sha = dl.get("windowsSha256", "")
+        dl_ver = dl["latestVersion"]
+        dl_date = dl.get("releaseDate", "2026-12-11")
+        dl_release_tag_url = f"https://github.com/Alexanderhe1212/buyer-radar-releases/releases/tag/v{dl_ver}"
+        dl_mac_cmd = "shasum -a 256 ~/Downloads/Buyer-Radar-macOS.dmg"
+        dl_win_cmd = "Get-FileHash -Algorithm SHA256 \"$env:USERPROFILE\\Downloads\\Buyer-Radar-Windows-x64.zip\""
+        dl_svg_caption = (
+            f"BuyerNova v{dl_ver} 本地安装与 SHA-256 校验路径：从 GitHub Releases 下载官方包 → 核对 SHA256SUMS.txt → 本机首次放行并免码试搜 3 次。"
+            if zh
+            else f"BuyerNova v{dl_ver} verified desktop installation flow: download from GitHub Releases, verify SHA256SUMS.txt, allow first launch, and run 3 free sandbox searches."
+        )
+        dl_faqs = (
+            [
+                ("为什么 macOS 或 Windows 首次打开会提示未识别开发者？", "当前版本尚未购买 Apple Developer ID 公证与 Windows EV 代码签名，因此 macOS Gatekeeper 与 Windows Defender SmartScreen 会在首次运行时弹出常规提示。您可以先通过 GitHub Releases 官方 SHA256SUMS.txt 核对文件哈希值，再按本页步骤放行。"),
+                ("下载安装后必须先付费才能测试吗？", "不需要。每台新电脑安装后均可直接免费试搜 3 次，无需注册账号或输入激活码。如需用自己的产品词跑满 24 小时并测试发信，再按需选择 24 小时体验卡或年卡。"),
+                ("下载的安装包会把我的客户数据传到云端吗？", "不会。BuyerNova 桌面端把买家库与 CRM 数据保存在本机 SQLite 数据库中，邮箱凭证通过 macOS Keychain 或 Windows DPAPI 加密保存，不上传至任何云端 CRM 服务器。"),
+            ]
+            if zh
+            else [
+                ("Why do macOS Gatekeeper or Windows SmartScreen prompt on first launch?", "Current desktop releases are not yet signed with an Apple Developer ID notarization ticket or Windows EV certificate. Verify the downloaded file against the published GitHub Releases SHA256SUMS.txt digest, then use Open Anyway (macOS) or More info > Run anyway (Windows)."),
+                ("Can I test BuyerNova after downloading without buying a license?", "Yes. Every new machine includes 3 free live sandbox searches with no account signup or license key required. You can upgrade to a 24-Hour Pass ($9) or annual license only after verifying buyer results on your own keywords."),
+                ("Does the desktop installer upload my CRM contacts to a cloud server?", "No. BuyerNova stores buyer databases and CRM records locally in SQLite on your Mac or Windows drive and encrypts mailbox credentials via macOS Keychain or Windows DPAPI."),
+            ]
+        )
+        dl_faq_html = "".join(
+            f'<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px;font-size:17px">{esc(q)}</h3><p style="margin:0;color:var(--muted);font-size:14.5px">{esc(a)}</p></div>'
+            for q, a in dl_faqs
+        )
+        download_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0007 BN-F-0008 BN-F-0009 BN-F-0010 BN-F-0013 BN-F-0014 BN-F-0015 BN-F-0017 BN-F-0019 BN-F-0021 -->
+    <section class="hero" style="padding-bottom:24px" id="bnDownloadHub" data-zh="{'1' if zh else '0'}">
+      <div class="container">
+        <div class="eyebrow">⬇️ BuyerNova v{esc(dl_ver)} · {'官方安装包 · 更新于 ' + LASTMOD_TOKEN + ' · 维护者：Hugo He' if zh else 'Official Desktop Installers · Updated ' + LASTMOD_TOKEN + ' · Maintained by Hugo He'}</div>
+        <h1>{'下载 BuyerNova v' + esc(dl_ver) + '（macOS 与 Windows 官方安装包）' if zh else 'Download BuyerNova v' + esc(dl_ver) + ' for macOS &amp; Windows'}</h1>
+        <p class="hero-sub">{'获取 BuyerNova（本地优先 B2B 外贸买家研究与出口 CRM 桌面软件）最新官方安装包。本页自动识别您的操作系统，提供 GitHub Releases 直连下载、SHA-256 完整性校验值，以及 macOS Gatekeeper 与 Windows SmartScreen 首次放行步骤，新机安装后可免激活码直接免费试搜 3 次。' if zh else 'Get the latest official desktop installer for BuyerNova, a Local-First B2B Buyer Research &amp; Export CRM for macOS and Windows. This page detects your desktop OS automatically, links directly to GitHub Releases with published SHA-256 checksums, and walks through macOS Gatekeeper and Windows SmartScreen first-launch steps before your 3 free sandbox searches.'}</p>
+        <p id="bnDetectedOs" style="font-size:14px;font-weight:600;color:var(--accent);margin:0 0 14px">{'支持 macOS 12+（Apple Silicon / Intel）与 Windows 10/11 (x64)' if zh else 'Available for macOS 12+ (Apple Silicon &amp; Intel) and Windows 10/11 (x64)'}</p>
+        <div class="hero-ctas">
+          <a id="bnDlMacBtn" class="btn btn-primary btn-lg" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 安装包 (.dmg · 53.3 MB)' if zh else 'Download for macOS (.dmg, 53.3 MB)'}</a>
+          <a id="bnDlWinBtn" class="btn btn-secondary btn-lg" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">🪟 {'下载 Windows x64 便携包 (.zip · 25.5 MB)' if zh else 'Download for Windows x64 (.zip, 25.5 MB)'}</a>
+          <a class="btn btn-secondary btn-lg" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 {'SHA256SUMS.txt ↗' if zh else 'SHA256SUMS.txt ↗'}</a>
+        </div>
+        <div class="hero-meta">
+          <span>✓ {'新机免激活码试搜 3 次' if zh else '3 Free Sandbox Searches (No Key)'}</span>
+          <span>✓ {'数据存本机 SQLite，零云端上传' if zh else 'Local SQLite Storage, Zero Cloud Upload'}</span>
+          <span>✓ <a href="{pfx}/changelog" style="color:inherit;text-decoration:underline">{'查看 v' + esc(dl_ver) + ' 更新日志' if zh else 'Read v' + esc(dl_ver) + ' Changelog'}</a></span>
+          <span>✓ <a href="{pfx}/security" style="color:inherit;text-decoration:underline">{'本地优先安全架构' if zh else 'Local-First Security Architecture'}</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>{'平台规格、系统要求与 SHA-256 校验表' if zh else 'System Requirements &amp; Package Verification Matrix'}</h2>
+          <p>{'安装前可先核对文件体积与官方 ' if zh else 'Verify file size, OS requirements, and the published '}<a href="{esc(dl_release_tag_url)}" target="_blank" rel="noopener">GitHub Releases v{esc(dl_ver)}</a>{' 公布的 SHA-256 哈希值，确保安装包未经篡改。' if zh else ' SHA-256 digest before first launch.'}</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{'对比项' if zh else 'Attribute'}</th>
+                <th><strong>macOS (Apple Silicon &amp; Intel)</strong></th>
+                <th><strong>Windows 10 / 11 (x64)</strong></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>{'当前版本号与发布日' if zh else 'Latest Release'}</strong></td><td><a href="{esc(dl_release_tag_url)}" target="_blank" rel="noopener">v{esc(dl_ver)} ({esc(dl_date)})</a></td><td><a href="{esc(dl_release_tag_url)}" target="_blank" rel="noopener">v{esc(dl_ver)} ({esc(dl_date)})</a></td></tr>
+              <tr><td><strong>{'官方文件名与体积' if zh else 'Package &amp; Size'}</strong></td><td><a href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener"><code>Buyer-Radar-macOS.dmg</code></a> (53.3 MB, <a href="{esc(dl_release_tag_url)}" target="_blank" rel="noopener">GitHub Release</a>)</td><td><a href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener"><code>Buyer-Radar-Windows-x64.zip</code></a> (25.5 MB, <a href="{esc(dl_release_tag_url)}" target="_blank" rel="noopener">GitHub Release</a>)</td></tr>
+              <tr><td><strong>{'最低系统要求' if zh else 'OS Requirement'}</strong></td><td>{'macOS 12 Monterey 或更高版本（Apple Silicon 与 Intel）' if zh else 'macOS 12 Monterey or newer (Apple Silicon &amp; Intel)'}</td><td>{'Windows 10 / Windows 11 (x64)' if zh else 'Windows 10 or Windows 11 (x64)'}</td></tr>
+              <tr><td><strong>{'运行环境与浏览器' if zh else 'Runtime &amp; UI'}</strong></td><td>{'原生 .app 打包，使用系统 /usr/bin/python3，在独立窗口中打开本地工作台' if zh else 'Native .app bundle using system /usr/bin/python3; opens local workbench window'}</td><td>{'内置独立运行环境（无需另装 Python），支持 Edge / Chrome 独立应用窗口' if zh else 'Bundled standalone runtime (no separate Python install needed); Edge/Chrome app window'}</td></tr>
+              <tr><td><strong>{'本机数据目录' if zh else 'Local Data Path'}</strong></td><td><code>~/Library/Application Support/Buyer Radar</code></td><td><code>%LOCALAPPDATA%\\Buyer Radar</code></td></tr>
+              <tr><td><strong>{'首次打开系统提示' if zh else 'First-Launch Prompt'}</strong></td><td>{'尚未做 Apple 公证：按 ' if zh else 'Not yet Apple-notarized: follow '}<a href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac" target="_blank" rel="noopener">{'Apple Gatekeeper 官方指南' if zh else 'Apple Gatekeeper guide'}</a>{' 在「隐私与安全性」点「仍要打开」' if zh else ' via Privacy &amp; Security &gt; Open Anyway'}</td><td>{'未购 EV 签名：按 ' if zh else 'Unsigned build: follow '}<a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/" target="_blank" rel="noopener">{'Microsoft SmartScreen 文档' if zh else 'Microsoft SmartScreen docs'}</a>{' 点「更多信息」→「仍要运行」' if zh else ' via More info &gt; Run anyway'}</td></tr>
+              <tr><td><strong><a href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">SHA-256</a></strong></td><td><code style="word-break:break-all;font-size:12px">{esc(dl_mac_sha)}</code></td><td><code style="word-break:break-all;font-size:12px">{esc(dl_win_sha)}</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 840 130" width="100%" height="auto" role="img" aria-label="{esc(dl_svg_caption)}">
+            <rect x="10" y="20" width="185" height="90" rx="10" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.5"/>
+            <text x="102" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1. GitHub Releases</text>
+            <text x="102" y="78" text-anchor="middle" font-size="11.5" fill="#475569">macOS .dmg / Win .zip</text>
+            <line x1="195" y1="65" x2="225" y2="65" stroke="#0a7b68" stroke-width="2"/>
+            <rect x="225" y="20" width="185" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="317" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2. Verify SHA-256</text>
+            <text x="317" y="78" text-anchor="middle" font-size="11.5" fill="#475569">Match SHA256SUMS.txt</text>
+            <line x1="410" y1="65" x2="440" y2="65" stroke="#2563eb" stroke-width="2"/>
+            <rect x="440" y="20" width="185" height="90" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="532" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. OS First Launch</text>
+            <text x="532" y="78" text-anchor="middle" font-size="11.5" fill="#475569">Gatekeeper / SmartScreen</text>
+            <line x1="625" y1="65" x2="655" y2="65" stroke="#ca8a04" stroke-width="2"/>
+            <rect x="655" y="20" width="175" height="90" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="742" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">4. Local Workbench</text>
+            <text x="742" y="78" text-anchor="middle" font-size="11.5" fill="#475569">3 Free Searches + SQLite</text>
+          </svg>
+          <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{esc(dl_svg_caption)}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <h2>{'分步安装与首次放行指南（macOS 与 Windows）' if zh else 'Step-by-Step Install &amp; First-Launch Guide'}</h2>
+          <p>{'当前版本尚未购买 Apple Developer ID 公证与 Windows EV 代码签名，因此首次打开时系统会显示未识别开发者提示。按下方步骤核对 SHA-256 后即可安全放行。' if zh else 'Current desktop builds are not yet signed with an Apple Developer ID notarization ticket or Windows EV certificate, so your OS displays a standard first-launch check. Verify the SHA-256 checksum and follow the steps below.'}</p>
+        </div>
+        <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+          <div class="card" id="bnOsCardMac">
+            <span class="card-badge">🍎 MACOS 12+ · GATEKEEPER</span>
+            <h3>{'macOS 安装与「仍要打开」放行步骤' if zh else 'macOS Install &amp; Gatekeeper "Open Anyway"'}</h3>
+            <ol style="padding-left:20px;line-height:1.75;font-size:14.5px">
+              <li>{'下载 ' if zh else 'Download '}<code>Buyer-Radar-macOS.dmg</code>{' 并双击挂载镜像，将 Buyer Radar 图标拖入 ' if zh else ', open the disk image, and drag Buyer Radar into '}<code>Applications</code>{' 文件夹。' if zh else '.'}</li>
+              <li>{'首次在「应用程序」中打开时，如果 macOS 提示“无法验证开发者”或“已阻止使用”，请先点击「完成」或「好」。' if zh else 'On first launch, if macOS Gatekeeper reports an unverified developer, close the alert dialog.'}</li>
+              <li>{'打开「系统设置」→「隐私与安全性」，向下滚动到「安全性」区域，找到关于 Buyer Radar 的拦截记录，点击「仍要打开（Open Anyway）」并输入本机开机密码确认。' if zh else 'Open System Settings &gt; Privacy &amp; Security, scroll to Security, locate the blocked Buyer Radar notice, click "Open Anyway", and confirm with your Mac password or Touch ID.'}</li>
+              <li>{'也可在访达中按住 Control 键右键点击应用程序图标 → 选择「打开」→ 再次确认「打开」。此后每次启动无需重复放行。' if zh else 'Alternatively, Control-click the app in Finder, choose Open, and confirm Open. Subsequent launches will not prompt again.'}</li>
+            </ol>
+            <p style="font-size:13px;color:var(--muted);margin:12px 0 6px">{'可选：在终端核对 SHA-256 摘要：' if zh else 'Optional: verify the SHA-256 digest in Terminal:'}</p>
+            <pre style="margin:0 0 10px;padding:10px;border-radius:8px;background:rgba(15,23,42,0.06);overflow-x:auto;font-size:12px"><code>{esc(dl_mac_cmd)}</code></pre>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-cmd="{esc(dl_mac_cmd)}">{'复制 macOS 校验命令' if zh else 'Copy macOS Checksum Command'}</button>
+          </div>
+          <div class="card" id="bnOsCardWin">
+            <span class="card-badge">🪟 WINDOWS 10/11 X64 · SMARTSCREEN</span>
+            <h3>{'Windows 解压与 SmartScreen 放行步骤' if zh else 'Windows Extract &amp; SmartScreen "Run Anyway"'}</h3>
+            <ol style="padding-left:20px;line-height:1.75;font-size:14.5px">
+              <li>{'下载 ' if zh else 'Download '}<code>Buyer-Radar-Windows-x64.zip</code>{'，右键选择「全部解压缩」到一个可写目录（例如 ' if zh else ', right-click and choose Extract All to a writable folder such as '}<code>D:\\BuyerNova</code>{'，不要直接在压缩包预览里双击运行）。' if zh else ' (do not launch directly from inside the zip preview).'}</li>
+              <li>{'进入解压后的文件夹，双击运行主程序启动桌面工作台。' if zh else 'Open the extracted folder and launch the main Buyer Radar executable.'}</li>
+              <li>{'如果弹出蓝色「Windows 已保护你的电脑（Microsoft Defender SmartScreen）」窗口，点击文字链接「更多信息（More info）」。' if zh else 'If Windows Defender SmartScreen displays "Windows protected your PC", click "More info".'}</li>
+              <li>{'点击下方出现的「仍要运行（Run anyway）」按钮即可正常进入软件；之后同版本启动不再拦截。' if zh else 'Click "Run anyway" to start the local workbench. Future launches of the same build will open directly.'}</li>
+            </ol>
+            <p style="font-size:13px;color:var(--muted);margin:12px 0 6px">{'可选：在 PowerShell 核对 SHA-256 摘要：' if zh else 'Optional: verify the SHA-256 digest in PowerShell:'}</p>
+            <pre style="margin:0 0 10px;padding:10px;border-radius:8px;background:rgba(15,23,42,0.06);overflow-x:auto;font-size:12px"><code>{esc(dl_win_cmd)}</code></pre>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-cmd="{esc(dl_win_cmd)}">{'复制 Windows 校验命令' if zh else 'Copy Windows Checksum Command'}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <h2>{'下载与安装常见问题 (FAQ)' if zh else 'Download &amp; Installation FAQ'}</h2>
+        </div>
+        {dl_faq_html}
+        <div class="card" style="margin-top:20px">
+          <span class="card-badge">{'🚀 安装完成后的下一步' if zh else '🚀 NEXT STEPS AFTER INSTALL'}</span>
+          <h2 style="margin:8px 0 10px;font-size:22px">{'免码试搜 3 次、绑定企业邮与离线授权激活' if zh else 'Run 3 Free Sandbox Searches, Connect Your Mailbox, or Activate'}</h2>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px">{'安装打开后，无需注册账号或输入激活码即可先用自己的产品词免费试搜 3 次。确认买家质量后，可按需阅读激活与邮箱配置教程，或核查本机数据安全架构。' if zh else 'Once installed, run 3 live sandbox searches with your own product keywords without an account or key. When you are ready to connect your corporate SMTP/IMAP mailbox or activate a plan, follow the links below.'}</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary btn-sm" href="{pfx}/docs/quickstart-installation-and-machine-code-activation">{'📖 安装激活与 7 大企业邮配置教程 →' if zh else '📖 Activation &amp; 7-Mailbox Setup Guide →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/activate">{'🔑 机器码激活与 24h 体验卡 ($9 / ¥39) →' if zh else '🔑 Activate License or 24h Pass ($9) →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/security">{'🔒 本地优先数据与安全架构 →' if zh else '🔒 Local-First Data &amp; Security →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/changelog">{'📋 v' + esc(dl_ver) + ' 完整更新日志 →' if zh else '📋 v' + esc(dl_ver) + ' Release Changelog →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/pricing">{'💳 对比授权方案 ($9 / $199 / $499) →' if zh else '💳 Compare Plans ($9 / $199 / $499) →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/products/buyer-radar">{'🧩 查看完整功能介绍 →' if zh else '🧩 Explore Full Feature Overview →'}</a>
+          </div>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'作者与维护：Hugo He · 更新日期：' + LASTMOD_TOKEN if zh else 'Author: Hugo He · Updated ' + LASTMOD_TOKEN}</p>
+        </div>
+      </div>
+    </section>"""
+
+        download_software_schema = {
+            **software_schema,
+            "downloadUrl": dl["macosDmgUrl"],
+            "installUrl": f"{site_url}{pfx}/download",
+            "releaseNotes": f"{site_url}{pfx}/changelog",
+            "datePublished": dl_date,
+        }
+        download_faq_schema = {
+            "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in dl_faqs],
+        }
+        download_breadcrumb = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                {"@type": "ListItem", "position": 2, "name": "下载与安装" if zh else "Download", "item": f"{site_url}{pfx}/download"},
+            ],
+        }
+        write_page(
+            "/download",
+            zh,
+            f"{'下载 BuyerNova v' + dl_ver + '（macOS / Win）' if zh else 'Download BuyerNova v' + dl_ver + ' for macOS & Windows'} | {bname}",
+            (
+                f"下载 BuyerNova v{dl_ver} 官方 macOS (.dmg) 与 Windows x64 (.zip) 安装包，含 SHA-256 校验值、系统要求及 Gatekeeper / SmartScreen 首次放行步骤。"
+                if zh
+                else f"Download BuyerNova v{dl_ver} for macOS (.dmg) and Windows x64 (.zip) with SHA-256 checksums, system requirements, and Gatekeeper/SmartScreen steps."
+            ),
+            download_body,
+            [download_software_schema, download_faq_schema, download_breadcrumb],
+            active_nav="download",
+        )
+
+        # 3A-2. LOCAL-FIRST DATA & SECURITY PAGE: /security (+ /zh/security)
+        sec_svg_caption = (
+            "BuyerNova 本地优先安全边界：CRM 数据库、附件保险库与邮箱凭证仅留在您的电脑（127.0.0.1），仅向您自己的邮件服务商发信及只读检查 GitHub Releases 版本。"
+            if zh
+            else "BuyerNova local-first security boundary: SQLite CRM, attachment vault, and OS credential vault stay on your machine (127.0.0.1); outbound traffic connects only to your own mail provider and read-only GitHub Releases."
+        )
+        sec_faqs = (
+            [
+                ("BuyerNova 会把我的海外客户名单或报价单上传到云服务器吗？", "不会。所有买家库与 CRM 档案保存在您本机的 buyers.sqlite 与 crm.sqlite（SQLite WAL 模式）中，附件存入本机 crm_vault 目录。工作台服务仅监听 127.0.0.1 回环地址，不向云端 CRM 上传客户记录。"),
+                ("我的企业邮箱授权码和 Gmail OAuth 令牌是如何保存的？", "在 macOS 上通过原生 Keychain Services（SecItemAdd / SecItemCopyMatching）存入系统钥匙串；在 Windows 上通过微软 DPAPI（CryptProtectData）绑定当前 Windows 用户加密后保存在本机 vault_store.json 中。"),
+                ("软件自动检查更新时会上传本地数据吗？", "不会。客户端更新检查只向公开仓库 Alexanderhe1212/buyer-radar-releases 发起只读请求以比对最新版本号，不发送任何 CRM 数据；每次发布附带 SHA256SUMS.txt，Windows 更新器在解压前会校验 SHA-256。"),
+            ]
+            if zh
+            else [
+                ("Does BuyerNova upload my buyer lists or quote attachments to a cloud server?", "No. All buyer research and CRM records live in local SQLite WAL databases (buyers.sqlite and crm.sqlite) on your own disk, with attachments in a local SHA-256 content-addressed vault. The local workbench server binds strictly to 127.0.0.1."),
+                ("How are corporate SMTP/IMAP passwords and Gmail OAuth tokens stored?", "On macOS, credentials are saved in the native macOS Keychain via Keychain Services (SecItemAdd/SecItemCopyMatching). On Windows, credentials are encrypted with Microsoft DPAPI (CryptProtectData) bound to the local Windows user account."),
+                ("Does the update checker transmit any CRM data?", "No. Customer installs perform a read-only check against the public GitHub repository Alexanderhe1212/buyer-radar-releases to compare release tags. Every release ships SHA256SUMS.txt, and the Windows staged updater verifies the SHA-256 digest before extracting."),
+            ]
+        )
+        sec_faq_html = "".join(
+            f'<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px;font-size:17px">{esc(q)}</h3><p style="margin:0;color:var(--muted);font-size:14.5px">{esc(a)}</p></div>'
+            for q, a in sec_faqs
+        )
+        security_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0007 BN-F-0010 BN-F-0012 BN-F-0013 BN-F-0028 BN-F-0032 BN-F-0040 BN-F-0041 BN-F-0048 BN-F-0056 -->
+    <section class="hero" style="padding-bottom:24px">
+      <div class="container">
+        <div class="eyebrow">🔒 {'本地优先数据与安全架构 · 更新于 ' + LASTMOD_TOKEN + ' · 维护者：Hugo He' if zh else 'LOCAL-FIRST DATA &amp; SECURITY · Updated ' + LASTMOD_TOKEN + ' · Maintained by Hugo He'}</div>
+        <h1>{'本地优先数据与安全架构：客户档案与邮箱凭证留在您的电脑' if zh else 'Local-First Data &amp; Security Architecture'}</h1>
+        <p class="hero-sub">{'BuyerNova 是一款本地优先（Local-First）B2B 买家研究与出口 CRM 桌面软件。本页仅记录软件当前版本在本地 SQLite 存储、系统钥匙串与 DPAPI 凭证加密、自有邮箱发信保护、离线 ECDSA 授权与更新校验中真实实现的技术机制，不做任何未经代码验证的承诺。' if zh else 'BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM desktop application for macOS and Windows. Every mechanism on this page is verified directly against the shipped desktop codebase: local SQLite WAL storage with zero cloud CRM uploads, OS-native credential vaults, direct user-owned SMTP/IMAP sending with conservative warm-up and hard-bounce protection, and offline ECDSA license verification.'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="{pfx}/download">⬇️ {'下载官方安装包（含 SHA-256 校验）→' if zh else 'Download Official Installer (SHA-256) →'}</a>
+          <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看一次性授权方案 →' if zh else 'View One-Time License Plans →'}</a>
+          <a class="btn btn-secondary" href="{pfx}/privacy">📄 {'阅读隐私政策 →' if zh else 'Read Privacy Policy →'}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>{'核心安全组件、存储位置与网络边界总览' if zh else 'Security Components, Storage Paths &amp; Network Boundaries'}</h2>
+          <p>{'每一项数据存放在哪里、是否离开本机、以及遵循哪些底层标准（' if zh else 'Where each class of data lives, whether it leaves your machine, and the underlying OS standards ('}<a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a>, <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener">Apple Keychain Services</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener">Windows DPAPI</a>{')，下表逐项列出。' if zh else ') implemented in the client.'}</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{'模块' if zh else 'Component'}</th>
+                <th>{'本机存储位置' if zh else 'Local Storage Location'}</th>
+                <th>{'网络边界（是否上传云端）' if zh else 'Network Boundary'}</th>
+                <th>{'实际保护与校验机制' if zh else 'Implemented Mechanism'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>{'买家库与 CRM 数据库' if zh else 'CRM &amp; Buyer Databases'}</strong></td>
+                <td><code>crm.sqlite</code> (<a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">WAL</a>) + <code>buyers.sqlite</code><br><span style="font-size:12.5px;color:var(--muted)">macOS: <code>~/Library/Application Support/Buyer Radar</code><br>Windows: <code>%LOCALAPPDATA%\\Buyer Radar</code></span></td>
+                <td>{'仅存本机硬盘，零云端 CRM 服务器上传' if zh else 'Local disk only; zero upload to any BuyerNova CRM cloud'}</td>
+                <td>{'独立工作区 SQLite（WAL 模式）、每笔修改写入 audit_log、软删除保护 + SQLite 在线备份 API 每日自动本地快照' if zh else 'Per-workspace SQLite WAL, edit audit_log, soft deletes, and daily local snapshots via SQLite online backup API'}</td>
+              </tr>
+              <tr>
+                <td><strong>{'客户附件保险库' if zh else 'Attachment File Vault'}</strong></td>
+                <td><code>crm_vault/objects/&lt;sha[:2]&gt;/&lt;sha256&gt;</code></td>
+                <td>{'仅存本机，绝不上传第三方对象存储' if zh else 'Local disk only; never uploaded to cloud buckets'}</td>
+                <td>{'内容寻址只读副本 + SHA-256 完整性核验；代码硬拦截 .ssh / .gnupg / .aws / .pem / .key / .kdbx / Keychains 敏感路径' if zh else 'Content-addressed read-only copies with SHA-256 verification; explicit deny-list blocking .ssh, .gnupg, .aws, .pem, .key, .kdbx, and Keychains'}</td>
+              </tr>
+              <tr>
+                <td><strong>{'桌面工作台本地服务' if zh else 'Local Workbench Server'}</strong></td>
+                <td>{'内存进程（仅监听 127.0.0.1 回环地址）' if zh else 'In-memory process bound strictly to 127.0.0.1'}</td>
+                <td>{'不对外网或局域网暴露监听端口' if zh else 'Never binds to LAN or public network interfaces'}</td>
+                <td>{'每次启动生成随机 URL 会话令牌 + 校验 HTTP Origin 头仅允许 127.0.0.1 / localhost' if zh else 'Per-session random URL token plus HTTP Origin header enforcement restricted to 127.0.0.1 and localhost'}</td>
+              </tr>
+              <tr>
+                <td><strong>{'邮箱 OAuth 与授权码' if zh else 'Mailbox Credentials'}</strong></td>
+                <td>{'macOS 系统钥匙串 / Windows DPAPI vault_store.json' if zh else 'macOS Keychain / Windows DPAPI vault_store.json'}</td>
+                <td>{'仅从本机直连您自己的 SMTP/IMAP 服务商' if zh else 'Sent directly from your computer to your own SMTP/IMAP host'}</td>
+                <td>{'macOS 调用原生 ' if zh else 'macOS '}<a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener">Keychain Services</a>{' (SecItemAdd)；Windows 调用 ' if zh else ' (SecItemAdd/SecItemCopyMatching); Windows '}<a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener">DPAPI</a>{' (CryptProtectData) 绑定当前 Windows 用户加密' if zh else ' (CryptProtectData) bound to the local OS user'}</td>
+              </tr>
+              <tr>
+                <td><strong>{'外发节流与退信熔断' if zh else 'Send Pacing &amp; Bounce Guard'}</strong></td>
+                <td>{'本机 SQLite 策略表与退信日志（bounce_log）' if zh else 'Local SQLite pacing and bounce_log tables'}</td>
+                <td>{'直连用户自有企业邮，不使用共享云端发信池' if zh else 'Direct to your own mailbox provider; no shared SaaS sending pool'}</td>
+                <td>{'默认 30 封/天起、每周 +10、上限 150/天（18-30 秒随机间隔）；发信前查 SPF/DMARC 与 MX；7 天首封硬退信率超阈值（默认 3% 进恢复模式，2 倍超限或 5% 批量熔断自动暂停）' if zh else 'Default 30/day (+10/week, 150/day cap) with 18-30s random gaps; pre-send SPF/DMARC and MX checks; 7-day hard-bounce protection (3% default recovery limit, auto-pause above 2x limit and 5% bulk safeguard)'}</td>
+              </tr>
+              <tr>
+                <td><strong>{'机器码与离线授权' if zh else 'Offline License Check'}</strong></td>
+                <td>{'本机授权文件 + 硬件哈希机器码 (BRM)' if zh else 'Local license file + SHA-256 hardware ID (BRM)'}</td>
+                <td>{'日常运行与验证完全离线，无需联网心跳' if zh else 'Verified 100% offline locally; no runtime phone-home required'}</td>
+                <td>{'纯 Python NIST P-256 ECDSA-SHA256 公钥验签（BRK1 签名格式），客户端不含私钥' if zh else 'Pure-Python NIST P-256 ECDSA-SHA256 verification of BRK1 keys; private signing key never ships in client builds'}</td>
+              </tr>
+              <tr>
+                <td><strong>{'版本检查与安装包更新' if zh else 'Update Checks'}</strong></td>
+                <td><a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">Alexanderhe1212/buyer-radar-releases</a></td>
+                <td>{'只读查询最新 release 标签，不回传任何 CRM 数据' if zh else 'Read-only check for latest release tag; zero CRM telemetry sent'}</td>
+                <td>{'每次发布附带 ' if zh else 'Every release publishes '}<a href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">SHA256SUMS.txt</a>{'；Windows 分阶段更新器在解压前强制核验下载包 SHA-256 摘要' if zh else '; Windows staged updater verifies the archive SHA-256 digest before extraction'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 840 150" width="100%" height="auto" role="img" aria-label="{esc(sec_svg_caption)}">
+            <rect x="12" y="14" width="520" height="122" rx="12" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.5"/>
+            <text x="28" y="38" font-size="12.5" font-weight="700" fill="#0a7b68">YOUR COMPUTER (127.0.0.1 LOOPBACK ONLY · ZERO CLOUD CRM)</text>
+            <rect x="28" y="52" width="150" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="103" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">SQLite WAL + Vault</text>
+            <text x="103" y="100" text-anchor="middle" font-size="11" fill="#475569">crm.sqlite &amp; SHA-256</text>
+            <rect x="194" y="52" width="156" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="272" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">OS Credential Vault</text>
+            <text x="272" y="100" text-anchor="middle" font-size="11" fill="#475569">Keychain / Win DPAPI</text>
+            <rect x="366" y="52" width="150" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="441" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">ECDSA P-256 Guard</text>
+            <text x="441" y="100" text-anchor="middle" font-size="11" fill="#475569">Offline BRK1 Verify</text>
+            <line x1="532" y1="56" x2="578" y2="56" stroke="#2563eb" stroke-width="2"/>
+            <line x1="532" y1="104" x2="578" y2="104" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="578" y="24" width="248" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="702" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Your Own SMTP / IMAP Host</text>
+            <text x="702" y="61" text-anchor="middle" font-size="10.5" fill="#475569">Direct TLS · 30/day (+10/wk) Pacing</text>
+            <rect x="578" y="84" width="248" height="48" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="702" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">GitHub Releases (Read-Only)</text>
+            <text x="702" y="121" text-anchor="middle" font-size="10.5" fill="#475569">Tag Check + SHA256SUMS.txt</text>
+          </svg>
+          <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{esc(sec_svg_caption)}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="bento-grid">
+          <div class="card">
+            <span class="card-badge">01 · LOCAL SQLITE</span>
+            <h3>{'零云端上传的本机 SQLite 资产库' if zh else 'Zero Cloud Upload: Your Disk, Your SQLite'}</h3>
+            <p>{'您的海外买家清单、跟进记录、报价单附件和 WhatsApp 存档全部写入本机独立工作区的 SQLite 数据库（WAL 模式）。即使离线或停止续费，您依然完全拥有本地数据库与 CSV/Excel 导出文件。' if zh else 'Buyer records, outreach logs, quote attachments, and archived chats stay inside per-workspace SQLite WAL databases on your own hard drive. Even offline, your CRM data remains readable and exportable.'}</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">02 · OS VAULT</span>
+            <h3>{'操作系统级凭证保护（Keychain / DPAPI）' if zh else 'OS-Native Credential Vaults (Keychain &amp; DPAPI)'}</h3>
+            <p>{'绑定腾讯企业邮、阿里企业邮、Gmail、Outlook 或其他 IMAP/SMTP 账号时，授权码与 OAuth 令牌交给 macOS 钥匙串或 Windows DPAPI 加密保存，不以明文存入配置表，也不上传至 BuyerNova 服务器。' if zh else 'When you connect Gmail OAuth or corporate SMTP/IMAP app passwords, credentials are stored via macOS Keychain or encrypted with Windows DPAPI tied to your local OS account, never uploaded to BuyerNova.'}</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">03 · DOMAIN SAFETY</span>
+            <h3>{'自有邮箱直发与保守阶梯护域' if zh else 'Direct Mailbox Sending &amp; Reputation Guardrails'}</h3>
+            <p>{'外发邮件直接走贵司自己的企业邮箱，不经过第三方共享发信池。内置 30 封/天（每周 +10）保守预热、18-30 秒随机间隔、发信前 SPF/DMARC 与 MX 核验、硬退信自动保护，以及 12 语种退订/回复自动停发机制。' if zh else 'Outreach goes directly through your own corporate mailbox rather than a shared SaaS pool. Built-in defaults enforce 30/day (+10/week) warm-up, 18-30s random spacing, pre-send SPF/DMARC and MX checks, hard-bounce auto-pause, and automatic stop on replies or opt-outs in 12 languages.'}</p>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:32px">
+          <h2>{'本地数据与安全常见问题 (FAQ)' if zh else 'Local-First Security FAQ'}</h2>
+        </div>
+        {sec_faq_html}
+
+        <div class="card" style="margin-top:20px">
+          <span class="card-badge">{'🧭 延伸核验与文档' if zh else '🧭 VERIFY FURTHER'}</span>
+          <h2 style="margin:8px 0 10px;font-size:22px">{'亲自下载核对 SHA-256 或查看完整隐私与发信指南' if zh else 'Download, Verify SHA-256 Checksums, or Review Related Guides'}</h2>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px">{'如果您正在评估将外贸客户资料从云端 SaaS 迁移到本机桌面 CRM，欢迎先下载免码试搜 3 次，或在下方查看隐私政策、更新日志与 5 道发信门禁工程指南。' if zh else 'Evaluating a move from per-seat cloud CRMs to a local-first export workspace? Test 3 free sandbox searches on your own machine or inspect the related documentation below.'}</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary btn-sm" href="{pfx}/download">{'⬇️ 前往下载页与安装校验指南 →' if zh else '⬇️ Download &amp; SHA-256 Verification →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/products/buyer-radar">{'🧩 BuyerNova 完整功能介绍 →' if zh else '🧩 BuyerNova Desktop Features →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/pricing">{'💳 透明一次性授权方案 →' if zh else '💳 Transparent One-Time Pricing →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/docs/safe-cold-email-warmup-5-gate-verification">{'🛡️ 5 道发信门禁与养号指南 →' if zh else '🛡️ 5-Gate Sender Reputation Guide →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/privacy">{'📄 网站与软件隐私政策 →' if zh else '📄 Privacy Policy →'}</a>
+          </div>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'作者与维护：Hugo He · 更新日期：' + LASTMOD_TOKEN if zh else 'Author: Hugo He · Updated ' + LASTMOD_TOKEN}</p>
+        </div>
+      </div>
+    </section>"""
+
+        security_schema = {
+            "@type": "WebPage",
+            "name": "本地优先数据与安全架构" if zh else "Local-First Data & Security Architecture",
+            "url": f"{site_url}{pfx}/security",
+            "about": {"@id": f"{site_url}/#organization"},
+        }
+        security_faq_schema = {
+            "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in sec_faqs],
+        }
+        security_breadcrumb = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                {"@type": "ListItem", "position": 2, "name": "数据与安全" if zh else "Security", "item": f"{site_url}{pfx}/security"},
+            ],
+        }
+        write_page(
+            "/security",
+            zh,
+            f"{'本地优先数据与安全架构说明（SQLite 与本机加密）' if zh else 'Local-First Data & Security Architecture'} | {bname}",
+            (
+                "了解 BuyerNova 本地优先外贸 CRM 的真实代码级安全机制：本机 SQLite WAL 存储、零云端上传、macOS Keychain 与 Windows DPAPI 加密、自有邮箱护域与离线 ECDSA 授权。"
+                if zh
+                else "Code-verified BuyerNova security: local SQLite WAL storage, zero cloud CRM upload, macOS Keychain & Windows DPAPI vaults, and offline ECDSA licensing."
+            ),
+            security_body,
+            [security_schema, security_faq_schema, security_breadcrumb],
+            active_nav="security",
         )
 
         # 3B. FLAGSHIP USE-CASE LANDING PAGE: /solutions/europe-b2b-importer-discovery
@@ -2169,8 +2569,9 @@ def build_site() -> None:
           <h1>{'BuyerNova 价格方案：透明一次性商业授权' if zh else 'BuyerNova Pricing: Transparent One-Time Plans'}</h1>
           <p>{'BuyerNova 价格方案采用透明一次性付费、无自动续费：支持通过 Creem 在线结账（支付宝 Alipay / Apple Pay / Google Pay / 信用卡），付款后 3 秒内自动生成 BNO 激活口令。所有正式版均可导出 CSV/Excel 客户档案，数据存本机 SQLite，并含每年 2–5 次免费换电脑。' if zh else 'BuyerNova pricing uses transparent one-time plans with zero automatic renewal. Pay online via Creem (Alipay, Apple Pay, Google Pay, or Card) and receive your automated BNO activation pass within 3 seconds. Every Pro &amp; Team license exports CSV/Excel, stores data in local SQLite, and includes 2–5 free annual PC transfers.'}</p>
           <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">⬇️ {'先免费下载（含 3 次免码试搜）→' if zh else 'Free Download (3 Sandbox Searches) →'}</a>
+            <a class="btn btn-primary btn-sm" href="{pfx}/download">⬇️ {'先免费下载（含 3 次免码试搜）→' if zh else 'Free Download (3 Sandbox Searches) →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">⚡ {'¥39 开通 24h 体验卡（48h 全额抵扣）→' if zh else 'Try 24-Hour Pass ($9, Full 48h Credit) →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/security">🔒 {'查看本地优先数据安全架构 →' if zh else 'Local-First Security Architecture →'}</a>
           </div>
         </div>
         {trust_strip_html(zh)}
@@ -4399,6 +4800,15 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         "  Cache-Control: public, max-age=604800, immutable\n",
         encoding="utf-8",
     )
+    (DIST / "_redirects").write_text(
+        "/docs/best-apollo-io-alternatives /docs/best-apollo-io-alternatives-for-export-factories-local-crm 301\n"
+        "/zh/docs/best-apollo-io-alternatives /zh/docs/best-apollo-io-alternatives-for-export-factories-local-crm 301\n"
+        "/blog /docs 301\n"
+        "/blog/* /docs 301\n"
+        "/zh/blog /zh/docs 301\n"
+        "/zh/blog/* /zh/docs 301\n",
+        encoding="utf-8",
+    )
     custom_domain = str(brand.get("customDomain") or "").strip().lower()
     if custom_domain and not custom_domain.endswith("example.com"):
         (DIST / "CNAME").write_text(custom_domain + "\n", encoding="utf-8")
@@ -4412,6 +4822,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         "",
         "## Flagship Commercial Software",
         f"- [BuyerNova (latest {dl['latestVersion']})]({site_url}/products/buyer-radar): Local-first B2B buyer research & export CRM desktop software with multilingual public discovery, pre-send email syntax/MX verification, conservative multi-brand 1-to-1 outreach (30/day start, +10/week), Full-Text Sent Mail Ledger, and Windows/macOS parity.",
+        f"- [Official Download & Install Guide (v{dl['latestVersion']})]({site_url}/download): OS auto-detection, direct macOS (.dmg) and Windows x64 (.zip) GitHub Releases installers, SHA-256 checksums, system requirements, and Gatekeeper / SmartScreen first-launch steps.",
+        f"- [Local-First Data & Security Architecture]({site_url}/security): Code-verified local SQLite WAL storage, zero cloud CRM upload, 127.0.0.1 loopback server, macOS Keychain & Windows DPAPI credential storage, direct SMTP/IMAP warm-up guardrails, and offline ECDSA P-256 licensing.",
         f"- [Europe B2B Importer Discovery (EN)]({site_url}/solutions/europe-b2b-importer-discovery): Flagship use-case page for finding European B2B importers and wholesalers in 24 native languages with a 6-country keyword and statutory legal-notice table (Impressum, Mentions légales, Aviso Legal, Note Legali), local MX/SMTP pre-check, and SQLite export CRM.",
         f"- [欧洲小语种外贸客户开发方案 (ZH)]({site_url}/zh/solutions/europe-b2b-importer-discovery): 面向中国外贸工厂与 SOHO 的欧洲德/法/西/意/荷/波本土进口商与区域批发商开发方案。",
         f"- [Local-First Export Factory CRM & Buyer Research (EN)]({site_url}/solutions/export-factory-local-crm): Flagship use-case page for manufacturing and OEM/ODM export sales teams covering local SQLite ownership, macOS Keychain / Windows DPAPI encryption, isolated multi-workspace daemon, 50% new-buyer quota guard, 8-language UI switcher, and 30/day (+10/week) outreach pacing.",

@@ -2631,4 +2631,55 @@ Reply "no" if this is not relevant and I will not follow up.`,
 
     renderResult(lastResult);
   }
+
+  /* 14. OS Auto-Detection & Checksum Copy on /download (+ /zh/download) */
+  const dlHub = document.getElementById('bnDownloadHub');
+  if (dlHub) {
+    const dlZh = dlHub.dataset.zh === '1';
+    const ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+    const isMac = /mac|iphone|ipad/i.test(ua);
+    const isWin = /win/i.test(ua);
+    const badge = document.getElementById('bnDetectedOs');
+    const macBtn = document.getElementById('bnDlMacBtn');
+    const winBtn = document.getElementById('bnDlWinBtn');
+    const macCard = document.getElementById('bnOsCardMac');
+    const winCard = document.getElementById('bnOsCardWin');
+
+    if (isMac && !isWin) {
+      if (badge) {
+        badge.textContent = dlZh
+          ? '已自动识别您的系统：macOS（Apple Silicon / Intel 通用）'
+          : 'Detected your OS: macOS (Apple Silicon & Intel)';
+      }
+      if (macBtn) { macBtn.classList.remove('btn-secondary'); macBtn.classList.add('btn-primary'); }
+      if (winBtn) { winBtn.classList.remove('btn-primary'); winBtn.classList.add('btn-secondary'); }
+      if (macCard) macCard.style.borderColor = 'var(--accent)';
+    } else if (isWin) {
+      if (badge) {
+        badge.textContent = dlZh
+          ? '已自动识别您的系统：Windows 10/11 (x64)'
+          : 'Detected your OS: Windows 10/11 (x64)';
+      }
+      if (winBtn) { winBtn.classList.remove('btn-secondary'); winBtn.classList.add('btn-primary'); }
+      if (macBtn) { macBtn.classList.remove('btn-primary'); macBtn.classList.add('btn-secondary'); }
+      if (winCard) winCard.style.borderColor = 'var(--accent)';
+    } else if (badge) {
+      badge.textContent = dlZh
+        ? '请选择与您电脑匹配的安装包：Windows 10/11 (x64) 或 macOS 12+'
+        : 'Choose the installer for your desktop OS: macOS 12+ or Windows 10/11 (x64)';
+    }
+
+    dlHub.querySelectorAll('[data-copy-cmd]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const cmd = btn.getAttribute('data-copy-cmd') || '';
+        if (!cmd) return;
+        try {
+          await navigator.clipboard.writeText(cmd);
+          const orig = btn.textContent;
+          btn.textContent = dlZh ? '✓ 已复制' : '✓ Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        } catch {}
+      });
+    });
+  }
 })();

@@ -33,14 +33,17 @@ html {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  overflow-x: hidden;
+  overflow-x: clip;
   padding-top: 84px;
 }
+img, video, svg { max-width: 100%; height: auto; }
+pre { max-width: 100%; overflow-x: auto; }
 
 a { color: var(--accent); text-decoration: none; transition: color 0.18s ease, opacity 0.18s ease; }
 a:hover { color: #065F50; }
@@ -2644,4 +2647,122 @@ a.tools-funnel-item:hover {
   background: rgba(37, 99, 235, 0.1);
   color: #1D4ED8;
   border: 1px solid rgba(37, 99, 235, 0.26);
+}
+
+/* Mobile Precision Polish (<= 768px & <= 640px: Zero Horizontal Overflow, Clean Tap Targets) */
+@media (max-width: 768px) {
+  body { padding-top: 72px; padding-bottom: 76px; }
+  .site-header { top: 10px; padding: 0 12px; }
+  .nav-capsule {
+    width: 100%;
+    max-width: 100%;
+    gap: 8px;
+    padding: 7px 10px 7px 14px;
+  }
+  .brand-link { font-size: 15px; gap: 8px; white-space: nowrap; flex-shrink: 0; }
+  .nav-actions { gap: 6px; flex-shrink: 0; }
+  .nav-actions .btn { display: none; }
+  .lang-pill { padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+  .nav-burger { min-width: 38px; min-height: 36px; padding: 6px 11px; }
+  .mobile-nav-drawer { width: 100%; max-height: 75vh; overflow-y: auto; }
+}
+
+@media (max-width: 640px) {
+  .container { width: calc(100vw - 28px); max-width: 100%; }
+  .section { padding: 40px 0; }
+  .section-head { margin-bottom: 24px; }
+  .section-head h2 { font-size: 24px; line-height: 1.22; }
+  .hero { padding: 24px 0 22px; }
+  .eyebrow, .k-badge {
+    max-width: 100%;
+    border-radius: 16px;
+    padding: 8px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: left;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(27px, 7.4vw, 38px);
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    word-break: break-word;
+  }
+  .hero-sub { font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .hero-ctas .shimmer-wrap,
+  .hero-ctas .btn {
+    width: 100%;
+    max-width: 100%;
+  }
+  .shimmer-wrap { border-radius: 16px; }
+  .shimmer-wrap .btn {
+    width: 100%;
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-size: 14.5px;
+  }
+  .btn, .btn-lg {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    padding: 12px 18px;
+    font-size: 14.5px;
+    line-height: 1.35;
+  }
+  .hero-meta { gap: 8px 12px; font-size: 12.5px; }
+  .live-ticker {
+    max-width: 100%;
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-size: 11.5px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: left;
+  }
+  .bento-grid,
+  .pricing-grid,
+  .glossary-grid,
+  .step-grid,
+  .qr-box,
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .card, .tilt-card, .price-card, .dhc-shell { padding: 20px 16px; border-radius: 18px; }
+  .price-num { font-size: 34px; }
+  .stage-tabs { border-radius: 16px; width: 100%; padding: 5px; }
+  .stage-tab { flex: 1 1 auto; padding: 8px 10px; font-size: 12.5px; text-align: center; }
+  .seg-group { flex-wrap: wrap; border-radius: 16px; justify-content: center; }
+  .ext-install-bar { padding: 16px; gap: 12px; }
+  .ext-install-copy { flex: 1 1 100%; }
+  .ext-install-actions, .ext-install-btns { width: 100%; }
+  .ext-install-btns .btn { width: 100%; }
+  .ext-install-cli code { word-break: break-all; }
+  .float-dock {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 6px 8px;
+    gap: 6px;
+    justify-content: space-between;
+    border-radius: 16px;
+  }
+  .dock-btn {
+    flex: 1 1 auto;
+    padding: 8px 8px;
+    font-size: 12px;
+    text-align: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .prose h1 { font-size: 26px; line-height: 1.22; }
+  .prose h2 { font-size: 20px; line-height: 1.3; }
+  .prose code { word-break: break-word; }
 }

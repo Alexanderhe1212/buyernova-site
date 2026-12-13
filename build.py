@@ -371,7 +371,7 @@ def build_site() -> None:
     <a class="dock-btn" href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">WhatsApp</a>
     <a class="dock-btn primary" href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">{'免费下载 →' if zh else 'Free Download →'}</a>
   </div>
-  <div id="bnCookieBanner" role="dialog" aria-label="{'Cookie 同意设置' if zh else 'Cookie consent'}" style="display:none;position:fixed;left:16px;bottom:16px;z-index:9998;max-width:390px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:14px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,0.35);font-size:13px;line-height:1.5">
+  <div id="bnCookieBanner" role="dialog" aria-label="{'Cookie 同意设置' if zh else 'Cookie consent'}" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;max-width:390px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:14px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,0.35);font-size:13px;line-height:1.5">
     <div style="margin-bottom:10px;color:#cbd5e1">{'我们使用必要 Cookie 保障基础功能，仅在您点击同意后加载匿名 Google Analytics 4 流量统计。详见 ' if zh else 'We use essential cookies for core site functions and load anonymous Google Analytics 4 only after you click Accept. See our '}<a href="{'/zh/privacy' if zh else '/privacy'}" style="color:#38bdf8;text-decoration:underline">{'隐私政策' if zh else 'Privacy Policy'}</a>.</div>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button type="button" id="bnCookieReject" style="background:transparent;color:#cbd5e1;border:1px solid #475569;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer">{'仅必要' if zh else 'Reject'}</button>

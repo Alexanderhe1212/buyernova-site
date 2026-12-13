@@ -212,6 +212,7 @@ def build_site() -> None:
             <li><a href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">{'BuyerNova 核心功能页' if zh else 'BuyerNova Desktop Features'}</a></li>
             <li><a href="{'/zh/products' if zh else '/products'}">{'产品总览' if zh else 'Product Overview'}</a></li>
             <li><a href="{'/zh/security' if zh else '/security'}">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a></li>
+            <li><a href="{'/zh/integrations' if zh else '/integrations'}">{'企业邮箱、WhatsApp 与 MCP 集成中心' if zh else 'Mailbox, WhatsApp &amp; MCP Integrations'}</a></li>
             <li><a href="{'/zh/about' if zh else '/about'}">{'关于 BuyerNova（本地优先理念）' if zh else 'About BuyerNova (Local-First)'}</a></li>
             <li><a href="{'/zh/open-source' if zh else '/open-source'}">{'GitHub 开源与下载中心' if zh else 'GitHub Open-Source Hub'}</a></li>
             <li><a href="{'/zh/changelog' if zh else '/changelog'}">{'版本迭代日志 (Changelog)' if zh else 'Release Changelog'}</a></li>
@@ -236,6 +237,7 @@ def build_site() -> None:
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
             <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费工具箱与 Chrome/Edge 插件（4 款）' if zh else 'Free Tools &amp; Chrome/Edge Extension (4)'}</a></li>
+            <li><a href="{'/zh/glossary' if zh else '/glossary'}">{'外贸开发信送达率与本地 CRM 术语表（32 项）' if zh else 'B2B Deliverability &amp; Local CRM Glossary (32)'}</a></li>
             <li><a href="{'/zh/tools/domain-health-checker' if zh else '/tools/domain-health-checker'}">{'免费域名邮箱 SPF/DKIM/DMARC 体检' if zh else 'Free Domain Email Health Checker'}</a></li>
             <li><a href="{'/zh/tools/cold-email-deliverability-checker' if zh else '/tools/cold-email-deliverability-checker'}">{'免费开发信送达率与垃圾词检测' if zh else 'Free Cold Email Spam-Trigger Checker'}</a></li>
             <li><a href="{'/zh/tools/spf-dmarc-record-generator' if zh else '/tools/spf-dmarc-record-generator'}">{'免费 SPF & DMARC DNS 记录生成器' if zh else 'Free SPF & DMARC Record Generator'}</a></li>
@@ -245,7 +247,7 @@ def build_site() -> None:
       </div>
       <div style="border-top:1px solid rgba(148,163,184,0.14);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
         <span>© 2026 {esc(bname)} · {'运营者：Hugo He（中国常州）' if zh else 'Operated by Hugo He, Changzhou, China'}. {'本地 SQLite 私有架构 · 一机一码 ECDSA 数字签名 · 年卡免费换机保障。' if zh else 'Local-First Privacy Architecture · ECDSA Hardware Licensing.'}</span>
-        <span><a href="{switch_href}">{switch_label}</a> · <a href="{'/zh/about' if zh else '/about'}">{'关于我们' if zh else 'About'}</a> · <a href="{'/zh/security' if zh else '/security'}">{'数据安全' if zh else 'Security'}</a> · <a href="{'/zh/privacy' if zh else '/privacy'}">{'隐私政策' if zh else 'Privacy'}</a> · <a href="{'/zh/terms' if zh else '/terms'}">{'服务条款' if zh else 'Terms'}</a> · <a href="{'/zh/refund' if zh else '/refund'}">{'退款政策' if zh else 'Refunds'}</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
+        <span><a href="{switch_href}">{switch_label}</a> · <a href="{'/zh/about' if zh else '/about'}">{'关于我们' if zh else 'About'}</a> · <a href="{'/zh/integrations' if zh else '/integrations'}">{'集成中心' if zh else 'Integrations'}</a> · <a href="{'/zh/glossary' if zh else '/glossary'}">{'术语表' if zh else 'Glossary'}</a> · <a href="{'/zh/security' if zh else '/security'}">{'数据安全' if zh else 'Security'}</a> · <a href="{'/zh/privacy' if zh else '/privacy'}">{'隐私政策' if zh else 'Privacy'}</a> · <a href="{'/zh/terms' if zh else '/terms'}">{'服务条款' if zh else 'Terms'}</a> · <a href="{'/zh/refund' if zh else '/refund'}">{'退款政策' if zh else 'Refunds'}</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
       </div>
     </div>
   </footer>"""
@@ -1347,7 +1349,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/alternatives">外贸获客与 CRM 竞品对比枢纽</a>、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a> 或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a> and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), compare cloud models in our <a href="/alternatives">B2B CRM &amp; Prospecting Alternatives Hub</a>, inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">32 项外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">外贸获客与 CRM 竞品对比枢纽</a>、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a> 或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a> and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">32-Term Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">B2B CRM &amp; Prospecting Alternatives Hub</a>, inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
         </div>
       </div>
@@ -1479,7 +1481,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/alternatives">{'Apollo / Hunter / Snov 替代方案对比枢纽' if zh else 'B2B CRM &amp; Prospecting Alternatives Hub'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'Apollo / Hunter / Snov 替代方案对比枢纽' if zh else 'B2B CRM &amp; Prospecting Alternatives Hub'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
@@ -2403,6 +2405,786 @@ def build_site() -> None:
             active_nav="solutions",
         )
 
+        # 3A-6. GLOSSARY (N6): /glossary (+ /zh/glossary)
+        glossary_url = f"{site_url}{pfx}/glossary"
+        glossary_cats = [
+            (
+                "cat-auth",
+                "1. 邮箱身份认证与 DNS 标准 (RFC)" if zh else "1. Email Authentication & DNS Standards (RFC)",
+                [
+                    (
+                        "spf-10-lookup-limit",
+                        "S",
+                        "SPF 与 10 次 DNS 查询上限 (RFC 7208)" if zh else "SPF & 10-Lookup Limit (RFC 7208)",
+                        (
+                            "发件人策略框架（SPF，定义于 <a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">IETF RFC 7208</a>）通过 DNS TXT 记录声明允许代发企业域名邮件的服务器。<a href=\"https://datatracker.ietf.org/doc/html/rfc7208#section-4.6.4\" target=\"_blank\" rel=\"noopener\">RFC 7208 第 4.6.4 节</a>规定单次验证最多执行 10 次 DNS 查询，超出即触发 PermError 并降低送达率。可用 <a href=\"/zh/tools/spf-dmarc-record-generator\">SPF &amp; DMARC 生成器</a> 自检。"
+                            if zh
+                            else "Sender Policy Framework (SPF, defined in <a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">IETF RFC 7208</a>) publishes authorized sending hosts in a DNS TXT record. <a href=\"https://datatracker.ietf.org/doc/html/rfc7208#section-4.6.4\" target=\"_blank\" rel=\"noopener\">RFC 7208 Section 4.6.4</a> caps evaluation at 10 DNS lookups; exceeding 10 returns PermError and hurts inbox placement. Verify with our <a href=\"/tools/spf-dmarc-record-generator\">SPF &amp; DMARC Generator</a>."
+                        ),
+                        "RFC 7208: SPF record evaluation caps DNS-querying mechanisms at 10 lookups to prevent PermError.",
+                    ),
+                    (
+                        "dkim",
+                        "D",
+                        "DKIM 域名密钥识别邮件 (RFC 6376)" if zh else "DKIM (DomainKeys Identified Mail, RFC 6376)",
+                        (
+                            "DKIM（<a href=\"https://datatracker.ietf.org/doc/html/rfc6376\" target=\"_blank\" rel=\"noopener\">IETF RFC 6376</a>）使用发件域私钥对邮件头与正文生成加密签名，收件服务器通过 DNS 选择器公钥验签，防止中继篡改。BuyerNova 发信前会自动探测常见 DKIM 选择器（如 default、google、selector1、s1）<!-- kb:BN-F-0047 -->。"
+                            if zh
+                            else "DKIM (<a href=\"https://datatracker.ietf.org/doc/html/rfc6376\" target=\"_blank\" rel=\"noopener\">IETF RFC 6376</a>) attaches a cryptographic signature to outgoing headers and body text verified against a public key in DNS. BuyerNova probes common selectors such as default, google, selector1, and s1 before outreach<!-- kb:BN-F-0047 -->."
+                        ),
+                        "RFC 6376: Cryptographic domain signature verifying message integrity and sender identity via DNS selectors.",
+                    ),
+                    (
+                        "dmarc",
+                        "D",
+                        "DMARC 策略与对齐报告 (RFC 7489)" if zh else "DMARC (RFC 7489)",
+                        (
+                            "DMARC（<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">IETF RFC 7489</a>）建立在 SPF 与 DKIM 之上，要求发件人 Header From 域名与认证域对齐，并通过 <code>p=none</code>、<code>p=quarantine</code> 或 <code>p=reject</code> 指示收件方处置未授权邮件，同时通过 <code>rua=</code> 回传聚合报告。"
+                            if zh
+                            else "DMARC (<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">IETF RFC 7489</a>) enforces SPF or DKIM identifier alignment with the visible Header From domain and instructs receivers to monitor (p=none), quarantine, or reject spoofed mail while sending aggregate reports to rua addresses."
+                        ),
+                        "RFC 7489: Policy and reporting protocol aligning SPF/DKIM with the visible Header From domain.",
+                    ),
+                    (
+                        "mx-record",
+                        "M",
+                        "MX 邮件交换记录 (RFC 5321)" if zh else "MX Record (Mail Exchanger, RFC 5321)",
+                        (
+                            "MX 记录（<a href=\"https://datatracker.ietf.org/doc/html/rfc5321\" target=\"_blank\" rel=\"noopener\">IETF RFC 5321</a>）指明负责接收目标域名邮件的服务器主机名与优先级。发信前核查收件人域名 MX 记录，可在不建立外发连接的前提下剔除失效或未开通企业邮的域名<!-- kb:BN-F-0070 -->。"
+                            if zh
+                            else "An MX record (<a href=\"https://datatracker.ietf.org/doc/html/rfc5321\" target=\"_blank\" rel=\"noopener\">IETF RFC 5321</a>) identifies the mail servers accepting messages for a domain and their preference order. Pre-send MX lookup removes dead domains before any SMTP session starts<!-- kb:BN-F-0070 -->."
+                        ),
+                        "RFC 5321: DNS record specifying which mail servers receive email for a domain and in what priority order.",
+                    ),
+                    (
+                        "null-mx",
+                        "N",
+                        "Null MX 空邮件交换记录 (RFC 7505)" if zh else "Null MX Record (0 ., RFC 7505)",
+                        (
+                            "Null MX（<a href=\"https://datatracker.ietf.org/doc/html/rfc7505\" target=\"_blank\" rel=\"noopener\">IETF RFC 7505</a>）以单条 <code>0 .</code> 记录明确声明该域名不接收任何电子邮件。发信前过滤 Null MX 域名可避免无意义的硬退信与域名信誉扣分。"
+                            if zh
+                            else "A Null MX record (<a href=\"https://datatracker.ietf.org/doc/html/rfc7505\" target=\"_blank\" rel=\"noopener\">IETF RFC 7505</a>) publishes a single '0 .' MX entry signaling that a domain accepts no email. Filtering Null MX domains pre-send prevents avoidable hard bounces."
+                        ),
+                        "RFC 7505: A single '0 .' MX record explicitly declaring that a domain does not accept email.",
+                    ),
+                    (
+                        "bimi",
+                        "B",
+                        "BIMI 品牌徽标邮件认证" if zh else "BIMI (Brand Indicators for Message Identification)",
+                        (
+                            "BIMI（<a href=\"https://bimigroup.org/\" target=\"_blank\" rel=\"noopener\">BIMI Group 规范</a>）允许在严格执行 DMARC（<code>p=quarantine</code> 或 <code>p=reject</code>）的前提下，在支持的收件箱中展示经认证的企业 SVG Tiny PS 徽标，提升外贸开发信视觉辨识度与信任度。"
+                            if zh
+                            else "BIMI (<a href=\"https://bimigroup.org/\" target=\"_blank\" rel=\"noopener\">BIMI Group specification</a>) lets domains enforcing DMARC (p=quarantine or p=reject) display a verified SVG Tiny PS brand logo in supporting inboxes, reinforcing visual sender trust."
+                        ),
+                        "Open standard displaying a verified SVG brand logo in supporting inboxes when DMARC enforcement is active.",
+                    ),
+                    (
+                        "ptr-rdns",
+                        "P",
+                        "PTR / 反向 DNS 解析 (rDNS)" if zh else "PTR Record / Reverse DNS (rDNS)",
+                        (
+                            "PTR 记录（<a href=\"https://datatracker.ietf.org/doc/html/rfc1035\" target=\"_blank\" rel=\"noopener\">IETF RFC 1035</a>）将发件服务器 IP 反向映射回合法主机名。主流企业邮箱服务商已托管合规 rDNS；若使用自建发信 IP 却缺少匹配 PTR，邮件极易被收件网关拒收。"
+                            if zh
+                            else "A PTR record (<a href=\"https://datatracker.ietf.org/doc/html/rfc1035\" target=\"_blank\" rel=\"noopener\">IETF RFC 1035</a>) maps a sending IP address back to a hostname. Managed corporate mail hosts maintain valid rDNS; missing or mismatched PTR records on self-managed IPs trigger strict spam filtering."
+                        ),
+                        "RFC 1035: Reverse DNS mapping from a sending IP address back to a verified server hostname.",
+                    ),
+                    (
+                        "dns-over-https",
+                        "D",
+                        "DNS-over-HTTPS (DoH, RFC 8484)" if zh else "DNS-over-HTTPS (DoH, RFC 8484)",
+                        (
+                            "DoH（<a href=\"https://datatracker.ietf.org/doc/html/rfc8484\" target=\"_blank\" rel=\"noopener\">IETF RFC 8484</a>）通过 HTTPS 加密通道执行 DNS 查询。<a href=\"/zh/tools/domain-health-checker\">BuyerNova 域名体检工具</a>通过 Cloudflare 只读 DoH 接口实时核验 MX、SPF、DKIM 与 DMARC，不收集或保存用户输入。"
+                            if zh
+                            else "DoH (<a href=\"https://datatracker.ietf.org/doc/html/rfc8484\" target=\"_blank\" rel=\"noopener\">IETF RFC 8484</a>) sends DNS queries over encrypted HTTPS. BuyerNova's <a href=\"/tools/domain-health-checker\">Domain Health Checker</a> uses read-only Cloudflare DoH to verify MX, SPF, DKIM, and DMARC live without storing queries."
+                        ),
+                        "RFC 8484: Protocol for performing encrypted DNS resolution over HTTPS.",
+                    ),
+                ],
+            ),
+            (
+                "cat-deliverability",
+                "2. 冷邮件送达率、退信与合规门禁" if zh else "2. Cold Email Deliverability, Bounces & Guardrails",
+                [
+                    (
+                        "hard-bounce",
+                        "H",
+                        "硬退信 (Hard Bounce / 5.x.x DSN)" if zh else "Hard Bounce (5.x.x DSN)",
+                        (
+                            "硬退信指永久性投递失败（如 <code>550 User unknown</code>、<code>551</code>、<code>553</code> 或 5.x.x 状态码，见 <a href=\"https://datatracker.ietf.org/doc/html/rfc3463\" target=\"_blank\" rel=\"noopener\">RFC 3463</a>）。BuyerNova 检测到硬退信后会立即将该地址加入本地抑制列表，不再重试<!-- kb:BN-F-0049 -->。"
+                            if zh
+                            else "A hard bounce is a permanent delivery failure such as SMTP 550 User unknown, 551, 553, or 5.x.x enhanced status codes (<a href=\"https://datatracker.ietf.org/doc/html/rfc3463\" target=\"_blank\" rel=\"noopener\">RFC 3463</a>). BuyerNova immediately adds hard-bounced addresses to the local suppression list<!-- kb:BN-F-0049 -->."
+                        ),
+                        "Permanent SMTP delivery failure (5.x.x / 550) requiring immediate permanent suppression.",
+                    ),
+                    (
+                        "soft-bounce",
+                        "S",
+                        "软退信 (Soft Bounce / 4.x.x DSN)" if zh else "Soft Bounce (4.x.x DSN)",
+                        (
+                            "软退信指临时性投递失败（4.x.x 状态码，如收件箱已满、限流或短暂不可达）。持续对同一地址触发软退信同样会拖累信誉，BuyerNova 在同一收件人累计 3 次软退信后自动抑制该地址<!-- kb:BN-F-0050 -->。"
+                            if zh
+                            else "A soft bounce is a temporary delivery failure (4.x.x status code) caused by a full mailbox, greylisting, or transient server throttling. BuyerNova suppresses an address automatically after 3 soft bounces<!-- kb:BN-F-0050 -->."
+                        ),
+                        "Temporary SMTP delivery failure (4.x.x); suppressed automatically after repeated failures.",
+                    ),
+                    (
+                        "catch-all-domain",
+                        "C",
+                        "全收域 / Catch-All 邮箱服务器" if zh else "Catch-All Domain (Accept-All Server)",
+                        (
+                            "全收域配置为对域名下任意前缀都在 SMTP RCPT 阶段返回接受（250 OK），哪怕该员工已离职，事后再异步发送退信。BuyerNova 发信前通过随机不存在前缀探测 Catch-All 状态，帮助外贸团队审慎控制发送比例<!-- kb:BN-F-0070 -->。"
+                            if zh
+                            else "A catch-all domain returns 250 OK during SMTP RCPT TO for any local-part, even nonexistent users, and may bounce asynchronously later. BuyerNova probes random non-existent prefixes locally to flag catch-all domains before queuing<!-- kb:BN-F-0070 -->."
+                        ),
+                        "Mail server configured to accept RCPT TO for any address at a domain, masking invalid users until asynchronous bounce.",
+                    ),
+                    (
+                        "smtp-rcpt-verification",
+                        "S",
+                        "SMTP RCPT TO 本地发前校验" if zh else "SMTP RCPT TO Pre-Send Verification",
+                        (
+                            "在不发送实际邮件正文（不执行 <code>DATA</code> 命令）的前提下，向收件方 MX 服务器发起轻量级 SMTP 握手以确认邮箱是否存在。BuyerNova 在本地完成语法、MX、RCPT 与 Catch-All 校验后即重置连接，零第三方名单上传<!-- kb:BN-F-0072 -->。"
+                            if zh
+                            else "A lightweight SMTP handshake that checks recipient existence via RCPT TO and resets the session without ever issuing DATA or sending a message. BuyerNova runs syntax, MX, RCPT, and catch-all checks locally<!-- kb:BN-F-0072 -->."
+                        ),
+                        "Pre-send mailbox check that inspects SMTP RCPT TO responses and resets without sending DATA.",
+                    ),
+                    (
+                        "domain-ramp-up",
+                        "D",
+                        "发件域名阶梯升温 (Domain Ramp-Up)" if zh else "Domain Ramp-Up (Conservative Warm-Up Pacing)",
+                        (
+                            "通过按周小幅递增每日发信上限建立稳定发送画像。BuyerNova 默认采用第 1 周 30 封/天、每周递增 10 封（+10/week）的保守节奏，约在第 13 周达到 150 封上限，避免新域名或企业主邮因突发流量进入垃圾箱<!-- kb:BN-F-0030 -->。"
+                            if zh
+                            else "Gradually increasing daily outbound volume so mailbox providers observe steady engagement. BuyerNova defaults to 30 emails/day in week 1, increasing by +10/week until reaching a 150/day cap in week 13<!-- kb:BN-F-0030 -->."
+                        ),
+                        "Gradual daily volume schedule (30/day +10/week) that builds sender reputation without volume spikes.",
+                    ),
+                    (
+                        "hard-bounce-auto-pause",
+                        "H",
+                        "5% 硬退信自动熔断门禁" if zh else "Hard-Bounce Auto-Pause (5% Circuit Breaker)",
+                        (
+                            "当 7 天内已发送至少 20 封邮件且硬退信率超过 5% 时，自动暂停批量发信并要求核查名单质量与 DNS 状态。这是保护外贸企业主域名不被列入黑名单的最后一道硬闸门<!-- kb:BN-F-0048 -->。"
+                            if zh
+                            else "An automatic circuit breaker that pauses outbound sequences whenever the 7-day hard-bounce rate exceeds 5% after at least 20 sent emails, protecting corporate sender reputation until the list is audited<!-- kb:BN-F-0048 -->."
+                        ),
+                        "Deliverability circuit breaker that pauses sending if 7-day hard bounces exceed 5% after 20+ sends.",
+                    ),
+                    (
+                        "suppression-list",
+                        "S",
+                        "本地抑制列表 (Suppression List)" if zh else "Suppression List",
+                        (
+                            "记录所有已硬退信、累计 3 次软退信、主动退订或手动拉黑的邮箱地址与整域名名单。BuyerNova 每条外发路径在投递前都会强制核对本地抑制列表，杜绝二次误发<!-- kb:BN-F-0051 -->。"
+                            if zh
+                            else "A local do-not-contact table storing hard-bounced addresses, repeatedly soft-bounced mailboxes, opt-outs, and blocked domains. Every BuyerNova send path checks this list before transmission<!-- kb:BN-F-0051 -->."
+                        ),
+                        "Permanent local do-not-contact list of bounced, unsubscribed, and blocked addresses or domains checked before every send.",
+                    ),
+                    (
+                        "list-unsubscribe",
+                        "L",
+                        "List-Unsubscribe 退订邮件头 (RFC 2369 / 8058)" if zh else "List-Unsubscribe Header (RFC 2369 / 8058)",
+                        (
+                            "标准退订邮件头（<a href=\"https://datatracker.ietf.org/doc/html/rfc2369\" target=\"_blank\" rel=\"noopener\">RFC 2369</a> 与 <a href=\"https://datatracker.ietf.org/doc/html/rfc8058\" target=\"_blank\" rel=\"noopener\">RFC 8058</a>）让收件人可一键或直接回复退订，大幅降低点击“举报垃圾邮件”的概率。BuyerNova 外发邮件默认携带退订头并在收到退订后立即终止后续序列<!-- kb:BN-F-0052 --><!-- kb:BN-F-0064 -->。"
+                            if zh
+                            else "Standard email headers (<a href=\"https://datatracker.ietf.org/doc/html/rfc2369\" target=\"_blank\" rel=\"noopener\">RFC 2369</a> and <a href=\"https://datatracker.ietf.org/doc/html/rfc8058\" target=\"_blank\" rel=\"noopener\">RFC 8058</a>) providing a clear opt-out path so recipients unsubscribe instead of marking spam. BuyerNova includes List-Unsubscribe headers and stops sequences immediately on opt-out<!-- kb:BN-F-0052 --><!-- kb:BN-F-0064 -->."
+                        ),
+                        "RFC 2369/8058 headers enabling clear recipient opt-out to reduce spam complaints.",
+                    ),
+                    (
+                        "sender-reputation",
+                        "S",
+                        "发件人信誉与垃圾投诉率" if zh else "Sender Reputation & Spam Complaint Rate",
+                        (
+                            "收件方（如 <a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google Workspace 发件人指南</a>）综合域名历史退信率、投诉率与认证状态计算的信任分。业界普遍要求将垃圾邮件投诉率控制在 0.1% 以下、严禁超过 0.3%。"
+                            if zh
+                            else "The trust score assigned by mailbox providers (<a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google Email Sender Guidelines</a>) based on authentication, bounce rate, and user complaints. Senders should keep spam complaint rates below 0.1% and never exceed 0.3%."
+                        ),
+                        "Domain and IP trust score computed by mailbox providers from authentication, bounces, and spam complaints (<0.1% target).",
+                    ),
+                ],
+            ),
+            (
+                "cat-crm",
+                "3. 本地优先外贸 CRM 与安全架构" if zh else "3. Local-First Export CRM & Security Architecture",
+                [
+                    (
+                        "local-first-crm",
+                        "L",
+                        "本地优先外贸 CRM (Local-First CRM)" if zh else "Local-First Export CRM",
+                        (
+                            "客户档案、报价单、开发信日志与跟进时间线全部保存在用户本机硬盘而非第三方共享云端。外贸工厂与出口商借此彻底掌控核心买家资产，消除云端订阅涨价、数据泄密或供应商锁定的风险。详见 <a href=\"/zh/security\">本地安全架构</a>。"
+                            if zh
+                            else "A CRM architecture where buyer records, quotations, sent mail logs, and follow-up timelines reside on the user's own Mac or Windows disk rather than a vendor cloud. Exporters retain full ownership with zero shared lead pooling. See <a href=\"/security\">Security Architecture</a>."
+                        ),
+                        "CRM architecture storing all buyer data, quotes, and outreach logs on local disk with zero cloud data pooling.",
+                    ),
+                    (
+                        "sqlite-wal",
+                        "S",
+                        "SQLite WAL 预写日志模式" if zh else "SQLite WAL (Write-Ahead Logging)",
+                        (
+                            "SQLite 预写日志模式（<a href=\"https://www.sqlite.org/wal.html\" target=\"_blank\" rel=\"noopener\">SQLite 官方 WAL 文档</a>）允许读写并发执行并具备断电崩溃恢复能力。BuyerNova 将全部本地买家研究、发信账本与 CRM 记录存在本机 SQLite WAL 数据库中，支持单文件备份与一键导出 Excel/CSV。"
+                            if zh
+                            else "SQLite Write-Ahead Logging (<a href=\"https://www.sqlite.org/wal.html\" target=\"_blank\" rel=\"noopener\">SQLite WAL documentation</a>) enables concurrent reads during writes and crash-safe transactions. BuyerNova stores its entire CRM and outreach ledger in local SQLite WAL with 1-click Excel/CSV export."
+                        ),
+                        "SQLite journaling mode enabling concurrent reads/writes and crash-safe local storage in a portable database file.",
+                    ),
+                    (
+                        "os-keychain-dpapi",
+                        "O",
+                        "OS Keychain 与 Windows DPAPI 密钥加密" if zh else "OS Keychain (macOS) & Windows DPAPI",
+                        (
+                            "操作系统级凭据保护接口：macOS 使用 <a href=\"https://developer.apple.com/documentation/security/keychain_services\" target=\"_blank\" rel=\"noopener\">Keychain Services</a>，Windows 使用 <a href=\"https://learn.microsoft.com/en-us/windows/win32/api/dpapi/\" target=\"_blank\" rel=\"noopener\">DPAPI</a>。BuyerNova 将企业邮箱授权码与令牌交由系统原生加密存储，绝不明文落盘<!-- kb:BN-F-0040 -->。"
+                            if zh
+                            else "Operating-system credential stores: <a href=\"https://developer.apple.com/documentation/security/keychain_services\" target=\"_blank\" rel=\"noopener\">Apple Keychain Services</a> on macOS and <a href=\"https://learn.microsoft.com/en-us/windows/win32/api/dpapi/\" target=\"_blank\" rel=\"noopener\">Windows DPAPI</a> on Windows. BuyerNova stores mailbox passwords and tokens exclusively in these encrypted vaults, never in plaintext files<!-- kb:BN-F-0040 -->."
+                        ),
+                        "Native macOS Keychain and Windows DPAPI encryption vaults used to protect mailbox credentials on disk.",
+                    ),
+                    (
+                        "ecdsa-hardware-license",
+                        "E",
+                        "ECDSA P-256 离线硬件授权 (BRK1)" if zh else "ECDSA P-256 Hardware License (BRK1)",
+                        (
+                            "基于椭圆曲线数字签名算法（<a href=\"https://csrc.nist.gov/pubs/fips/186-5/final\" target=\"_blank\" rel=\"noopener\">NIST FIPS 186-5</a>）的本地离线验签机制。BuyerNova 将注册码与本机机器码（BRM）绑定，启动时本地验签，无需持续联网上报业务数据。"
+                            if zh
+                            else "Elliptic-curve digital signature verification (<a href=\"https://csrc.nist.gov/pubs/fips/186-5/final\" target=\"_blank\" rel=\"noopener\">NIST FIPS 186-5</a>) binding a BRK1 license certificate to a machine code (BRM) so BuyerNova verifies entitlement offline without phoning home with CRM data."
+                        ),
+                        "Offline elliptic-curve cryptographic license verification bound to a local hardware machine code.",
+                    ),
+                    (
+                        "multi-workspace-isolation",
+                        "M",
+                        "多工作区数据隔离 (Multi-Workspace Isolation)" if zh else "Multi-Workspace Isolation",
+                        (
+                            "为多品类工厂或 OEM/ODM 多品牌团队设计的独立本地工作区机制。每个工作区拥有独立的 SQLite 数据库、发件邮箱身份、产品话术与客户台账，防止不同品牌或产线之间串台与撞单。"
+                            if zh
+                            else "Separate local workspaces for factories running multiple product lines or OEM/ODM brands. Each workspace maintains isolated SQLite databases, sender identities, templates, and customer records to prevent cross-brand leakage."
+                        ),
+                        "Physical separation of local SQLite databases, sender identities, and customer records across distinct brands or product lines.",
+                    ),
+                    (
+                        "imap-smtp-direct-sync",
+                        "I",
+                        "IMAP / SMTP 企业邮直连同步" if zh else "IMAP / SMTP Direct Mailbox Sync",
+                        (
+                            "直接连接企业自有邮箱服务器的 <a href=\"https://datatracker.ietf.org/doc/html/rfc9051\" target=\"_blank\" rel=\"noopener\">IMAP</a>（收件与已发送对账）和 <a href=\"https://datatracker.ietf.org/doc/html/rfc5321\" target=\"_blank\" rel=\"noopener\">SMTP</a>（加密发信）协议，不经过共享第三方云发信池。BuyerNova 后台定时同步收件箱与已发送记录，识别客户回复后自动停止跟进序列<!-- kb:BN-F-0054 --><!-- kb:BN-F-0055 -->。"
+                            if zh
+                            else "Direct TLS connection to your own corporate <a href=\"https://datatracker.ietf.org/doc/html/rfc9051\" target=\"_blank\" rel=\"noopener\">IMAP</a> and <a href=\"https://datatracker.ietf.org/doc/html/rfc5321\" target=\"_blank\" rel=\"noopener\">SMTP</a> servers without shared third-party sending pools. BuyerNova syncs inbox and sent folders every 5 to 10 minutes to reconcile replies and halt sequences<!-- kb:BN-F-0054 --><!-- kb:BN-F-0055 -->."
+                        ),
+                        "Direct TLS mailbox integration using standard IMAP and SMTP without third-party cloud sending pools.",
+                    ),
+                    (
+                        "sent-mail-ledger",
+                        "F",
+                        "全文已发送邮件台账 (Full-Text Sent Mail Ledger)" if zh else "Full-Text Sent Mail Ledger",
+                        (
+                            "在本地数据库中完整记录每一封对外开发信与跟进邮件的收件人、主题、正文、时间戳、SMTP 状态及退信/回复结果。业务员交接或复盘时可秒级追溯完整沟通上下文，不依赖云端邮件服务商的留存策略。"
+                            if zh
+                            else "A local audit trail storing recipient, subject, body, timestamp, SMTP status, and reply or bounce state for every outbound email so export teams retain full handoff history on their own disk."
+                        ),
+                        "Local searchable archive of every outbound email, timestamp, delivery state, and reply for team handoffs and audits.",
+                    ),
+                ],
+            ),
+            (
+                "cat-trade-geo",
+                "4. 外贸合规、国际贸易条款与 AI 搜索 (GEO)" if zh else "4. B2B Export Trade, Compliance & AI Search (GEO)",
+                [
+                    (
+                        "impressum",
+                        "I",
+                        "Impressum 欧洲法定企业披露页" if zh else "Impressum (EU / DACH Statutory Disclosure)",
+                        (
+                            "德国（<a href=\"https://www.gesetze-im-internet.de/ddg/__5.html\" target=\"_blank\" rel=\"noopener\">DDG § 5</a>）、奥地利与瑞士要求商业网站公开公司法定名称、注册地址、法定代表人与公开联系邮箱的法定页面（法国称 Mentions legales，西班牙称 Aviso Legal），是核验欧洲真实进口商与批发商的一手公开来源。"
+                            if zh
+                            else "A legally mandated business disclosure page in Germany (<a href=\"https://www.gesetze-im-internet.de/ddg/__5.html\" target=\"_blank\" rel=\"noopener\">DDG Section 5</a>), Austria, and Switzerland (Mentions legales in France, Aviso Legal in Spain) publishing legal entity name, address, managing director, and public business email."
+                        ),
+                        "Statutory European commercial disclosure page publishing verified company registration and public business contact details.",
+                    ),
+                    (
+                        "incoterms",
+                        "I",
+                        "Incoterms 国际贸易术语 (EXW / FOB / CIF / DDP)" if zh else "Incoterms (EXW, FOB, CIF, DDP)",
+                        (
+                            "国际商会发布的 <a href=\"https://iccwbo.org/business-solutions/incoterms-rules/\" target=\"_blank\" rel=\"noopener\">Incoterms 2020</a> 贸易规则：EXW 为工厂交货，FOB 为装运港船上交货，CIF 含成本加保险与海运费，DDP 为完税后交货（需客户提供完整收货地址或邮编核算税费）<!-- kb:BN-F-0179 --><!-- kb:BN-F-0180 -->。"
+                            if zh
+                            else "International Chamber of Commerce (<a href=\"https://iccwbo.org/business-solutions/incoterms-rules/\" target=\"_blank\" rel=\"noopener\">Incoterms 2020</a>) delivery rules defining buyer and seller risk and freight duties: EXW (Ex Works), FOB (Free On Board), CIF (Cost, Insurance &amp; Freight), and DDP (Delivered Duty Paid, requiring full destination address or postal code)<!-- kb:BN-F-0179 --><!-- kb:BN-F-0180 -->."
+                        ),
+                        "ICC 2020 trade terms defining freight, insurance, customs duty, and risk transfer between exporter and importer.",
+                    ),
+                    (
+                        "moq",
+                        "M",
+                        "MOQ 最小起订量 (Minimum Order Quantity)" if zh else "MOQ (Minimum Order Quantity)",
+                        (
+                            "制造商或出口商单次生产可接受的最低订购数量或最低订单金额。在 B2B 首次开发信中写明清晰且合理的试单起订门槛，有助于快速筛选匹配的区域批发商并减少无效询盘往返。"
+                            if zh
+                            else "The smallest unit count or order value a manufacturer accepts for a production run. Stating realistic trial-run MOQs clearly in B2B outreach filters for qualified wholesalers and reduces back-and-forth quoting."
+                        ),
+                        "Smallest production quantity or order value a factory accepts per SKU or order.",
+                    ),
+                    (
+                        "rfq-proforma-invoice",
+                        "R",
+                        "RFQ 询价单与 PI 形式发票" if zh else "RFQ (Request for Quotation) & Proforma Invoice (PI)",
+                        (
+                            "RFQ 是买方发出的规格、数量与交期询价请求；PI（Proforma Invoice）是卖方确认单价、贸易条款（如 FOB/DDP）、数量阶梯、交期与收款账户的正式商业报价凭证，常作为买方安排预付款与进口清关的依据<!-- kb:BN-F-0181 -->。"
+                            if zh
+                            else "An RFQ is a buyer's formal request detailing specs, quantities, and delivery timing. A Proforma Invoice (PI) is the exporter's itemized quote confirming unit pricing, quantity breaks, Incoterms, lead time, and bank details prior to deposit payment<!-- kb:BN-F-0181 -->."
+                        ),
+                        "Buyer specification request (RFQ) and exporter's formal preliminary invoice (PI) used to confirm pricing and deposits.",
+                    ),
+                    (
+                        "geo",
+                        "G",
+                        "GEO 生成式引擎优化 (Generative Engine Optimization)" if zh else "GEO (Generative Engine Optimization)",
+                        (
+                            "面向 AI 搜索引擎（ChatGPT、Perplexity、Gemini、Google AI Overviews、Microsoft Copilot）的内容与技术优化实践，核心依赖可抓取静态 HTML、首屏直答、可验证工程数据表、Schema.org 实体一致性与权威第三方引用。"
+                            if zh
+                            else "Optimizing web pages and entity data so AI answer engines (ChatGPT, Perplexity, Gemini, Google AI Overviews, Microsoft Copilot) can crawl, verify, and cite them accurately using zero-JS HTML, direct answers, verifiable tables, and Schema.org markup."
+                        ),
+                        "Practice of structuring verifiable HTML facts, tables, and Schema.org entities for citation by AI search engines.",
+                    ),
+                    (
+                        "llms-txt",
+                        "L",
+                        "llms.txt 与 llms-full.txt 站点索引规范" if zh else "llms.txt & llms-full.txt",
+                        (
+                            "放置在网站根目录的纯 Markdown 导航文件（<a href=\"https://llmstxt.org/\" target=\"_blank\" rel=\"noopener\">llmstxt.org 规范</a>），向大模型与 AI 代理清晰列出核心产品、价格、文档与术语表链接，减少 HTML 导航噪音。可查看 <a href=\"/llms.txt\">buyernova.com/llms.txt</a>。"
+                            if zh
+                            else "Root-level Markdown files (<a href=\"https://llmstxt.org/\" target=\"_blank\" rel=\"noopener\">llmstxt.org specification</a>) giving LLMs and AI agents a clean index of canonical product, pricing, documentation, and glossary pages without HTML chrome. Inspect <a href=\"/llms.txt\">buyernova.com/llms.txt</a>."
+                        ),
+                        "Markdown index files at site root helping AI agents discover canonical documentation without HTML navigation noise.",
+                    ),
+                    (
+                        "mcp-server",
+                        "M",
+                        "MCP Server 模型上下文协议服务端" if zh else "MCP Server (Model Context Protocol)",
+                        (
+                            "遵循 <a href=\"https://modelcontextprotocol.io/\" target=\"_blank\" rel=\"noopener\">Model Context Protocol</a> 开放标准的工具服务端，使 Claude Code、Cursor、Antigravity 等 AI 编码代理通过标准 stdio 或 HTTP 接口直接调用外部能力。BuyerNova 开源的 <a href=\"/zh/integrations#mcp-server\">open-backlink-kit</a> 提供 7 个 SEO/GEO MCP 工具。"
+                            if zh
+                            else "A tool server implementing the open <a href=\"https://modelcontextprotocol.io/\" target=\"_blank\" rel=\"noopener\">Model Context Protocol</a> so AI coding agents like Claude Code, Cursor, and Antigravity invoke verified tools over stdio or HTTP. BuyerNova's MIT <a href=\"/integrations#mcp-server\">open-backlink-kit</a> ships 7 SEO/GEO MCP tools."
+                        ),
+                        "Open-standard tool server exposing structured capabilities to AI agents such as Claude Code, Cursor, and Antigravity.",
+                    ),
+                    (
+                        "schema-json-ld",
+                        "S",
+                        "Schema.org JSON-LD 结构化数据" if zh else "Schema.org JSON-LD Structured Data",
+                        (
+                            "嵌入 HTML <code>&lt;script type=\"application/ld+json\"&gt;</code> 的机器可读实体图谱（<a href=\"https://schema.org/\" target=\"_blank\" rel=\"noopener\">Schema.org</a>），使用 <code>Organization</code>、<code>SoftwareApplication</code>、<code>DefinedTermSet</code> 与 <code>BreadcrumbList</code> 明确页面实体关系，帮助传统搜索引擎与 AI 检索对齐事实。"
+                            if zh
+                            else "Machine-readable entity graphs embedded via JSON-LD (<a href=\"https://schema.org/\" target=\"_blank\" rel=\"noopener\">Schema.org</a>) using types like Organization, SoftwareApplication, DefinedTermSet, and BreadcrumbList to clarify entity relationships for search and AI crawlers."
+                        ),
+                        "JSON-LD structured data vocabulary defining explicit entities, relationships, and breadcrumbs for search and AI engines.",
+                    ),
+                ],
+            ),
+        ]
+
+        all_glossary_terms = [t for _, _, items in glossary_cats for t in items]
+        az_letters = sorted({t[1] for t in all_glossary_terms})
+        az_first_anchor: dict[str, str] = {}
+        for t in all_glossary_terms:
+            az_first_anchor.setdefault(t[1], t[0])
+
+        glossary_cat_links = "".join(
+            f'<a href="#{cid}">{esc(ctitle)}</a>' for cid, ctitle, _ in glossary_cats
+        )
+        glossary_az_links = "".join(
+            f'<a href="#{az_first_anchor[ch]}">{ch}</a>' for ch in az_letters
+        )
+
+        glossary_sections_html = ""
+        for cid, ctitle, items in glossary_cats:
+            cards_html = "".join(
+                f'<article class="glossary-item" id="{tid}"><h3>{esc(tname)}</h3><p>{tdesc}</p></article>'
+                for tid, _, tname, tdesc, _ in items
+            )
+            glossary_sections_html += f"""
+        <section id="{cid}" style="margin-top:34px">
+          <h2 style="margin:0 0 8px;font-size:23px">{esc(ctitle)}</h2>
+          <div class="glossary-grid">{cards_html}</div>
+        </section>"""
+
+        glossary_svg_caption = (
+            "图示：BuyerNova 外贸开发信送达率与本地优先 CRM 术语的四大支柱体系（DNS 认证、送达门禁、本地 SQLite 架构、外贸合规与 GEO）。"
+            if zh
+            else "Diagram: Four-pillar structure of the BuyerNova B2B Cold Email Deliverability & Local-First Export CRM Glossary."
+        )
+        glossary_body = f"""
+    <section class="section">
+      <div class="container">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / {'术语表' if zh else 'Glossary'}</p>
+        <div class="eyebrow"><span class="pulse-ring"></span> {'外贸送达率与本地 CRM 权威术语表 · RFC 与工程标准定义' if zh else 'B2B DELIVERABILITY & LOCAL-FIRST CRM GLOSSARY · CITATION-READY DEFINITIONS'}</div>
+        <h1>{'B2B 外贸开发信送达率与本地优先 CRM 术语表' if zh else 'B2B Cold Email Deliverability & Local-First Export CRM Glossary'}</h1>
+        <p class="lead" style="max-width:860px">{'本术语表系统梳理 B2B 外贸开发信送达率、RFC 邮箱认证、本地优先 SQLite CRM 安全架构与 GEO AI 搜索核心概念。每条定义均对照 IETF 官方标准（<a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a>、<a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a>、<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a>、<a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a>）与 BuyerNova 实测门禁参数（30 封/天阶梯升温、5% 硬退信熔断）编写，方便外贸团队、开发者与 AI 检索直接核查引用<!-- kb:BN-F-0030 --><!-- kb:BN-F-0048 -->。' if zh else 'This glossary defines essential terms across B2B cold email deliverability, IETF RFC mailbox authentication, local-first SQLite export CRM security, international trade terms, and GEO AI search. Every entry maps directly to verifiable IETF standards (<a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a>, <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a>) and BuyerNova engineering guardrails such as 30/day (+10/week) warm-up pacing and 5% hard-bounce auto-pause<!-- kb:BN-F-0030 --><!-- kb:BN-F-0048 -->.'}</p>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 18px">{'作者：Hugo He · 更新日期：Updated ' + LASTMOD_TOKEN + ' · 四大核心分类' if zh else 'By Hugo He · Updated ' + LASTMOD_TOKEN + ' · Four core categories'}</p>
+
+        <nav class="glossary-jump" aria-label="{'按分类跳转' if zh else 'Jump by category'}">{glossary_cat_links}</nav>
+        <nav class="glossary-az" aria-label="{'按字母索引跳转' if zh else 'Jump by letter A to Z'}">{glossary_az_links}</nav>
+
+        <div class="card" style="margin-bottom:24px">
+          <h2 style="margin:0 0 12px;font-size:20px">{'四大术语域速查对照表' if zh else 'Quick Reference Matrix: Four Pillars & Key Thresholds'}</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'术语分类' if zh else 'Category'}</th>
+                  <th>{'核心标准与工程阈值' if zh else 'Key Standards & Thresholds'}</th>
+                  <th>{'配套免费工具与文档' if zh else 'Related Free Tool & Guide'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><a href="#cat-auth">{'1. 邮箱身份认证与 DNS' if zh else '1. Email Authentication & DNS'}</a></strong></td>
+                  <td>{'SPF <= 10 次查询（RFC 7208）、DKIM（RFC 6376）、DMARC（RFC 7489）、Null MX（RFC 7505）' if zh else 'SPF <= 10 lookups (RFC 7208), DKIM (RFC 6376), DMARC (RFC 7489), Null MX (RFC 7505)'}</td>
+                  <td><a href="{pfx}/tools/domain-health-checker">{'实时域名健康体检' if zh else 'Live Domain Health Checker'}</a> · <a href="{pfx}/tools/spf-dmarc-record-generator">{'SPF/DMARC 生成器' if zh else 'SPF/DMARC Generator'}</a></td>
+                </tr>
+                <tr>
+                  <td><strong><a href="#cat-deliverability">{'2. 送达率与退信门禁' if zh else '2. Deliverability & Guardrails'}</a></strong></td>
+                  <td>{'30 封/天（+10/周）保守升温、5% 硬退信熔断、3 次软退信抑制、投诉率 < 0.1%' if zh else '30/day (+10/week) ramp, 5% hard-bounce pause, 3-soft-bounce suppression, <0.1% complaints'}<!-- kb:BN-F-0048 --><!-- kb:BN-F-0050 --></td>
+                  <td><a href="{pfx}/tools/cold-email-deliverability-checker">{'开发信垃圾词检测' if zh else 'Cold Email Copy Checker'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 实测基准' if zh else '2026 Benchmark'}</a></td>
+                </tr>
+                <tr>
+                  <td><strong><a href="#cat-crm">{'3. 本地优先 CRM 与安全' if zh else '3. Local-First CRM & Security'}</a></strong></td>
+                  <td>{'本机 SQLite WAL、macOS Keychain / Windows DPAPI、ECDSA P-256 离线验签、多工作区隔离' if zh else 'Local SQLite WAL, macOS Keychain / Windows DPAPI, offline ECDSA P-256, multi-workspace isolation'}<!-- kb:BN-F-0040 --></td>
+                  <td><a href="{pfx}/security">{'本地安全架构' if zh else 'Security Architecture'}</a> · <a href="{pfx}/integrations">{'集成中心' if zh else 'Integrations Hub'}</a></td>
+                </tr>
+                <tr>
+                  <td><strong><a href="#cat-trade-geo">{'4. 外贸合规与 GEO AI 搜索' if zh else '4. Export Trade & GEO AI Search'}</a></strong></td>
+                  <td>{'欧盟 Impressum、Incoterms 2020 (EXW/FOB/CIF/DDP)、MOQ/RFQ/PI、llms.txt 与 7 工具 MCP' if zh else 'EU Impressum, Incoterms 2020 (EXW/FOB/CIF/DDP), MOQ/RFQ/PI, llms.txt & 7-tool MCP'}</td>
+                  <td><a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲买家开发方案' if zh else 'Europe Importer Discovery'}</a> · <a href="{pfx}/tools">{'SEO/GEO 插件' if zh else 'SEO/GEO Extension'}</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figure style="margin:20px 0 0;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">
+            <svg viewBox="0 0 820 124" width="100%" height="auto" role="img" aria-label="{esc(glossary_svg_caption)}">
+              <rect x="10" y="14" width="186" height="96" rx="10" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.5"/>
+              <text x="103" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. DNS &amp; Auth</text>
+              <text x="103" y="68" text-anchor="middle" font-size="11" fill="#475569">SPF / DKIM / DMARC</text>
+              <text x="103" y="88" text-anchor="middle" font-size="11" fill="#0a7b68">MX, Null MX, BIMI</text>
+              <rect x="214" y="14" width="186" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="307" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. Deliverability</text>
+              <text x="307" y="68" text-anchor="middle" font-size="11" fill="#475569">Hard/Soft Bounce</text>
+              <text x="307" y="88" text-anchor="middle" font-size="11" fill="#1d4ed8">30/day &amp; 5% Stop</text>
+              <rect x="418" y="14" width="186" height="96" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+              <text x="511" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. Local-First CRM</text>
+              <text x="511" y="68" text-anchor="middle" font-size="11" fill="#475569">SQLite WAL + DPAPI</text>
+              <text x="511" y="88" text-anchor="middle" font-size="11" fill="#b45309">Keychain + ECDSA</text>
+              <rect x="622" y="14" width="188" height="96" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+              <text x="716" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. Trade &amp; GEO</text>
+              <text x="716" y="68" text-anchor="middle" font-size="11" fill="#475569">Impressum &amp; FOB/DDP</text>
+              <text x="716" y="88" text-anchor="middle" font-size="11" fill="#334155">llms.txt &amp; MCP</text>
+            </svg>
+            <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{esc(glossary_svg_caption)}</figcaption>
+          </figure>
+        </div>
+
+        {glossary_sections_html}
+
+        <section style="margin-top:38px">
+          <h2>{'术语表常见问题 (FAQ)' if zh else 'Glossary Frequently Asked Questions'}</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>{'为什么 SPF 记录超过 10 次 DNS 查询会导致邮件进垃圾箱？' if zh else 'Why does exceeding the SPF 10-lookup limit hurt cold email deliverability?'}</summary>
+              <p>{'按照 IETF RFC 7208 第 4.6.4 节规定，收件服务器在解析 SPF 时最多跟踪 10 次 DNS 查询（包括嵌套 include）。超过上限会直接返回 PermError，使 SPF 验证失败并破坏 DMARC 对齐。' if zh else 'Under IETF RFC 7208 Section 4.6.4, receiving mail servers stop evaluating an SPF record after 10 DNS lookups (including nested includes) and return PermError, causing SPF failure and breaking DMARC alignment.'}</p>
+            </details>
+            <details>
+              <summary>{'本地优先 SQLite CRM 与传统云端 SaaS 外贸 CRM 的核心区别是什么？' if zh else 'How does a local-first SQLite CRM differ from a cloud SaaS B2B CRM?'}</summary>
+              <p>{'本地优先 CRM 将买家档案、报价单、开发信日志全部保存在您本机 SQLite WAL 数据库中，邮箱密码由 macOS Keychain 或 Windows DPAPI 加密，不上传共享云端名单库，且可随时一键导出 Excel/CSV<!-- kb:BN-F-0040 -->。' if zh else 'A local-first CRM keeps every buyer record, quote, and sent-mail log in a local SQLite WAL file on your own computer, encrypts mailbox credentials with macOS Keychain or Windows DPAPI, never pools your leads in a vendor cloud, and exports to Excel/CSV in one click<!-- kb:BN-F-0040 -->.'}</p>
+            </details>
+            <details>
+              <summary>{'发信前如何判断目标域名是否为 Catch-All 或 Null MX？' if zh else 'How can exporters check for Null MX or Catch-All domains before sending?'}</summary>
+              <p>{'可先用免费在线 <a href="/zh/tools/domain-health-checker">域名健康体检工具</a> 核验 MX 与 Null MX（0 .），发信前再由 BuyerNova 桌面端在本地执行语法、MX 与 SMTP RCPT 探测并标记全收域<!-- kb:BN-F-0070 -->。' if zh else 'Run a live MX and Null MX (0 .) check in our free <a href="/tools/domain-health-checker">Domain Health Checker</a>, then let BuyerNova Desktop run local syntax, MX, and SMTP RCPT catch-all probes before queuing outreach<!-- kb:BN-F-0070 -->.'}</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="card" style="margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+          <div>
+            <strong>{'延伸阅读与免费工具' if zh else 'Apply These Standards Right Now'}</strong>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--muted)">{'查看已上线的企业邮箱与 MCP 集成，或立即运行免费 DNS 与开发信检测工具。' if zh else 'Inspect verified mailbox and MCP integrations, or run our zero-signup DNS and cold email tools.'}</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary btn-sm" href="{pfx}/tools">{'免费工具箱 →' if zh else 'Open Free Tools →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/integrations">{'集成中心 →' if zh else 'Integrations Hub →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/download">{'下载 BuyerNova →' if zh else 'Download BuyerNova →'}</a>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+        glossary_defined_terms = [
+            {
+                "@type": "DefinedTerm",
+                "name": tname,
+                "description": tplain,
+                "url": f"{glossary_url}#{tid}",
+                "inDefinedTermSet": f"{glossary_url}#termset",
+            }
+            for tid, _, tname, _, tplain in all_glossary_terms
+        ]
+        glossary_schema = {
+            "@type": "DefinedTermSet",
+            "@id": f"{glossary_url}#termset",
+            "name": "B2B 外贸开发信送达率与本地优先 CRM 术语表" if zh else "B2B Cold Email Deliverability & Local-First Export CRM Glossary",
+            "url": glossary_url,
+            "description": (
+                "32 项外贸开发信送达率、RFC 邮箱认证、本地 SQLite CRM 安全架构与 GEO AI 搜索核心术语定义。"
+                if zh
+                else "32 authoritative definitions covering B2B cold email deliverability, RFC mailbox authentication, local-first SQLite CRM security, export trade terms, and GEO."
+            ),
+            "inLanguage": "zh-Hans" if zh else "en",
+            "hasDefinedTerm": glossary_defined_terms,
+        }
+        glossary_breadcrumb = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                {"@type": "ListItem", "position": 2, "name": "术语表" if zh else "Glossary", "item": glossary_url},
+            ],
+        }
+        write_page(
+            "/glossary",
+            zh,
+            f"{'外贸开发信送达率与本地 CRM 术语表' if zh else 'B2B Cold Email & Local-First Export CRM Glossary'} | {bname}",
+            (
+                "32 项外贸开发信送达率、SPF/DKIM/DMARC、硬软退信、本地 SQLite WAL、Keychain/DPAPI、Impressum、Incoterms 与 GEO/MCP 权威定义。"
+                if zh
+                else "32 crisp definitions for B2B cold email deliverability, SPF/DKIM/DMARC, bounces, local-first SQLite CRM, Keychain/DPAPI, Incoterms, and MCP."
+            ),
+            glossary_body,
+            [glossary_schema, glossary_breadcrumb],
+            active_nav="docs",
+        )
+
+        # 3A-7. INTEGRATIONS HUB (G-B5): /integrations (+ /zh/integrations)
+        integrations_url = f"{site_url}{pfx}/integrations"
+        int_svg_caption = (
+            "图示：BuyerNova v5.0.0 已验证集成架构，区分桌面端内置直连邮箱（IMAP/SMTP/OAuth）与用户自部署扩展（WhatsApp 云任务与 MIT 开源 MCP）。"
+            if zh
+            else "Diagram: Verified BuyerNova v5.0.0 integration topology separating Built-In Desktop Mailboxes from User-Configured Cloud API & MIT MCP extensions."
+        )
+        integrations_body = f"""
+    <section class="section">
+      <div class="container">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / {'集成中心' if zh else 'Integrations'}</p>
+        <div class="eyebrow"><span class="pulse-ring"></span> {'仅收录已验证上线集成 · BuyerNova v' + esc(dl['latestVersion']) + ' &amp; open-backlink-kit v3.2.0' if zh else 'VERIFIED LIVE INTEGRATIONS ONLY · BuyerNova v' + esc(dl['latestVersion']) + ' &amp; open-backlink-kit v3.2.0'}</div>
+        <h1>{'BuyerNova 集成中心：企业邮箱直连、WhatsApp 云 API 与开源 MCP' if zh else 'BuyerNova Integrations: Mailboxes, WhatsApp Cloud API & MCP'}</h1>
+        <p class="lead" style="max-width:860px">{'本页仅记录 BuyerNova v' + esc(dl['latestVersion']) + ' 桌面端与 MIT 开源套件 open-backlink-kit v3.2.0 中已代码核验、实际可运行的集成能力，并明确区分「桌面端开箱内置」与「用户自配置 / 自部署」。全部邮箱凭据均通过 macOS Keychain 或 Windows DPAPI 本机加密存储，绝不经过第三方云发信池<!-- kb:BN-F-0040 -->。' if zh else 'This hub documents only verified, shipping integrations in BuyerNova Desktop v' + esc(dl['latestVersion']) + ' and the MIT-licensed open-backlink-kit v3.2.0 toolkit. Every entry clearly separates Built-In Today desktop capabilities from User-Configured self-hosted workflows. All mailbox credentials stay encrypted locally in macOS Keychain or Windows DPAPI with zero shared cloud sending pools<!-- kb:BN-F-0040 -->.'}</p>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 22px">{'作者：Hugo He · 更新日期：Updated ' + LASTMOD_TOKEN + ' · 6 项已核验集成' if zh else 'By Hugo He · Updated ' + LASTMOD_TOKEN + ' · 6 verified integrations'}</p>
+
+        <div class="card" style="margin-bottom:26px">
+          <h2 style="margin:0 0 12px;font-size:21px">{'已验证集成能力与部署边界对照表' if zh else 'Verified Integrations Matrix: Built-In Today vs. User-Configured'}</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'集成对象' if zh else 'Integration'}</th>
+                  <th>{'状态边界' if zh else 'Availability'}</th>
+                  <th>{'协议与官方端点' if zh else 'Protocol & Official Endpoints'}</th>
+                  <th>{'凭据与安全边界' if zh else 'Credential & Security Boundary'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><a href="#int-tencent">{'腾讯企业邮 (Tencent Exmail)' if zh else 'Tencent Exmail'}</a></strong></td>
+                  <td><span class="int-badge-builtin">{'桌面端内置' if zh else 'Built-In Today'}</span></td>
+                  <td>IMAP <code>imap.exmail.qq.com:993</code> (SSL) · SMTP <code>smtp.exmail.qq.com:465</code> (SSL)</td>
+                  <td>{'客户端专用密码存于 OS Keychain / DPAPI<!-- kb:BN-F-0040 -->' if zh else 'App-specific password in OS Keychain / DPAPI<!-- kb:BN-F-0040 -->'}</td>
+                </tr>
+                <tr>
+                  <td><strong><a href="#int-gmail">{'Gmail / Google Workspace' if zh else 'Gmail &amp; Google Workspace'}</a></strong></td>
+                  <td><span class="int-badge-builtin">{'桌面端内置' if zh else 'Built-In Today'}</span></td>
+                  <td>OAuth 2.0 Desktop + IMAP <code>imap.gmail.com:993</code> · SMTP <code>smtp.gmail.com:465/587</code></td>
+                  <td>{'本机 OAuth 令牌或应用专用密码，零云端中转' if zh else 'Local OAuth token or App Password, zero cloud relay'}</td>
+                </tr>
+                <tr>
+                  <td><strong><a href="#int-outlook">{'Outlook / Microsoft 365' if zh else 'Outlook &amp; Microsoft 365'}</a></strong></td>
+                  <td><span class="int-badge-builtin">{'桌面端内置' if zh else 'Built-In Today'}</span></td>
+                  <td>IMAP <code>outlook.office365.com:993</code> (SSL) · SMTP <code>smtp.office365.com:587</code> (STARTTLS)</td>
+                  <td>{'本机加密凭据 + 发前 SPF/DKIM/DMARC 自检' if zh else 'Encrypted local credentials + pre-send DNS check'}</td>
+                </tr>
+                <tr>
+                  <td><strong><a href="#int-netease">{'网易企业邮 (NetEase Exmail)' if zh else 'NetEase Exmail'}</a></strong></td>
+                  <td><span class="int-badge-builtin">{'桌面端内置' if zh else 'Built-In Today'}</span></td>
+                  <td>IMAP <code>imaphz.qiye.163.com:993</code> (SSL) · SMTP <code>smtphz.qiye.163.com:465</code> (SSL)</td>
+                  <td>{'客户端授权码存于本机钥匙串 + 自动退信识别<!-- kb:BN-F-0053 -->' if zh else 'Client auth code in OS vault + multilingual bounce sync<!-- kb:BN-F-0053 -->'}</td>
+                </tr>
+                <tr>
+                  <td><strong><a href="#int-whatsapp">{'WhatsApp Business Cloud API' if zh else 'WhatsApp Business Cloud API'}</a></strong></td>
+                  <td><span class="int-badge-user">{'用户自部署' if zh else 'User-Configured'}</span></td>
+                  <td>Meta Cloud API + Cloudflare Workers &amp; D1 模板（每批上限 50 号码、每分钟 5 条）</td>
+                  <td>{'全部令牌仅存于用户自有 Wrangler Secrets，严守 24h 客服窗口' if zh else 'Tokens live only in your own Wrangler Secrets; strict 24h service window'}</td>
+                </tr>
+                <tr>
+                  <td><strong><a href="#mcp-server">{'open-backlink-kit 7 工具 MCP' if zh else 'open-backlink-kit 7-Tool MCP Server'}</a></strong></td>
+                  <td><span class="int-badge-user">{'MIT 开源自配置' if zh else 'User-Configured (MIT)'}</span></td>
+                  <td>stdio MCP (<code>npx github:Alexanderhe1212/open-backlink-kit</code>) + Chrome / Edge 插件</td>
+                  <td>{'100% 本地零依赖运行，适配 Claude Code / Cursor / Antigravity' if zh else '100% local zero-dependency execution for Claude Code, Cursor &amp; Antigravity'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figure style="margin:20px 0 0;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">
+            <svg viewBox="0 0 820 132" width="100%" height="auto" role="img" aria-label="{esc(int_svg_caption)}">
+              <rect x="12" y="16" width="248" height="100" rx="10" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.5"/>
+              <text x="136" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Built-In Desktop Mailboxes</text>
+              <text x="136" y="66" text-anchor="middle" font-size="11" fill="#475569">Tencent Exmail · Gmail OAuth</text>
+              <text x="136" y="84" text-anchor="middle" font-size="11" fill="#475569">Outlook/M365 · NetEase Exmail</text>
+              <text x="136" y="102" text-anchor="middle" font-size="10.5" fill="#0a7b68">Direct TLS IMAP/SMTP + OS Vault</text>
+
+              <rect x="286" y="16" width="248" height="100" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="410" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">User-Configured WhatsApp</text>
+              <text x="410" y="66" text-anchor="middle" font-size="11" fill="#475569">Meta WABA Cloud API</text>
+              <text x="410" y="84" text-anchor="middle" font-size="11" fill="#475569">Cloudflare Workers + D1</text>
+              <text x="410" y="102" text-anchor="middle" font-size="10.5" fill="#1d4ed8">24h Window · START/STOP Safe</text>
+
+              <rect x="560" y="16" width="248" height="100" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+              <text x="684" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">MIT 7-Tool MCP Server</text>
+              <text x="684" y="66" text-anchor="middle" font-size="11" fill="#475569">open-backlink-kit v3.2.0</text>
+              <text x="684" y="84" text-anchor="middle" font-size="11" fill="#475569">Claude / Cursor / Antigravity</text>
+              <text x="684" y="102" text-anchor="middle" font-size="10.5" fill="#334155">stdio Transport · Zero Cloud</text>
+            </svg>
+            <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{esc(int_svg_caption)}</figcaption>
+          </figure>
+        </div>
+
+        <h2 style="margin:28px 0 14px;font-size:23px">{'一、桌面端开箱内置集成（BuyerNova v' + esc(dl['latestVersion']) + '）' if zh else '1. Built-In Desktop Mailbox Integrations (BuyerNova v' + esc(dl['latestVersion']) + ')'}</h2>
+        <div class="bento-grid">
+          <article class="card" id="int-tencent">
+            <div class="int-card-head">
+              <h3 style="margin:0">{'腾讯企业邮 (Tencent Exmail)' if zh else 'Tencent Exmail (IMAP / SMTP)'}</h3>
+              <span class="int-badge-builtin">{'内置已上线' if zh else 'Built-In Today'}</span>
+            </div>
+            <p style="font-size:14px;color:var(--ink-2)">{'外贸工厂最常用的企业邮箱之一。在软件账号中心填入企业邮箱与微信企业邮客户端专用密码，即可通过 <code>imap.exmail.qq.com:993</code> 与 <code>smtp.exmail.qq.com:465</code> 直连同步收件、已发送文件夹对账、多语种退信识别，并按 30 封/天（+10/周）安全发信<!-- kb:BN-F-0030 --><!-- kb:BN-F-0053 -->。参考 <a href="https://open.work.weixin.qq.com/help2/pc/19886" target="_blank" rel="noopener">腾讯企业邮官方 IMAP/SMTP 文档 ↗</a>。' if zh else 'Widely used by China export teams. Connect with your corporate address and Tencent Exmail client password over <code>imap.exmail.qq.com:993</code> and <code>smtp.exmail.qq.com:465</code> for inbox sync, sent-folder reply reconciliation, multilingual bounce detection, and 30/day (+10/week) warm-up pacing<!-- kb:BN-F-0030 --><!-- kb:BN-F-0053 -->. See <a href="https://open.work.weixin.qq.com/help2/pc/19886" target="_blank" rel="noopener">Tencent Exmail IMAP/SMTP Docs ↗</a>.'}</p>
+          </article>
+
+          <article class="card" id="int-gmail">
+            <div class="int-card-head">
+              <h3 style="margin:0">{'Gmail 与 Google Workspace' if zh else 'Gmail & Google Workspace (OAuth / IMAP)'}</h3>
+              <span class="int-badge-builtin">{'内置已上线' if zh else 'Built-In Today'}</span>
+            </div>
+            <p style="font-size:14px;color:var(--ink-2)">{'同时支持桌面端 Google OAuth 2.0 授权登录与标准 App Password 直连（<code>imap.gmail.com:993</code> / <code>smtp.gmail.com:465</code> 或 <code>587</code>）。内置 Google 发件人指南对齐检查（SPF/DKIM/DMARC 与 5% 硬退信熔断）<!-- kb:BN-F-0048 -->。参考 <a href="https://support.google.com/mail/answer/7126229" target="_blank" rel="noopener">Google 官方 IMAP/SMTP 配置指南 ↗</a>。' if zh else 'Supports both native desktop Google OAuth 2.0 login and standard App Password IMAP/SMTP (<code>imap.gmail.com:993</code>, <code>smtp.gmail.com:465/587</code>). Enforces pre-send SPF/DKIM/DMARC checks and the 5% hard-bounce circuit breaker aligned with Google sender rules<!-- kb:BN-F-0048 -->. See <a href="https://support.google.com/mail/answer/7126229" target="_blank" rel="noopener">Google IMAP/SMTP Docs ↗</a>.'}</p>
+          </article>
+
+          <article class="card" id="int-outlook">
+            <div class="int-card-head">
+              <h3 style="margin:0">{'Outlook 与 Microsoft 365' if zh else 'Outlook & Microsoft 365 (IMAP / SMTP)'}</h3>
+              <span class="int-badge-builtin">{'内置已上线' if zh else 'Built-In Today'}</span>
+            </div>
+            <p style="font-size:14px;color:var(--ink-2)">{'支持通过 <code>outlook.office365.com:993</code>（SSL）与 <code>smtp.office365.com:587</code>（STARTTLS）直连 Microsoft 365 企业邮箱，自动同步收件与已发送记录，客户回复或退订后立即终止后续序列<!-- kb:BN-F-0064 -->。参考 <a href="https://support.microsoft.com/en-us/office/pop-imap-and-smtp-settings-for-outlook-com-d088b986-291d-42b8-9564-9c414e2aa040" target="_blank" rel="noopener">Microsoft 官方 IMAP/SMTP 设置 ↗</a>。' if zh else 'Connects directly to Microsoft 365 via <code>outlook.office365.com:993</code> (SSL) and <code>smtp.office365.com:587</code> (STARTTLS) with automatic inbox/sent sync and instant sequence pause on reply or opt-out<!-- kb:BN-F-0064 -->. See <a href="https://support.microsoft.com/en-us/office/pop-imap-and-smtp-settings-for-outlook-com-d088b986-291d-42b8-9564-9c414e2aa040" target="_blank" rel="noopener">Microsoft IMAP/SMTP Docs ↗</a>.'}</p>
+          </article>
+
+          <article class="card" id="int-netease">
+            <div class="int-card-head">
+              <h3 style="margin:0">{'网易企业邮 (NetEase Exmail)' if zh else 'NetEase Exmail (IMAP / SMTP)'}</h3>
+              <span class="int-badge-builtin">{'内置已上线' if zh else 'Built-In Today'}</span>
+            </div>
+            <p style="font-size:14px;color:var(--ink-2)">{'支持网易企业邮（<code>imaphz.qiye.163.com:993</code> / <code>smtphz.qiye.163.com:465</code>）客户端授权码直连，自动把已发开发信写入本地全文台账，并每 10 分钟与 CRM 客户档案双向同步<!-- kb:BN-F-0055 -->。参考 <a href="https://qiye.163.com/help/client-profile.html" target="_blank" rel="noopener">网易企业邮官方服务器配置 ↗</a>。' if zh else 'Direct SSL connection to NetEase Exmail (<code>imaphz.qiye.163.com:993</code> / <code>smtphz.qiye.163.com:465</code>) using a client authorization code, logging outbound mail to the local ledger and syncing with CRM records every 10 minutes<!-- kb:BN-F-0055 -->. See <a href="https://qiye.163.com/help/client-profile.html" target="_blank" rel="noopener">NetEase Exmail Server Settings ↗</a>.'}</p>
+          </article>
+        </div>
+
+        <h2 style="margin:34px 0 14px;font-size:23px">{'二、用户自配置与开源扩展集成' if zh else '2. User-Configured Cloud API & Open-Source MCP Integrations'}</h2>
+        <div class="bento-grid">
+          <article class="card" id="int-whatsapp">
+            <div class="int-card-head">
+              <h3 style="margin:0">{'WhatsApp Business Cloud API + Cloudflare Workers 模板' if zh else 'WhatsApp Business Cloud API + Cloudflare Workers Template'}</h3>
+              <span class="int-badge-user">{'用户自部署' if zh else 'User-Configured'}</span>
+            </div>
+            <p style="font-size:14px;color:var(--ink-2)">{'面向需要离线定时触达合规订阅买家的团队，BuyerNova 提供独立的 Cloudflare Workers + D1 部署模板（运行在用户自有 Cloudflare 免费配额内，桌面端关机仍可执行）。严格遵循 <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/" target="_blank" rel="noopener">Meta WhatsApp Business Cloud API ↗</a> 与 <a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Cloudflare Workers ↗</a> 规范：' if zh else 'For teams needing scheduled replies to opted-in buyers while the desktop app is offline, BuyerNova ships a self-hosted Cloudflare Workers + D1 template running inside your own Cloudflare free quota. Built strictly on the official <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/" target="_blank" rel="noopener">Meta WhatsApp Cloud API ↗</a> and <a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Cloudflare Workers ↗</a>:'}</p>
+            <ul style="font-size:13.5px;color:var(--ink-2);line-height:1.65;margin:10px 0 0;padding-left:18px">
+              <li>{'每次任务最多 50 个号码、每分钟最多派发 5 条，且仅接受已发过 START 并在 24 小时客服窗口内的买家；' if zh else 'Caps batches at 50 numbers and 5 messages/minute, accepting only recipients who sent START within the 24-hour customer-service window;'}</li>
+              <li>{'买家回复 STOP 立即跳过未执行任务；绝不使用 whatsapp-web.js 等非官方模拟登录脚本；' if zh else 'Skips pending tasks immediately on STOP opt-out; zero unofficial whatsapp-web.js or browser automation;'}</li>
+              <li>{'<code>ADMIN_TOKEN</code>、<code>META_TOKEN</code>、<code>WABA_ID</code>、<code>PHONE_ID</code> 等密钥仅存放在您自己的 Wrangler Secrets 中，安装包零预置。' if zh else 'Secrets (<code>ADMIN_TOKEN</code>, <code>META_TOKEN</code>, <code>WABA_ID</code>, <code>PHONE_ID</code>) stay strictly in your own Wrangler Secrets.'}</li>
+            </ul>
+          </article>
+
+          <article class="card" id="mcp-server">
+            <div class="int-card-head">
+              <h3 style="margin:0">{'MIT 开源 open-backlink-kit v3.2.0（7 工具 MCP Server）' if zh else 'MIT open-backlink-kit v3.2.0 (7-Tool MCP Server)'}</h3>
+              <span class="int-badge-user">{'MIT 开源自配置' if zh else 'User-Configured (MIT)'}</span>
+            </div>
+            <p style="font-size:14px;color:var(--ink-2)">{'零依赖 stdio <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol (MCP) ↗</a> 服务端，可直接接入 <strong>Claude Code、Cursor、Antigravity 与 Codex</strong>，也可安装官方 <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">Chrome 扩展 ↗</a> 或 <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">Edge 扩展 ↗</a>。仓库：<a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">GitHub (MIT) ↗</a>。已验证内置全部 7 个 MCP 工具：' if zh else 'Zero-dependency stdio <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol (MCP) ↗</a> server for <strong>Claude Code, Cursor, Antigravity, and Codex</strong>, paired with official <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">Chrome ↗</a> and <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">Edge ↗</a> extensions. Source: <a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">GitHub (MIT) ↗</a>. All 7 verified MCP tools:'}</p>
+            <ul style="font-size:13px;color:var(--ink-2);line-height:1.6;margin:10px 0 12px;padding-left:18px">
+              <li><code>audit_seo_geo_url</code> · <code>generate_seo_geo_fix_pack</code> · <code>generate_seo_geo_growth_plan</code></li>
+              <li><code>audit_full_site</code> · <code>sync_official_seo_standards</code> · <code>find_whitehat_backlinks</code> · <code>check_90d_page_lock</code></li>
+            </ul>
+            <pre style="margin:0;padding:12px;border-radius:10px;background:#0f172a;color:#e2e8f0;font-size:12px;overflow-x:auto"><code>npx -y github:Alexanderhe1212/open-backlink-kit open-seo-mcp</code></pre>
+          </article>
+        </div>
+
+        <section style="margin-top:36px">
+          <h2>{'集成常见问题 (FAQ)' if zh else 'Integrations Frequently Asked Questions'}</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>{'BuyerNova 需要把我的企业邮箱密码上传到云端服务器吗？' if zh else 'Does BuyerNova upload my corporate mailbox credentials to a cloud server?'}</summary>
+              <p>{'不会。所有 IMAP/SMTP 授权码与 OAuth 令牌均通过 macOS Keychain 或 Windows DPAPI 加密存储在您自己的电脑本地，邮件直接由本机连向您的企业邮服务器<!-- kb:BN-F-0040 -->。' if zh else 'No. All IMAP/SMTP passwords and OAuth tokens are encrypted locally via macOS Keychain or Windows DPAPI, and messages transmit directly from your computer to your corporate mail server<!-- kb:BN-F-0040 -->.'}</p>
+            </details>
+            <details>
+              <summary>{'「桌面端内置」和「用户自部署」集成有什么区别？' if zh else 'What is the difference between Built-In Today and User-Configured integrations?'}</summary>
+              <p>{'腾讯企业邮、Gmail、Outlook/M365 与网易企业邮已内置在 BuyerNova v' + esc(dl['latestVersion']) + ' 客户端中，填入授权信息即可使用；WhatsApp Cloud API 云任务与 open-backlink-kit MCP 需要用户在自有 Cloudflare 账号或本地 AI 编辑器中完成配置。' if zh else 'Tencent Exmail, Gmail, Outlook/M365, and NetEase Exmail work directly inside BuyerNova v' + esc(dl['latestVersion']) + ' once you enter your mailbox credentials. The WhatsApp Cloud API Worker template and open-backlink-kit MCP server are deployed or configured in your own Cloudflare account or AI IDE.'}</p>
+            </details>
+            <details>
+              <summary>{'为什么这里不列出非官方的 WhatsApp 网页版自动化脚本？' if zh else 'Why does BuyerNova avoid unofficial WhatsApp Web automation scripts?'}</summary>
+              <p>{'非官方模拟登录脚本违反平台政策且极易触发封号。BuyerNova 只提供基于 Meta 官方 WhatsApp Business Cloud API、遵守 24 小时客服窗口与 START/STOP 退订机制的自部署方案。' if zh else 'Unofficial browser-automation scripts violate platform terms and risk immediate number bans. BuyerNova supports only the official Meta WhatsApp Business Cloud API with strict 24-hour customer-service windows and START/STOP opt-outs.'}</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="card" style="margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+          <div>
+            <strong>{'下一步：配置域名认证或下载桌面端' if zh else 'Next Step: Check Your Domain DNS or Download Desktop'}</strong>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--muted)">{'先用免费工具自检 SPF/DKIM/DMARC，再查阅 7 大邮箱绑定教程完成接入。' if zh else 'Verify your SPF/DKIM/DMARC records free, then follow our 7-mailbox setup guide.'}</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary btn-sm" href="{pfx}/download">{'下载 BuyerNova →' if zh else 'Download BuyerNova →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/tools">{'免费 DNS 与插件工具 →' if zh else 'Free Tools &amp; Extension →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/glossary">{'查阅术语表 →' if zh else 'Read Glossary →'}</a>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+        integrations_schema = {
+            "@type": "CollectionPage",
+            "@id": f"{integrations_url}#collection",
+            "name": "BuyerNova 集成中心：企业邮箱、WhatsApp 云 API 与开源 MCP" if zh else "BuyerNova Integrations: Mailboxes, WhatsApp Cloud API & MCP",
+            "url": integrations_url,
+            "description": (
+                "BuyerNova v" + dl["latestVersion"] + " 已验证上线集成：腾讯企业邮、Gmail、Outlook/M365、网易企业邮直连，自部署 WhatsApp Cloud API，以及 open-backlink-kit 7 工具 MCP Server。"
+                if zh
+                else "Verified live integrations for BuyerNova v" + dl["latestVersion"] + ": Tencent Exmail, Gmail, Outlook/M365, NetEase Exmail, self-hosted WhatsApp Cloud API, and the MIT open-backlink-kit 7-tool MCP Server."
+            ),
+            "about": {"@id": f"{site_url}/#organization"},
+        }
+        integrations_breadcrumb = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                {"@type": "ListItem", "position": 2, "name": "集成中心" if zh else "Integrations", "item": integrations_url},
+            ],
+        }
+        write_page(
+            "/integrations",
+            zh,
+            f"{'BuyerNova 集成中心：企业邮箱、WhatsApp 与 MCP' if zh else 'Integrations: Mailboxes, WhatsApp & MCP'} | {bname}",
+            (
+                "仅收录 BuyerNova v" + dl["latestVersion"] + " 与 open-backlink-kit 已验证上线集成：腾讯企业邮、Gmail、Outlook/M365、网易企业邮、WhatsApp Cloud API 与 7 工具 MCP。"
+                if zh
+                else "Verified live integrations in BuyerNova v" + dl["latestVersion"] + " and open-backlink-kit: Tencent Exmail, Gmail, Outlook/M365, NetEase Exmail, WhatsApp Cloud API, and 7-tool MCP."
+            ),
+            integrations_body,
+            [integrations_schema, integrations_breadcrumb],
+            active_nav="products",
+        )
+
         # 3B. FLAGSHIP USE-CASE LANDING PAGE: /solutions/europe-b2b-importer-discovery
         eu_sol_url = f"{site_url}{pfx}/solutions/europe-b2b-importer-discovery"
         eu_kw_rows = (
@@ -3097,7 +3879,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/alternatives">外贸获客与 CRM 竞品对比枢纽</a>、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a> 或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a> and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), compare cloud models in our <a href="/alternatives">B2B CRM &amp; Prospecting Alternatives Hub</a>, inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">32 项外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">外贸获客与 CRM 竞品对比枢纽</a>、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">3 合 1 免费外贸邮箱合规工具箱</a> 或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a> and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">32-Term Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">B2B CRM &amp; Prospecting Alternatives Hub</a>, inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
           <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{'<strong>3 秒自动发码结账：</strong>通过 Creem 在线支持支付宝（Alipay）、Apple Pay、Google Pay 与国际信用卡一次性付款，无自动续费，付款成功页 3 秒自动签发 BNO 激活口令。下单前可查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">激活中心</a>，或阅读 <a href="/zh/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">自有企业邮 vs 云端批量发信工具 12 个月成本对比</a>。' if zh else '<strong>3-Second Automated Creem Checkout:</strong> Pay once with Alipay, Apple Pay, Google Pay, or Card with zero auto-renewal and receive your automated BNO activation pass in 3 seconds. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a>, jump to <a href="/activate">Activation Center</a>, or read our <a href="/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">12-month cost comparison of corporate mailboxes vs. cloud blasters</a>.'}</p>
           <p style="margin:0;font-size:12.5px;color:var(--muted)">{'<strong>结账与本地安全标准：</strong>支付宝（Alipay）、Apple Pay、Google Pay 与信用卡在线结账及 3 秒自动发码基于 <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem 官方支付与 Webhook 接口</a>；本地客户档案采用 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL 模式</a>，邮箱凭证通过 <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> 与 <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a> 本机加密。' if zh else '<strong>Checkout &amp; Local Security Standards:</strong> Alipay, Apple Pay, Google Pay, and Card billing with 3-second automated key delivery runs on <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem Checkout &amp; Webhooks</a>. Local CRM records use <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL mode</a>, and mailbox credentials are encrypted locally via <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a>.'}</p>
         </div>
@@ -3567,7 +4349,7 @@ def build_site() -> None:
           </div>
         </div>
         <div class="card" style="margin-bottom:24px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
-          <p style="margin:0;font-size:14px">{'<strong>旗舰方案与研究枢纽：</strong>' if zh else '<strong>Flagship Hubs &amp; Research: </strong>'}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/alternatives">{'Apollo / Hunter / Snov 竞品对比枢纽' if zh else 'B2B CRM &amp; Prospecting Alternatives Hub'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达与回复实测基准（1,263 家）' if zh else '2026 Cold Email Deliverability Benchmark (1,263 Domains)'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
+          <p style="margin:0;font-size:14px">{'<strong>旗舰方案与研究枢纽：</strong>' if zh else '<strong>Flagship Hubs &amp; Research: </strong>'}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/integrations">{'企业邮箱、WhatsApp 与 MCP 集成中心' if zh else 'Integrations Hub (Mailboxes &amp; MCP)'}</a> · <a href="{pfx}/glossary">{'32 项外贸送达率与本地 CRM 术语表' if zh else '32-Term Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'Apollo / Hunter / Snov 竞品对比枢纽' if zh else 'B2B CRM &amp; Prospecting Alternatives Hub'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达与回复实测基准（1,263 家）' if zh else '2026 Cold Email Deliverability Benchmark (1,263 Domains)'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
         </div>
         <div class="bento-grid">{doc_cards}</div>
       </div>
@@ -3801,9 +4583,29 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / {'免费工具' if zh else 'Free Tools'}</p>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线套件 · 无需注册 · 保护外贸发件域名信誉' if zh else 'FREE INTERACTIVE SUITE · ZERO SIGNUP · PROTECT SENDER REPUTATION'}</div>
-          <h1 style="font-size:clamp(30px,4.6vw,48px);line-height:1.12;margin:0 0 14px">{'外贸 B2B 邮箱送达率与 SEO/GEO 免费工具箱' if zh else 'Free B2B Email Deliverability & SEO/GEO Tools Suite'}</h1>
-          <p style="margin:0;color:var(--muted);font-size:16px">{'BuyerNova 免费工具箱提供 4 款无需注册、本地优先的外贸增长实用工具：在线生成合规 SPF 与 DMARC 记录、通过 Cloudflare DoH 实时检测发件域名 MX/SPF/DKIM/DMARC 健康度、纯前端排查开发信垃圾触发词，以及开源 SEO & GEO 一键体检与 30 天 AI 增长方案插件，全部零账号门槛即可立即使用。' if zh else 'BuyerNova offers four free, zero-signup utilities built for export teams and indie founders: generate compliant SPF and DMARC DNS records under the RFC 7208 10-lookup limit, run live Cloudflare DoH domain authentication scans, audit cold email copy locally in your browser, and check any webpage with our open-source SEO and GEO One-Click Auditor Chrome Extension and CLI.'}</p>
+          <h1 style="font-size:clamp(30px,4.6vw,48px);line-height:1.12;margin:0 0 14px">{'免费外贸邮箱工具箱：DNS 体检、开发信检测与 SEO/GEO 插件' if zh else 'Free B2B Email Deliverability Tools (DNS & Copy) & SEO/GEO Extension'}</h1>
+          <p style="margin:0;color:var(--muted);font-size:16px">{'免费外贸邮箱工具箱由 BuyerNova 提供，包含 4 款零注册、本地优先的实用工具：按 RFC 7208 生成合规 SPF 与 DMARC 记录、通过 Cloudflare DoH 实时检测发件域名 MX/SPF/DKIM/DMARC 健康度、纯前端排查开发信垃圾触发词，以及已上架 Chrome 与 Edge 官方商店的免费开源 SEO & GEO Auditor 插件与 CLI。' if zh else 'BuyerNova offers Free B2B Email Deliverability Tools (DNS & Copy) built for export teams and indie founders: generate compliant SPF and DMARC DNS records under the RFC 7208 10-lookup limit, run live Cloudflare DoH domain authentication scans, audit cold email copy locally in your browser, and check any webpage with our published Chrome and Edge SEO & GEO Auditor extension and CLI.'}</p>
+          <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">{'作者：Hugo He · 更新日期：Updated ' + LASTMOD_TOKEN + ' · 延伸阅读：' if zh else 'By Hugo He · Updated ' + LASTMOD_TOKEN + ' · Related: '}<a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 7 工具 MCP 集成中心' if zh else 'Mailbox &amp; 7-Tool MCP Integrations'}</a></p>
         </div>
+
+        <aside class="ext-install-bar" aria-label="{'Chrome 与 Edge 免费插件快速安装栏' if zh else 'Free Chrome and Edge Extension Install Bar'}">
+          <div class="ext-install-copy">
+            <span class="ext-install-kicker">{'🚀 CHROME &amp; EDGE 双商店已上架 · MIT 开源 v3.2.0 · 免费免注册' if zh else '🚀 LIVE ON CHROME &amp; EDGE STORES · MIT v3.2.0 · FREE &amp; ZERO SIGNUP'}</span>
+            <h2>{'一键安装免费 SEO &amp; GEO Auditor 浏览器插件或运行 CLI / MCP' if zh else 'Install the Free SEO &amp; GEO Auditor Extension or Run via CLI / MCP'}</h2>
+            <p>{'100% 本地运行：按 13 项 Google / Bing 官方标准体检任意网页与整站（10–100 页），生成修复代码与 /llms.txt。' if zh else '100% local execution: audit any page or whole site (10-100 pages) against 13 official Google &amp; Microsoft standards with copy-paste fixes and /llms.txt.'}</p>
+          </div>
+          <div class="ext-install-actions">
+            <div class="ext-install-btns">
+              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'安装 Chrome 插件 (免费) →' if zh else 'Add to Chrome (Free) →'}</a>
+              <a class="btn btn-secondary btn-sm" href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'安装 Microsoft Edge 插件 →' if zh else 'Add to Microsoft Edge →'}</a>
+            </div>
+            <div class="ext-install-cli">
+              <span>{'CLI / MCP：' if zh else 'CLI / MCP:'}</span>
+              <code>npx github:Alexanderhe1212/open-backlink-kit</code>
+              <a href="{pfx}/integrations#mcp-server" style="text-decoration:underline">{'7 工具 MCP 说明 →' if zh else '7-Tool MCP Docs →'}</a>
+            </div>
+          </div>
+        </aside>
 
         <div class="tools-funnel-bar" aria-label="{'外贸发信全链路步骤' if zh else 'Full-funnel deliverability workflow'}">
           <a class="tools-funnel-item" href="{pfx}/tools/spf-dmarc-record-generator">
@@ -3833,7 +4635,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             <div>
               <span class="card-badge">{'⚡ 1 秒纯前端检测 · 零后端零上传 · 导出 PNG 体检卡' if zh else '⚡ 1-SECOND CLIENT-SIDE CHECKER · ZERO UPLOAD · PNG SCORECARD'}</span>
               <h2 id="qecTitle">{'外贸开发信垃圾风险与 AI 腔 1 秒体检器' if zh else 'Cold Email Spam-Risk & AI-Slop 1-Second Checker'}</h2>
-              <p>{'直接粘贴外贸开发信主题与正文，100% 浏览器本地实时输出 0-100 送达与真人语气评分：自动排查促销垃圾词与全大写、高频 AI 套话、50-110 词黄金篇幅与低门槛提问 CTA，并支持一键导出高清 PNG 体检评分卡。' if zh else 'Paste your B2B outreach subject and body for an instant 0-100 Deliverability and Human-Tone Score directly in your browser. Checks spam-trigger phrases, ALL CAPS, AI-slop tells, the 50-110 word sweet spot, links, and low-friction CTAs with 1-click PNG scorecard export.'}</p>
+              <p>{'直接粘贴外贸开发信主题与正文，100% 浏览器本地实时输出 0-100 送达与真人语气评分：自动排查促销垃圾词与全大写、高频 AI 套话、50-125 词推荐篇幅与低门槛提问 CTA，并支持一键导出高清 PNG 体检评分卡。' if zh else 'Paste your B2B outreach subject and body for an instant 0-100 Deliverability and Human-Tone Score directly in your browser. Checks spam-trigger phrases, ALL CAPS, AI-slop tells, the 50-125 word sweet spot, links, and low-friction CTAs with 1-click PNG scorecard export.'}</p>
             </div>
           </div>
 
@@ -3852,7 +4654,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                 <button type="button" class="btn btn-secondary btn-sm" id="qecSampleBtn">🧪 {'一键加载示例开发信' if zh else 'Load Sample Email'}</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="qecCleanBtn">✨ {'加载高分真人范例' if zh else 'Try Clean B2B Draft'}</button>
               </div>
-              <noscript><p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)">{'当前浏览器未启用 JavaScript。本工具检测规则：避开促销垃圾词与全大写、删除高频 AI 套话、正文控制在 50-110 词、首触不超过 1 条链接并以低门槛提问结尾。' if zh else 'JavaScript is disabled. Core B2B deliverability rules: avoid spam triggers and ALL CAPS, remove AI-slop filler, target 50-110 words, keep links to 1 or fewer, and end with a low-friction question CTA.'}</p></noscript>
+              <noscript><p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)">{'当前浏览器未启用 JavaScript。本工具检测规则：避开促销垃圾词与全大写、删除高频 AI 套话、正文控制在 50-125 词、首触不超过 1 条链接并以低门槛提问结尾。' if zh else 'JavaScript is disabled. Core B2B deliverability rules: avoid spam triggers and ALL CAPS, remove AI-slop filler, target 50-125 words, keep links to 1 or fewer, and end with a low-friction question CTA.'}</p></noscript>
             </div>
 
             <div class="qec-score-card" aria-live="polite">
@@ -3873,12 +4675,12 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                 <div class="qec-metric" id="qecMetricAi">
                   <div class="qec-metric-label">{'2. AI 腔与模板套话' if zh else '2. AI-Slop Tells'}</div>
                   <div class="qec-metric-val">0</div>
-                  <div class="qec-metric-sub">{'识别 delve / elevate 等套话' if zh else 'Catches delve, elevate, synergy'}</div>
+                  <div class="qec-metric-sub">{'识别高频模板套话与空洞修饰' if zh else 'Catches generic template filler'}</div>
                 </div>
                 <div class="qec-metric" id="qecMetricWords">
                   <div class="qec-metric-label">{'3. 词数黄金区间' if zh else '3. Word Count Sweet Spot'}</div>
                   <div class="qec-metric-val">0</div>
-                  <div class="qec-metric-sub">{'推荐 B2B 篇幅 50-110 词' if zh else 'Target 50-110 words'}</div>
+                  <div class="qec-metric-sub">{'推荐 B2B 篇幅 50-125 词' if zh else 'Target 50-125 words'}</div>
                 </div>
                 <div class="qec-metric" id="qecMetricLinks">
                   <div class="qec-metric-label">{'4. 链接数与轻提问 CTA' if zh else '4. Links & Soft CTA'}</div>
@@ -3992,11 +4794,50 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                 <tr><td><strong><a href="{pfx}/tools/spf-dmarc-record-generator">{'SPF & DMARC 记录生成器' if zh else 'SPF & DMARC Record Generator'}</a></strong></td><td>{'合并多邮箱服务商并防止超过 RFC 7208 的 10 次查询上限' if zh else 'Merge mail providers without breaking the RFC 7208 10-lookup cap'}</td><td>{'100% 浏览器本地计算' if zh else '100% browser local'}</td><td>{'可复制 TXT 记录 + 域名后台配置清单' if zh else 'Copy-paste TXT records + DNS checklist'}</td></tr>
                 <tr><td><strong><a href="{pfx}/tools/domain-health-checker">{'域名邮箱健康体检' if zh else 'Domain Email Health Checker'}</a></strong></td><td>{'核验 MX、SPF、DKIM 与 DMARC 是否就绪，降低进垃圾箱风险' if zh else 'Verify live MX, SPF, DKIM, and DMARC before cold outreach'}</td><td>{'Cloudflare DoH 实时只读查询' if zh else 'Live read-only Cloudflare DoH'}</td><td>{'0-100 评分 + 30/天 (+10/周) 养号表' if zh else '0-100 score + 30/day (+10/wk) ramp plan'}</td></tr>
                 <tr><td><strong><a href="{pfx}/tools/cold-email-deliverability-checker">{'开发信垃圾词检测' if zh else 'Cold Email Copy Checker'}</a></strong></td><td>{'排查 35+ 垃圾触发词、伪造 Re:、短链与过长篇幅' if zh else 'Catch 35+ spam phrases, fake Re:, short links, and bloated drafts'}</td><td>{'100% 浏览器本地，零上传' if zh else '100% client-side, zero upload'}</td><td>{'风险高亮 + 50-125 词精简建议' if zh else 'Inline risk highlights + length guidance'}</td></tr>
-                <tr><td><strong><a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'SEO & GEO 一键体检插件' if zh else 'SEO & GEO One-Click Auditor'}</a></strong></td><td>{'排查官网零 JS 可读性、Schema/表格缺失与 AI 爬虫拦截' if zh else 'Detect CSR/JS invisibility, missing Schema/tables & blocked AI bots'}</td><td>{'本地 Chrome 扩展 / npx / MCP' if zh else 'Local Chrome Ext / npx / MCP'}</td><td>{'代码补丁 + AI 提示词 + 30 天增长方案' if zh else 'Fix snippets + AI prompt + 30d plan'}</td></tr>
+                <tr><td><strong><a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'SEO & GEO 一键体检插件' if zh else 'SEO & GEO One-Click Auditor'}</a></strong></td><td>{'排查官网零 JS 可读性、Schema/表格缺失与 AI 抓取机器人拦截' if zh else 'Detect CSR/JS invisibility, missing Schema/tables & blocked AI bots'}</td><td>{'本地 Chrome 扩展 / npx / MCP' if zh else 'Local Chrome Ext / npx / MCP'}</td><td>{'代码补丁 + AI 提示词 + 30 天增长方案' if zh else 'Fix snippets + AI prompt + 30d plan'}</td></tr>
               </tbody>
             </table>
           </div>
+          <figure style="margin:20px 0 0;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">
+            <svg viewBox="0 0 820 118" width="100%" height="auto" role="img" aria-label="{'BuyerNova 免费工具 4 步送达率与 SEO/GEO 闭环流程图' if zh else 'Diagram of the 4-step BuyerNova free deliverability and SEO/GEO workflow'}">
+              <rect x="10" y="14" width="186" height="90" rx="10" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.5"/>
+              <text x="103" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. SPF &amp; DMARC</text>
+              <text x="103" y="68" text-anchor="middle" font-size="11" fill="#475569">RFC 7208 &lt;=10 lookups</text>
+              <text x="103" y="86" text-anchor="middle" font-size="10.5" fill="#0a7b68">100% browser local</text>
+              <rect x="214" y="14" width="186" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="307" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. Live DNS Scan</text>
+              <text x="307" y="68" text-anchor="middle" font-size="11" fill="#475569">Cloudflare DoH 0-100</text>
+              <text x="307" y="86" text-anchor="middle" font-size="10.5" fill="#1d4ed8">MX, SPF, DKIM, DMARC</text>
+              <rect x="418" y="14" width="186" height="90" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+              <text x="511" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. Copy Auditor</text>
+              <text x="511" y="68" text-anchor="middle" font-size="11" fill="#475569">50-125 words &amp; spam check</text>
+              <text x="511" y="86" text-anchor="middle" font-size="10.5" fill="#b45309">1-click PNG scorecard</text>
+              <rect x="622" y="14" width="188" height="90" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+              <text x="716" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. Chrome/Edge &amp; MCP</text>
+              <text x="716" y="68" text-anchor="middle" font-size="11" fill="#475569">open-backlink-kit v3.2.0</text>
+              <text x="716" y="86" text-anchor="middle" font-size="10.5" fill="#334155">13-point SEO &amp; GEO</text>
+            </svg>
+            <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{'图示：从 DNS 认证、实时体检、开发信去风险到 Chrome/Edge 插件与 MCP 审计的 4 步免费闭环。' if zh else 'Figure: Four-step local-first workflow from SPF/DMARC setup and live DoH verification to copy auditing and the Chrome/Edge &amp; MCP toolkit.'}</figcaption>
+          </figure>
         </div>
+
+        <section style="margin:26px 0">
+          <h2>{'免费工具箱常见问题 (FAQ)' if zh else 'Free Tools Frequently Asked Questions'}</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>{'这些免费外贸邮箱与 SEO/GEO 工具需要注册账号或上传客户数据吗？' if zh else 'Do these free deliverability and SEO/GEO tools require an account or upload my data?'}</summary>
+              <p>{'不需要。开发信检测、SPF/DMARC 生成与 Chrome/Edge 插件均在浏览器本地运行；域名健康体检仅通过 Cloudflare 只读 DNS-over-HTTPS 查询公开 DNS 记录，零账号、零名单上传。' if zh else 'No. The copy checker, SPF/DMARC generator, and Chrome/Edge extension execute 100% locally in your browser, and the domain health checker uses read-only Cloudflare DNS-over-HTTPS queries with zero signup or storage.'}</p>
+            </details>
+            <details>
+              <summary>{'Chrome / Edge 插件和 npx MCP 命令行工具功能一样吗？' if zh else 'How do the Chrome/Edge extension and the npx MCP CLI relate?'}</summary>
+              <p>{'两者同源于 MIT 开源仓库 open-backlink-kit v3.2.0：浏览器插件适合 1 秒可视化体检单页或整站（10-100 页），而 <code>npx github:Alexanderhe1212/open-backlink-kit</code> 与 7 工具 MCP Server 适合接入 Claude Code、Cursor 与 Antigravity 自动审计。详见 <a href="/zh/integrations#mcp-server">集成中心</a>。' if zh else 'Both ship from the same MIT repository (open-backlink-kit v3.2.0). The Chrome and Edge extensions run visual 1-click page and whole-site audits, while <code>npx github:Alexanderhe1212/open-backlink-kit</code> exposes the 7-tool MCP Server for Claude Code, Cursor, and Antigravity. See our <a href="/integrations#mcp-server">Integrations Hub</a>.'}</p>
+            </details>
+            <details>
+              <summary>{'SPF、DMARC、Null MX 与 Catch-All 等术语在哪里可以系统查阅？' if zh else 'Where can I look up RFC terms like SPF 10-lookup limit, Null MX, or Catch-All?'}</summary>
+              <p>{'您可以直接查阅 <a href="/zh/glossary">BuyerNova 外贸送达率与本地 CRM 术语表</a>，每条定义均附对应 IETF RFC 标准链接与工程阈值。' if zh else 'Visit the <a href="/glossary">BuyerNova B2B Deliverability &amp; Local CRM Glossary</a> for concise definitions mapped to IETF RFCs and engineering thresholds.'}</p>
+            </details>
+          </div>
+        </section>
 
         <section class="eec-playbook-card" id="export-outreach-playbook" aria-labelledby="eecPlaybookTitle">
           <div class="eec-playbook-head">
@@ -4044,13 +4885,15 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
 
         <div class="dhc-cta-box">
           <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
-          <h2 style="margin:10px 0 8px;font-size:24px">{'配置好 DNS 与开发信后，在 BuyerNova 桌面端一站式完成买家研究、本地邮箱校验与保守跟进。' if zh else 'Once your DNS and copy are ready, run buyer research, local email verification, and safe 30/day (+10/week) outreach inside BuyerNova Desktop.'}</h2>
+          <h2 style="margin:10px 0 8px;font-size:24px">{'配置好 DNS 与开发信后，在 BuyerNova 桌面端统一完成买家研究、本地邮箱校验与保守跟进。' if zh else 'Once your DNS and copy are ready, run buyer research, local email verification, and safe 30/day (+10/week) outreach inside BuyerNova Desktop.'}</h2>
           <p style="margin:0 0 18px;color:var(--ink-2);max-width:820px">{'BuyerNova 桌面端运行在您自己的 Mac 或 Windows 电脑上，支持 24 国小语种公开买家研究、发信前本地 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户档案本地 SQLite 私有保存。支持联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Research public buyers across 24 languages, verify recipient mailboxes locally before every send, and follow a conservative 30/day (+10/week) ramp-up with 5% hard-bounce auto-pause. Support: support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova（免码试搜 3 次）→' if zh else 'Free Download BuyerNova (3 Sandbox Searches) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡（48h 抵扣）→' if zh else 'Try 24-Hour Pass ($9 · 48h Credit) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看年卡与团队版价格 →' if zh else 'View Annual & Team Pricing →'}</a>
             <a class="btn btn-secondary" href="{pfx}/docs">📚 {'阅读外贸送达率实战教程 →' if zh else 'Read Deliverability Playbooks →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/integrations">🔌 {'查看邮箱与 MCP 集成 →' if zh else 'View Mailbox &amp; MCP Integrations →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/glossary">📖 {'查阅送达率术语表 →' if zh else 'Browse Deliverability Glossary →'}</a>
           </div>
         </div>
       </div>
@@ -5377,6 +6220,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [Official Download & Install Guide (v{dl['latestVersion']})]({site_url}/download): OS auto-detection, direct macOS (.dmg) and Windows x64 (.zip) GitHub Releases installers, SHA-256 checksums, system requirements, and Gatekeeper / SmartScreen first-launch steps.",
         f"- [Local-First Data & Security Architecture]({site_url}/security): Code-verified local SQLite WAL storage, zero cloud CRM upload, 127.0.0.1 loopback server, macOS Keychain & Windows DPAPI credential storage, direct SMTP/IMAP warm-up guardrails, and offline ECDSA P-256 licensing.",
         f"- [About BuyerNova (EN)]({site_url}/about): Why BuyerNova is built as a Local-First B2B Buyer Research & Export CRM with local SQLite ownership, direct SMTP/IMAP sending, transparent one-time pricing, and the MIT open-source open-backlink-kit companion toolkit.",
+        f"- [Verified Integrations Hub (EN)]({site_url}/integrations): Verified live integrations in BuyerNova v{dl['latestVersion']} (Tencent Exmail, Gmail OAuth/IMAP, Outlook/M365, NetEase Exmail, self-hosted WhatsApp Business Cloud API + Cloudflare Workers template) and the MIT open-backlink-kit v3.2.0 7-tool MCP Server.",
+        f"- [B2B Deliverability & Local-First Export CRM Glossary (EN)]({site_url}/glossary): 32 citation-ready RFC and engineering definitions covering SPF 10-Lookup Limit, DKIM, DMARC, Hard/Soft Bounce, Catch-All, MX, Null MX, BIMI, List-Unsubscribe, Domain Ramp-Up, Local-First CRM, SQLite WAL, Keychain/DPAPI, Impressum, Incoterms, MOQ, RFQ, GEO, llms.txt, and MCP Server.",
         f"- [B2B Prospecting & Export CRM Alternatives Hub (EN)]({site_url}/alternatives): Objective workflow comparison of cloud contact databases (Apollo.io, Hunter.io, Snov.io) vs. local-first desktop export CRM with explicit when-to-choose-competitor boundaries.",
         f"- [Export Solutions Hub (EN)]({site_url}/solutions): Directory of BuyerNova industry and regional export workflows linking to Europe B2B Importer Discovery and Local-First Export Factory CRM playbooks.",
         f"- [Europe B2B Importer Discovery (EN)]({site_url}/solutions/europe-b2b-importer-discovery): Flagship use-case page for finding European B2B importers and wholesalers in 24 native languages with a 6-country keyword and statutory legal-notice table (Impressum, Mentions légales, Aviso Legal, Note Legali), local MX/SMTP pre-check, and SQLite export CRM.",

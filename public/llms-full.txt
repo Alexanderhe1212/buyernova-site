@@ -102,6 +102,8 @@ All BuyerNova web tools require zero account registration and run locally in the
 ## 8. Key Website Routes & Machine Endpoints
 
 - Product Overview: https://buyernova.com/products/buyer-radar
+- Verified Integrations Hub (Mailboxes, WhatsApp Cloud API & 7-Tool MCP): https://buyernova.com/integrations (ZH: https://buyernova.com/zh/integrations)
+- B2B Deliverability & Local-First Export CRM Glossary (32 Terms): https://buyernova.com/glossary (ZH: https://buyernova.com/zh/glossary)
 - Europe B2B Importer Discovery Playbook: https://buyernova.com/solutions/europe-b2b-importer-discovery
 - Local-First Export Factory CRM Solution: https://buyernova.com/solutions/export-factory-local-crm
 - Pricing & Plans: https://buyernova.com/pricing

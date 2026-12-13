@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "eed6e71e5384680b",
+    "fp": "b57a6ecf3a05d998",
     "lastmod": "2026-12-13"
   },
   "/about": {
@@ -28,11 +28,19 @@
     "lastmod": "2026-12-09"
   },
   "/docs": {
-    "fp": "915575c2a2cd49c6",
+    "fp": "02c45b9658ca29c5",
     "lastmod": "2026-12-13"
   },
   "/download": {
     "fp": "35dd7aea8356359e",
+    "lastmod": "2026-12-13"
+  },
+  "/glossary": {
+    "fp": "f8bdb340d36de1da",
+    "lastmod": "2026-12-13"
+  },
+  "/integrations": {
+    "fp": "1703b2f12b2325a9",
     "lastmod": "2026-12-13"
   },
   "/open-source": {
@@ -40,7 +48,7 @@
     "lastmod": "2026-12-11"
   },
   "/pricing": {
-    "fp": "a77c09da3e9884f8",
+    "fp": "9edf01d35ae15ccd",
     "lastmod": "2026-12-13"
   },
   "/privacy": {
@@ -52,7 +60,7 @@
     "lastmod": "2026-12-13"
   },
   "/products/buyer-radar": {
-    "fp": "0b584eec0892a6c2",
+    "fp": "7449290b88abeb02",
     "lastmod": "2026-12-13"
   },
   "/refund": {
@@ -80,8 +88,8 @@
     "lastmod": "2026-12-09"
   },
   "/tools": {
-    "fp": "371b5f529ca2a3f5",
-    "lastmod": "2026-12-12"
+    "fp": "767fa42c043f6b3c",
+    "lastmod": "2026-12-13"
   },
   "/tools/cold-email-deliverability-checker": {
     "fp": "e047ba0a72424f2d",
@@ -96,7 +104,7 @@
     "lastmod": "2026-12-08"
   },
   "/zh": {
-    "fp": "2a7d98bec01bd4eb",
+    "fp": "9102a3da1d9c103b",
     "lastmod": "2026-12-13"
   },
   "/zh/about": {
@@ -124,11 +132,19 @@
     "lastmod": "2026-12-09"
   },
   "/zh/docs": {
-    "fp": "e1ab7b54cf8e77f6",
+    "fp": "9d3d65d6881ee0ac",
     "lastmod": "2026-12-13"
   },
   "/zh/download": {
     "fp": "be69c25d200c890b",
+    "lastmod": "2026-12-13"
+  },
+  "/zh/glossary": {
+    "fp": "36d69536f96f3fd0",
+    "lastmod": "2026-12-13"
+  },
+  "/zh/integrations": {
+    "fp": "97d882cf0fa24f31",
     "lastmod": "2026-12-13"
   },
   "/zh/open-source": {
@@ -136,7 +152,7 @@
     "lastmod": "2026-12-11"
   },
   "/zh/pricing": {
-    "fp": "60ab02127d059bff",
+    "fp": "903466617400d251",
     "lastmod": "2026-12-13"
   },
   "/zh/privacy": {
@@ -148,7 +164,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh/products/buyer-radar": {
-    "fp": "1e26e1ecac26b44a",
+    "fp": "a46719212695a882",
     "lastmod": "2026-12-13"
   },
   "/zh/refund": {
@@ -176,8 +192,8 @@
     "lastmod": "2026-12-09"
   },
   "/zh/tools": {
-    "fp": "e915e8f123968f25",
-    "lastmod": "2026-12-12"
+    "fp": "b0a58a2d7809fdfc",
+    "lastmod": "2026-12-13"
   },
   "/zh/tools/cold-email-deliverability-checker": {
     "fp": "8520d6f8115e105c",

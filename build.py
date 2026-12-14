@@ -249,6 +249,7 @@ def build_site() -> None:
             <li><a href="{'/zh/solutions/dach-b2b-distributor-outreach' if zh else '/solutions/dach-b2b-distributor-outreach'}">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a></li>
             <li><a href="{'/zh/solutions/uk-us-wholesale-buyer-discovery' if zh else '/solutions/uk-us-wholesale-buyer-discovery'}">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a></li>
             <li><a href="{'/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery' if zh else '/solutions/middle-east-uae-saudi-b2b-buyer-discovery'}">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a></li>
+            <li><a href="{'/zh/solutions/japan-korea-b2b-importer-research' if zh else '/solutions/japan-korea-b2b-importer-research'}">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a></li>
             <li><a href="{'/zh/solutions/export-factory-local-crm' if zh else '/solutions/export-factory-local-crm'}">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a></li>
             <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
@@ -1066,6 +1067,37 @@ def build_site() -> None:
     </section>
 {verified_trust_bar_html(zh)}
 
+    <section class="section" style="padding:14px 0 6px" id="verified-field-benchmark">
+      <!-- kb:BN-F-0028 BN-F-0032 BN-F-0048 BN-F-0070 BN-F-0071 BN-F-0072 BN-F-0076 BN-F-0205 BN-F-0206 -->
+      <div class="container">
+        <div class="card" style="border:1.5px solid rgba(10,123,104,0.32);background:rgba(16,185,129,0.04);padding:20px">
+          <div class="eyebrow" style="margin-bottom:6px">📊 {'实测数据基准（1,263 家海外买家匿名审计）' if zh else 'VERIFIED FIELD BENCHMARK (1,263 OVERSEAS BUYERS AUDITED)'}</div>
+          <h2 style="margin:0 0 12px;font-size:21px">{'为什么发信前做本地 MX/SMTP 核验，能直接守住企业邮主域名？' if zh else 'Verified Field Benchmark: How Local Pre-Check Protects Your Corporate Domain'}</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">01 · {'实测硬退信率' if zh else 'HARD-BOUNCE RATE'}</div>
+              <div style="font-size:26px;font-weight:800;line-height:1.15;color:var(--text);margin-bottom:6px">1.02% <span style="font-size:13px;font-weight:600;color:var(--muted)">vs 6.20%</span></div>
+              <p style="margin:0;font-size:13px;color:var(--muted)">{'1,263 家海外买家匿名实测：未预检样本硬退信率 6.20%，启用本地 MX 与 SMTP RCPT 核验后降至 1.02%（248 个 SMTP 有效地址 0.00% 退信）。' if zh else 'Across 1,263 audited overseas buyer domains, unverified sends bounced at 6.20%, while local MX + SMTP RCPT pre-checked sends dropped to 1.02% (0.00% across 248 SMTP-valid addresses).'}</p>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">02 · {'退信降幅' if zh else 'BOUNCE REDUCTION'}</div>
+              <div style="font-size:26px;font-weight:800;line-height:1.15;color:var(--text);margin-bottom:6px">6.1x <span style="font-size:13px;font-weight:600;color:var(--muted)">{'本机拦截' if zh else 'lower bounces'}</span></div>
+              <p style="margin:0;font-size:13px;color:var(--muted)">{'发信前本机完成语法清洗、34 个一次性域拦截、RFC 7505 空 MX 识别与不发 DATA 的 SMTP 探活，无需把客户名单上传云端。' if zh else 'Local syntax filtering, 34 disposable domain blocks, RFC 7505 Null MX rejection, and non-DATA SMTP RCPT probing run on your device before sending.'}</p>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">03 · {'保守护域节流' if zh else 'SAFE RAMP + CIRCUIT BREAKER'}</div>
+              <div style="font-size:26px;font-weight:800;line-height:1.15;color:var(--text);margin-bottom:6px">30/{'天' if zh else 'day'} <span style="font-size:13px;font-weight:600;color:var(--muted)">+10/{'周' if zh else 'wk'} · 5% {'熔断' if zh else 'pause'}</span></div>
+              <p style="margin:0;font-size:13px;color:var(--muted)">{'默认 30 封/天起步（每周 +10、18-30 秒自然间隔），7 天硬退信超过 5% 自动暂停批量发送，长期守住发件信誉。' if zh else 'Default 30/day (+10/week) corporate SMTP ramp with 18-30s natural spacing and automatic pause whenever 7-day hard bounces exceed 5%.'}</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <a class="btn btn-secondary btn-sm" href="{pfx}/docs/b2b-cold-email-domain-authentication-benchmark-2026">📑 {'阅读 1,263 家外贸域名认证与退信基准报告 →' if zh else 'Read the Domain Auth &amp; Bounce Benchmark Report →'}</a>
+            <a class="btn btn-primary btn-sm" href="{pfx}/download">⬇️ {'免费下载桌面端（免码试搜 3 次）→' if zh else 'Free Download Desktop App (3 Sandbox Searches) →'}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="bn-film-section container" id="product-film" aria-label="{'BuyerNova 48 秒官方产品宣传片' if zh else 'BuyerNova 48-Second Official Product Commercial'}">
       <div class="bn-film-shell">
         <div class="bn-film-header">
@@ -1445,6 +1477,37 @@ def build_site() -> None:
     </section>
 {verified_trust_bar_html(zh)}
 
+    <section class="section" style="padding:14px 0 6px" id="verified-field-benchmark">
+      <!-- kb:BN-F-0028 BN-F-0032 BN-F-0048 BN-F-0070 BN-F-0071 BN-F-0072 BN-F-0076 BN-F-0205 BN-F-0206 -->
+      <div class="container">
+        <div class="card" style="border:1.5px solid rgba(10,123,104,0.32);background:rgba(16,185,129,0.04);padding:20px">
+          <div class="eyebrow" style="margin-bottom:6px">📊 {'实测数据基准（1,263 家海外买家匿名审计）' if zh else 'VERIFIED FIELD BENCHMARK (1,263 OVERSEAS BUYERS AUDITED)'}</div>
+          <h2 style="margin:0 0 12px;font-size:21px">{'为什么发信前做本地 MX/SMTP 核验，能直接守住企业邮主域名？' if zh else 'Verified Field Benchmark: How Local Pre-Check Protects Your Corporate Domain'}</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">01 · {'实测硬退信率' if zh else 'HARD-BOUNCE RATE'}</div>
+              <div style="font-size:26px;font-weight:800;line-height:1.15;color:var(--text);margin-bottom:6px">1.02% <span style="font-size:13px;font-weight:600;color:var(--muted)">vs 6.20%</span></div>
+              <p style="margin:0;font-size:13px;color:var(--muted)">{'1,263 家海外买家匿名实测：未预检样本硬退信率 6.20%，启用本地 MX 与 SMTP RCPT 核验后降至 1.02%（248 个 SMTP 有效地址 0.00% 退信）。' if zh else 'Across 1,263 audited overseas buyer domains, unverified sends bounced at 6.20%, while local MX + SMTP RCPT pre-checked sends dropped to 1.02% (0.00% across 248 SMTP-valid addresses).'}</p>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">02 · {'退信降幅' if zh else 'BOUNCE REDUCTION'}</div>
+              <div style="font-size:26px;font-weight:800;line-height:1.15;color:var(--text);margin-bottom:6px">6.1x <span style="font-size:13px;font-weight:600;color:var(--muted)">{'本机拦截' if zh else 'lower bounces'}</span></div>
+              <p style="margin:0;font-size:13px;color:var(--muted)">{'发信前本机完成语法清洗、34 个一次性域拦截、RFC 7505 空 MX 识别与不发 DATA 的 SMTP 探活，无需把客户名单上传云端。' if zh else 'Local syntax filtering, 34 disposable domain blocks, RFC 7505 Null MX rejection, and non-DATA SMTP RCPT probing run on your device before sending.'}</p>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">03 · {'保守护域节流' if zh else 'SAFE RAMP + CIRCUIT BREAKER'}</div>
+              <div style="font-size:26px;font-weight:800;line-height:1.15;color:var(--text);margin-bottom:6px">30/{'天' if zh else 'day'} <span style="font-size:13px;font-weight:600;color:var(--muted)">+10/{'周' if zh else 'wk'} · 5% {'熔断' if zh else 'pause'}</span></div>
+              <p style="margin:0;font-size:13px;color:var(--muted)">{'默认 30 封/天起步（每周 +10、18-30 秒自然间隔），7 天硬退信超过 5% 自动暂停批量发送，长期守住发件信誉。' if zh else 'Default 30/day (+10/week) corporate SMTP ramp with 18-30s natural spacing and automatic pause whenever 7-day hard bounces exceed 5%.'}</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <a class="btn btn-secondary btn-sm" href="{pfx}/docs/b2b-cold-email-domain-authentication-benchmark-2026">📑 {'阅读 1,263 家外贸域名认证与退信基准报告 →' if zh else 'Read the Domain Auth &amp; Bounce Benchmark Report →'}</a>
+            <a class="btn btn-primary btn-sm" href="{pfx}/download">⬇️ {'免费下载桌面端（免码试搜 3 次）→' if zh else 'Free Download Desktop App (3 Sandbox Searches) →'}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="section-head">
@@ -1543,7 +1606,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
@@ -3563,6 +3626,12 @@ def build_site() -> None:
             <p>{'面向阿联酋（.ae）、沙特（.sa）及海湾六国贸易商：结合阿拉伯语（ar）+ 英文双轨研究、本地 MX/SMTP 核验、30 封/天保守养号，以及企业邮与官方 WhatsApp 聊天记录一体化 SQLite 档案库。' if zh else 'Built for UAE (.ae), Saudi Arabia (.sa), and GCC trading houses: Arabic (ar) + English dual-track discovery, local MX/SMTP verification, 30/day (+10/week) ramp, and unified corporate email + WhatsApp Export chat SQLite CRM.'}</p>
             <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'进入中东进口商开发方案 →' if zh else 'Open Middle East Importer Playbook →'}</a></p>
           </div>
+          <div class="card" style="border:1.5px solid var(--accent)">
+            <span class="card-badge">SOLUTION 06 · JAPAN &amp; KOREA</span>
+            <h3><a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日本与韩国 B2B 贸易商与进口商开发方案' if zh else 'Japan and Korea B2B Importer Research'}</a></h3>
+            <p>{'面向日本（.co.jp / .jp）专门商社与韩国（.co.kr / .kr）进口贸易公司：结合日语（ja）/韩语（ko）+ 英文双轨研究、JST/KST UTC+9 商务窗口发送、本地 MX/SMTP 核验与版本化报价本地 SQLite CRM。' if zh else 'Built for Japan (.co.jp / .jp) trading houses and South Korea (.co.kr / .kr) importers: Japanese (ja) and Korean (ko) dual-track discovery, JST/KST UTC+9 business-window pacing, local MX/SMTP verification, and versioned SQLite CRM.'}</p>
+            <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/japan-korea-b2b-importer-research">{'进入日韩贸易商开发方案 →' if zh else 'Open Japan &amp; Korea Importer Playbook →'}</a></p>
+          </div>
         </div>
 
         <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
@@ -3623,6 +3692,11 @@ def build_site() -> None:
                 <td><strong>{'中东阿联酋与沙特进口商开发' if zh else 'Middle East (UAE &amp; Saudi) Importers'}</strong></td>
                 <td>{'阿英双语贸易商难检索，邮件开发后需衔接 WhatsApp 与展会跟进' if zh else 'Bilingual Arabic/English discovery plus email-to-WhatsApp continuity'}</td>
                 <td><a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特 B2B 进口商开发方案' if zh else 'Middle East UAE Saudi B2B Importer Research'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'日本与韩国 B2B 贸易商开发' if zh else 'Japan &amp; Korea Trading Companies'}</strong></td>
+                <td>{'纯英文搜不到本土商社与总代，规格报价与 UTC+9 商务窗口要求严格' if zh else 'English queries miss local .co.jp/.co.kr trading houses and spec-heavy workflows'}</td>
+                <td><a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日本与韩国 B2B 贸易商与进口商开发方案' if zh else 'Japan and Korea B2B Importer Research'}</a></td>
               </tr>
               <tr>
                 <td><strong>{'OEM / ODM 制造工厂' if zh else 'OEM / ODM Export Factories'}</strong></td>
@@ -5786,6 +5860,259 @@ def build_site() -> None:
             ),
             me_sol_body,
             me_sol_graph,
+            active_nav="solutions",
+        )
+
+        # 3G. HIGH-INTENT SOLUTION PAGE: /solutions/japan-korea-b2b-importer-research
+        jk_sol_url = f"{site_url}{pfx}/solutions/japan-korea-b2b-importer-research"
+        jk_matrix_rows = (
+            [
+                ("日本专门商社 (.co.jp)", "専門商社, 輸入販売, 卸売, 貿易会社", "trade@, purchase@, eigyo@, info@", "UTC+9 (JST) · 08:30-17:30 窗口", "双轨母语研究 + 规格书与 R1/R2 锁版报价"),
+                ("日本区域批发与品牌代理 (.jp)", "代理店, 問屋, 法人向け, OEM 仕入れ", "wholesale@, sales@, biz@, contact@", "UTC+9 (JST) · 08:30-17:30 窗口", "过滤零售客服箱 + 10 分钟 IMAP 同步跟进"),
+                ("韩国综合与专业进口商 (.co.kr)", "수입업체, 무역회사, 총판, 유통업체", "overseas@, import@, purchase@, trade@", "UTC+9 (KST) · 08:30-17:30 窗口", "本地 MX/SMTP 预检 + 30 封/天安全升温"),
+                ("韩国品牌 OEM 与企业直采 (.kr)", "도매, 기업납품, B2B 문의, OEM 제조", "sourcing@, b2b@, sales@, buyer@", "UTC+9 (KST) · 08:30-17:30 窗口", "CBM 算价 + 本机 SQLite 客户资产留档"),
+            ]
+            if zh
+            else [
+                ("Japan Specialized Trading Houses (.co.jp)", "専門商社, 輸入販売, 卸売, 貿易会社", "trade@, purchase@, eigyo@, info@", "UTC+9 (JST) / 08:30-17:30 window", "Dual-track ja+en search + locked R1/R2 quotes"),
+                ("Japan Regional Wholesalers (.jp)", "代理店, 問屋, 法人向け, OEM 仕入れ", "wholesale@, sales@, biz@, contact@", "UTC+9 (JST) / 08:30-17:30 window", "Support-desk filter + 10-min IMAP reply sync"),
+                ("South Korea Trading Companies (.co.kr)", "수입업체, 무역회사, 총판, 유통업체", "overseas@, import@, purchase@, trade@", "UTC+9 (KST) / 08:30-17:30 window", "Local MX/SMTP check + 30/day safe ramp"),
+                ("South Korea OEM & B2B Distributors (.kr)", "도매, 기업납품, B2B 문의, OEM 제조", "sourcing@, b2b@, sales@, buyer@", "UTC+9 (KST) / 08:30-17:30 window", "CBM quote math + local SQLite CRM vault"),
+            ]
+        )
+        jk_table_html = "".join(
+            f"<tr><td><strong>{esc(r[0])}</strong></td><td><code>{esc(r[1])}</code></td><td><code>{esc(r[2])}</code></td><td>{esc(r[3])}</td><td>{esc(r[4])}</td></tr>"
+            for r in jk_matrix_rows
+        )
+        jk_faqs = (
+            [
+                (
+                    "为什么开发日本与韩国 B2B 贸易商不能只用英文关键词？",
+                    "日本大量专门商社（.co.jp）与韩国区域进口总代（.co.kr）只在官网使用日语或韩语发布公司概要与法人咨询入口。BuyerNova 原生支持含日语（ja）与韩语（ko）在内的 24 种检索语种。系统可一键切换英文+母语双轨或纯母语模式，定位公开商务页面并跳过零售售后信箱。",
+                ),
+                (
+                    "给日本和韩国企业邮发开发信，如何匹配 JST/KST 工作时间并防止退信？",
+                    "日本与韩国同属 UTC+9 时区。开启收件人当地时间窗口后，批量邮件仅在工作日 08:30-17:30（附 0-50 分钟随机偏移）发出。发信前先校验 SPF（RFC 7208）与 DMARC（RFC 7489）。随后在本机执行 DNS MX、RFC 7505 空 MX 与不触发 DATA 的 SMTP RCPT 核验。默认 30 封/天起步（每周 +10），7 天硬退信超 5% 自动暂停。",
+                ),
+                (
+                    "日韩买家对样品确认与多轮改价非常严谨，本地 SQLite CRM 如何避免出错？",
+                    "BuyerNova 把客户档案、往来邮件与报价单保存在本机 SQLite WAL 数据库中，并每天自动执行本地与 iCloud 备份（保留 30 份日备与 12 份月备）。报价单发出即自动锁定并以 HTML 原件存入 SHA-256 只读档案库；调价时生成 R1/R2 新版本，避免发错旧版单价或混淆不同款型的交期承诺。",
+                ),
+                (
+                    "没有现成日语或韩语词库的新品类，BuyerNova 能用自有密钥扩展检索吗？",
+                    "可以。除内置 13 类常见出口产品母语词库外，系统按本地缓存、自有 AI 密钥（OpenAI / DeepSeek / Gemini）与 MyMemory 免费翻译 API 的顺序补齐日韩商业词。您也可填入自有 Serper.dev 密钥（提供 2,500 次免费 Google 额度）。所有密钥均经 macOS Keychain 或 Windows DPAPI 本机加密保存。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why do English-only searches miss Japanese and Korean B2B trading companies?",
+                    "Many Japanese trading houses (.co.jp) and South Korean importers (.co.kr) publish their company profiles, wholesale catalogs, and corporate inquiry pages strictly in Japanese or Korean. BuyerNova supports 24 search languages including Japanese (ja) and Korean (ko), with dual-track (English plus native) and native-only modes to surface public /about, /contact, and /wholesale pages while filtering retail support desks.",
+                ),
+                (
+                    "How does BuyerNova handle JST and KST sending hours and domain protection?",
+                    "Japan and South Korea share UTC+9. When you enable the opt-in recipient business-hours switch, batch sends and follow-ups queue strictly inside 08:30-17:30 local weekday hours with 0-50 minutes of random jitter. Before sending, BuyerNova checks sender SPF (RFC 7208) and DMARC (RFC 7489), runs local MX, RFC 7505 Null MX, and non-DATA SMTP RCPT verification, starts at 30/day (+10/week), and auto-pauses if 7-day hard bounces exceed 5%.",
+                ),
+                (
+                    "How does the local SQLite CRM handle strict Japanese and Korean quote revisions?",
+                    "Every company dossier, IMAP reply, and quote lives inside a local SQLite WAL database backed up daily (30 daily and 12 monthly snapshots). Once a quotation or Proforma Invoice is marked sent, line items lock automatically and archive as HTML originals in a SHA-256 vault. Price updates generate tracked R1/R2 revisions so your team never quotes an outdated spec.",
+                ),
+                (
+                    "Can I expand Japanese and Korean search terms for niche industrial categories?",
+                    "Yes. Beyond the 13 built-in export category glossaries, BuyerNova resolves new product terms via cached translations, your own AI key (OpenAI, DeepSeek, or Gemini), or the free MyMemory API. You can also connect your own Serper.dev key (2,500 free Google credits), encrypted locally via macOS Keychain or Windows DPAPI.",
+                ),
+            ]
+        )
+        jk_faq_html = "".join(
+            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            for q, a in jk_faqs
+        )
+        jk_sol_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0014 BN-F-0017 BN-F-0019 BN-F-0021 BN-F-0028 BN-F-0032 BN-F-0040 BN-F-0041 BN-F-0042 BN-F-0048 BN-F-0055 BN-F-0065 BN-F-0066 BN-F-0067 BN-F-0070 BN-F-0071 BN-F-0072 BN-F-0073 BN-F-0076 BN-F-0082 BN-F-0123 BN-F-0126 BN-F-0127 BN-F-0131 BN-F-0132 BN-F-0133 BN-F-0138 BN-F-0140 BN-F-0148 BN-F-0149 BN-F-0153 BN-F-0197 BN-F-0205 BN-F-0206 -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">🇯🇵🇰🇷 {'日本与韩国贸易商方案 · 更新于 ' + LASTMOD_TOKEN + ' · 作者：Hugo He' if zh else 'JAPAN &amp; KOREA PLAYBOOK · Updated ' + LASTMOD_TOKEN + ' · By Hugo He'}</div>
+        <h1>{'日本与韩国 B2B 贸易商与进口商开发方案：日韩母语检索与本地 CRM' if zh else 'Japan and Korea B2B Importer Research &amp; Local Export CRM'}</h1>
+        <p class="hero-sub">{'这套日本与韩国 B2B 贸易商与进口商开发方案，面向出口工厂与外贸团队。它结合日语（ja）与韩语（ko）双轨母语检索、发信前本地 MX/SMTP 核验，以及 UTC+9 商务窗口温和跟进。BuyerNova 内置 24 种检索语种、30 封/天（每周 +10）保守升温与 5% 硬退信熔断，全部客户档案、IMAP 往来邮件与版本化报价均保存在本机 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> 数据库。' if zh else 'Effective Japan and Korea B2B importer research pairs native Japanese (ja) and Korean (ko) company queries with local MX/SMTP verification and disciplined UTC+9 outreach. BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM supporting 24 search languages, <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a>/<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> sender gates, 30/day (+10/week) corporate SMTP pacing, 5% hard-bounce pause, and local <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> CRM archives.'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="{pfx}/download">{'⬇️ 免费下载桌面端（免码试搜 3 次）' if zh else '⬇️ Free Download (3 Sandbox Searches)'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/tools/domain-health-checker">{'🔍 发信前免费检测 SPF/DKIM/DMARC' if zh else '🔍 Check Domain SPF/DKIM/DMARC'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/pricing">{'💳 查看一次性透明年卡价格' if zh else '💳 View Flat Annual Pricing'}</a>
+        </div>
+      </div>
+    </section>
+
+    {trust_strip_html(zh)}
+
+    <section class="section" id="jk-market-matrix">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🌏 {'日本（.co.jp）与韩国（.co.kr）母语开发参数矩阵' if zh else 'JAPAN (.CO.JP) &amp; KOREA (.CO.KR) DISCOVERY MATRIX'}</div>
+          <h2>{'日韩专门商社、区域批发商与进口总代 B2B 开发对照表' if zh else 'Japan &amp; South Korea B2B Trading Company Research Matrix'}</h2>
+          <p>{'遵循 <a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites" target="_blank" rel="noopener">Google 多地区多语言站点规范</a> 与 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> 邮件认证标准，按国家域名、母语商事词与 UTC+9 商务窗口规划日韩开发节奏。' if zh else 'Built around <a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites" target="_blank" rel="noopener">Google multi-regional site structure</a> and <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> email authentication standards for East Asian corporate domains.'}</p>
+        </div>
+
+        <figure id="jk-workflow-diagram" style="margin:0 0 24px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 840 175" width="840" height="175" style="display:block;width:100%;height:auto" role="img" aria-label="{'日本与韩国 B2B 贸易商本地优先开发流程图：日韩母语双轨检索、本机 MX/SMTP 预检、UTC+9 商务窗口 30 封/天直发与本机 SQLite 锁版报价管理' if zh else 'Japan and Korea B2B trading company workflow: Japanese and Korean dual-track search, local MX/SMTP pre-check, UTC+9 30/day direct corporate SMTP ramp, and local SQLite locked-quote CRM'}">
+            <rect x="10" y="18" width="190" height="138" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="105" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'1. 日韩母语双轨检索' if zh else '1. ja / ko Dual-Track'}</text>
+            <text x="105" y="72" text-anchor="middle" font-size="11" fill="#334155">{'24 语种原生含 ja 与 ko' if zh else '24 languages incl. ja &amp; ko'}</text>
+            <text x="105" y="94" text-anchor="middle" font-size="11" fill="#334155">{'定位 .co.jp / .co.kr 商社' if zh else 'Target .co.jp &amp; .co.kr firms'}</text>
+            <text x="105" y="116" text-anchor="middle" font-size="11" fill="#1d4ed8">{'跳过 12 语种零售客服箱' if zh else 'Filter 12-lang support desks'}</text>
+
+            <rect x="220" y="18" width="190" height="138" rx="12" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.4"/>
+            <text x="315" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'2. 本机 MX/SMTP 核验' if zh else '2. Local MX/SMTP Gate'}</text>
+            <text x="315" y="72" text-anchor="middle" font-size="11" fill="#334155">{'34 一次性域 + RFC 7505' if zh else '34 disposable + Null MX'}</text>
+            <text x="315" y="94" text-anchor="middle" font-size="11" fill="#334155">{'SMTP RCPT 探活不发 DATA' if zh else 'RCPT probe without DATA'}</text>
+            <text x="315" y="116" text-anchor="middle" font-size="11" fill="#047857">{'实测硬退信 6.20% → 1.02%' if zh else '6.20% to 1.02% bounce drop'}</text>
+
+            <rect x="430" y="18" width="190" height="138" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+            <text x="525" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'3. UTC+9 温和护域直发' if zh else '3. UTC+9 Safe SMTP'}</text>
+            <text x="525" y="72" text-anchor="middle" font-size="11" fill="#334155">{'30 封/天起 · 每周 +10' if zh else '30/day start · +10/week'}</text>
+            <text x="525" y="94" text-anchor="middle" font-size="11" fill="#334155">{'18-30 秒间隔 · 5% 熔断' if zh else '18-30s gap · 5% auto-pause'}</text>
+            <text x="525" y="116" text-anchor="middle" font-size="11" fill="#b45309">{'JST/KST 08:30-17:30 窗口' if zh else 'JST/KST 08:30-17:30 window'}</text>
+
+            <rect x="640" y="18" width="190" height="138" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+            <text x="735" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'4. 本地 SQLite CRM' if zh else '4. Local SQLite CRM'}</text>
+            <text x="735" y="72" text-anchor="middle" font-size="11" fill="#334155">{'IMAP 10 分钟同步回信' if zh else '10-min IMAP reply sync'}</text>
+            <text x="735" y="94" text-anchor="middle" font-size="11" fill="#334155">{'报价发出即锁版留档 R1/R2' if zh else 'Locked R1/R2 quote vault'}</text>
+            <text x="735" y="116" text-anchor="middle" font-size="11" fill="#334155">{'30 日备 + 12 月备防丢单' if zh else '30 daily + 12 monthly backups'}</text>
+          </svg>
+          <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{'图 1：日本与韩国 B2B 贸易商本地优先开发闭环，覆盖日韩双轨母语研究、本地 MX/SMTP 核验、UTC+9 商务窗口 30 封/天温和升温与本机 SQLite 锁版报价留痕。' if zh else 'Figure 1: Local-first Japan and Korea B2B importer workflow covering ja/ko dual-track discovery, local MX/SMTP verification, UTC+9 30/day corporate SMTP pacing, and local SQLite locked-quote CRM.'}</figcaption>
+        </figure>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{'目标买家类型' if zh else 'Target Buyer Segment'}</th>
+                <th>{'日韩母语商事检索词' if zh else 'Native ja / ko Query Signals'}</th>
+                <th>{'优先采购邮箱前缀' if zh else 'Preferred Corporate Prefixes'}</th>
+                <th>{'时区与发送窗口' if zh else 'Time Zone &amp; Window'}</th>
+                <th>{'推荐 CRM 与报价配合' if zh else 'CRM &amp; Quoting Workflow'}</th>
+              </tr>
+            </thead>
+            <tbody>{jk_table_html}</tbody>
+          </table>
+        </div>
+        <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">{'规则与数据来源：BuyerNova 24 语种检索引擎（含 ja / ko）、66 国时区映射表、本地 MX/SMTP 校验器及 1,263 家海外买家匿名退信实测基准。' if zh else 'Source: BuyerNova 24-language research module (ja/ko), 66-country timezone table, local MX/SMTP verifier, and anonymized 1,263-domain export outreach benchmark.'}</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="jk-workflow">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">⚙️ {'日韩 B2B 进口商 4 步实操工作流' if zh else '4-STEP JAPAN &amp; KOREA IMPORTER WORKFLOW'}</div>
+          <h2>{'从日韩母语搜商社到严谨锁版报价的 4 步落地' if zh else 'Four Practical Steps From ja/ko Discovery to Locked Quotes'}</h2>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>{'日语/韩语双轨深挖本土商社与代理' if zh else 'Run Japanese &amp; Korean Dual-Track Queries'}</h3>
+            <p>{'启用 BuyerNova 双轨或纯母语模式，针对 .co.jp 与 .co.kr 域名检索专门商社、批发商与 OEM 进口商。系统自动读取公开 /about、/contact 与 /wholesale 页面，避开 12 语种零售客服箱。' if zh else 'Run dual-track or native-only search across .co.jp and .co.kr domains for trading houses and importers. Review public /about, /contact, and /wholesale pages while skipping retail support inboxes.'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>{'本机核验企业邮 DNS 与收件箱可达性' if zh else 'Verify Corporate DNS &amp; Local MX/SMTP'}</h3>
+            <p>{'日本和韩国大型商社普遍部署严格的企业网关过滤。发信前先确认自有发件域通过 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">SPF</a> 与 <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">DMARC</a>，再由本机剔除 34 个一次性域、<a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> 空 MX 与 SMTP 死地址。' if zh else 'Japanese and Korean corporate gateways filter unverified senders aggressively. Verify your <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">SPF</a> and <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">DMARC</a> records, then filter 34 disposable domains, <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> Null MX, and dead SMTP mailboxes locally.'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>{'UTC+9 商务窗口与 30 封/天保守爬坡' if zh else 'Pace at 30/Day (+10/Week) Inside UTC+9 Hours'}</h3>
+            <p>{'开启收件人工作时间窗口（工作日 08:30-17:30，附 0-50 分钟随机偏移），按 30 封/天起步、每周 +10、18-30 秒自然间隔通过自有企业邮直发。7 天硬退信超过 5% 自动暂停，守住主域名信誉。' if zh else 'Enable the opt-in 08:30-17:30 weekday business window (with 0-50 min random jitter) for JST/KST buyers. Send from your corporate mailbox at 30/day (+10/week) with 18-30s spacing and 5% hard-bounce auto-pause.'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>{'IMAP 自动停发与版本化规格报价留档' if zh else 'Auto-Pause on Reply &amp; Lock Quote Revisions'}</h3>
+            <p>{'IMAP 每 10 分钟同步日韩买家回信并自动停止后续跟进。进入寄样与报价阶段后，内置 CBM 与空运计费重计算器生成报价单，发出即锁版并归档至本机 SHA-256 只读档案库。' if zh else 'IMAP checks replies every 10 minutes and stops sequences automatically. When buyers request samples or specs, use the built-in CBM calculator and lock sent quotations inside your local SHA-256 archive.'}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="jk-fit">
+      <div class="container">
+        <div class="bento-grid">
+          <div class="card">
+            <span class="card-badge">{'适用团队' if zh else 'BEST FIT'}</span>
+            <h3>{'✅ 适合本方案的日韩出口团队' if zh else '✅ Who Should Use This Japan &amp; Korea Workflow'}</h3>
+            <ul class="check-list">
+              <li>{'向日本专门商社、区域批发商及韩国进口总代直供工业配件、消费品、包装或美妆 OEM/ODM 的制造工厂与出口贸易团队。' if zh else 'Export factories and trading teams supplying Japanese trading houses, regional wholesalers, and Korean OEM/ODM importers.'}</li>
+              <li>{'重视报价严谨度、需要把每轮规格确认与 R1/R2 报价单完整保存在公司本机 SQLite 硬盘（30 日备 + 12 月备）的 1-5 人团队。' if zh else '1-5 rep export teams needing locked quote versions, daily local backups (30 daily + 12 monthly), and full SQLite data ownership.'}</li>
+              <li>{'希望用一次性透明年卡（专业版 $199 / ¥1,280，5 席团队版 $499 / ¥2,980）替代按席位云端订阅的实干型出口企业。' if zh else 'Exporters replacing recurring per-seat cloud SaaS bills with flat annual licensing ($199/yr Pro or $499/yr 5-Seat Team).'}</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-badge">{'边界说明' if zh else 'WHEN TO PICK ANOTHER TOOL'}</span>
+            <h3>{'🧭 更适合其他工具的场景' if zh else '🧭 When Another Stack Fits Better'}</h3>
+            <ul class="check-list">
+              <li>{'主要做欧美企业级电话直拨、依赖云端手机号码库的销售团队（见 <a href="/zh/alternatives/zoominfo">ZoomInfo 对比</a> 与 <a href="/zh/alternatives/lusha">Lusha 对比</a>）。' if zh else 'Outbound call-center teams needing pre-built US/EU mobile direct dials (see <a href="/alternatives/zoominfo">ZoomInfo</a> and <a href="/alternatives/lusha">Lusha</a> comparisons).'}</li>
+              <li>{'需要跨国数十人在浏览器里实时协同编辑同一条商机的纯云端 CRM 组织（见 <a href="/zh/alternatives">竞品对比枢纽</a>）。' if zh else 'Large distributed teams requiring browser-based multi-user cloud CRM editing (see our <a href="/alternatives">Alternatives Hub</a>).'}</li>
+              <li>{'当前只聚焦阿联酋与沙特海湾市场的团队，可直接查看 <a href="/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery">中东阿联酋与沙特进口商开发方案</a>。' if zh else 'Teams focused exclusively on Gulf markets can jump directly to our <a href="/solutions/middle-east-uae-saudi-b2b-buyer-discovery">Middle East UAE &amp; Saudi Importer Research Playbook</a>.'}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
+          <p style="margin:0 0 10px;font-size:14.5px">{'<strong>立即开始日韩商社研究：</strong>先免费检测企业邮 DNS 健康度与规划安全升温排期，再下载 BuyerNova 免激活码试搜 3 次真实日本/韩国贸易商。' if zh else '<strong>Start Your Japan &amp; Korea Research Safely:</strong> Check your corporate DNS and 6-week ramp plan with our free tools, then download BuyerNova for 3 free sandbox searches.'}</p>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'关联方案、对比与免费工具：' if zh else 'Related hubs &amp; free tools: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东进口商开发方案' if zh else 'Middle East Importer Research'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲小语种进口商开发方案' if zh else 'Europe Importer Discovery'}</a> · <a href="{pfx}/alternatives">{'竞品替代对比枢纽' if zh else 'Alternatives Hub'}</a> · <a href="{pfx}/tools">{'免费外贸邮箱合规工具箱' if zh else 'Free Deliverability Tools'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/security">{'本地安全架构' if zh else 'Security Architecture'}</a> · <a href="{pfx}/pricing">{'查看一次性年卡价格' if zh else 'Flat Annual Pricing'}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="jk-faq">
+      <div class="container prose" style="max-width:900px">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">❓ {'日韩贸易商开发常见问题' if zh else 'JAPAN &amp; KOREA IMPORTER FAQ'}</div>
+          <h2>{'关于日本与韩国 B2B 商社检索、UTC+9 发信与报价管理的 4 个问题' if zh else 'Four Practical Questions on Japan &amp; Korea B2B Importer Research'}</h2>
+        </div>
+        {jk_faq_html}
+      </div>
+    </section>"""
+
+        jk_sol_graph = [
+            software_schema,
+            {
+                "@type": "Article",
+                "headline": "日本与韩国 B2B 贸易商与进口商开发方案：日韩母语检索与本地 CRM" if zh else "Japan and Korea B2B Importer Research & Local Export CRM",
+                "author": {"@type": "Person", "name": brand["founderName"], "url": f"{site_url}{pfx}/about"},
+                "publisher": {"@id": f"{site_url}/#organization"},
+                "datePublished": "2026-12-14T00:00:00+08:00",
+                "dateModified": f"{LASTMOD_TOKEN}T00:00:00+08:00",
+                "image": f"{site_url}/assets/og-cover.png",
+                "mainEntityOfPage": jk_sol_url,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "解决方案" if zh else "Solutions", "item": f"{site_url}{pfx}/solutions"},
+                    {"@type": "ListItem", "position": 3, "name": "日本与韩国 B2B 贸易商开发" if zh else "Japan and Korea B2B Importer Research", "item": jk_sol_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in jk_faqs
+                ],
+            },
+        ]
+
+        write_page(
+            "/solutions/japan-korea-b2b-importer-research",
+            zh,
+            (
+                f"日本与韩国 B2B 贸易商与进口商开发方案 | {bname}"
+                if zh
+                else f"Japan and Korea B2B Importer Research | {bname}"
+            ),
+            (
+                "面向日本（.co.jp/.jp）专门商社与韩国（.co.kr/.kr）进口商的日韩母语开发方案：本机 MX/SMTP 核验、UTC+9 商务窗口、30 封/天安全升温与本地 SQLite CRM。"
+                if zh
+                else "Japan and Korea B2B importer research with native Japanese (ja) and Korean (ko) search, local MX/SMTP verification, UTC+9 30/day safe ramp, and SQLite CRM."
+            ),
+            jk_sol_body,
+            jk_sol_graph,
             active_nav="solutions",
         )
 
@@ -8657,6 +8984,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [英美批发商与进口商开发及企业邮安全养号方案 (ZH)]({site_url}/zh/solutions/uk-us-wholesale-buyer-discovery): 面向英国与美国批发渠道买家的 /wholesale 页面筛选、RFC 7208/6376/7489 认证、30 封/天（每周 +10）保守升温与防垃圾箱文案体检方案。",
         f"- [Middle East (UAE & Saudi) B2B Importer Research & Local CRM (EN)]({site_url}/solutions/middle-east-uae-saudi-b2b-buyer-discovery): Arabic (ar) + English dual-track buyer discovery for UAE (.ae), Saudi Arabia (.sa), and GCC importers paired with local MX/SMTP verification, 30/day (+10/week) safe ramp, and unified email + WhatsApp SQLite CRM.",
         f"- [中东阿联酋与沙特 B2B 进口商开发方案 (ZH)]({site_url}/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery): 面向阿联酋、沙特及海湾六国贸易商的阿英双轨研究、本地 MX/SMTP 核验、30 封/天保守养号与邮件加 WhatsApp 本地 SQLite 归档方案。",
+        f"- [Japan and Korea B2B Importer Research & Local Export CRM (EN)]({site_url}/solutions/japan-korea-b2b-importer-research): Japanese (ja) and Korean (ko) dual-track discovery for .co.jp trading houses and .co.kr importers paired with local MX/SMTP verification, UTC+9 08:30-17:30 pacing (30/day +10/week), and locked-quote SQLite CRM.",
+        f"- [日本与韩国 B2B 贸易商与进口商开发方案 (ZH)]({site_url}/zh/solutions/japan-korea-b2b-importer-research): 面向日本专门商社（.co.jp）与韩国进口贸易商（.co.kr）的日韩母语双轨检索、本地 MX/SMTP 核验、UTC+9 商务窗口 30 封/天保守升温与本机 SQLite 锁版报价方案。",
         f"- [Local-First Export Factory CRM & Buyer Research (EN)]({site_url}/solutions/export-factory-local-crm): Flagship use-case page for manufacturing and OEM/ODM export sales teams covering local SQLite ownership, macOS Keychain / Windows DPAPI encryption, isolated multi-workspace daemon, 50% new-buyer quota guard, 8-language UI switcher, and 30/day (+10/week) outreach pacing.",
         f"- [外贸工厂与工贸一体本地化 CRM 方案 (ZH)]({site_url}/zh/solutions/export-factory-local-crm): 面向外贸工厂与工贸一体团队的本地 SQLite 客户资产防飞单、OEM/ODM 多工作区隔离、8 语种实时界面切换与保守养号方案。",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",

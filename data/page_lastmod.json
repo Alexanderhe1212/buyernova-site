@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "fdc60ef4b9307188",
+    "fp": "c6080f494e24869b",
     "lastmod": "2026-12-14"
   },
   "/about": {
@@ -92,7 +92,7 @@
     "lastmod": "2026-12-13"
   },
   "/products/buyer-radar": {
-    "fp": "ae366b78374c8cbe",
+    "fp": "c627f5f733481c5f",
     "lastmod": "2026-12-14"
   },
   "/refund": {
@@ -104,7 +104,7 @@
     "lastmod": "2026-12-14"
   },
   "/solutions": {
-    "fp": "0976281690ea1bc3",
+    "fp": "d1efac5f64a662f6",
     "lastmod": "2026-12-14"
   },
   "/solutions/dach-b2b-distributor-outreach": {
@@ -118,6 +118,10 @@
   "/solutions/export-factory-local-crm": {
     "fp": "8c21f652c6b2d7d2",
     "lastmod": "2026-12-10"
+  },
+  "/solutions/japan-korea-b2b-importer-research": {
+    "fp": "c505a98efba4f192",
+    "lastmod": "2026-12-14"
   },
   "/solutions/middle-east-uae-saudi-b2b-buyer-discovery": {
     "fp": "cea71d95ec9a6f7f",
@@ -152,7 +156,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh": {
-    "fp": "6bbedc6e86f012f5",
+    "fp": "2051c770ba6812c2",
     "lastmod": "2026-12-14"
   },
   "/zh/about": {
@@ -244,7 +248,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh/products/buyer-radar": {
-    "fp": "9d8c54a0091bdc60",
+    "fp": "f818113e0e2aa0bc",
     "lastmod": "2026-12-14"
   },
   "/zh/refund": {
@@ -256,7 +260,7 @@
     "lastmod": "2026-12-14"
   },
   "/zh/solutions": {
-    "fp": "03c5b3d6d056b3e7",
+    "fp": "d7419d6c4e63388f",
     "lastmod": "2026-12-14"
   },
   "/zh/solutions/dach-b2b-distributor-outreach": {
@@ -270,6 +274,10 @@
   "/zh/solutions/export-factory-local-crm": {
     "fp": "ed95aa98fb485c49",
     "lastmod": "2026-12-10"
+  },
+  "/zh/solutions/japan-korea-b2b-importer-research": {
+    "fp": "a37a49829442e4c2",
+    "lastmod": "2026-12-14"
   },
   "/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery": {
     "fp": "0e60585b534b70d0",

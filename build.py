@@ -7564,7 +7564,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         encoding="utf-8",
     )
     (DIST / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\n\n"
+        f"User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes\n\n"
         f"User-agent: GPTBot\nAllow: /\n\n"
         f"User-agent: OAI-SearchBot\nAllow: /\n\n"
         f"User-agent: ChatGPT-User\nAllow: /\n\n"

@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "93c0db0c26fb938f",
+    "fp": "85a17410dca9cc9f",
     "lastmod": "2026-12-14"
   },
   "/about": {
@@ -16,7 +16,7 @@
     "lastmod": "2026-12-09"
   },
   "/alternatives": {
-    "fp": "9b9d749a629dfce4",
+    "fp": "0c9f558865898b87",
     "lastmod": "2026-12-14"
   },
   "/alternatives/apollo": {
@@ -26,6 +26,10 @@
   "/alternatives/hunter": {
     "fp": "dfd552e90159d5a4",
     "lastmod": "2026-12-13"
+  },
+  "/alternatives/instantly": {
+    "fp": "c7392b959fe374eb",
+    "lastmod": "2026-12-14"
   },
   "/alternatives/lusha": {
     "fp": "2b740e338f1dbf2b",
@@ -68,7 +72,7 @@
     "lastmod": "2026-12-11"
   },
   "/pricing": {
-    "fp": "121250a30d782941",
+    "fp": "460314a33ed624ba",
     "lastmod": "2026-12-14"
   },
   "/privacy": {
@@ -80,7 +84,7 @@
     "lastmod": "2026-12-13"
   },
   "/products/buyer-radar": {
-    "fp": "2ea0154abf323788",
+    "fp": "041c3a01d4966f94",
     "lastmod": "2026-12-14"
   },
   "/refund": {
@@ -136,7 +140,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh": {
-    "fp": "a55a41323036ec68",
+    "fp": "4e42a79b7aa4f816",
     "lastmod": "2026-12-14"
   },
   "/zh/about": {
@@ -152,7 +156,7 @@
     "lastmod": "2026-12-09"
   },
   "/zh/alternatives": {
-    "fp": "151fb0b61726bc8c",
+    "fp": "0b972f6d72f6bc03",
     "lastmod": "2026-12-14"
   },
   "/zh/alternatives/apollo": {
@@ -162,6 +166,10 @@
   "/zh/alternatives/hunter": {
     "fp": "32ddb7be232a1882",
     "lastmod": "2026-12-13"
+  },
+  "/zh/alternatives/instantly": {
+    "fp": "592324faf17ff39a",
+    "lastmod": "2026-12-14"
   },
   "/zh/alternatives/lusha": {
     "fp": "05685f2a22d60e41",
@@ -204,7 +212,7 @@
     "lastmod": "2026-12-11"
   },
   "/zh/pricing": {
-    "fp": "bc53e5586eefb7c2",
+    "fp": "6ffbf9a5356a7b20",
     "lastmod": "2026-12-14"
   },
   "/zh/privacy": {
@@ -216,7 +224,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh/products/buyer-radar": {
-    "fp": "ba06f4c8b0d2576c",
+    "fp": "10d7640a0df1f64d",
     "lastmod": "2026-12-14"
   },
   "/zh/refund": {

@@ -1366,7 +1366,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a>、<a href="/zh/solutions/dach-b2b-distributor-outreach">德语区 DACH 经销商开发方案</a>、<a href="/zh/solutions/uk-us-wholesale-buyer-discovery">英美批发商与进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">竞品对比枢纽</a>（<a href="/zh/alternatives/apollo">Apollo 替代</a> · <a href="/zh/alternatives/hunter">Hunter 替代</a> · <a href="/zh/alternatives/snov">Snov 替代</a> · <a href="/zh/alternatives/lusha">Lusha 替代</a> · <a href="/zh/alternatives/zoominfo">ZoomInfo 替代</a> · <a href="/zh/alternatives/instantly">Instantly 替代</a>）、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">免费外贸邮箱合规工具箱</a>（含 <a href="/zh/tools/ramp-up-calculator">安全养号计算器</a>）或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a>, <a href="/solutions/dach-b2b-distributor-outreach">DACH B2B Distributor Outreach</a>, <a href="/solutions/uk-us-wholesale-buyer-discovery">UK &amp; US Wholesale Buyer Discovery</a>, and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">Alternatives Hub</a> (<a href="/alternatives/apollo">Apollo</a>, <a href="/alternatives/hunter">Hunter</a>, <a href="/alternatives/snov">Snov</a>, <a href="/alternatives/lusha">Lusha</a>, <a href="/alternatives/zoominfo">ZoomInfo</a>, <a href="/alternatives/instantly">Instantly</a>), inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> (including the <a href="/tools/ramp-up-calculator">Safe Ramp-Up Calculator</a>) or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a>、<a href="/zh/solutions/dach-b2b-distributor-outreach">德语区 DACH 经销商开发方案</a>、<a href="/zh/solutions/uk-us-wholesale-buyer-discovery">英美批发商与进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">竞品对比枢纽</a>（<a href="/zh/alternatives/apollo">Apollo 替代</a> · <a href="/zh/alternatives/hunter">Hunter 替代</a> · <a href="/zh/alternatives/snov">Snov 替代</a> · <a href="/zh/alternatives/lusha">Lusha 替代</a> · <a href="/zh/alternatives/zoominfo">ZoomInfo 替代</a> · <a href="/zh/alternatives/instantly">Instantly 替代</a> · <a href="/zh/alternatives/smartlead">Smartlead 替代</a>）、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">免费外贸邮箱合规工具箱</a>（含 <a href="/zh/tools/ramp-up-calculator">安全养号计算器</a>）或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a>, <a href="/solutions/dach-b2b-distributor-outreach">DACH B2B Distributor Outreach</a>, <a href="/solutions/uk-us-wholesale-buyer-discovery">UK &amp; US Wholesale Buyer Discovery</a>, and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">Alternatives Hub</a> (<a href="/alternatives/apollo">Apollo</a>, <a href="/alternatives/hunter">Hunter</a>, <a href="/alternatives/snov">Snov</a>, <a href="/alternatives/lusha">Lusha</a>, <a href="/alternatives/zoominfo">ZoomInfo</a>, <a href="/alternatives/instantly">Instantly</a>, <a href="/alternatives/smartlead">Smartlead</a>), inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> (including the <a href="/tools/ramp-up-calculator">Safe Ramp-Up Calculator</a>) or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
         </div>
       </div>
@@ -1542,7 +1542,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
@@ -1652,6 +1652,30 @@ def build_site() -> None:
           <span>✓ {'数据存本机 SQLite，零云端上传' if zh else 'Local SQLite Storage, Zero Cloud Upload'}</span>
           <span>✓ <a href="{pfx}/changelog" style="color:inherit;text-decoration:underline">{'查看 v' + esc(dl_ver) + ' 更新日志' if zh else 'Read v' + esc(dl_ver) + ' Changelog'}</a></span>
           <span>✓ <a href="{pfx}/security" style="color:inherit;text-decoration:underline">{'本地优先安全架构' if zh else 'Local-First Security Architecture'}</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding:18px 0 10px">
+      <div class="container">
+        <div class="card" style="border:1.5px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04);padding:20px">
+          <span class="card-badge">{'⏱️ 零配置上手清单 · 前 3 分钟' if zh else '⏱️ ZERO-SETUP SANDBOX · FIRST 3 MINUTES'}</span>
+          <h2 style="margin:8px 0 12px;font-size:21px;line-height:1.3">{'安装后前 3 分钟：零配置本地沙盒自检清单' if zh else 'First 3 Minutes After Install: Zero-Setup Sandbox Checklist'}</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px">
+            <div style="padding:14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)">
+              <strong style="display:block;font-size:14.5px;margin-bottom:6px">{'1. 本地启动，免信用卡试搜 3 次' if zh else '1. Launch Offline: 3 Free Sandbox Searches'}</strong>
+              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.6">{'打开本机桌面工作台，无需注册账号或绑定信用卡，直接用自己的产品词运行 3 次实时买家试搜，数据仅保存在本机 SQLite。' if zh else 'Open the desktop workbench on macOS or Windows and run 3 free live sandbox searches with your own product keywords, with no account signup or credit card required.'}</p>
+            </div>
+            <div style="padding:14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)">
+              <strong style="display:block;font-size:14.5px;margin-bottom:6px">{'2. 本地自检发信域名与收件 MX' if zh else '2. Check Domain SPF/DKIM/DMARC &amp; MX Locally'}</strong>
+              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.6">{'发信前在本机核查企业邮的 SPF、DKIM、DMARC 记录与收件人 MX/SMTP 状态，确保按 30 封/天（每周 +10）保守升温起步。' if zh else 'Verify your corporate sending domain SPF, DKIM, and DMARC records plus recipient MX/SMTP status locally before queueing outreach at 30/day (+10/week).'}</p>
+            </div>
+            <div style="padding:14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)">
+              <strong style="display:block;font-size:14.5px;margin-bottom:6px">{'3. 核验买家表或开通 24h 体验卡' if zh else '3. Review Buyer Sheet or Unlock 24h Sprint Pass'}</strong>
+              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.6">{'在本机 SQLite 检视干净买家档案；准备实测企业邮发信时，按需开通 24h 实战体验卡（¥39 / $9，含 25 封实测发信）或升年卡导出完整 CSV/Excel。' if zh else 'Inspect your verified buyer sheet locally in SQLite, then unlock the 24h Sprint Pass ($9 / ¥39, up to 25 live test emails) or Pro Annual ($199/yr) for full CSV/Excel export.'}</p>
+            </div>
+          </div>
+          <p style="margin:14px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6">{'想在安装前核验本地加密细节或对比透明年费？查看 ' if zh else 'Want to inspect local encryption details or transparent annual licensing first? Read '}<a href="{pfx}/security">{'本地优先安全架构（SQLite + Keychain/DPAPI）' if zh else 'Local-First Security Architecture (SQLite + Keychain/DPAPI)'}</a> {'与 ' if zh else 'and '}<a href="{pfx}/pricing">{'透明定价与 24h 体验卡方案（$9 / ¥39 起）' if zh else 'Transparent Pricing &amp; 24h Sprint Pass ($9 / ¥39)'}</a>。</p>
         </div>
       </div>
     </section>
@@ -2235,6 +2259,13 @@ def build_site() -> None:
                 <td>{'云端托管（按月度发信量、联系人档位与积分包计费）' if zh else 'Cloud-hosted (monthly send volume, contact tiers &amp; credit add-ons)'}</td>
                 <td>{'运营大量次级发件域名、依赖云端多邮箱轮询与 Unibox 协作的代运营机构或高频英文外联团队。' if zh else 'Agencies and high-volume outbound teams rotating many secondary sending domains inside a cloud Unibox with separate lead credit add-ons.'}</td>
                 <td><a href="{pfx}/alternatives/instantly">{'Instantly 替代对比 →' if zh else 'Instantly Alternative →'}</a> · <a href="https://instantly.ai/pricing" target="_blank" rel="noopener">instantly.ai ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Smartlead.ai</strong></td>
+                <td>{'云端无限邮箱序列 + Master Inbox + 云端预热池' if zh else 'Cloud multi-mailbox sequencer + Master Inbox + warm-up pool'}</td>
+                <td>{'云端订阅（Basic $39/月、Pro $94/月，SmartProspect 另加 $59/月）' if zh else 'Cloud subscription (Basic $39/mo, Pro $94/mo; SmartProspect +$59/mo)'}</td>
+                <td>{'依赖大量云端托管发件箱、需要 API/Webhook 与客户白标子账号的高频英文代运营机构。' if zh else 'Outbound agencies running large multi-inbox cloud pools with client workspaces, API webhooks, and external lead lists.'}</td>
+                <td><a href="{pfx}/alternatives/smartlead">{'Smartlead 替代对比 →' if zh else 'Smartlead Alternative →'}</a> · <a href="https://www.smartlead.ai/pricing" target="_blank" rel="noopener">smartlead.ai ↗</a></td>
               </tr>
             </tbody>
           </table>
@@ -3021,6 +3052,121 @@ def build_site() -> None:
                     ("/zh/alternatives/apollo", "Apollo.io 替代方案：欧洲外贸与本地 CRM"),
                     ("/zh/tools", "免费外贸邮箱送达率与 DNS 工具箱"),
                     ("/zh/docs/local-desktop-outreach-vs-cloud-email-blasters", "本地企业邮桌面发信 vs 云端工具深度指南"),
+                ],
+            },
+            {
+                "slug": "/alternatives/smartlead",
+                "comp_name": "Smartlead.ai",
+                "comp_url": "https://www.smartlead.ai/pricing",
+                "verified_date": "2026-12-14",
+                "crumb_en": "Smartlead Alternative",
+                "crumb_zh": "Smartlead 替代方案",
+                "title_en": f"Smartlead Alternative: Local-First Safe Ramp | {bname}",
+                "title_zh": f"Smartlead 替代方案：本地优先安全养号与外贸 CRM | {bname}",
+                "desc_en": "Smartlead alternative for local-first safe ramp-up: compare cloud sequencer subscriptions against BuyerNova SQLite CRM, 30/day ramp, and $199/yr licensing.",
+                "desc_zh": "对比 Smartlead 云端多邮箱序列订阅与 BuyerNova 本地优先外贸 CRM：30 封/天保守升温、5% 硬退信暂停、本地 SQLite 隐私与 $199/年透明授权。",
+                "h1_en": "Smartlead Alternative for Local-First Safe Ramp-Up & Export CRM",
+                "h1_zh": "Smartlead 替代方案：本地优先安全养号与外贸出口 CRM",
+                "quick_en": (
+                    "Looking for a Smartlead alternative with local-first safe ramp-up? Smartlead.ai is a cloud outbound sequencer priced by active lead storage and monthly email volume, "
+                    "with SmartProspect billed as a separate $59/month add-on (<a href=\"https://www.smartlead.ai/pricing\" target=\"_blank\" rel=\"noopener\">Smartlead pricing</a>). BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM for macOS and Windows that pairs 24-language buyer research "
+                    "with local MX/SMTP checks, a 30/day (+10/week) conservative ramp, 5% hard-bounce auto-pause, and local SQLite storage at $199/year."
+                ),
+                "quick_zh": (
+                    "评估 Smartlead 替代方案时，核心差异在于“云端高频多邮箱序列平台”与“本地优先安全养号 + 24 语种买家研究 + 出口 CRM”。"
+                    "Smartlead.ai 按云端活跃线索数与月度发信量收取月费，且其 <a href=\"https://www.smartlead.ai/pricing\" target=\"_blank\" rel=\"noopener\">SmartProspect 线索库</a> 需额外加购 $59/月；"
+                    "BuyerNova 作为 macOS 与 Windows 本地桌面软件，将 24 语种买家研究、本地 MX/SMTP 核验、30 封/天（每周 +10）保守升温与 5% 硬退信熔断整合在本地 SQLite 中，专业年卡仅 US$199（¥1,280）。"
+                ),
+                "pricing_intro_en": (
+                    "Verified 2026-12-14 against the <a href=\"https://www.smartlead.ai/pricing\" target=\"_blank\" rel=\"noopener\">Smartlead.ai official pricing page</a> "
+                    "and BuyerNova published rates<!-- kb:BN-F-0014 BN-F-0017 BN-F-0019 BN-F-0021 -->. Smartlead.ai counts active leads across live and paused campaigns, "
+                    "and charges separately for SmartProspect verified email lookups ($59/month on Basic and Pro)."
+                ),
+                "pricing_intro_zh": (
+                    "以下套餐与架构参数已于 <strong>2026-12-14 核验</strong>，来源为 <a href=\"https://www.smartlead.ai/pricing\" target=\"_blank\" rel=\"noopener\">Smartlead.ai 官方定价页</a> "
+                    "与 BuyerNova 公开价目<!-- kb:BN-F-0014 BN-F-0017 BN-F-0019 BN-F-0021 -->。Smartlead.ai 将进行中与已暂停活动的活跃线索统一计入额度，Basic 与 Pro 档位若需 SmartProspect 找邮需另付 $59/月。"
+                ),
+                "pricing_rows_en": [
+                    ("Sandbox / Free Start", "Time-limited cloud trial requiring account signup before recurring billing", "$0 (3 free live sandbox searches on macOS or Windows, zero credit card)"),
+                    ("Entry Paid Tier", "Basic: $39/mo monthly or $32/mo annual ($384/yr; 2,000 active leads, 6,000 emails/mo, no CRM/team access)", "24-Hour Live Sprint Pass at $9 (¥39, up to 25 test emails) or Pro Annual at $199/yr (¥1,280/yr)"),
+                    ("Team &amp; CRM Tier", "Pro: $94/mo monthly or $78/mo annual ($936/yr; 30,000 active leads, 90,000 emails/mo, Master Inbox, team seats)", "5-Seat Enterprise Team Suite at $499/yr (¥2,980/yr) for 5 independent PCs (~$99/seat/yr)"),
+                    ("Buyer Research Add-On", "SmartProspect costs an extra $59/mo on Basic/Pro, or import your own verified CSV lists", "Built-in 24-language public website, map, and trade-show buyer research with zero monthly credits"),
+                    ("Ramp-Up &amp; Safety Model", "Cloud warm-up pool across unlimited connected mailboxes; agency tiers up to $174 to $379/mo", "Direct corporate SMTP/IMAP with 30/day (+10/week) ramp, 150/day cap, and 5% hard-bounce auto-pause"),
+                    ("Data Privacy &amp; Storage", "Active leads, Master Inbox threads, and mailbox tokens hosted on Smartlead cloud servers", "Local <a href=\"https://www.sqlite.org/wal.html\" target=\"_blank\" rel=\"noopener\">SQLite WAL</a> database on disk; credentials in macOS Keychain / Windows DPAPI"),
+                ],
+                "pricing_rows_zh": [
+                    ("免付费体验", "需注册云端账号开启限时试用，到期后转为按月或按年扣费", "$0（每台 Mac/Windows 新机直接免费试搜 3 次，免注册免信用卡）"),
+                    ("入门付费档位", "Basic：月付 $39/月，年付 $32/月（$384/年；2,000 活跃线索、6,000 封/月，不含团队与 CRM）", "24 小时体验卡 ¥39（$9，含 25 封实测发信）或专业年卡 ¥1,280/年（$199/年）"),
+                    ("团队与收件箱档", "Pro：月付 $94/月，年付 $78/月（$936/年；30,000 活跃线索、90,000 封/月，含 Master Inbox 与团队席位）", "5 席位企业团队版 ¥2,980/年（$499/年），覆盖 5 台独立电脑（约 $99/席位/年）"),
+                    ("找买家线索成本", "Basic/Pro 若启用 SmartProspect 找邮需另付 $59/月，或自行导入外部客户表", "内置 24 国母语公开官网、海外地图与展会名录实时研究，无月度积分消耗"),
+                    ("养号与护域机制", "云端互发预热池配合无限邮箱连接；高阶机构档达 $174 至 $379/月", "本机直连公司企业邮 SMTP/IMAP，执行 30 封/天（每周 +10、上限 150）与 5% 硬退信暂停"),
+                    ("数据隐私与备份", "活跃线索、Master Inbox 往来邮件与邮箱授权托管在第三方云端服务器", "本机 <a href=\"https://www.sqlite.org/wal.html\" target=\"_blank\" rel=\"noopener\">SQLite WAL</a> 文件（支持 30 日 + 12 月快照）；凭证存于 Keychain / DPAPI"),
+                ],
+                "svg_title_en": "Comparison between Smartlead.ai cloud multi-mailbox sequencer and BuyerNova local-first safe ramp CRM",
+                "svg_title_zh": "Smartlead.ai 云端序列订阅与 BuyerNova 本地优先安全养号 CRM 架构对比图",
+                "svg_caption_en": "Figure: Architectural comparison between Smartlead.ai cloud sequencer subscriptions and BuyerNova local-first safe ramp-up CRM (Verified 2026-12-14).",
+                "svg_caption_zh": "图示：Smartlead.ai 云端多邮箱序列与 BuyerNova 本地优先安全养号外贸 CRM 架构边界对比（核验于 2026-12-14）。",
+                "svg_left_title": "Smartlead.ai (Cloud Sequencer)",
+                "svg_left_l1": "$39 to $379/mo + $59/mo SmartProspect",
+                "svg_left_l2": "Cloud warm-up pool &amp; Master Inbox",
+                "svg_left_l3": "Active lead caps on vendor cloud",
+                "svg_right_title": "BuyerNova (Local-First CRM)",
+                "svg_right_l1": "Flat $199/yr (5 seats $499/yr)",
+                "svg_right_l2": "30/day (+10/wk) + 5% bounce pause",
+                "svg_right_l3": "Local SQLite WAL + 24-lang research",
+                "decision_rows_en": [
+                    ("Agency Multi-Client Ops", "Manages client sub-workspaces, dedicated SmartServers, and API webhooks for outbound agencies.", "Built for export factories and trading teams owning their own buyer relationships and corporate domains."),
+                    ("Warm-Up Philosophy", "Relies on automated cloud warm-up pools across many secondary sending domains.", "Enforces conservative 30/day (+10/week) ramp-up, SPF/DMARC gates, and 5% hard-bounce auto-pause on your own mailbox."),
+                    ("Lead List Sourcing", "Expects teams to upload CSV lists or pay an extra $59/month for SmartProspect lookups.", "Researches buyers natively in 24 languages across regional websites, legal notices, and directories with zero credit fees."),
+                    ("Local Data Ownership", "Stores active contacts and reply threads in Smartlead cloud storage with active-lead limits.", "Keeps every buyer record, quote, and IMAP reply in local SQLite WAL files with 30 daily and 12 monthly backups."),
+                    ("Predictable Annual Budget", "Pro ($936/yr annual) plus SmartProspect ($708/yr) totals over $1,600/year for one workflow.", "One transparent annual license: $199/year Pro (single machine) or $499/year Team (5 independent machines)."),
+                ],
+                "decision_rows_zh": [
+                    ("多客户代运营需求", "适合需要客户白标子账号、独立 SmartServers 与 Webhook 集成的英文外联代运营机构。", "面向自有产线与品牌的外贸工厂与工贸一体团队，长期沉淀独立买家资产。"),
+                    ("养号与护域逻辑", "依赖云端互发预热池同时驱动大量次级发件箱。", "直接在自有企业邮执行 30 封/天（每周 +10）保守升温、SPF/DMARC 门禁与 5% 硬退信熔断。"),
+                    ("海外买家获取方式", "默认用户自带 CSV 客户表，或每月另付 $59 订阅 SmartProspect 线索库。", "内置 24 国母语公开官网与欧盟法定信息页实时研究，无月度积分消耗。"),
+                    ("客户档案主权", "活跃线索与 Master Inbox 邮件记录托管在云端，受活跃联系人数量配额约束。", "全部买家档案、报价单与 IMAP 回复存于本机 SQLite WAL，支持 30 天日备份与 12 个月快照。"),
+                    ("年度软件总预算", "Pro 年付（$936/年）叠加 SmartProspect（$708/年）合计超过 $1,600/年。", "一次性透明年费：专业年卡 $199/年（¥1,280）或 5 席团队版 $499/年（¥2,980），无自动续费。"),
+                ],
+                "eu_note_en": (
+                    "Before sending from your corporate domain, verify your DNS setup against "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">IETF RFC 7208 SPF</a> (10-lookup limit), "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">RFC 7489 DMARC</a>, and "
+                    "<a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google Email Sender Guidelines</a>. "
+                    "Test your domain now in our <a href=\"/tools\">Free Email Deliverability Toolbox</a>."
+                ),
+                "eu_note_zh": (
+                    "使用自有企业邮启动任何外贸联络前，请先对照 "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">IETF RFC 7208 SPF</a>（不超过 10 次查询）、"
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">RFC 7489 DMARC</a> 与 "
+                    "<a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google 发件人指南</a> 完成配置。"
+                    "您可直接使用 <a href=\"/zh/tools\">BuyerNova 免费外贸邮箱工具箱</a> 立即核验。"
+                ),
+                "faqs_en": [
+                    ("When should a team choose Smartlead.ai instead of BuyerNova?", "Choose Smartlead.ai if you operate an outbound agency managing dozens of client sending domains, need cloud Master Inbox collaboration with API webhooks, and already bring your own prospect lists."),
+                    ("How does Smartlead.ai pricing compare to BuyerNova in 2026?", "Per the <a href=\"https://www.smartlead.ai/pricing\" target=\"_blank\" rel=\"noopener\">Smartlead.ai official pricing page</a> (Verified 2026-12-14), Basic is $39/month ($384/year annually) without CRM or team access, Pro is $94/month ($936/year annually), and SmartProspect adds $59/month. BuyerNova Pro Annual is $199/year flat for 24-language research, local MX/SMTP checks, direct SMTP outreach, and local SQLite CRM."),
+                    ("How does BuyerNova handle safe ramp-up without a cloud warm-up pool?", "BuyerNova enforces a local 30/day (+10/week, 150/day cap) ramp-up schedule, blocks bulk sending when SPF or DMARC is missing, runs local MX/SMTP checks before sending, and automatically pauses sending if the 7-day hard-bounce rate exceeds 5% after 20 emails."),
+                    ("Can I try BuyerNova locally before paying for an annual license?", "Yes. Install BuyerNova on macOS or Windows to run 3 free live sandbox searches with no credit card. When you want to test live corporate mailbox sends, the 24-Hour Live Sprint Pass is $9 (¥39) for up to 25 test emails."),
+                ],
+                "faqs_zh": [
+                    ("什么团队更适合继续使用 Smartlead.ai？", "如果您是管理大量客户域名与独立子工作区的英文外联代运营机构，依赖云端 Master Inbox 与 API/Webhook 自动化，且已有现成客户名单，Smartlead.ai 更合适。"),
+                    ("2026 年 Smartlead.ai 与 BuyerNova 年费差距有多大？", "据 <a href=\"https://www.smartlead.ai/pricing\" target=\"_blank\" rel=\"noopener\">Smartlead.ai 官方定价页</a>（2026-12-14 核验），不含团队与 CRM 的 Basic 年付为 $384/年，含团队与 Master Inbox 的 Pro 年付为 $936/年，叠加 SmartProspect 找邮另需 $59/月；BuyerNova 专业年卡仅 $199/年（¥1,280/年），一次包含 24 语种研究、本地验邮、企业邮发信与本地 SQLite CRM。"),
+                    ("不用云端互发预热池，BuyerNova 怎么保证企业邮安全养号？", "BuyerNova 在本机强制执行 30 封/天（每周 +10、上限 150 封）阶梯升温，发信前校验 SPF/DMARC 与收件人 MX/SMTP，并在 7 天发送满 20 封后若硬退信率超过 5% 自动暂停保护域名。"),
+                    ("购买年卡前可以先在本地实测 BuyerNova 吗？", "可以。前往下载页安装 macOS 或 Windows 桌面端即可免信用卡试搜 3 次；需要用自有企业邮实测发信时，可花 ¥39（$9）开通 24 小时实战体验卡（含最多 25 封实测发信）。"),
+                ],
+                "related_en": [
+                    ("/alternatives", "All B2B Export CRM Alternatives Hub"),
+                    ("/alternatives/instantly", "Instantly.ai Alternative for Export Outreach"),
+                    ("/alternatives/snov", "Snov.io Alternative: Local SQLite Desktop CRM"),
+                    ("/security", "Local-First SQLite & Keychain/DPAPI Security"),
+                    ("/tools", "Free Email Deliverability & DNS Toolbox"),
+                ],
+                "related_zh": [
+                    ("/zh/alternatives", "全部外贸 CRM 竞品对比枢纽"),
+                    ("/zh/alternatives/instantly", "Instantly.ai 替代方案：企业邮箱外贸 CRM"),
+                    ("/zh/alternatives/snov", "Snov.io 替代方案：本地 SQLite 桌面 CRM"),
+                    ("/zh/security", "本地 SQLite 与钥匙串加密安全架构"),
+                    ("/zh/tools", "免费外贸邮箱送达率与 DNS 工具箱"),
                 ],
             },
         ]
@@ -5403,7 +5549,7 @@ def build_site() -> None:
         </figure>
 
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a>、<a href="/zh/solutions/dach-b2b-distributor-outreach">德语区 DACH 经销商开发方案</a>、<a href="/zh/solutions/uk-us-wholesale-buyer-discovery">英美批发商与进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">竞品对比枢纽</a>（<a href="/zh/alternatives/apollo">Apollo 替代</a> · <a href="/zh/alternatives/hunter">Hunter 替代</a> · <a href="/zh/alternatives/snov">Snov 替代</a> · <a href="/zh/alternatives/lusha">Lusha 替代</a> · <a href="/zh/alternatives/zoominfo">ZoomInfo 替代</a> · <a href="/zh/alternatives/instantly">Instantly 替代</a>）、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">免费外贸邮箱合规工具箱</a>（含 <a href="/zh/tools/ramp-up-calculator">安全养号计算器</a>）或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a>, <a href="/solutions/dach-b2b-distributor-outreach">DACH B2B Distributor Outreach</a>, <a href="/solutions/uk-us-wholesale-buyer-discovery">UK &amp; US Wholesale Buyer Discovery</a>, and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">Alternatives Hub</a> (<a href="/alternatives/apollo">Apollo</a>, <a href="/alternatives/hunter">Hunter</a>, <a href="/alternatives/snov">Snov</a>, <a href="/alternatives/lusha">Lusha</a>, <a href="/alternatives/zoominfo">ZoomInfo</a>, <a href="/alternatives/instantly">Instantly</a>), inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> (including the <a href="/tools/ramp-up-calculator">Safe Ramp-Up Calculator</a>) or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a>、<a href="/zh/solutions/dach-b2b-distributor-outreach">德语区 DACH 经销商开发方案</a>、<a href="/zh/solutions/uk-us-wholesale-buyer-discovery">英美批发商与进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">竞品对比枢纽</a>（<a href="/zh/alternatives/apollo">Apollo 替代</a> · <a href="/zh/alternatives/hunter">Hunter 替代</a> · <a href="/zh/alternatives/snov">Snov 替代</a> · <a href="/zh/alternatives/lusha">Lusha 替代</a> · <a href="/zh/alternatives/zoominfo">ZoomInfo 替代</a> · <a href="/zh/alternatives/instantly">Instantly 替代</a> · <a href="/zh/alternatives/smartlead">Smartlead 替代</a>）、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">免费外贸邮箱合规工具箱</a>（含 <a href="/zh/tools/ramp-up-calculator">安全养号计算器</a>）或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a>, <a href="/solutions/dach-b2b-distributor-outreach">DACH B2B Distributor Outreach</a>, <a href="/solutions/uk-us-wholesale-buyer-discovery">UK &amp; US Wholesale Buyer Discovery</a>, and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">Alternatives Hub</a> (<a href="/alternatives/apollo">Apollo</a>, <a href="/alternatives/hunter">Hunter</a>, <a href="/alternatives/snov">Snov</a>, <a href="/alternatives/lusha">Lusha</a>, <a href="/alternatives/zoominfo">ZoomInfo</a>, <a href="/alternatives/instantly">Instantly</a>, <a href="/alternatives/smartlead">Smartlead</a>), inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> (including the <a href="/tools/ramp-up-calculator">Safe Ramp-Up Calculator</a>) or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
           <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{'<strong>3 秒自动发码结账：</strong>通过 Creem 在线支持支付宝（Alipay）、Apple Pay、Google Pay 与国际信用卡一次性付款，无自动续费，付款成功页 3 秒自动签发 BNO 激活口令。下单前可查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">激活中心</a>，或阅读 <a href="/zh/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">自有企业邮 vs 云端批量发信工具 12 个月成本对比</a>。' if zh else '<strong>3-Second Automated Creem Checkout:</strong> Pay once with Alipay, Apple Pay, Google Pay, or Card with zero auto-renewal and receive your automated BNO activation pass in 3 seconds. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a>, jump to <a href="/activate">Activation Center</a>, or read our <a href="/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">12-month cost comparison of corporate mailboxes vs. cloud blasters</a>.'}</p>
           <p style="margin:0;font-size:12.5px;color:var(--muted)">{'<strong>结账与本地安全标准：</strong>支付宝（Alipay）、Apple Pay、Google Pay 与信用卡在线结账及 3 秒自动发码基于 <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem 官方支付与 Webhook 接口</a>；本地客户档案采用 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL 模式</a>，邮箱凭证通过 <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> 与 <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a> 本机加密。' if zh else '<strong>Checkout &amp; Local Security Standards:</strong> Alipay, Apple Pay, Google Pay, and Card billing with 3-second automated key delivery runs on <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem Checkout &amp; Webhooks</a>. Local CRM records use <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL mode</a>, and mailbox credentials are encrypted locally via <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a>.'}</p>
         </div>
@@ -8046,6 +8192,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [Snov.io Alternative: Local SQLite Desktop CRM (EN)]({site_url}/alternatives/snov): Verified 2026-12-13 comparison of Snov.io cloud drip campaigns vs. BuyerNova local-first SQLite WAL desktop CRM.",
         f"- [Lusha Alternative: Local SQLite Export CRM (EN)]({site_url}/alternatives/lusha): Verified 2026-12-14 comparison of Lusha credit-based contact reveals vs. BuyerNova local-first SQLite WAL desktop CRM.",
         f"- [ZoomInfo Alternative for Export Factories (EN)]({site_url}/alternatives/zoominfo): Verified 2026-12-14 comparison of ZoomInfo custom annual enterprise cloud contracts vs. BuyerNova local-first SQLite WAL desktop CRM ($199/yr).",
+        f"- [Instantly.ai Alternative for Export Outreach (EN)]({site_url}/alternatives/instantly): Verified 2026-12-14 comparison of Instantly.ai cloud multi-inbox sequences vs. BuyerNova direct corporate mailbox local-first CRM ($199/yr).",
+        f"- [Smartlead Alternative for Local-First Safe Ramp-Up (EN)]({site_url}/alternatives/smartlead): Verified 2026-12-14 comparison of Smartlead.ai cloud sequencer subscriptions vs. BuyerNova local-first SQLite WAL CRM with 30/day (+10/week) ramp-up and 5% hard-bounce auto-pause ($199/yr).",
         f"- [Export Solutions Hub (EN)]({site_url}/solutions): Directory of BuyerNova industry and regional export workflows linking to Europe B2B Importer Discovery, DACH B2B Distributor Outreach, UK & US Wholesale Buyer Discovery, and Local-First Export Factory CRM playbooks.",
         f"- [Europe B2B Importer Discovery (EN)]({site_url}/solutions/europe-b2b-importer-discovery): Flagship use-case page for finding European B2B importers and wholesalers in 24 native languages with a 6-country keyword and statutory legal-notice table (Impressum, Mentions légales, Aviso Legal, Note Legali), local MX/SMTP pre-check, and SQLite export CRM.",
         f"- [欧洲小语种外贸客户开发方案 (ZH)]({site_url}/zh/solutions/europe-b2b-importer-discovery): 面向中国外贸工厂与 SOHO 的欧洲德/法/西/意/荷/波本土进口商与区域批发商开发方案。",

@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "85a17410dca9cc9f",
+    "fp": "70677bd4f780213d",
     "lastmod": "2026-12-14"
   },
   "/about": {
@@ -16,7 +16,7 @@
     "lastmod": "2026-12-09"
   },
   "/alternatives": {
-    "fp": "0c9f558865898b87",
+    "fp": "eec3985acfb17c94",
     "lastmod": "2026-12-14"
   },
   "/alternatives/apollo": {
@@ -33,6 +33,10 @@
   },
   "/alternatives/lusha": {
     "fp": "2b740e338f1dbf2b",
+    "lastmod": "2026-12-14"
+  },
+  "/alternatives/smartlead": {
+    "fp": "681eb2e0d513f796",
     "lastmod": "2026-12-14"
   },
   "/alternatives/snov": {
@@ -56,8 +60,8 @@
     "lastmod": "2026-12-14"
   },
   "/download": {
-    "fp": "35dd7aea8356359e",
-    "lastmod": "2026-12-13"
+    "fp": "5ae6dc73954641b3",
+    "lastmod": "2026-12-14"
   },
   "/glossary": {
     "fp": "f8bdb340d36de1da",
@@ -72,7 +76,7 @@
     "lastmod": "2026-12-11"
   },
   "/pricing": {
-    "fp": "460314a33ed624ba",
+    "fp": "ba2ce4fe92af3422",
     "lastmod": "2026-12-14"
   },
   "/privacy": {
@@ -84,7 +88,7 @@
     "lastmod": "2026-12-13"
   },
   "/products/buyer-radar": {
-    "fp": "041c3a01d4966f94",
+    "fp": "15cc6f04f26f674b",
     "lastmod": "2026-12-14"
   },
   "/refund": {
@@ -140,7 +144,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh": {
-    "fp": "4e42a79b7aa4f816",
+    "fp": "83ae89e8d2855f5a",
     "lastmod": "2026-12-14"
   },
   "/zh/about": {
@@ -156,7 +160,7 @@
     "lastmod": "2026-12-09"
   },
   "/zh/alternatives": {
-    "fp": "0b972f6d72f6bc03",
+    "fp": "80d1f26ddfee8efa",
     "lastmod": "2026-12-14"
   },
   "/zh/alternatives/apollo": {
@@ -173,6 +177,10 @@
   },
   "/zh/alternatives/lusha": {
     "fp": "05685f2a22d60e41",
+    "lastmod": "2026-12-14"
+  },
+  "/zh/alternatives/smartlead": {
+    "fp": "e983323349f398f3",
     "lastmod": "2026-12-14"
   },
   "/zh/alternatives/snov": {
@@ -196,8 +204,8 @@
     "lastmod": "2026-12-14"
   },
   "/zh/download": {
-    "fp": "be69c25d200c890b",
-    "lastmod": "2026-12-13"
+    "fp": "a1e8264aae837e3f",
+    "lastmod": "2026-12-14"
   },
   "/zh/glossary": {
     "fp": "36d69536f96f3fd0",
@@ -212,7 +220,7 @@
     "lastmod": "2026-12-11"
   },
   "/zh/pricing": {
-    "fp": "6ffbf9a5356a7b20",
+    "fp": "0aae5ed7dbd008eb",
     "lastmod": "2026-12-14"
   },
   "/zh/privacy": {
@@ -224,7 +232,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh/products/buyer-radar": {
-    "fp": "10d7640a0df1f64d",
+    "fp": "c2165dd64b199e66",
     "lastmod": "2026-12-14"
   },
   "/zh/refund": {

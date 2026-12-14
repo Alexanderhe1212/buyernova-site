@@ -1366,7 +1366,7 @@ def build_site() -> None:
         </div>
         <div class="pricing-grid">{pricing_cards_html(zh)}</div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a>、<a href="/zh/solutions/dach-b2b-distributor-outreach">德语区 DACH 经销商开发方案</a>、<a href="/zh/solutions/uk-us-wholesale-buyer-discovery">英美批发商与进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">竞品对比枢纽</a>（<a href="/zh/alternatives/apollo">Apollo 替代</a> · <a href="/zh/alternatives/hunter">Hunter 替代</a> · <a href="/zh/alternatives/snov">Snov 替代</a> · <a href="/zh/alternatives/lusha">Lusha 替代</a>）、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">免费外贸邮箱合规工具箱</a>（含 <a href="/zh/tools/ramp-up-calculator">安全养号计算器</a>）或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a>, <a href="/solutions/dach-b2b-distributor-outreach">DACH B2B Distributor Outreach</a>, <a href="/solutions/uk-us-wholesale-buyer-discovery">UK &amp; US Wholesale Buyer Discovery</a>, and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">Alternatives Hub</a> (<a href="/alternatives/apollo">Apollo</a>, <a href="/alternatives/hunter">Hunter</a>, <a href="/alternatives/snov">Snov</a>, <a href="/alternatives/lusha">Lusha</a>), inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> (including the <a href="/tools/ramp-up-calculator">Safe Ramp-Up Calculator</a>) or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a>、<a href="/zh/solutions/dach-b2b-distributor-outreach">德语区 DACH 经销商开发方案</a>、<a href="/zh/solutions/uk-us-wholesale-buyer-discovery">英美批发商与进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">竞品对比枢纽</a>（<a href="/zh/alternatives/apollo">Apollo 替代</a> · <a href="/zh/alternatives/hunter">Hunter 替代</a> · <a href="/zh/alternatives/snov">Snov 替代</a> · <a href="/zh/alternatives/lusha">Lusha 替代</a> · <a href="/zh/alternatives/zoominfo">ZoomInfo 替代</a>）、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">免费外贸邮箱合规工具箱</a>（含 <a href="/zh/tools/ramp-up-calculator">安全养号计算器</a>）或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a>, <a href="/solutions/dach-b2b-distributor-outreach">DACH B2B Distributor Outreach</a>, <a href="/solutions/uk-us-wholesale-buyer-discovery">UK &amp; US Wholesale Buyer Discovery</a>, and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">Alternatives Hub</a> (<a href="/alternatives/apollo">Apollo</a>, <a href="/alternatives/hunter">Hunter</a>, <a href="/alternatives/snov">Snov</a>, <a href="/alternatives/lusha">Lusha</a>, <a href="/alternatives/zoominfo">ZoomInfo</a>), inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> (including the <a href="/tools/ramp-up-calculator">Safe Ramp-Up Calculator</a>) or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'所有授权均为一次性付款、无自动续费。下单前可随时查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">BRM 机器码激活中心</a> 开通。' if zh else 'All licenses are one-time payments with no automatic renewal. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a> before checkout, or go straight to the <a href="/activate">BRM Machine-Code Activation Center</a>.'}</p>
         </div>
       </div>
@@ -1542,7 +1542,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
@@ -2222,6 +2222,13 @@ def build_site() -> None:
                 <td>{'以欧美电销冷呼为主、愿意按积分阶梯购买个人直拨手机号码的 B2B 销售团队。' if zh else 'Cold-calling SDR teams targeting US/UK enterprise accounts that pay for direct mobile dials and already run a separate cloud CRM.'}</td>
                 <td><a href="{pfx}/alternatives/lusha">{'Lusha 替代对比 →' if zh else 'Lusha Alternative →'}</a> · <a href="https://www.lusha.com/pricing/" target="_blank" rel="noopener">lusha.com ↗</a></td>
               </tr>
+              <tr>
+                <td><strong>ZoomInfo</strong></td>
+                <td>{'企业级云端营收情报、意向信号与联系人库' if zh else 'Enterprise cloud revenue intelligence, intent &amp; org charts'}</td>
+                <td>{'云端企业合同（定制年约、席位与年度积分池）' if zh else 'Cloud enterprise contracts (custom annual quotes, seats &amp; credits)'}</td>
+                <td>{'拥有专门销售运营预算、重点攻坚北美大企业并深度集成 Salesforce 的中大型销售组织。' if zh else 'Mid-market and enterprise North American sales orgs with dedicated RevOps budgets needing org charts, buyer intent feeds, and Salesforce sync.'}</td>
+                <td><a href="{pfx}/alternatives/zoominfo">{'ZoomInfo 替代对比 →' if zh else 'ZoomInfo Alternative →'}</a> · <a href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">zoominfo.com ↗</a></td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -2778,9 +2785,125 @@ def build_site() -> None:
                     ("/zh/security", "本地优先 SQLite 与钥匙串安全架构"),
                 ],
             },
+            {
+                "slug": "/alternatives/zoominfo",
+                "comp_name": "ZoomInfo",
+                "comp_url": "https://www.zoominfo.com/pricing",
+                "verified_date": "2026-12-14",
+                "crumb_en": "ZoomInfo Alternative",
+                "crumb_zh": "ZoomInfo 替代方案",
+                "title_en": f"ZoomInfo Alternative for Export Factories | {bname}",
+                "title_zh": f"ZoomInfo 替代方案：中小外贸工厂本地 SQLite CRM | {bname}",
+                "desc_en": "ZoomInfo alternative for small export factories: compare custom enterprise cloud contracts against BuyerNova local-first SQLite desktop CRM at $199/year.",
+                "desc_zh": "对比 ZoomInfo 企业定制年约云端库与 BuyerNova 本地优先 SQLite 桌面外贸 CRM：24 语种官网买家研究、本机 MX/SMTP 核验、$199/年透明定价与清晰选型边界。",
+                "h1_en": "ZoomInfo Alternative for Small Export Factories (Local SQLite CRM)",
+                "h1_zh": "ZoomInfo 替代方案：面向中小外贸工厂的本地优先 SQLite CRM",
+                "quick_en": (
+                    "Evaluating a ZoomInfo alternative for a small export factory? ZoomInfo is an enterprise cloud revenue-intelligence suite sold through custom annual contracts "
+                    "scoped by user seats, intent add-ons, and data credit pools. BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM for macOS and Windows "
+                    "that researches regional wholesalers in 24 languages, verifies recipient mailboxes locally, stores CRM files in local SQLite WAL, and publishes flat $199/year pricing."
+                ),
+                "quick_zh": (
+                    "中小外贸工厂评估 ZoomInfo 替代方案时，核心差异在“企业级定制年约云端情报库”与“本地桌面 24 语种官网研究 + 私有 SQLite CRM”。"
+                    "ZoomInfo 面向中大型销售组织，官方采用按席位、模块与年度积分池定制报价的年约模式；"
+                    "BuyerNova 运行于 macOS 与 Windows 本机，覆盖 24 国母语买家研究、本地 MX/SMTP 校验与自有企业邮保守发信，年费 US$199（¥1,280）公开透明。"
+                ),
+                "pricing_intro_en": (
+                    "Verified 2026-12-14 against the <a href=\"https://www.zoominfo.com/pricing\" target=\"_blank\" rel=\"noopener\">ZoomInfo official pricing page</a> "
+                    "and BuyerNova published rates<!-- kb:BN-F-0014 BN-F-0019 -->. ZoomInfo does not publish fixed self-serve dollar prices online; instead, "
+                    "it requires custom annual sales quotes configured around platform tier, seat licenses, and annual data credit pools."
+                ),
+                "pricing_intro_zh": (
+                    "以下包装与架构信息已于 <strong>2026-12-14 核验</strong>，来源为 <a href=\"https://www.zoominfo.com/pricing\" target=\"_blank\" rel=\"noopener\">ZoomInfo 官方定价页</a> "
+                    "与 BuyerNova 公开价目<!-- kb:BN-F-0014 BN-F-0019 -->。ZoomInfo 官网不公示自助月付价格，而是按平台档位、席位数量与年度数据积分池提供定制年约报价。"
+                ),
+                "pricing_rows_en": [
+                    ("Entry / Trial", "ZoomInfo Lite (limited free lookup allowance) or sales-led demo before custom contract", "$0 (3 free live sandbox searches on any Mac or Windows computer, zero login)"),
+                    ("Published Self-Serve Pricing", "Custom quote only via sales reps (annual or multi-year contract commitments)", "Published flat rates: $9 (24h Pass), $29/mo Pro Monthly, $199/yr Pro Annual"),
+                    ("Team Scaling Model", "Base platform fee plus per-seat licenses, intent modules, and annual credit top-ups", "5-Seat Enterprise Team Suite at $499/yr (¥2,980/yr) across 5 independent machines"),
+                    ("Market &amp; Language Focus", "Deep North American enterprise org charts, technographics, and English intent feeds", "Live 24-language public website discovery for regional importers, wholesalers, and factories"),
+                    ("Data Ownership", "Cloud-hosted contact graph and shared enterprise CRM sync inside ZoomInfo", "Local <a href=\"https://www.sqlite.org/wal.html\" target=\"_blank\" rel=\"noopener\">SQLite WAL</a> database on your disk; keys in macOS Keychain / Windows DPAPI"),
+                    ("Outreach &amp; Guardrails", "Optional Engage add-on or export to external sequencers and enterprise CRMs", "Built-in direct corporate SMTP/IMAP with 30/day (+10/week) ramp &amp; 5% hard-bounce pause"),
+                ],
+                "pricing_rows_zh": [
+                    ("免费体验方式", "ZoomInfo Lite 有限免费额或联系销售预约演示后签年约", "$0（每台 Mac/Windows 新机自带 3 次免注册实时试搜）"),
+                    ("价格透明度", "官网仅支持定制询价，无公开自助结账价格（通常需年度或多年合约）", "全线明码标价：24h 体验卡 ¥39（$9）、月卡 ¥199、专业年卡 ¥1,280（$199）"),
+                    ("团队扩容成本", "平台基础费叠加每席位年费、意向信号模块与年度积分增购", "5 席位企业团队版 ¥2,980/年（$499/年），覆盖 5 台独立电脑且无积分扣减"),
+                    ("目标市场覆盖", "强项在北美大型企业组织架构图、技术栈标签与英文采购意向流", "强项在 24 语种公开官网实时检索，覆盖欧洲、中东、拉美等本土进口商与批发商"),
+                    ("数据主权归属", "联系人数据与行为信号托管在 ZoomInfo 云端并同步至企业云端 CRM", "本机 <a href=\"https://www.sqlite.org/wal.html\" target=\"_blank\" rel=\"noopener\">SQLite WAL</a> 私有文件；凭证经 macOS 钥匙串 / Windows DPAPI 加密"),
+                    ("外联与风控机制", "需增购外联模块或导出至第三方发信系统与 Salesforce/HubSpot", "内置直连自有企业邮 SMTP/IMAP，执行 30 封/天（每周 +10）升温与 5% 硬退信暂停"),
+                ],
+                "svg_title_en": "Comparison between ZoomInfo enterprise cloud quote contracts and BuyerNova local-first SQLite desktop CRM",
+                "svg_title_zh": "ZoomInfo 企业定制云端合约与 BuyerNova 本地 SQLite 桌面外贸 CRM 架构对比图",
+                "svg_caption_en": "Figure: Architectural boundary between ZoomInfo enterprise cloud contracts and BuyerNova local-first SQLite desktop CRM (Verified 2026-12-14).",
+                "svg_caption_zh": "图示：ZoomInfo 企业定制云端合约与 BuyerNova 本地优先 SQLite 桌面外贸 CRM 的适用边界对比（核验于 2026-12-14）。",
+                "svg_left_title": "ZoomInfo (Enterprise Cloud Quote)",
+                "svg_left_l1": "Custom annual seat &amp; credit contract",
+                "svg_left_l2": "US org charts &amp; buyer intent feeds",
+                "svg_left_l3": "Cloud RevOps &amp; Salesforce sync",
+                "svg_right_title": "BuyerNova (Local SQLite CRM)",
+                "svg_right_l1": "Flat $199/yr (5 seats $499/yr)",
+                "svg_right_l2": "Local SQLite WAL, zero cloud upload",
+                "svg_right_l3": "24-lang search + 30/day safe SMTP",
+                "decision_rows_en": [
+                    ("Target Account Profile", "Enterprise North American accounts where org charts, executive direct dials, and technographics drive deals.", "Small and mid-sized overseas wholesalers, distributors, and importers across 24 regional languages."),
+                    ("Procurement &amp; Budget", "Sales org has a dedicated annual RevOps budget and approves custom multi-seat cloud contracts.", "Export factory or trading team wants transparent $199/yr self-serve licensing with zero sales calls."),
+                    ("CRM Infrastructure", "Already runs Salesforce, HubSpot, or Marketo with RevOps staff managing cloud data enrichment.", "Needs one lightweight desktop app combining buyer research, local email checks, outreach, and CRM."),
+                    ("Data Confidentiality", "Comfortable storing enriched accounts and team notes inside third-party US cloud workspaces.", "Requires buyer lists, quotes, and corporate mailbox passwords to remain strictly on local company disks."),
+                    ("Outreach Discipline", "Runs multi-channel enterprise SDR cadences with dedicated phone dialers and marketing automation.", "Sends 1-to-1 corporate emails at 30/day (+10/week) with automatic 5% hard-bounce protection."),
+                ],
+                "decision_rows_zh": [
+                    ("目标客户画像", "主攻北美中大型企业，极度依赖高管汇报关系图、直拨电话与 IT 技术栈情报。", "主攻欧美、中东、拉美等 24 语种区域进口商、批发商与实体采购工厂。"),
+                    ("采购与预算流程", "具备成熟年度 RevOps 软件预算，可接受商务谈判与年度定制合同。", "外贸工厂或 SOHO 希望透明明码标价、无需约销售演示即可自助开通（$199/年）。"),
+                    ("现有 CRM 体系", "已部署 Salesforce 或 HubSpot 并有专人维护云端字段映射与积分额度。", "希望一台电脑装一个桌面端就打通买家研究、邮箱验证、安全发信与报价 CRM。"),
+                    ("数据保密要求", "接受将海外客户池、跟进记录与团队笔记集中存放在第三方海外云端。", "要求客户名录、报价记录与企业邮授权码严格留存在公司本地硬盘防外泄。"),
+                    ("外联执行节奏", "配备专职电销 SDR 团队，以电话外呼加云端营销自动化为主。", "坚持自有企业邮 1 对 1 保守升温（30 封/天、每周 +10）与 5% 硬退信熔断。"),
+                ],
+                "eu_note_en": (
+                    "Before launching outbound campaigns from any export CRM, verify your sending domain against "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">IETF RFC 7208 SPF</a> (10 DNS lookup cap), "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">RFC 7489 DMARC</a>, and "
+                    "<a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google Email Sender Guidelines</a>. "
+                    "Test your live DNS records now in our <a href=\"/tools\">Free Email Deliverability Toolbox</a>."
+                ),
+                "eu_note_zh": (
+                    "无论最终选择哪套外贸工具，发出第一封开发信前都应先核验 "
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">IETF RFC 7208 SPF</a>（不超过 10 次查询）、"
+                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">RFC 7489 DMARC</a> 与 "
+                    "<a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google 发件人指南</a>。"
+                    "您可立即使用 <a href=\"/zh/tools\">BuyerNova 免费外贸邮箱工具箱</a> 完成上线前体检。"
+                ),
+                "faqs_en": [
+                    ("When should an organization buy ZoomInfo instead of BuyerNova?", "Choose ZoomInfo when your sales organization targets North American enterprise accounts, has an enterprise RevOps budget for custom annual contracts, and depends on org charts, buyer intent feeds, and Salesforce enrichment."),
+                    ("Why does ZoomInfo not list public monthly prices on its pricing page?", "Per the <a href=\"https://www.zoominfo.com/pricing\" target=\"_blank\" rel=\"noopener\">ZoomInfo official pricing page</a> (Verified 2026-12-14), ZoomInfo packages seats, intent modules, and annual data credits into custom quote-based contracts. BuyerNova instead publishes flat self-serve rates: $9 for a 24-hour pass, $199/year for Pro, and $499/year for 5 seats."),
+                    ("Can small export factories test BuyerNova before paying for an annual license?", "Yes. Download BuyerNova for macOS or Windows to run 3 free live sandbox searches with zero signup, or unlock full features for 24 hours with a $9 Sprint Pass that credits in full toward Pro Annual within 48 hours."),
+                    ("How does BuyerNova protect our factory's buyer list and sending domain?", "All buyer profiles live in a local SQLite WAL file on your computer with zero cloud upload, mailbox credentials stay in macOS Keychain or Windows DPAPI, and built-in sending enforces 30/day (+10/week) ramp-up with 5% hard-bounce auto-pause."),
+                ],
+                "faqs_zh": [
+                    ("什么类型的团队更适合直接采购 ZoomInfo？", "如果贵司主攻北美大企业客户、拥有充裕的年度 RevOps 预算，且高度依赖企业组织架构图、英文采购意向流与 Salesforce 深度集成，ZoomInfo 更契合。"),
+                    ("为什么 ZoomInfo 官网看不到公开月付价格，而 BuyerNova 直接明码标价？", "据 <a href=\"https://www.zoominfo.com/pricing\" target=\"_blank\" rel=\"noopener\">ZoomInfo 官方定价页</a>（2026-12-14 核验），其采用按席位、模块与年度积分池定制报价的年约模式；BuyerNova 则面向中小外贸团队公开透明价目：24 小时体验卡 ¥39（$9）、专业年卡 ¥1,280（$199）、5 席位团队版 ¥2,980/年（$499/年）。"),
+                    ("中小外贸工厂买年卡前可以先实测 BuyerNova 吗？", "可以。前往下载页安装 macOS 或 Windows 桌面版即可免注册免费试搜 3 次；如需完整压测，可花 ¥39（$9）购 24 小时体验卡，48 小时内升级年卡全额抵扣。"),
+                    ("BuyerNova 如何同时保护外贸工厂的客户资料与发件域名信誉？", "全部客户档案存在本机 SQLite WAL 数据库、零云端上传，邮箱授权码存于 macOS 钥匙串或 Windows DPAPI；发信端内置 30 封/天（每周 +10）保守升温与 5% 硬退信自动熔断。"),
+                ],
+                "related_en": [
+                    ("/alternatives", "All B2B Export CRM Alternatives Hub"),
+                    ("/alternatives/apollo", "Apollo.io Alternative for Europe & Local CRM"),
+                    ("/alternatives/lusha", "Lusha Alternative: Local SQLite Export CRM"),
+                    ("/tools", "Free Email Deliverability & DNS Toolbox"),
+                    ("/docs/apollo-vs-zoominfo-vs-buyernova-for-small-export-teams-2026", "Apollo vs ZoomInfo vs BuyerNova Deep-Dive"),
+                ],
+                "related_zh": [
+                    ("/zh/alternatives", "全部外贸 CRM 竞品对比枢纽"),
+                    ("/zh/alternatives/apollo", "Apollo.io 替代方案：欧洲外贸与本地 CRM"),
+                    ("/zh/alternatives/lusha", "Lusha 替代方案：本地 SQLite 桌面 CRM"),
+                    ("/zh/tools", "免费外贸邮箱送达率与 DNS 工具箱"),
+                    ("/zh/docs/apollo-vs-zoominfo-vs-buyernova-for-small-export-teams-2026", "Apollo vs ZoomInfo vs BuyerNova 深度评测"),
+                ],
+            },
         ]
 
         for ap in alt_pages_spec:
+            ap_vdate = ap.get("verified_date", "2026-12-13")
             ap_url = f"{site_url}{pfx}{ap['slug']}"
             ap_faqs = ap["faqs_zh"] if zh else ap["faqs_en"]
             ap_faq_html = "".join(
@@ -2811,10 +2934,10 @@ def build_site() -> None:
       <div class="container">
         <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives'}</a> / {ap['crumb_zh'] if zh else ap['crumb_en']}</p>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 24px">
-          <div class="eyebrow">⚖️ {'客观架构对比 · 价格核验于 2026-12-13 · 不设主观排名' if zh else 'OBJECTIVE COMPARISON · PRICING VERIFIED 2026-12-13 · UNRANKED'}</div>
+          <div class="eyebrow">⚖️ {'客观架构对比 · 价格核验于 ' + ap_vdate + ' · 不设主观排名' if zh else 'OBJECTIVE COMPARISON · PRICING VERIFIED ' + ap_vdate + ' · UNRANKED'}</div>
           <h1 style="font-size:clamp(30px,4.4vw,46px);line-height:1.14;margin:0 0 14px">{ap['h1_zh'] if zh else ap['h1_en']}</h1>
           <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.68">{ap['quick_zh'] if zh else ap['quick_en']}</p>
-          <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">{'作者：' if zh else 'By '}<a href="{pfx}/about">Hugo He</a> · Updated 2026-12-13 · <a href="{ap['comp_url']}" target="_blank" rel="noopener">{ap['comp_name']} {'官方定价页 ↗' if zh else 'Official Pricing ↗'}</a></p>
+          <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">{'作者：' if zh else 'By '}<a href="{pfx}/about">Hugo He</a> · Updated {ap_vdate} · <a href="{ap['comp_url']}" target="_blank" rel="noopener">{ap['comp_name']} {'官方定价页 ↗' if zh else 'Official Pricing ↗'}</a></p>
         </div>
 
         <div class="hero-ctas" style="justify-content:flex-start;margin-bottom:28px">
@@ -2824,7 +2947,7 @@ def build_site() -> None:
         </div>
 
         <div class="card" style="margin-bottom:28px">
-          <span class="card-badge">{'📊 公开套餐与架构参数对比 · 核验于 2026-12-13' if zh else '📊 VERIFIED PRICING &amp; ARCHITECTURE · VERIFIED 2026-12-13'}</span>
+          <span class="card-badge">{'📊 公开套餐与架构参数对比 · 核验于 ' + ap_vdate if zh else '📊 VERIFIED PRICING &amp; ARCHITECTURE · VERIFIED ' + ap_vdate}</span>
           <h2 style="margin:10px 0 10px;font-size:24px">{ap['comp_name'] + ' vs BuyerNova：价格、限额与数据存储对比' if zh else ap['comp_name'] + ' vs BuyerNova: Verified Pricing, Limits &amp; Architecture'}</h2>
           <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px">{ap['pricing_intro_zh'] if zh else ap['pricing_intro_en']}</p>
           <div class="table-scroll">
@@ -2832,8 +2955,8 @@ def build_site() -> None:
               <thead>
                 <tr>
                   <th>{'对比维度' if zh else 'Dimension'}</th>
-                  <th>{ap['comp_name']} ({'核验于 2026-12-13' if zh else 'Verified 2026-12-13'})</th>
-                  <th>BuyerNova ({'核验于 2026-12-13' if zh else 'Verified 2026-12-13'})</th>
+                  <th>{ap['comp_name']} ({'核验于 ' + ap_vdate if zh else 'Verified ' + ap_vdate})</th>
+                  <th>BuyerNova ({'核验于 ' + ap_vdate if zh else 'Verified ' + ap_vdate})</th>
                 </tr>
               </thead>
               <tbody>{ap_pricing_rows}</tbody>
@@ -2893,8 +3016,8 @@ def build_site() -> None:
                     "description": ap["desc_zh"] if zh else ap["desc_en"],
                     "author": {"@type": "Person", "name": "Hugo He", "url": f"{site_url}{pfx}/about"},
                     "publisher": {"@id": f"{site_url}/#organization"},
-                    "datePublished": "2026-12-13T00:00:00Z",
-                    "dateModified": "2026-12-13T00:00:00Z",
+                    "datePublished": f"{ap_vdate}T00:00:00Z",
+                    "dateModified": f"{ap_vdate}T00:00:00Z",
                     "image": f"{site_url}/assets/og-cover.png",
                     "mainEntityOfPage": ap_url,
                 },
@@ -5123,7 +5246,7 @@ def build_site() -> None:
         </figure>
 
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.25);background:rgba(16,185,129,0.04)">
-          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a>、<a href="/zh/solutions/dach-b2b-distributor-outreach">德语区 DACH 经销商开发方案</a>、<a href="/zh/solutions/uk-us-wholesale-buyer-discovery">英美批发商与进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">竞品对比枢纽</a>（<a href="/zh/alternatives/apollo">Apollo 替代</a> · <a href="/zh/alternatives/hunter">Hunter 替代</a> · <a href="/zh/alternatives/snov">Snov 替代</a> · <a href="/zh/alternatives/lusha">Lusha 替代</a>）、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">免费外贸邮箱合规工具箱</a>（含 <a href="/zh/tools/ramp-up-calculator">安全养号计算器</a>）或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a>, <a href="/solutions/dach-b2b-distributor-outreach">DACH B2B Distributor Outreach</a>, <a href="/solutions/uk-us-wholesale-buyer-discovery">UK &amp; US Wholesale Buyer Discovery</a>, and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">Alternatives Hub</a> (<a href="/alternatives/apollo">Apollo</a>, <a href="/alternatives/hunter">Hunter</a>, <a href="/alternatives/snov">Snov</a>, <a href="/alternatives/lusha">Lusha</a>), inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> (including the <a href="/tools/ramp-up-calculator">Safe Ramp-Up Calculator</a>) or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
+          <p style="margin:0 0 8px;font-size:14px">{'<strong>发信前免费自检与行业方案：</strong>查看 <a href="/zh/solutions">外贸行业与市场方案总览</a>（含 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a>、<a href="/zh/solutions/dach-b2b-distributor-outreach">德语区 DACH 经销商开发方案</a>、<a href="/zh/solutions/uk-us-wholesale-buyer-discovery">英美批发商与进口商开发方案</a> 与 <a href="/zh/solutions/export-factory-local-crm">外贸工厂本地化 CRM 方案</a>）、<a href="/zh/integrations">企业邮箱与 MCP 集成中心</a>、<a href="/zh/glossary">外贸送达率与本地 CRM 术语表</a>、<a href="/zh/alternatives">竞品对比枢纽</a>（<a href="/zh/alternatives/apollo">Apollo 替代</a> · <a href="/zh/alternatives/hunter">Hunter 替代</a> · <a href="/zh/alternatives/snov">Snov 替代</a> · <a href="/zh/alternatives/lusha">Lusha 替代</a> · <a href="/zh/alternatives/zoominfo">ZoomInfo 替代</a>）、<a href="/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 开发信送达与回复实测基准（1,263 家）</a> 与 <a href="/zh/about">关于 BuyerNova 团队与本地优先理念</a>；还没配置好企业邮 DNS，先用 <a href="/zh/tools">免费外贸邮箱合规工具箱</a>（含 <a href="/zh/tools/ramp-up-calculator">安全养号计算器</a>）或前往 <a href="/zh/contact">联系我们页</a>。' if zh else '<strong>Use-case hubs, benchmarks &amp; comparisons:</strong> Browse our <a href="/solutions">Export Solutions Hub</a> (<a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery</a>, <a href="/solutions/dach-b2b-distributor-outreach">DACH B2B Distributor Outreach</a>, <a href="/solutions/uk-us-wholesale-buyer-discovery">UK &amp; US Wholesale Buyer Discovery</a>, and <a href="/solutions/export-factory-local-crm">Export Factory Local CRM</a>), inspect verified <a href="/integrations">Mailbox, WhatsApp &amp; MCP Integrations</a>, reference our <a href="/glossary">Deliverability &amp; Local CRM Glossary</a>, compare cloud models in our <a href="/alternatives">Alternatives Hub</a> (<a href="/alternatives/apollo">Apollo</a>, <a href="/alternatives/hunter">Hunter</a>, <a href="/alternatives/snov">Snov</a>, <a href="/alternatives/lusha">Lusha</a>, <a href="/alternatives/zoominfo">ZoomInfo</a>), inspect the <a href="/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">2026 Cold Email Deliverability &amp; Reply Benchmark (1,263 Domains)</a>, or read <a href="/about">About BuyerNova</a>. Checking your domain first? Use our <a href="/tools">Free Compliance Toolbox</a> (including the <a href="/tools/ramp-up-calculator">Safe Ramp-Up Calculator</a>) or <a href="/contact">request a 5-seat walkthrough</a>.'}</p>
           <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{'<strong>3 秒自动发码结账：</strong>通过 Creem 在线支持支付宝（Alipay）、Apple Pay、Google Pay 与国际信用卡一次性付款，无自动续费，付款成功页 3 秒自动签发 BNO 激活口令。下单前可查阅 <a href="/zh/terms">服务条款</a>、<a href="/zh/privacy">隐私政策</a> 与 <a href="/zh/refund">7 天退款政策</a>；已有机器码可直接前往 <a href="/zh/activate">激活中心</a>，或阅读 <a href="/zh/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">自有企业邮 vs 云端批量发信工具 12 个月成本对比</a>。' if zh else '<strong>3-Second Automated Creem Checkout:</strong> Pay once with Alipay, Apple Pay, Google Pay, or Card with zero auto-renewal and receive your automated BNO activation pass in 3 seconds. Review our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">7-day Refund Policy</a>, jump to <a href="/activate">Activation Center</a>, or read our <a href="/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">12-month cost comparison of corporate mailboxes vs. cloud blasters</a>.'}</p>
           <p style="margin:0;font-size:12.5px;color:var(--muted)">{'<strong>结账与本地安全标准：</strong>支付宝（Alipay）、Apple Pay、Google Pay 与信用卡在线结账及 3 秒自动发码基于 <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem 官方支付与 Webhook 接口</a>；本地客户档案采用 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL 模式</a>，邮箱凭证通过 <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> 与 <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a> 本机加密。' if zh else '<strong>Checkout &amp; Local Security Standards:</strong> Alipay, Apple Pay, Google Pay, and Card billing with 3-second automated key delivery runs on <a href="https://docs.creem.io/" target="_blank" rel="noopener noreferrer">Creem Checkout &amp; Webhooks</a>. Local CRM records use <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL mode</a>, and mailbox credentials are encrypted locally via <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Apple Keychain</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/" target="_blank" rel="noopener noreferrer">Microsoft DPAPI</a>.'}</p>
         </div>
@@ -6036,6 +6159,20 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             </div>
           </article>
         </div>
+
+        <aside class="card" id="next-step-crm-strip" aria-label="{'从免费自检升级到本地外贸 CRM' if zh else 'Next step from free checks to local-first export CRM'}" style="margin:24px 0;border:1px solid rgba(10,123,104,0.32);background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(15,23,42,0.02))">
+          <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+            <div style="flex:1 1 300px;min-width:0">
+              <span class="card-badge">{'🚀 下一步：把免费自检接上本地外贸 CRM' if zh else '🚀 NEXT STEP · FROM FREE CHECKS TO LOCAL-FIRST CRM'}</span>
+              <h2 style="margin:10px 0 8px;font-size:21px;line-height:1.28">{'域名与文案体检通过后，直接在本机跑通 24 语种买家研究与保守升温外联' if zh else 'Domain and copy clean? Run 24-language buyer research &amp; safe 30/day outreach locally.'}</h2>
+              <p style="margin:0;color:var(--ink-2);font-size:14px;line-height:1.62">{'免费浏览器工具帮您守住 DNS 与文案底线；BuyerNova 桌面端则在同一台 Mac/Windows 电脑上完成买家官网研究、本机 MX/SMTP 核验、30 封/天（每周 +10）升温发信与 5% 硬退信暂停。全部客户档案 100% 存于本机 SQLite 零云端上传，新机免注册试搜 3 次，24h 体验卡仅 ¥39（$9，48h 内升年卡全额抵扣）<!-- kb:BN-F-0014 BN-F-0019 -->。' if zh else 'Free browser checks keep your DNS and copy clean. BuyerNova Desktop brings 24-language buyer discovery, local MX/SMTP verification, and 30/day (+10/week) outreach with 5% hard-bounce auto-pause onto your own Mac or Windows PC. 100% local SQLite privacy, 3 free no-key sandbox searches, or a $9 24-hour Sprint Pass credited in full within 48h<!-- kb:BN-F-0014 BN-F-0019 -->.'}</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:0 1 auto">
+              <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载（试搜 3 次）→' if zh else 'Download Free (3 Searches) →'}</a>
+              <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看 ¥39 体验卡与年卡 →' if zh else 'See $9 Trial &amp; $199/yr Pro →'}</a>
+            </div>
+          </div>
+        </aside>
 
         <div class="card" style="margin:24px 0">
           <span class="card-badge">{'📊 免费工具能力对照表 · 零注册零数据上传' if zh else '📊 FREE TOOLKIT MATRIX · ZERO SIGNUP & LOCAL-FIRST'}</span>
@@ -7751,6 +7888,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [Hunter.io Alternative: Local Export CRM & Own SMTP (EN)]({site_url}/alternatives/hunter): Verified 2026-12-13 comparison of Hunter.io cloud domain search/verifier API vs. BuyerNova local MX/SMTP verification and SQLite CRM.",
         f"- [Snov.io Alternative: Local SQLite Desktop CRM (EN)]({site_url}/alternatives/snov): Verified 2026-12-13 comparison of Snov.io cloud drip campaigns vs. BuyerNova local-first SQLite WAL desktop CRM.",
         f"- [Lusha Alternative: Local SQLite Export CRM (EN)]({site_url}/alternatives/lusha): Verified 2026-12-14 comparison of Lusha credit-based contact reveals vs. BuyerNova local-first SQLite WAL desktop CRM.",
+        f"- [ZoomInfo Alternative for Export Factories (EN)]({site_url}/alternatives/zoominfo): Verified 2026-12-14 comparison of ZoomInfo custom annual enterprise cloud contracts vs. BuyerNova local-first SQLite WAL desktop CRM ($199/yr).",
         f"- [Export Solutions Hub (EN)]({site_url}/solutions): Directory of BuyerNova industry and regional export workflows linking to Europe B2B Importer Discovery, DACH B2B Distributor Outreach, UK & US Wholesale Buyer Discovery, and Local-First Export Factory CRM playbooks.",
         f"- [Europe B2B Importer Discovery (EN)]({site_url}/solutions/europe-b2b-importer-discovery): Flagship use-case page for finding European B2B importers and wholesalers in 24 native languages with a 6-country keyword and statutory legal-notice table (Impressum, Mentions légales, Aviso Legal, Note Legali), local MX/SMTP pre-check, and SQLite export CRM.",
         f"- [欧洲小语种外贸客户开发方案 (ZH)]({site_url}/zh/solutions/europe-b2b-importer-discovery): 面向中国外贸工厂与 SOHO 的欧洲德/法/西/意/荷/波本土进口商与区域批发商开发方案。",

@@ -248,6 +248,7 @@ def build_site() -> None:
             <li><a href="{'/zh/solutions/europe-b2b-importer-discovery' if zh else '/solutions/europe-b2b-importer-discovery'}">{'欧洲小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery'}</a></li>
             <li><a href="{'/zh/solutions/dach-b2b-distributor-outreach' if zh else '/solutions/dach-b2b-distributor-outreach'}">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a></li>
             <li><a href="{'/zh/solutions/uk-us-wholesale-buyer-discovery' if zh else '/solutions/uk-us-wholesale-buyer-discovery'}">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a></li>
+            <li><a href="{'/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery' if zh else '/solutions/middle-east-uae-saudi-b2b-buyer-discovery'}">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a></li>
             <li><a href="{'/zh/solutions/export-factory-local-crm' if zh else '/solutions/export-factory-local-crm'}">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a></li>
             <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
@@ -2063,7 +2064,7 @@ def build_site() -> None:
             else "BuyerNova product architecture pillars: local SQLite CRM ownership, direct user-owned SMTP/IMAP, transparent one-time licensing, and MIT open-source SEO/GEO companion tools."
         )
         about_body = f"""
-    <!-- kb:BN-F-0001 BN-F-0002 BN-F-0003 BN-F-0007 BN-F-0010 BN-F-0012 BN-F-0013 BN-F-0041 BN-F-0048 BN-F-0205 -->
+    <!-- kb:BN-F-0001 BN-F-0002 BN-F-0003 BN-F-0007 BN-F-0010 BN-F-0012 BN-F-0013 BN-F-0014 BN-F-0017 BN-F-0019 BN-F-0021 BN-F-0040 BN-F-0041 BN-F-0048 BN-F-0138 BN-F-0205 -->
     <section class="hero" style="padding-bottom:24px">
       <div class="container">
         <div class="eyebrow">🧭 {'关于 BuyerNova · 更新于 ' + LASTMOD_TOKEN + ' · 维护者：Hugo He' if zh else 'About BuyerNova · Updated ' + LASTMOD_TOKEN + ' · Maintained by Hugo He'}</div>
@@ -2073,6 +2074,35 @@ def build_site() -> None:
           <a class="btn btn-primary" href="{pfx}/download">⬇️ {'下载官方安装包（免码试搜 3 次）→' if zh else 'Download Official Installer (3 Free Searches) →'}</a>
           <a class="btn btn-secondary" href="{pfx}/security">🔒 {'查看代码级安全架构 →' if zh else 'Inspect Security Architecture →'}</a>
           <a class="btn btn-secondary" href="{pfx}/open-source">🛠️ {'浏览 MIT 开源工具中心 →' if zh else 'Explore MIT Open-Source Hub →'}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding:12px 0 8px" id="engineering-commitments">
+      <div class="container">
+        <div class="card" style="border:1.5px solid rgba(10,123,104,0.32);background:rgba(16,185,129,0.04);padding:22px">
+          <div class="eyebrow" style="margin-bottom:6px">✅ {'3 项可核验工程承诺（下载前即可逐条自查）' if zh else '3 VERIFIABLE ENGINEERING COMMITMENTS'}</div>
+          <h2 style="margin:0 0 14px;font-size:21px">{'不必轻信口号：用公开代码、本机存储与透明价目核验我们' if zh else 'Verify Every Commitment Before You Download'}</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px">
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px">01 · {'MIT 开源插件可复查' if zh else 'OPEN-SOURCE MIT PROOF'}</div>
+              <h3 style="margin:0 0 6px;font-size:16px">{'Chrome / Edge 官方商店上架 MIT 开源伴随工具' if zh else 'MIT open-backlink-kit on Chrome &amp; Edge Stores'}</h3>
+              <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">{'公开维护 MIT 协议仓库 open-backlink-kit，配套 Chrome Web Store 与 Microsoft Edge Add-ons 官方上架扩展，代码与权限随时公开审计。' if zh else 'Our companion open-backlink-kit repository is MIT-licensed and published on both the Chrome Web Store and Microsoft Edge Add-ons for open inspection.'}</p>
+              <a class="btn btn-secondary btn-sm" href="{pfx}/open-source">{'核验开源仓库 →' if zh else 'Inspect Open-Source Hub →'}</a>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px">02 · {'零云端联系人上传' if zh else '100% LOCAL STORAGE'}</div>
+              <h3 style="margin:0 0 6px;font-size:16px">{'100% 本机 SQLite WAL + 系统钥匙串加密' if zh else 'Local SQLite WAL + OS Keychain, Zero Cloud Upload'}</h3>
+              <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">{'买家档案与跟进留存本机 SQLite WAL 文件，企业邮凭据存 macOS Keychain 或 Windows DPAPI，零云端联系人同步服务器。' if zh else 'Buyer records stay in local SQLite WAL files on your disk while mailbox credentials live in macOS Keychain or Windows DPAPI, with zero cloud contact upload.'}</p>
+              <a class="btn btn-secondary btn-sm" href="{pfx}/security">{'查看安全架构 →' if zh else 'Verify Security Architecture →'}</a>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px">03 · {'零自动续费与席位税' if zh else 'FLAT ANNUAL LICENSING'}</div>
+              <h3 style="margin:0 0 6px;font-size:16px">{'透明定额年卡，无自动扣费、无按席位月租税' if zh else 'Transparent Flat Annual Pricing, Zero Auto-Renewal'}</h3>
+              <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">{'新机免码试搜 3 次；单机年卡 $199 / ¥1,280，5 席团队版 $499 / ¥2,980，离线 ECDSA 授权激活，绝无隐藏续费扣款。' if zh else 'Start with 3 free sandbox searches. Pro is $199/yr and 5-Seat Team is $499/yr with offline ECDSA BRK1 activation, zero auto-renewal, and zero per-seat SaaS tax.'}</p>
+              <a class="btn btn-primary btn-sm" href="{pfx}/download">{'免费下载试搜 3 次 →' if zh else 'Download Free (3 Searches) →'}</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -3499,7 +3529,7 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>{'四大旗舰解决方案' if zh else 'Four Flagship Export Solutions'}</h2>
+          <h2>{'五大旗舰解决方案' if zh else 'Five Flagship Export Solutions'}</h2>
           <p>{'每套方案均包含真实工作流步骤、参数核验表、发信护域规则与可直接在桌面端复现的本地配置。' if zh else 'Each flagship solution includes verified workflow steps, decision tables, deliverability guardrails, and local desktop configuration guides.'}</p>
         </div>
         <div class="bento-grid">
@@ -3526,6 +3556,12 @@ def build_site() -> None:
             <h3><a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发及企业邮安全养号方案' if zh else 'UK &amp; US Wholesale Buyer Discovery &amp; Direct SMTP Ramp'}</a></h3>
             <p>{'面向英国（.uk / .co.uk）与美国（.com / .us）批发渠道买家：识别真实 /wholesale 与 /trade-account 页面，叠加 RFC 7208/6376/7489 认证、30 封/天（每周 +10）保守升温与发信前防垃圾箱文案体检。' if zh else 'Built for UK (.uk / .co.uk) and US (.com / .us) wholesalers and importers: filters real /wholesale and /trade-account sites, enforces RFC 7208/6376/7489 alignment, 30/day (+10/week) direct SMTP ramping, and pre-send spam/AI-slop linting.'}</p>
             <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'进入英美批发商方案 →' if zh else 'Open UK &amp; US Wholesale Playbook →'}</a></p>
+          </div>
+          <div class="card" style="border:1.5px solid var(--accent)">
+            <span class="card-badge">SOLUTION 05 · MIDDLE EAST (UAE &amp; SAUDI)</span>
+            <h3><a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特 B2B 进口商开发与本地 CRM 方案' if zh else 'Middle East (UAE &amp; Saudi) B2B Importer Research'}</a></h3>
+            <p>{'面向阿联酋（.ae）、沙特（.sa）及海湾六国贸易商：结合阿拉伯语（ar）+ 英文双轨研究、本地 MX/SMTP 核验、30 封/天保守养号，以及企业邮与官方 WhatsApp 聊天记录一体化 SQLite 档案库。' if zh else 'Built for UAE (.ae), Saudi Arabia (.sa), and GCC trading houses: Arabic (ar) + English dual-track discovery, local MX/SMTP verification, 30/day (+10/week) ramp, and unified corporate email + WhatsApp Export chat SQLite CRM.'}</p>
+            <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'进入中东进口商开发方案 →' if zh else 'Open Middle East Importer Playbook →'}</a></p>
           </div>
         </div>
 
@@ -3582,6 +3618,11 @@ def build_site() -> None:
                 <td><strong>{'英美批发商与进口商开发' if zh else 'UK &amp; US Wholesale Buyers'}</strong></td>
                 <td>{'Google/M365 过滤严苛，未核验退信与 AI 模板易烧主域名' if zh else 'Strict Google/M365 filtering &amp; spam-prone English copy'}</td>
                 <td><a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商开发与企业邮安全养号方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'中东阿联酋与沙特进口商开发' if zh else 'Middle East (UAE &amp; Saudi) Importers'}</strong></td>
+                <td>{'阿英双语贸易商难检索，邮件开发后需衔接 WhatsApp 与展会跟进' if zh else 'Bilingual Arabic/English discovery plus email-to-WhatsApp continuity'}</td>
+                <td><a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特 B2B 进口商开发方案' if zh else 'Middle East UAE Saudi B2B Importer Research'}</a></td>
               </tr>
               <tr>
                 <td><strong>{'OEM / ODM 制造工厂' if zh else 'OEM / ODM Export Factories'}</strong></td>
@@ -5492,6 +5533,259 @@ def build_site() -> None:
             ),
             ukus_sol_body,
             ukus_sol_graph,
+            active_nav="solutions",
+        )
+
+        # 3F. HIGH-INTENT SOLUTION PAGE: /solutions/middle-east-uae-saudi-b2b-buyer-discovery
+        me_sol_url = f"{site_url}{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery"
+        me_matrix_rows = (
+            [
+                ("阿联酋 (.ae)", "general trading, wholesale distributor, جملة, استيراد وتصدير", "procurement@, purchasing@, trading@, buyers@", "UTC+4 (GST) · 08:30-17:30 窗口", "企业邮建联 + 迪拜展会/WhatsApp 统一归档"),
+                ("沙特阿拉伯 (.sa)", "Saudi importer, industrial distributor, مستورد, موزع معتمد", "sourcing@, procurement@, sales@, supply@", "UTC+3 (AST) · 08:30-17:30 窗口", "阿英双语研究 + EXW/CIF/DDP 版本化报价"),
+                ("卡塔尔与科威特 (.qa / .kw)", "trading company, stockist, شركة تجارية, وكيل توزيع", "buying@, commercial@, trade@, info@", "UTC+3 (AST) · 08:30-17:30 窗口", "本地 MX/SMTP 核验 + 30 封/天保守升温"),
+                ("阿曼与巴林 (.om / .bh)", "regional wholesaler, supply company, تجارة عامة", "purchasing@, wholesale@, projects@", "UTC+4 / UTC+3 · 08:30-17:30 窗口", "多语退订识别 + 本机 SQLite 客户防流失"),
+            ]
+            if zh
+            else [
+                ("UAE (.ae)", "general trading, wholesale distributor, جملة, استيراد وتصدير", "procurement@, purchasing@, trading@, buyers@", "UTC+4 (GST) / 08:30-17:30 window", "Direct email + Dubai fair & WhatsApp archive"),
+                ("Saudi Arabia (.sa)", "Saudi importer, industrial distributor, مستورد, موزع معتمد", "sourcing@, procurement@, sales@, supply@", "UTC+3 (AST) / 08:30-17:30 window", "Arabic+English search + EXW/CIF/DDP quotes"),
+                ("Qatar & Kuwait (.qa / .kw)", "trading company, stockist, شركة تجارية, وكيل توزيع", "buying@, commercial@, trade@, info@", "UTC+3 (AST) / 08:30-17:30 window", "Local MX/SMTP check + 30/day safe ramp"),
+                ("Oman & Bahrain (.om / .bh)", "regional wholesaler, supply company, تجارة عامة", "purchasing@, wholesale@, projects@", "UTC+4 / UTC+3 / 08:30-17:30 window", "Opt-out detection + local SQLite CRM vault"),
+            ]
+        )
+        me_table_html = "".join(
+            f"<tr><td><strong>{esc(r[0])}</strong></td><td><code>{esc(r[1])}</code></td><td><code>{esc(r[2])}</code></td><td>{esc(r[3])}</td><td>{esc(r[4])}</td></tr>"
+            for r in me_matrix_rows
+        )
+        me_faqs = (
+            [
+                (
+                    "为什么中东阿联酋与沙特 B2B 进口商开发需要阿拉伯语和英文双轨检索？",
+                    "海湾地区许多贸易公司与区域分销商同时运营英文官网与阿拉伯语商事页。BuyerNova 内置含阿拉伯语（ar）在内的 24 种检索语种，支持英文+母语双轨与纯母语模式。系统自动识别 /wholesale、/about 与 /contact 公开商务页，减少仅搜英文词遗漏本土贸易商的风险。",
+                ),
+                (
+                    "开发迪拜或利雅得买家后，如何把企业邮开发信与 WhatsApp 沟通合在一个档案里？",
+                    "中东买家收到首封企业邮或展会会面后，常转到 WhatsApp 询价。BuyerNova 每 10 分钟通过 IMAP 同步企业邮往来。同时支持导入 iOS 与 Android 官方导出的 WhatsApp .txt/.zip 聊天记录，并按邮箱、电话、WhatsApp 号与域名在本机 SQLite WAL 数据库自动去重。",
+                ),
+                (
+                    "给中东进口商发开发信，如何避免企业邮域名因退信被限流？",
+                    "发信前系统先校验发件域名的 SPF（RFC 7208）、DKIM（RFC 6376）与 DMARC（RFC 7489）。随后在本机完成语法清洗、34 个一次性域拦截、DNS MX（含 RFC 7505 空 MX）与不触发 DATA 的 SMTP RCPT 探活。在 1,263 家海外买家的匿名实测中，本地核验将硬退信率从 6.20% 降至 1.02%（6.1 倍降幅）。配合 30 封/天起步、每周 +10 与 5% 硬退信熔断，可稳妥保护主域名。",
+                ),
+                (
+                    "中东客户经常同时要 EXW、CIF 和 DDP 报价，本地 CRM 如何管理？",
+                    "BuyerNova 内置集装箱方数（CBM）与空运计费重计算器。同一客户档案下可生成版本化报价单与形式发票（PI）。已发出报价自动锁定，调价生成 R1/R2 新版本并保留 HTML 原件于本机只读档案库，防止多轮改价出错。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why does Middle East UAE and Saudi B2B importer research need Arabic and English dual-track search?",
+                    "Many Gulf trading houses and regional wholesalers publish English trade pages alongside Arabic commercial pages. BuyerNova supports 24 search languages including Arabic (ar) with smart dual-track (English plus native) and native-only modes. It reviews public /about, /contact, and /wholesale pages so export teams do not miss regional importers hidden behind English-only queries.",
+                ),
+                (
+                    "How do I unify corporate email threads and WhatsApp chats for Dubai or Riyadh buyers?",
+                    "Gulf buyers often reply on WhatsApp after an email introduction or Dubai trade-show meeting. BuyerNova syncs bound IMAP corporate mailboxes every 10 minutes and imports official iOS and Android WhatsApp Export chat .txt/.zip archives into the same local SQLite WAL record, deduplicating by email, phone, WhatsApp, and domain.",
+                ),
+                (
+                    "How does BuyerNova protect our corporate domain when emailing UAE and Saudi importers?",
+                    "Before batch outreach starts, BuyerNova enforces sender SPF (RFC 7208) and DMARC (RFC 7489) checks, filters 34 disposable domains, rejects RFC 7505 Null MX domains, and runs local SMTP RCPT probes without issuing DATA. Across our anonymized 1,263-domain benchmark, local verification cut hard bounces 6.1x from 6.20% to 1.02% (0.00% on 248 SMTP-valid addresses). Default pacing starts at 30/day (+10/week, 150/day cap) with automatic 5% hard-bounce pause.",
+                ),
+                (
+                    "Can the local CRM track EXW, CIF, and DDP quote revisions for Gulf importers?",
+                    "Yes. BuyerNova includes a built-in CBM and air chargeable-weight calculator inside the quote workflow. Sent quotations lock automatically and archive as HTML originals in the local SHA-256 vault, so price revisions create tracked R1/R2 versions without overwriting earlier commitments.",
+                ),
+            ]
+        )
+        me_faq_html = "".join(
+            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            for q, a in me_faqs
+        )
+        me_sol_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0014 BN-F-0017 BN-F-0019 BN-F-0021 BN-F-0028 BN-F-0030 BN-F-0032 BN-F-0040 BN-F-0041 BN-F-0042 BN-F-0048 BN-F-0055 BN-F-0065 BN-F-0066 BN-F-0067 BN-F-0070 BN-F-0071 BN-F-0072 BN-F-0073 BN-F-0076 BN-F-0123 BN-F-0131 BN-F-0133 BN-F-0138 BN-F-0140 BN-F-0141 BN-F-0143 BN-F-0148 BN-F-0149 BN-F-0153 BN-F-0179 BN-F-0182 BN-F-0197 BN-F-0205 BN-F-0206 -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">🇦🇪🇸🇦 {'中东阿联酋与沙特进口商方案 · 更新于 ' + LASTMOD_TOKEN + ' · 作者：Hugo He' if zh else 'MIDDLE EAST (UAE &amp; SAUDI) PLAYBOOK · Updated ' + LASTMOD_TOKEN + ' · By Hugo He'}</div>
+        <h1>{'中东阿联酋与沙特 B2B 进口商开发方案：阿英双轨与本地 CRM' if zh else 'Middle East (UAE &amp; Saudi) B2B Importer Research &amp; Local CRM'}</h1>
+        <p class="hero-sub">{'这套中东阿联酋与沙特 B2B 进口商开发方案，面向出口工厂与海湾贸易团队。它打通阿拉伯语（ar）与英文双轨检索、发信前本地 MX/SMTP 核验，以及企业邮与 WhatsApp 统一跟进。BuyerNova 支持 24 种检索语种、30 封/天（每周 +10）保守升温与 5% 硬退信熔断。所有邮件往来、官方 WhatsApp 导出记录与版本化报价均保存在本机 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> 档案库。' if zh else 'Effective Middle East UAE Saudi B2B importer research combines bilingual Arabic (ar) and English company discovery with local MX/SMTP verification and unified email-to-WhatsApp follow-up. BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM supporting 24 search languages (including Arabic), <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a>/<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> domain gates, 30/day (+10/week) direct SMTP pacing, 5% hard-bounce auto-pause, and local <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> CRM storage.'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="{pfx}/download">{'⬇️ 免费下载桌面端（免码试搜 3 次）' if zh else '⬇️ Free Download (3 Sandbox Searches)'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/tools/domain-health-checker">{'🔍 发信前免费检测 SPF/DKIM/DMARC' if zh else '🔍 Check Domain SPF/DKIM/DMARC'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/pricing">{'💳 查看一次性透明年卡价格' if zh else '💳 View Flat Annual Pricing'}</a>
+        </div>
+      </div>
+    </section>
+
+    {trust_strip_html(zh)}
+
+    <section class="section" id="me-market-matrix">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🌍 {'海湾六国（GCC）阿英双语开发矩阵' if zh else 'GCC BILINGUAL DISCOVERY &amp; OUTREACH MATRIX'}</div>
+          <h2>{'阿联酋、沙特及海湾主要市场 B2B 进口商开发参数表' if zh else 'UAE, Saudi Arabia &amp; GCC B2B Importer Research Matrix'}</h2>
+          <p>{'结合 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208 (SPF)</a>、<a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376 (DKIM)</a>、<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489 (DMARC)</a> 与 <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505 (Null MX)</a> 标准，按国家域名、采购前缀与时区窗口组织开发节奏。' if zh else 'Structured around <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208 (SPF)</a>, <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376 (DKIM)</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489 (DMARC)</a>, and <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505 (Null MX)</a> standards across Gulf ccTLDs and time zones.'}</p>
+        </div>
+
+        <figure id="me-workflow-diagram" style="margin:0 0 24px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 840 175" width="840" height="175" style="display:block;width:100%;height:auto" role="img" aria-label="{'中东阿联酋与沙特 B2B 进口商开发闭环图：阿英双轨检索、本地 MX/SMTP 核验、30 封/天直连企业邮与本机 SQLite 邮件加 WhatsApp 统一归档' if zh else 'Middle East UAE and Saudi B2B importer workflow: Arabic plus English dual-track search, local MX/SMTP verification, 30/day direct SMTP ramp, and local SQLite email plus WhatsApp CRM'}">
+            <rect x="10" y="18" width="190" height="138" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="105" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'1. 阿英双轨研究' if zh else '1. Arabic + EN Search'}</text>
+            <text x="105" y="72" text-anchor="middle" font-size="11" fill="#334155">{'24 语种含阿拉伯语 (ar)' if zh else '24 languages incl. Arabic'}</text>
+            <text x="105" y="94" text-anchor="middle" font-size="11" fill="#334155">{'识别 .ae / .sa 贸易商官网' if zh else 'Filter .ae / .sa importers'}</text>
+            <text x="105" y="116" text-anchor="middle" font-size="11" fill="#1d4ed8">{'/wholesale &amp; /contact 信号' if zh else '/wholesale &amp; /contact pages'}</text>
+
+            <rect x="220" y="18" width="190" height="138" rx="12" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.4"/>
+            <text x="315" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'2. 本机 MX/SMTP 核验' if zh else '2. Local MX/SMTP Gate'}</text>
+            <text x="315" y="72" text-anchor="middle" font-size="11" fill="#334155">{'34 一次性域 + RFC 7505' if zh else '34 disposable + Null MX'}</text>
+            <text x="315" y="94" text-anchor="middle" font-size="11" fill="#334155">{'SMTP RCPT 探活不发 DATA' if zh else 'RCPT probe without DATA'}</text>
+            <text x="315" y="116" text-anchor="middle" font-size="11" fill="#047857">{'实测硬退信 6.20% → 1.02%' if zh else '6.20% to 1.02% bounce drop'}</text>
+
+            <rect x="430" y="18" width="190" height="138" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+            <text x="525" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'3. 企业邮直发与护域' if zh else '3. Safe Corporate SMTP'}</text>
+            <text x="525" y="72" text-anchor="middle" font-size="11" fill="#334155">{'30 封/天起 · 每周 +10' if zh else '30/day start · +10/week'}</text>
+            <text x="525" y="94" text-anchor="middle" font-size="11" fill="#334155">{'18-30 秒间隔 · 5% 熔断' if zh else '18-30s gap · 5% auto-pause'}</text>
+            <text x="525" y="116" text-anchor="middle" font-size="11" fill="#b45309">{'可选 08:30-17:30 当地窗口' if zh else 'Opt-in 08:30-17:30 window'}</text>
+
+            <rect x="640" y="18" width="190" height="138" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+            <text x="735" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'4. 本地 SQLite CRM' if zh else '4. Local SQLite CRM'}</text>
+            <text x="735" y="72" text-anchor="middle" font-size="11" fill="#334155">{'IMAP 10 分钟同步回信' if zh else '10-min IMAP reply sync'}</text>
+            <text x="735" y="94" text-anchor="middle" font-size="11" fill="#334155">{'导入官方 WhatsApp 聊天' if zh else 'WhatsApp Export chat sync'}</text>
+            <text x="735" y="116" text-anchor="middle" font-size="11" fill="#334155">{'CBM 算价 + 锁定报价版本' if zh else 'CBM math + locked quotes'}</text>
+          </svg>
+          <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{'图 1：中东（阿联酋 / 沙特）B2B 进口商本地优先开发闭环，覆盖阿英双轨研究、本地 MX/SMTP 校验、30 封/天安全升温与本机 SQLite 邮件加 WhatsApp 归档。' if zh else 'Figure 1: Local-first Middle East (UAE and Saudi Arabia) B2B importer workflow from Arabic/English discovery and local MX/SMTP checks to 30/day direct SMTP outreach and SQLite email + WhatsApp CRM.'}</figcaption>
+        </figure>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{'目标市场' if zh else 'Target Market'}</th>
+                <th>{'阿英双轨检索商业词' if zh else 'Arabic + English Query Signals'}</th>
+                <th>{'优先采购前缀' if zh else 'Preferred Buying Prefixes'}</th>
+                <th>{'时区与工作窗口' if zh else 'Time Zone &amp; Window'}</th>
+                <th>{'推荐跟进与建档方式' if zh else 'CRM &amp; Follow-Up Fit'}</th>
+              </tr>
+            </thead>
+            <tbody>{me_table_html}</tbody>
+          </table>
+        </div>
+        <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">{'数据与规则来源：BuyerNova 24 语种检索引擎、66 国时区映射、本地 MX/SMTP 校验模块及匿名 1,263 家外贸发信实测基准。' if zh else 'Source: BuyerNova 24-language research module, 66-country timezone table, local MX/SMTP verifier, and anonymized 1,263-domain export outreach benchmark.'}</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="me-workflow">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">⚙️ {'中东 B2B 进口商 4 步落地工作流' if zh else '4-STEP MIDDLE EAST IMPORTER WORKFLOW'}</div>
+          <h2>{'从阿联酋/沙特双语搜客到报价锁版的 4 步实操' if zh else 'Four Practical Steps From Gulf Discovery to Versioned Quotes'}</h2>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>{'阿英双轨定位真实贸易商与代理商' if zh else 'Run Arabic + English Dual-Track Discovery'}</h3>
+            <p>{'启用 BuyerNova 双轨模式，同步检索英文贸易词与阿拉伯语商业词。系统读取公开官网 /about、/contact 与 /wholesale 页面，并自动跳过数据中介与客服工单信箱。' if zh else 'Run BuyerNova in dual-track mode across English trading terms and Arabic commercial keywords. Review public /about, /contact, and /wholesale pages while filtering data brokers and retail helpdesks.'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>{'发信前完成 DNS 认证与本地 MX/SMTP 核验' if zh else 'Pass DNS Auth &amp; Local MX/SMTP Pre-Check'}</h3>
+            <p>{'发信前先确认自有企业邮已配置 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">SPF</a> 与 <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">DMARC</a>。随后由本机执行 DNS MX（过滤 <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> 空 MX）与 SMTP RCPT 探活，提前排除死信箱。' if zh else 'Verify <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">SPF</a> and <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">DMARC</a> on your corporate domain, then run local MX, <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> Null MX, and SMTP RCPT verification before sending.'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>{'30 封/天保守爬坡与迪拜展会精准跟进' if zh else 'Pace at 30/Day (+10/Week) &amp; Follow Up Cleanly'}</h3>
+            <p>{'自有企业邮按 30 封/天起步，每周 +10（上限 150 封/天），间隔 18-30 秒发送。7 天硬退信超 5% 自动暂停。迪拜或利雅得展会后跟进时，直接写明会面同事与客户看中的款型。' if zh else 'Start direct corporate SMTP sending at 30/day (+10/week, 150/day cap) with 18-30s gaps and 5% hard-bounce pause. For Dubai trade-show follow-ups, reference the colleague met and specific product style asked for.'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>{'企业邮 + WhatsApp + EXW/DDP 报价本地归档' if zh else 'Unify Email, WhatsApp &amp; EXW/DDP Quotes Locally'}</h3>
+            <p>{'IMAP 每 10 分钟同步买家回信并自动停发后续跟进，同时导入官方 WhatsApp 导出聊天记录至本机 SQLite 档案库。报价内置 CBM 与空运计费重算价，发出即锁版留痕。' if zh else 'IMAP syncs replies every 10 minutes and stops sequences automatically, while official WhatsApp Export chats merge into the same SQLite profile. Built-in CBM math and locked quote versions keep EXW/DDP revisions clean.'}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="me-fit">
+      <div class="container">
+        <div class="bento-grid">
+          <div class="card">
+            <span class="card-badge">{'适用团队' if zh else 'BEST FIT'}</span>
+            <h3>{'✅ 适合本方案的中东出口团队' if zh else '✅ Who Should Use This Middle East Workflow'}</h3>
+            <ul class="check-list">
+              <li>{'开发阿联酋迪拜转口贸易商、沙特利雅得与吉达区域进口商及海湾六国工程/批发买家的制造工厂与外贸团队。' if zh else 'Manufacturers and export teams targeting UAE re-export trading houses, Saudi regional importers, and GCC wholesale distributors.'}</li>
+              <li>{'需要把企业邮开发信、展会名片与 WhatsApp 询价统一沉淀在本机 SQLite 硬盘，防止业务员离职带走客户资产的 1-5 人团队。' if zh else '1-5 rep export teams unifying corporate email, trade-show follow-ups, and WhatsApp chats inside local SQLite files with daily backup.'}</li>
+              <li>{'希望避开云端按席位月付续费、用一次性透明年卡（专业版 $199 / ¥1,280，5 席团队版 $499 / ¥2,980）长期运营的出口商。' if zh else 'Exporters replacing recurring cloud per-seat subscriptions with flat annual licensing ($199/yr Pro or $499/yr 5-Seat Team).'}</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-badge">{'边界说明' if zh else 'WHEN TO PICK ANOTHER TOOL'}</span>
+            <h3>{'🧭 更适合其他工具的场景' if zh else '🧭 When Another Stack Fits Better'}</h3>
+            <ul class="check-list">
+              <li>{'只做北美 SaaS 电话销售、依赖现成云端个人手机直拨库的团队（见 <a href="/zh/alternatives/zoominfo">ZoomInfo 对比</a> 与 <a href="/zh/alternatives/apollo">Apollo 对比</a>）。' if zh else 'US enterprise SaaS SDR teams needing pre-built mobile direct-dial databases (see <a href="/alternatives/zoominfo">ZoomInfo</a> and <a href="/alternatives/apollo">Apollo</a> comparisons).'}</li>
+              <li>{'需要跨国大团队在浏览器里实时多人同时编辑同一条商机的纯云端 CRM 组织（见 <a href="/zh/alternatives">竞品对比枢纽</a>）。' if zh else 'Large distributed teams requiring real-time browser collaboration across dozens of reps (see our <a href="/alternatives">Alternatives Hub</a>).'}</li>
+              <li>{'只关注欧洲德法西意荷波小语种与法定 Impressum 核验的团队，可直接查看 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种开发方案</a>。' if zh else 'Teams focused strictly on European statutory Impressum compliance can jump directly to our <a href="/solutions/europe-b2b-importer-discovery">Europe Importer Discovery Playbook</a>.'}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
+          <p style="margin:0 0 10px;font-size:14.5px">{'<strong>立即开始中东买家研究：</strong>先免费检测企业邮 DNS 健康度与规划 6 周养号排期，再下载 BuyerNova 免激活码试搜 3 次真实阿联酋/沙特进口商。' if zh else '<strong>Start Your Gulf Research Safely:</strong> Check your sending domain DNS and 6-week ramp plan with our free tools, then download BuyerNova for 3 free sandbox searches.'}</p>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'关联方案、对比与免费工具：' if zh else 'Related hubs &amp; free tools: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲小语种进口商开发方案' if zh else 'Europe Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local CRM'}</a> · <a href="{pfx}/alternatives">{'竞品替代对比枢纽' if zh else 'Alternatives Hub'}</a> · <a href="{pfx}/tools">{'免费外贸邮箱合规工具箱' if zh else 'Free Deliverability Tools'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/security">{'本地安全架构' if zh else 'Security Architecture'}</a> · <a href="{pfx}/pricing">{'查看一次性年卡价格' if zh else 'Flat Annual Pricing'}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="me-faq">
+      <div class="container prose" style="max-width:900px">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">❓ {'中东进口商开发常见问题' if zh else 'MIDDLE EAST IMPORTER FAQ'}</div>
+          <h2>{'关于阿联酋与沙特 B2B 买家开发、WhatsApp 建档与护域的 4 个问题' if zh else 'Four Practical Questions on UAE &amp; Saudi B2B Importer Research'}</h2>
+        </div>
+        {me_faq_html}
+      </div>
+    </section>"""
+
+        me_sol_graph = [
+            software_schema,
+            {
+                "@type": "Article",
+                "headline": "中东（阿联酋 / 沙特）B2B 进口商开发与本地优先外贸 CRM 方案" if zh else "Middle East (UAE & Saudi) B2B Importer Research & Local CRM",
+                "author": {"@type": "Person", "name": brand["founderName"], "url": f"{site_url}{pfx}/about"},
+                "publisher": {"@id": f"{site_url}/#organization"},
+                "datePublished": "2026-12-14T00:00:00+08:00",
+                "dateModified": f"{LASTMOD_TOKEN}T00:00:00+08:00",
+                "image": f"{site_url}/assets/og-cover.png",
+                "mainEntityOfPage": me_sol_url,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "解决方案" if zh else "Solutions", "item": f"{site_url}{pfx}/solutions"},
+                    {"@type": "ListItem", "position": 3, "name": "中东阿联酋与沙特进口商开发" if zh else "Middle East UAE & Saudi Importer Research", "item": me_sol_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in me_faqs
+                ],
+            },
+        ]
+
+        write_page(
+            "/solutions/middle-east-uae-saudi-b2b-buyer-discovery",
+            zh,
+            (
+                f"中东阿联酋与沙特 B2B 进口商开发方案 | {bname}"
+                if zh
+                else f"Middle East UAE Saudi B2B Importer Research | {bname}"
+            ),
+            (
+                "面向阿联酋（.ae）、沙特（.sa）及海湾六国 B2B 进口商的阿英双语开发方案：本机 MX/SMTP 核验、30 封/天安全升温、5% 熔断与邮件加 WhatsApp 本地 SQLite CRM。"
+                if zh
+                else "Middle East UAE and Saudi B2B importer research with Arabic + English dual-track discovery, local MX/SMTP checks, 30/day ramp, and SQLite email + WhatsApp CRM."
+            ),
+            me_sol_body,
+            me_sol_graph,
             active_nav="solutions",
         )
 
@@ -8361,6 +8655,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [德语区 DACH 经销商开发与 Impressum 合规方案 (ZH)]({site_url}/zh/solutions/dach-b2b-distributor-outreach): 面向德国、奥地利与瑞士 B2B 经销商的母语检索、法定 Impressum 合规核验、TLD 语种校准与原生德语落款方案。",
         f"- [UK & US Wholesale Buyer Discovery & Direct SMTP Ramp (EN)]({site_url}/solutions/uk-us-wholesale-buyer-discovery): UK (.uk/.co.uk) and US (.com/.us) wholesale/importer discovery paired with 30/day (+10/week) direct corporate SMTP ramp-up, RFC 7208/6376/7489 compliance, and pre-send spam/AI-slop copy linting.",
         f"- [英美批发商与进口商开发及企业邮安全养号方案 (ZH)]({site_url}/zh/solutions/uk-us-wholesale-buyer-discovery): 面向英国与美国批发渠道买家的 /wholesale 页面筛选、RFC 7208/6376/7489 认证、30 封/天（每周 +10）保守升温与防垃圾箱文案体检方案。",
+        f"- [Middle East (UAE & Saudi) B2B Importer Research & Local CRM (EN)]({site_url}/solutions/middle-east-uae-saudi-b2b-buyer-discovery): Arabic (ar) + English dual-track buyer discovery for UAE (.ae), Saudi Arabia (.sa), and GCC importers paired with local MX/SMTP verification, 30/day (+10/week) safe ramp, and unified email + WhatsApp SQLite CRM.",
+        f"- [中东阿联酋与沙特 B2B 进口商开发方案 (ZH)]({site_url}/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery): 面向阿联酋、沙特及海湾六国贸易商的阿英双轨研究、本地 MX/SMTP 核验、30 封/天保守养号与邮件加 WhatsApp 本地 SQLite 归档方案。",
         f"- [Local-First Export Factory CRM & Buyer Research (EN)]({site_url}/solutions/export-factory-local-crm): Flagship use-case page for manufacturing and OEM/ODM export sales teams covering local SQLite ownership, macOS Keychain / Windows DPAPI encryption, isolated multi-workspace daemon, 50% new-buyer quota guard, 8-language UI switcher, and 30/day (+10/week) outreach pacing.",
         f"- [外贸工厂与工贸一体本地化 CRM 方案 (ZH)]({site_url}/zh/solutions/export-factory-local-crm): 面向外贸工厂与工贸一体团队的本地 SQLite 客户资产防飞单、OEM/ODM 多工作区隔离、8 语种实时界面切换与保守养号方案。",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",

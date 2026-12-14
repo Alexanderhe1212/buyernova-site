@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "70677bd4f780213d",
+    "fp": "fdc60ef4b9307188",
     "lastmod": "2026-12-14"
   },
   "/about": {
@@ -16,7 +16,7 @@
     "lastmod": "2026-12-09"
   },
   "/alternatives": {
-    "fp": "eec3985acfb17c94",
+    "fp": "fa1e7ed5e85600b0",
     "lastmod": "2026-12-14"
   },
   "/alternatives/apollo": {
@@ -29,6 +29,10 @@
   },
   "/alternatives/instantly": {
     "fp": "c7392b959fe374eb",
+    "lastmod": "2026-12-14"
+  },
+  "/alternatives/lemlist": {
+    "fp": "e9a5e492760afc65",
     "lastmod": "2026-12-14"
   },
   "/alternatives/lusha": {
@@ -76,7 +80,7 @@
     "lastmod": "2026-12-11"
   },
   "/pricing": {
-    "fp": "ba2ce4fe92af3422",
+    "fp": "a3c9df41af8f9de3",
     "lastmod": "2026-12-14"
   },
   "/privacy": {
@@ -88,7 +92,7 @@
     "lastmod": "2026-12-13"
   },
   "/products/buyer-radar": {
-    "fp": "15cc6f04f26f674b",
+    "fp": "ae366b78374c8cbe",
     "lastmod": "2026-12-14"
   },
   "/refund": {
@@ -96,8 +100,8 @@
     "lastmod": "2026-12-09"
   },
   "/security": {
-    "fp": "537ef005a1b177d7",
-    "lastmod": "2026-12-13"
+    "fp": "10567cb132e2b9d2",
+    "lastmod": "2026-12-14"
   },
   "/solutions": {
     "fp": "4847def4f2fe4b19",
@@ -144,7 +148,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh": {
-    "fp": "83ae89e8d2855f5a",
+    "fp": "6bbedc6e86f012f5",
     "lastmod": "2026-12-14"
   },
   "/zh/about": {
@@ -160,7 +164,7 @@
     "lastmod": "2026-12-09"
   },
   "/zh/alternatives": {
-    "fp": "80d1f26ddfee8efa",
+    "fp": "c1a5eecbed050af6",
     "lastmod": "2026-12-14"
   },
   "/zh/alternatives/apollo": {
@@ -173,6 +177,10 @@
   },
   "/zh/alternatives/instantly": {
     "fp": "592324faf17ff39a",
+    "lastmod": "2026-12-14"
+  },
+  "/zh/alternatives/lemlist": {
+    "fp": "ab7f40c9873fb7cf",
     "lastmod": "2026-12-14"
   },
   "/zh/alternatives/lusha": {
@@ -220,7 +228,7 @@
     "lastmod": "2026-12-11"
   },
   "/zh/pricing": {
-    "fp": "0aae5ed7dbd008eb",
+    "fp": "1dd92020d6745fb3",
     "lastmod": "2026-12-14"
   },
   "/zh/privacy": {
@@ -232,7 +240,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh/products/buyer-radar": {
-    "fp": "c2165dd64b199e66",
+    "fp": "9d8c54a0091bdc60",
     "lastmod": "2026-12-14"
   },
   "/zh/refund": {
@@ -240,8 +248,8 @@
     "lastmod": "2026-12-09"
   },
   "/zh/security": {
-    "fp": "3668b79529410e3f",
-    "lastmod": "2026-12-13"
+    "fp": "fc88bbbc9910708b",
+    "lastmod": "2026-12-14"
   },
   "/zh/solutions": {
     "fp": "056437f147dc4a12",

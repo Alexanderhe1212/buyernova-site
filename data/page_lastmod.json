@@ -116,8 +116,8 @@
     "lastmod": "2026-12-10"
   },
   "/solutions/export-factory-local-crm": {
-    "fp": "8c21f652c6b2d7d2",
-    "lastmod": "2026-12-10"
+    "fp": "54bb26cae1e88f19",
+    "lastmod": "2026-12-15"
   },
   "/solutions/japan-korea-b2b-importer-research": {
     "fp": "c505a98efba4f192",
@@ -140,24 +140,28 @@
     "lastmod": "2026-12-09"
   },
   "/tools": {
-    "fp": "4f344af2ef0bb3f9",
-    "lastmod": "2026-12-14"
+    "fp": "68368b86426836f2",
+    "lastmod": "2026-12-15"
   },
   "/tools/cold-email-deliverability-checker": {
-    "fp": "4955c02b9a0adb11",
-    "lastmod": "2026-12-13"
+    "fp": "34e0f4ee462b0c83",
+    "lastmod": "2026-12-15"
   },
   "/tools/domain-health-checker": {
-    "fp": "128532dbe51bc293",
-    "lastmod": "2026-12-13"
+    "fp": "8916486b77b38801",
+    "lastmod": "2026-12-15"
+  },
+  "/tools/export-quote-fob-cif-calculator": {
+    "fp": "45e86d87745320b5",
+    "lastmod": "2026-12-15"
   },
   "/tools/ramp-up-calculator": {
-    "fp": "01d13373b4155f5e",
-    "lastmod": "2026-12-13"
+    "fp": "91346ac7e439e931",
+    "lastmod": "2026-12-15"
   },
   "/tools/spf-dmarc-record-generator": {
-    "fp": "f350fb1fc7fec520",
-    "lastmod": "2026-12-13"
+    "fp": "b48a4353b883bf98",
+    "lastmod": "2026-12-15"
   },
   "/zh": {
     "fp": "2051c770ba6812c2",
@@ -276,8 +280,8 @@
     "lastmod": "2026-12-10"
   },
   "/zh/solutions/export-factory-local-crm": {
-    "fp": "ed95aa98fb485c49",
-    "lastmod": "2026-12-10"
+    "fp": "22383f0e0044f4eb",
+    "lastmod": "2026-12-15"
   },
   "/zh/solutions/japan-korea-b2b-importer-research": {
     "fp": "a37a49829442e4c2",
@@ -300,23 +304,27 @@
     "lastmod": "2026-12-09"
   },
   "/zh/tools": {
-    "fp": "436369d30a9220c4",
-    "lastmod": "2026-12-14"
+    "fp": "f5eb6828aa41f6d7",
+    "lastmod": "2026-12-15"
   },
   "/zh/tools/cold-email-deliverability-checker": {
-    "fp": "8452b1c102c32ebe",
-    "lastmod": "2026-12-13"
+    "fp": "790f8d6d481a4df5",
+    "lastmod": "2026-12-15"
   },
   "/zh/tools/domain-health-checker": {
-    "fp": "42ea8e47beaf5b91",
-    "lastmod": "2026-12-13"
+    "fp": "fa09ba5ac90aa3e2",
+    "lastmod": "2026-12-15"
+  },
+  "/zh/tools/export-quote-fob-cif-calculator": {
+    "fp": "3c67cceb3adfb96f",
+    "lastmod": "2026-12-15"
   },
   "/zh/tools/ramp-up-calculator": {
-    "fp": "727d6914a7df165e",
-    "lastmod": "2026-12-13"
+    "fp": "a0fbce6a91e2745d",
+    "lastmod": "2026-12-15"
   },
   "/zh/tools/spf-dmarc-record-generator": {
-    "fp": "a31963295ea64bca",
-    "lastmod": "2026-12-13"
+    "fp": "1db57a9b8c608857",
+    "lastmod": "2026-12-15"
   }
 }

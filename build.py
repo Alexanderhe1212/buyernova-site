@@ -255,12 +255,13 @@ def build_site() -> None:
             <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
-            <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费工具箱与 Chrome/Edge 插件（5 款）' if zh else 'Free Tools &amp; Chrome/Edge Extension (5)'}</a></li>
+            <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费工具箱与 Chrome/Edge 插件（6 款）' if zh else 'Free Tools &amp; Chrome/Edge Extension (6)'}</a></li>
             <li><a href="{'/zh/glossary' if zh else '/glossary'}">{'外贸开发信送达率与本地 CRM 术语表（32 项）' if zh else 'B2B Deliverability &amp; Local CRM Glossary (32)'}</a></li>
             <li><a href="{'/zh/tools/domain-health-checker' if zh else '/tools/domain-health-checker'}">{'免费域名邮箱 SPF/DKIM/DMARC 体检' if zh else 'Free Domain Email Health Checker'}</a></li>
             <li><a href="{'/zh/tools/cold-email-deliverability-checker' if zh else '/tools/cold-email-deliverability-checker'}">{'免费开发信送达率与垃圾词检测' if zh else 'Free Cold Email Spam-Trigger Checker'}</a></li>
             <li><a href="{'/zh/tools/spf-dmarc-record-generator' if zh else '/tools/spf-dmarc-record-generator'}">{'免费 SPF & DMARC DNS 记录生成器' if zh else 'Free SPF & DMARC Record Generator'}</a></li>
             <li><a href="{'/zh/tools/ramp-up-calculator' if zh else '/tools/ramp-up-calculator'}">{'免费 B2B 开发信安全养号排期计算器' if zh else 'Free Cold Email Safe Ramp-Up Calculator'}</a></li>
+            <li><a href="{'/zh/tools/export-quote-fob-cif-calculator' if zh else '/tools/export-quote-fob-cif-calculator'}">{'免费外贸 FOB/CIF/EXW 报价与毛利计算器' if zh else 'Free FOB/CIF/EXW Export Quote Calculator'}</a></li>
             <li><a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">GitHub Releases ↗</a></li>
           </ul>
         </div>
@@ -5080,7 +5081,7 @@ def build_site() -> None:
             <a class="btn btn-secondary" href="{pfx}/pricing">{'查看完整价格与 5 席团队版 →' if zh else 'Compare Pro & 5-Seat Team Pricing →'}</a>
             <a class="btn btn-secondary" href="{pfx}/tools">{'🧰 免费外贸邮箱合规工具箱' if zh else '🧰 Free Email Compliance Toolbox'}</a>
           </div>
-          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸方案、实战指南与免费工具：' if zh else 'Related solutions, guides &amp; free tools: '}<a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery Playbook'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 选择题跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/null-mx-catch-all-smtp-email-verification-guide">{'空 MX 与全收域 SMTP 核验指南' if zh else 'Null MX &amp; Catch-All SMTP Verification Guide'}</a> · <a href="{pfx}/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">{'自有企业邮 vs 云端批量发信工具对比' if zh else 'Corporate Mailbox vs. Cloud Blaster Guide'}</a> · <a href="{pfx}/tools/domain-health-checker">{'免费企业邮 SPF/DKIM/DMARC 体检' if zh else 'Free Domain SPF/DKIM/DMARC Health Checker'}</a></p>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸方案、实战指南与免费工具：' if zh else 'Related solutions, guides &amp; free tools: '}<a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery Playbook'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 选择题跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/null-mx-catch-all-smtp-email-verification-guide">{'空 MX 与全收域 SMTP 核验指南' if zh else 'Null MX &amp; Catch-All SMTP Verification Guide'}</a> · <a href="{pfx}/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">{'自有企业邮 vs 云端批量发信工具对比' if zh else 'Corporate Mailbox vs. Cloud Blaster Guide'}</a> · <a href="{pfx}/tools/export-quote-fob-cif-calculator">{'免费外贸 FOB/CIF/EXW 报价与毛利计算器' if zh else 'Free FOB/CIF/EXW Export Quote Calculator'}</a> · <a href="{pfx}/tools/domain-health-checker">{'免费企业邮 SPF/DKIM/DMARC 体检' if zh else 'Free Domain SPF/DKIM/DMARC Health Checker'}</a></p>
         </div>
       </div>
     </section>
@@ -7148,6 +7149,18 @@ def build_site() -> None:
                         "name": "SPF & DMARC DNS Record Generator" if not zh else "SPF & DMARC DNS 记录生成器",
                         "url": f"{site_url}{pfx}/tools/spf-dmarc-record-generator",
                     },
+                    {
+                        "@type": "ListItem",
+                        "position": 4,
+                        "name": "B2B Cold Email Safe Ramp-Up Calculator" if not zh else "B2B 开发信安全养号排期计算器",
+                        "url": f"{site_url}{pfx}/tools/ramp-up-calculator",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 5,
+                        "name": "FOB, CIF & EXW Export Quote Calculator" if not zh else "外贸 FOB/CIF/EXW 出口报价与毛利计算器",
+                        "url": f"{site_url}{pfx}/tools/export-quote-fob-cif-calculator",
+                    },
                 ],
             },
             {
@@ -7516,7 +7529,23 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
 
           <article class="tool-hub-card">
             <div>
-              <span class="tool-hub-step">🚀 {'开源插件 5 · Chrome & Edge 双商店已上架' if zh else 'OPEN SOURCE 5 · LIVE ON CHROME & EDGE STORES'}</span>
+              <span class="tool-hub-step">🚢 {'工具 5 · INCOTERMS 2020 报价核算' if zh else 'TOOL 5 · INCOTERMS 2020 QUOTE CALC'}</span>
+              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'外贸 FOB / CIF / EXW 报价与毛利计算器' if zh else 'FOB / CIF / EXW Export Quote &amp; Margin Calculator'}</h2>
+              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'输入工厂 EXW 成本、订单数量、中国港杂拖车费、国际海/空运费、110% 投保加成海运险、USD/CNY 汇率与目标毛利率，实时输出 EXW/FOB/CIF 单价、总价与毛利，一键复制给买家。' if zh else 'Enter unit EXW factory cost, quantity, China local port/trucking fees, ocean/air freight, marine insurance (110% CIF rule), USD/CNY rate, and target gross margin for instant EXW/FOB/CIF unit &amp; total quotes.'}</p>
+              <ul class="tool-hub-list">
+                <li>{'按国际惯例 110% CIF 投保加成自动反算海运保险与到岸价' if zh else 'Applies standard 110% CIF marine insurance rule automatically'}</li>
+                <li>{'同步换算 USD/CNY 毛利润与 FOB/CIF 净毛利率对比' if zh else 'Instant USD/CNY gross profit plus FOB vs CIF margin view'}</li>
+                <li>{'100% 浏览器本地计算，支持一键复制完整报价单明细' if zh else '100% client-side with 1-click copy quote breakdown'}</li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/export-quote-fob-cif-calculator">{'打开 FOB/CIF 报价计算器 →' if zh else 'Open FOB/CIF Quote Calculator →'}</a>
+            </div>
+          </article>
+
+          <article class="tool-hub-card">
+            <div>
+              <span class="tool-hub-step">🚀 {'开源插件 6 · Chrome & Edge 双商店已上架' if zh else 'OPEN SOURCE 6 · LIVE ON CHROME & EDGE STORES'}</span>
               <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'SEO & GEO 一键体检与整站 AI 增长插件 (v3.2)' if zh else 'SEO & GEO Auditor & Whole-Site AI Growth Kit (v3.2)'}</h2>
               <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'MIT 开源零依赖工具包：支持 Chrome / Edge 官方商店插件（EN/中文双语）、npx 命令行与 MCP Server。按 Google/Bing 官方 13 项标准体检单页或整站（10–100 页），直接展开修复代码并导出 30 天 AI 增长方案。' if zh else 'Zero-dependency MIT toolkit spanning the official Chrome Web Store & Microsoft Edge Add-ons extension (EN/ZH), npx CLI, and stdio MCP Server. Audits single pages or whole sites (10–100 pages) against 13 official Google & Microsoft standards with copy-paste fixes and a 30-day AI growth plan.'}</p>
               <ul class="tool-hub-list">
@@ -7551,7 +7580,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
 
         <div class="card" style="margin:24px 0">
           <span class="card-badge">{'📊 免费工具能力对照表 · 零注册零数据上传' if zh else '📊 FREE TOOLKIT MATRIX · ZERO SIGNUP & LOCAL-FIRST'}</span>
-          <h2 style="margin:10px 0 12px;font-size:22px">{'4 款免费工具适用场景与核心输出一览' if zh else 'Quick Comparison: Which Free Tool to Run First'}</h2>
+          <h2 style="margin:10px 0 12px;font-size:22px">{'6 款免费外贸工具适用场景与核心输出一览' if zh else 'Quick Comparison: Which Free Tool to Run First'}</h2>
           <div class="table-scroll">
             <table>
               <thead>
@@ -7567,6 +7596,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                 <tr><td><strong><a href="{pfx}/tools/domain-health-checker">{'域名邮箱健康体检' if zh else 'Domain Email Health Checker'}</a></strong></td><td>{'核验 MX、SPF、DKIM 与 DMARC 是否就绪，降低进垃圾箱风险' if zh else 'Verify live MX, SPF, DKIM, and DMARC before cold outreach'}</td><td>{'Cloudflare DoH 实时只读查询' if zh else 'Live read-only Cloudflare DoH'}</td><td>{'0-100 评分 + 30/天 (+10/周) 养号表' if zh else '0-100 score + 30/day (+10/wk) ramp plan'}</td></tr>
                 <tr><td><strong><a href="{pfx}/tools/cold-email-deliverability-checker">{'开发信垃圾词检测' if zh else 'Cold Email Copy Checker'}</a></strong></td><td>{'排查 35+ 垃圾触发词、伪造 Re:、短链与过长篇幅' if zh else 'Catch 35+ spam phrases, fake Re:, short links, and bloated drafts'}</td><td>{'100% 浏览器本地，零上传' if zh else '100% client-side, zero upload'}</td><td>{'风险高亮 + 50-125 词精简建议' if zh else 'Inline risk highlights + length guidance'}</td></tr>
                 <tr><td><strong><a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></strong></td><td>{'为 1-10 个企业邮箱规划 6 周 30/天 (+10/周) 爬坡节奏与退信止损线' if zh else 'Plan 6-week 30/day (+10/wk) warm-up caps across 1-10 mailboxes'}</td><td>{'100% 浏览器本地，零登录' if zh else '100% client-side, zero login'}</td><td>{'6 周排期表 + 累计量 + <=3%/<=5% 熔断值' if zh else '6-week table + cumulative volume + <=3%/<=5% caps'}</td></tr>
+                <tr><td><strong><a href="{pfx}/tools/export-quote-fob-cif-calculator">{'FOB / CIF / EXW 报价计算器' if zh else 'FOB / CIF / EXW Quote Calculator'}</a></strong></td><td>{'核算外贸工厂 EXW/FOB/CIF 单价、110% 海运险、汇率换算与落地毛利' if zh else 'Calculate EXW, FOB &amp; CIF unit/total prices, 110% marine insurance &amp; margin'}</td><td>{'100% 浏览器本地，零登录' if zh else '100% client-side, zero login'}</td><td>{'EXW/FOB/CIF 报价单 + 一键复制明细' if zh else 'EXW/FOB/CIF breakdown + 1-click quote copy'}</td></tr>
                 <tr><td><strong><a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'SEO & GEO 一键体检插件' if zh else 'SEO & GEO One-Click Auditor'}</a></strong></td><td>{'排查官网零 JS 可读性、Schema/表格缺失与 AI 抓取机器人拦截' if zh else 'Detect CSR/JS invisibility, missing Schema/tables & blocked AI bots'}</td><td>{'本地 Chrome 扩展 / npx / MCP' if zh else 'Local Chrome Ext / npx / MCP'}</td><td>{'代码补丁 + AI 提示词 + 30 天增长方案' if zh else 'Fix snippets + AI prompt + 30d plan'}</td></tr>
               </tbody>
             </table>
@@ -7783,6 +7813,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:860px;margin:0 0 28px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 实时 Cloudflare DNS-over-HTTPS 检测' if zh else 'FREE ONLINE TOOL · LIVE CLOUDFLARE DNS-OVER-HTTPS'}</div>
@@ -8003,6 +8034,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab active" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 本地纯前端运行 · 零数据上传' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · ZERO UPLOAD'}</div>
@@ -8210,6 +8242,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
           <a class="tool-switch-tab active" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 本地即时生成 · RFC 7208 查询上限预警' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · RFC 7208 LOOKUP GUARD'}</div>
@@ -8555,6 +8588,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
           <a class="tool-switch-tab active" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 24px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 浏览器本地计算 · 30/天 (+10/周) 保守升温' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · 30/DAY (+10/WEEK) GUARDRAILS'}</div>
@@ -8708,6 +8742,466 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             ),
             ru_body,
             ru_schemas,
+            active_nav="tools",
+        )
+
+        # 8G. FREE INTERACTIVE TOOL #5 (N5): /tools/export-quote-fob-cif-calculator (+ /zh/tools/export-quote-fob-cif-calculator)
+        fq_url = f"{site_url}{pfx}/tools/export-quote-fob-cif-calculator"
+        fq_faqs = (
+            [
+                (
+                    "为什么 CIF 海运保险费要按 CIF 货值的 110% 投保加成计算？",
+                    "依据国际商会（ICC）Incoterms 2020 贸易术语惯例，CIF 合同下的最低海运保险金额为合同价格的 110%，额外 10% 用于覆盖海外买家在货损发生时的预期商业利润与相关杂费。标准反算公式为：CIF = CFR / (1 - 1.10 x 保险费率)。",
+                ),
+                (
+                    "FOB 报价中必须计入哪些中国本地港杂费，避免漏算亏本？",
+                    "FOB（装运港船上交货）要求卖方承担货物越过起运港船舷前的全部费用，包括国内工厂到起运港的拖车费、出口报关代理费、码头操作费（THC）、订舱费、文件费（DOC）、铅封费及商检/熏蒸费（如适用）。",
+                ),
+                (
+                    "目标毛利率（Gross Margin %）和成本加成率（Markup %）有什么区别？",
+                    "外贸实务中目标毛利率是以售价为分母：售价 = 成本 / (1 - 目标毛利率)。例如成本 10,000 美元、目标毛利率 22% 时，报价为 10,000 / 0.78 = 12,820.51 美元（毛利 2,820.51 美元，占售价 22%），而非简单乘以 1.22（那样实际毛利率仅 18.03%）。",
+                ),
+                (
+                    "这个 FOB/CIF 报价计算器会上传我的工厂成本或利润数据吗？",
+                    "不会。所有工厂 EXW 成本、港杂费、运费、汇率换算与毛利核算均在您的浏览器本地通过零依赖纯前端脚本即时完成，无需注册登录，也不会向任何服务器发送或保存您的商业报价数据。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why is CIF marine insurance calculated on 110% of the CIF invoice value?",
+                    "Under ICC Incoterms 2020, the standard minimum marine insurance coverage for CIF contracts is 110% of the contract value. The extra 10% covers the buyer's anticipated commercial margin and ancillary costs in case of cargo loss, using the standard formula CIF = CFR / (1 - 1.10 x Insurance Rate).",
+                ),
+                (
+                    "Which China origin port and trucking charges must be included in an FOB quote?",
+                    "Under FOB (Free On Board), the exporter covers all costs until goods are loaded onto the vessel at the named port of shipment. Include factory-to-port inland trucking, export customs brokerage, Terminal Handling Charges (THC), documentation (DOC), seal, and inspection fees if applicable.",
+                ),
+                (
+                    "What is the difference between target gross margin % and cost markup %?",
+                    "Gross margin is calculated on the selling price: Sell Price = Cost / (1 - Margin). For a $10,000 cost at a 22% target gross margin, the quote is $10,000 / 0.78 = $12,820.51 ($2,820.51 profit, exactly 22% of revenue), whereas a 22% markup yields only an 18.03% gross margin.",
+                ),
+                (
+                    "Does this FOB/CIF calculator upload my factory costs or buyer margins?",
+                    "No. Every EXW cost, local China port fee, freight figure, FX conversion, and margin calculation runs 100% locally in your browser via zero-dependency inline JavaScript with zero login and zero server upload.",
+                ),
+            ]
+        )
+        fq_faq_html = "".join(
+            f"""
+            <details class="faq-item" {'open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <p>{esc(ans)}</p>
+            </details>"""
+            for i, (q, ans) in enumerate(fq_faqs)
+        )
+        fq_schemas = [
+            {
+                "@type": "WebApplication",
+                "@id": f"{fq_url}#app",
+                "name": "BuyerNova FOB, CIF & EXW Export Quote & Landed Margin Calculator" if not zh else "BuyerNova 外贸 FOB/CIF/EXW 出口报价与毛利计算器",
+                "url": fq_url,
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "publisher": {"@id": f"{site_url}#org"},
+                "description": (
+                    "零注册、纯前端外贸 FOB / CIF / EXW 报价与落地毛利计算器：输入工厂 EXW 成本、订单数量、中国港杂拖车费、海/空运费、110% 投保加成海运险、USD/CNY 汇率与目标毛利率，即时输出 EXW/FOB/CIF 单价、总价与毛利，支持一键复制报价明细。"
+                    if zh
+                    else "Zero-login, client-side Incoterms 2020 EXW, FOB, and CIF export quote and landed margin calculator with China origin port fees, ocean/air freight, 110% CIF marine insurance rule, USD/CNY FX conversion, and 1-click quote breakdown copy."
+                ),
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Free Tools", "item": f"{site_url}{pfx}/tools"},
+                    {"@type": "ListItem", "position": 3, "name": "FOB/CIF/EXW 报价计算器" if zh else "FOB/CIF/EXW Quote Calculator", "item": fq_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in fq_faqs
+                ],
+            },
+        ]
+
+        fq_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0014 BN-F-0019 -->
+    <section class="section">
+      <div class="container">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/tools">{'免费工具' if zh else 'Free Tools'}</a> / {'FOB / CIF / EXW 报价计算器' if zh else 'FOB / CIF / EXW Quote Calculator'}</p>
+        <div class="tool-switcher" role="navigation" aria-label="{'免费外贸合规与报价工具切换' if zh else 'Free export compliance and quoting tools'}">
+          <a class="tool-switch-tab" href="{pfx}/tools">🧰 {'全部工具' if zh else 'All Tools'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
+          <a class="tool-switch-tab active" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
+        </div>
+
+        <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 24px">
+          <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 浏览器本地计算 · INCOTERMS 2020 标准公式' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · INCOTERMS 2020 FORMULAS'}</div>
+          <h1 style="font-size:clamp(28px,4.5vw,44px);line-height:1.12;margin:0 0 14px">{'免费外贸 FOB / CIF / EXW 出口报价与毛利计算器' if zh else 'Free FOB, CIF &amp; EXW Export Quote &amp; Landed Margin Calculator'}</h1>
+          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.68">{'直接答案：输入工厂 EXW 人民币单价、订单数量、中国起运港拖车/港杂费、海运或空运费、海运保险费率（默认 0.3% x 110% CIF 国际惯例）、USD/CNY 汇率与目标毛利率，本纯前端工具即时输出 EXW、FOB 与 CIF 的美元单价、总价及预计毛利润，并支持一键复制标准英文/中文报价明细，零登录且绝不上传任何工厂底价。' if zh else 'Quick answer: Enter your EXW factory unit cost (CNY), order quantity, China origin trucking/port fees, ocean or air freight, marine insurance rate (default 0.3% x 110% CIF rule), USD/CNY exchange rate, and target gross margin % to instantly calculate EXW, FOB, and CIF unit and total USD prices plus gross profit. Everything runs 100% locally in your browser with zero login and 1-click quote copy.'}</p>
+          <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">{'作者：' if zh else 'By '}<a href="{pfx}/about">Hugo He</a> · Updated 2026-12-15 · {'参考标准：' if zh else 'Aligned with '}<a href="https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/" target="_blank" rel="noopener">{'ICC Incoterms 2020 国际贸易术语 ↗' if zh else 'ICC Incoterms 2020 Rules ↗'}</a></p>
+        </div>
+
+        <div class="dhc-shell" id="bnQuoteCalc" data-zh="{'1' if zh else '0'}">
+          <h2 style="margin:0 0 14px;font-size:21px">{'交互式 EXW / FOB / CIF 外贸报价与落地毛利核算' if zh else 'Interactive EXW, FOB &amp; CIF Export Quote Calculator'}</h2>
+          <div class="ecc-presets" style="margin-bottom:18px">
+            <div class="ecc-preset-group">
+              <span style="font-size:13px;color:var(--muted);font-weight:600">{'常用外贸出货场景预设：' if zh else 'Quick export shipment presets:'}</span>
+              <button type="button" class="ecc-preset-btn" data-fq-preset="fcl">{'20GP 整柜海运（2,000 件）' if zh else '20GP FCL Sea (2,000 pcs)'}</button>
+              <button type="button" class="ecc-preset-btn" data-fq-preset="lcl">{'LCL 拼箱试单（500 件）' if zh else 'LCL Trial Order (500 pcs)'}</button>
+              <button type="button" class="ecc-preset-btn" data-fq-preset="air">{'空运加急补货（300 件）' if zh else 'Air Freight Rush (300 pcs)'}</button>
+              <button type="button" class="ecc-preset-btn" data-fq-preset="oem">{'大宗 OEM 整柜（10,000 件）' if zh else 'High-Volume OEM (10,000 pcs)'}</button>
+            </div>
+          </div>
+
+          <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;margin-bottom:20px">
+            <div class="card" style="padding:14px">
+              <label for="fqUnitCost" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'工厂单件成本 EXW（CNY / 件）' if zh else 'Unit Factory Cost, EXW (CNY)'}</label>
+              <input id="fqUnitCost" class="qec-input" type="number" min="0.01" step="0.5" value="36.00" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'含出厂包装的裸货/出厂人民币单价' if zh else 'Factory gate unit cost incl. export carton'}</p>
+            </div>
+            <div class="card" style="padding:14px">
+              <label for="fqQty" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'订单数量（件 / 套）' if zh else 'Order Quantity (Units / Pcs)'}</label>
+              <input id="fqQty" class="qec-input" type="number" min="1" step="50" value="2000" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'用于分摊港杂费、海运费与单价核算' if zh else 'Used to amortize port and freight per unit'}</p>
+            </div>
+            <div class="card" style="padding:14px">
+              <label for="fqLocalPort" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'中国本地拖车与港杂费（CNY）' if zh else 'China Origin Port &amp; Trucking (CNY)'}</label>
+              <input id="fqLocalPort" class="qec-input" type="number" min="0" step="100" value="3200" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'含内陆拖车、报关、THC、文件与铅封费' if zh else 'Inland trucking, customs, THC, DOC &amp; seal'}</p>
+            </div>
+            <div class="card" style="padding:14px">
+              <label for="fqFreight" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'国际海运 / 空运费（USD）' if zh else 'Ocean / Air Freight (USD)'}</label>
+              <input id="fqFreight" class="qec-input" type="number" min="0" step="50" value="1450" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'起运港至目的港主程运费（美元）' if zh else 'Main carriage freight from origin to destination'}</p>
+            </div>
+            <div class="card" style="padding:14px">
+              <label for="fqInsRate" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'海运保险费率（%，按 110% CIF）' if zh else 'Marine Insurance Rate (%, x110% CIF)'}</label>
+              <input id="fqInsRate" class="qec-input" type="number" min="0" max="10" step="0.05" value="0.30" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'默认 0.30% x 110%（Incoterms 2020 惯例）' if zh else 'Default 0.30% x 110% CIF insured value rule'}</p>
+            </div>
+            <div class="card" style="padding:14px">
+              <label for="fqFx" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'结汇汇率（USD / CNY）' if zh else 'Exchange Rate (USD / CNY)'}</label>
+              <input id="fqFx" class="qec-input" type="number" min="1" max="20" step="0.01" value="7.20" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'建议较实时中间价预留 0.05 至 0.10 汇率缓冲' if zh else 'Leave 0.05 to 0.10 FX buffer vs spot rate'}</p>
+            </div>
+            <div class="card" style="padding:14px">
+              <label for="fqMargin" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'目标毛利率（% 占售价）' if zh else 'Target Gross Margin (% of Price)'}</label>
+              <input id="fqMargin" class="qec-input" type="number" min="0" max="85" step="1" value="22" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'售价 = 成本 / (1 - 毛利率)，保护真实利润' if zh else 'Price = Cost / (1 - Margin %) on revenue'}</p>
+            </div>
+          </div>
+
+          <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;margin-bottom:20px" aria-live="polite">
+            <div class="card" style="padding:14px;background:var(--bg)">
+              <div style="font-size:12px;color:var(--muted)">{'EXW 工厂交货报价' if zh else 'EXW Factory Quote'}</div>
+              <div id="fqOutExwUnit" style="font-size:24px;font-weight:800;margin-top:4px">$6.41 <span style="font-size:13px;font-weight:600;color:var(--muted)">/ pc</span></div>
+              <div id="fqOutExwTotal" style="font-size:13px;color:var(--muted);margin-top:4px">{'总价：' if zh else 'Total: '}$12,820.51</div>
+            </div>
+            <div class="card" style="padding:14px;background:var(--bg);border-color:rgba(10,123,104,0.35)">
+              <div style="font-size:12px;color:var(--accent);font-weight:700">{'FOB 装运港船上交货报价' if zh else 'FOB Origin Port Quote'}</div>
+              <div id="fqOutFobUnit" style="font-size:24px;font-weight:800;margin-top:4px;color:var(--accent)">$6.70 <span style="font-size:13px;font-weight:600;color:var(--muted)">/ pc</span></div>
+              <div id="fqOutFobTotal" style="font-size:13px;color:var(--muted);margin-top:4px">{'总价：' if zh else 'Total: '}$13,390.31</div>
+            </div>
+            <div class="card" style="padding:14px;background:var(--bg);border-color:rgba(37,99,235,0.32)">
+              <div style="font-size:12px;color:#1d4ed8;font-weight:700">{'CIF 目的港到岸报价' if zh else 'CIF Destination Port Quote'}</div>
+              <div id="fqOutCifUnit" style="font-size:24px;font-weight:800;margin-top:4px;color:#1d4ed8">$7.44 <span style="font-size:13px;font-weight:600;color:var(--muted)">/ pc</span></div>
+              <div id="fqOutCifTotal" style="font-size:13px;color:var(--muted);margin-top:4px">{'总价：' if zh else 'Total: '}$14,889.45</div>
+            </div>
+            <div class="card" style="padding:14px;background:#f0fdf4;border-color:#bbf7d0">
+              <div style="font-size:12px;color:#166534;font-weight:700">{'预计毛利润与净毛利率' if zh else 'Estimated Gross Profit &amp; Margin'}</div>
+              <div id="fqOutProfit" style="font-size:22px;font-weight:800;margin-top:4px;color:#15803d">$2,945.87</div>
+              <div id="fqOutMarginSub" style="font-size:12.5px;color:#166534;margin-top:4px">{'约 ¥21,210 · FOB 22.0% / CIF 19.8%' if zh else '≈ ¥21,210 · FOB 22.0% / CIF 19.8%'}</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+            <h3 style="margin:0;font-size:19px">{'逐项报价拆解明细表（可直接发给海外买家核对）' if zh else 'Line-by-Line Export Quote Breakdown'}</h3>
+            <button type="button" class="btn btn-primary btn-sm" id="fqCopyBtn">📋 {'一键复制报价明细' if zh else 'Copy Quote Breakdown'}</button>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'报价项目 / 术语' if zh else 'Line Item / Incoterm'}</th>
+                  <th>{'单件折算（USD）' if zh else 'Unit (USD)'}</th>
+                  <th>{'整单合计（USD）' if zh else 'Total (USD)'}</th>
+                  <th>{'折合人民币（CNY）' if zh else 'Equivalent (CNY)'}</th>
+                  <th>{'说明与公式' if zh else 'Notes &amp; Formula'}</th>
+                </tr>
+              </thead>
+              <tbody id="fqBreakdownBody">
+                <tr><td><strong>{'工厂 EXW 成本' if zh else 'EXW Factory Cost'}</strong></td><td>$5.00</td><td>$10,000.00</td><td>¥72,000</td><td>{'单价 x 数量 / 汇率' if zh else 'Unit Cost x Qty / FX'}</td></tr>
+                <tr><td><strong>{'EXW 对外报价' if zh else 'EXW Quoted Price'}</strong></td><td>$6.41</td><td>$12,820.51</td><td>¥92,308</td><td>{'EXW 成本 / (1 - 22.0%)' if zh else 'EXW Cost / (1 - 22.0%)'}</td></tr>
+                <tr><td>{'中国本地拖车与港杂费' if zh else 'China Local Port &amp; Trucking'}</td><td>$0.22</td><td>$444.44</td><td>¥3,200</td><td>{'内陆拖车 + 报关 + THC + DOC' if zh else 'Trucking + Customs + THC + DOC'}</td></tr>
+                <tr><td><strong>{'FOB 对外报价（装运港）' if zh else 'FOB Quoted Price (Origin Port)'}</strong></td><td><strong>$6.70</strong></td><td><strong>$13,390.31</strong></td><td><strong>¥96,410</strong></td><td>{'(EXW 成本 + 港杂) / (1 - 22.0%)' if zh else '(EXW + Local Port) / (1 - 22.0%)'}</td></tr>
+                <tr><td>{'国际海运 / 空运费' if zh else 'Ocean / Air Freight'}</td><td>$0.73</td><td>$1,450.00</td><td>¥10,440</td><td>{'主程运费（实报实销）' if zh else 'Main carriage freight pass-through'}</td></tr>
+                <tr><td>{'CFR 成本加运费' if zh else 'CFR (Cost &amp; Freight)'}</td><td>$7.42</td><td>$14,840.31</td><td>¥106,850</td><td>{'FOB + 国际运费' if zh else 'FOB + International Freight'}</td></tr>
+                <tr><td>{'海运保险费（110% CIF）' if zh else 'Marine Insurance (110% CIF)'}</td><td>$0.02</td><td>$49.14</td><td>¥354</td><td>{'CIF x 110% x 0.30%' if zh else 'CIF x 110% x 0.30%'}</td></tr>
+                <tr><td><strong>{'CIF 对外报价（目的港）' if zh else 'CIF Quoted Price (Dest. Port)'}</strong></td><td><strong>$7.44</strong></td><td><strong>$14,889.45</strong></td><td><strong>¥107,204</strong></td><td>{'CFR / (1 - 1.10 x 0.30%)' if zh else 'CFR / (1 - 1.10 x 0.30%)'}</td></tr>
+                <tr><td><strong>{'预计毛利润（FOB/CIF）' if zh else 'Estimated Gross Profit'}</strong></td><td><strong>$1.47</strong></td><td><strong>$2,945.87</strong></td><td><strong>¥21,210</strong></td><td>{'FOB 22.0% · CIF 19.8% 净毛利率' if zh else 'FOB 22.0% · CIF 19.8% net margin'}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">{'公式说明：FOB = (EXW 成本 + 本地港杂) / (1 - 目标毛利率)；CFR = FOB + 国际运费；CIF = CFR / (1 - 1.10 x 保险费率)。运费与保险按实报实销计入 CIF 报价，确保卖方毛利润在 FOB 与 CIF 下保持透明可控。' if zh else 'Formula reference: FOB = (EXW Cost + China Port Fees) / (1 - Target Margin); CFR = FOB + Freight; CIF = CFR / (1 - 1.10 x Insurance Rate). Freight and insurance are passed through at cost so exporter dollar profit remains transparent across FOB and CIF.'}</p>
+          <noscript><p style="margin:10px 0 0;font-size:13px;color:var(--muted)">{'当前未启用 JavaScript，上方表格已为您展示默认算例（单价 ¥36、数量 2,000 件、港杂 ¥3,200、运费 $1,450、保险 0.30% x 110%、汇率 7.20、毛利 22%）的完整 EXW/FOB/CIF 核算明细。' if zh else 'JavaScript is disabled. The table above displays the pre-calculated default example (CNY 36/unit, 2,000 units, CNY 3,200 port fees, $1,450 freight, 0.30% x 110% insurance, 7.20 FX, 22% margin).'}</p></noscript>
+        </div>
+
+        <script>
+        (function() {{
+          var root = document.getElementById('bnQuoteCalc');
+          if (!root) return;
+          var zh = root.getAttribute('data-zh') === '1';
+          var elCost = document.getElementById('fqUnitCost');
+          var elQty = document.getElementById('fqQty');
+          var elPort = document.getElementById('fqLocalPort');
+          var elFreight = document.getElementById('fqFreight');
+          var elIns = document.getElementById('fqInsRate');
+          var elFx = document.getElementById('fqFx');
+          var elMargin = document.getElementById('fqMargin');
+          var outExwU = document.getElementById('fqOutExwUnit');
+          var outExwT = document.getElementById('fqOutExwTotal');
+          var outFobU = document.getElementById('fqOutFobUnit');
+          var outFobT = document.getElementById('fqOutFobTotal');
+          var outCifU = document.getElementById('fqOutCifUnit');
+          var outCifT = document.getElementById('fqOutCifTotal');
+          var outProfit = document.getElementById('fqOutProfit');
+          var outMarginSub = document.getElementById('fqOutMarginSub');
+          var tbody = document.getElementById('fqBreakdownBody');
+          var copyBtn = document.getElementById('fqCopyBtn');
+          var lastSummary = '';
+
+          var presets = {{
+            fcl: {{ cost: 36, qty: 2000, port: 3200, freight: 1450, ins: 0.30, fx: 7.20, margin: 22 }},
+            lcl: {{ cost: 58, qty: 500, port: 1650, freight: 480, ins: 0.30, fx: 7.20, margin: 25 }},
+            air: {{ cost: 115, qty: 300, port: 950, freight: 1850, ins: 0.35, fx: 7.20, margin: 28 }},
+            oem: {{ cost: 18.5, qty: 10000, port: 4800, freight: 2600, ins: 0.25, fx: 7.20, margin: 18 }}
+          }};
+
+          function fmtUsd(n) {{
+            return '$' + Number(n || 0).toLocaleString('en-US', {{ minimumFractionDigits: 2, maximumFractionDigits: 2 }});
+          }}
+          function fmtCny(n) {{
+            return '¥' + Math.round(Number(n || 0)).toLocaleString('en-US');
+          }}
+          function clamp(v, lo, hi, fb) {{
+            var n = parseFloat(v);
+            if (!isFinite(n)) return fb;
+            return Math.min(hi, Math.max(lo, n));
+          }}
+
+          function recalc() {{
+            var unitCostCny = clamp(elCost.value, 0.01, 10000000, 36);
+            var qty = Math.round(clamp(elQty.value, 1, 100000000, 2000));
+            var localPortCny = clamp(elPort.value, 0, 10000000, 3200);
+            var freightUsd = clamp(elFreight.value, 0, 10000000, 1450);
+            var insRatePct = clamp(elIns.value, 0, 10, 0.30);
+            var fx = clamp(elFx.value, 0.1, 100, 7.20);
+            var marginPct = clamp(elMargin.value, 0, 85, 22);
+
+            var m = marginPct / 100;
+            var denom = Math.max(0.05, 1 - m);
+            var exwCostCny = unitCostCny * qty;
+            var exwCostUsd = exwCostCny / fx;
+            var exwTotalUsd = exwCostUsd / denom;
+            var exwUnitUsd = exwTotalUsd / qty;
+
+            var localPortUsd = localPortCny / fx;
+            var fobCostUsd = exwCostUsd + localPortUsd;
+            var fobTotalUsd = fobCostUsd / denom;
+            var fobUnitUsd = fobTotalUsd / qty;
+            var grossProfitUsd = fobTotalUsd - fobCostUsd;
+            var grossProfitCny = grossProfitUsd * fx;
+
+            var cfrTotalUsd = fobTotalUsd + freightUsd;
+            var insFactor = 1.10 * (insRatePct / 100);
+            var cifTotalUsd = cfrTotalUsd / Math.max(0.5, 1 - insFactor);
+            var cifUnitUsd = cifTotalUsd / qty;
+            var insUsd = cifTotalUsd - cfrTotalUsd;
+            var cifMarginPct = cifTotalUsd > 0 ? (grossProfitUsd / cifTotalUsd) * 100 : 0;
+
+            var unitSuffix = ' <span style="font-size:13px;font-weight:600;color:var(--muted)">/ pc</span>';
+            outExwU.innerHTML = fmtUsd(exwUnitUsd) + unitSuffix;
+            outExwT.textContent = (zh ? '总价：' : 'Total: ') + fmtUsd(exwTotalUsd);
+            outFobU.innerHTML = fmtUsd(fobUnitUsd) + unitSuffix;
+            outFobT.textContent = (zh ? '总价：' : 'Total: ') + fmtUsd(fobTotalUsd);
+            outCifU.innerHTML = fmtUsd(cifUnitUsd) + unitSuffix;
+            outCifT.textContent = (zh ? '总价：' : 'Total: ') + fmtUsd(cifTotalUsd);
+            outProfit.textContent = fmtUsd(grossProfitUsd);
+            outMarginSub.textContent = (zh ? '约 ' : '≈ ') + fmtCny(grossProfitCny) + ' · FOB ' + marginPct.toFixed(1) + '% / CIF ' + cifMarginPct.toFixed(1) + '%';
+
+            var rows = [
+              [zh ? '工厂 EXW 成本' : 'EXW Factory Cost', exwCostUsd / qty, exwCostUsd, exwCostCny, zh ? '单价 x 数量 / 汇率' : 'Unit Cost x Qty / FX', false],
+              [zh ? 'EXW 对外报价' : 'EXW Quoted Price', exwUnitUsd, exwTotalUsd, exwTotalUsd * fx, (zh ? 'EXW 成本 / (1 - ' : 'EXW Cost / (1 - ') + marginPct.toFixed(1) + '%)', true],
+              [zh ? '中国本地拖车与港杂费' : 'China Local Port & Trucking', localPortUsd / qty, localPortUsd, localPortCny, zh ? '内陆拖车 + 报关 + THC + DOC' : 'Trucking + Customs + THC + DOC', false],
+              [zh ? 'FOB 对外报价（装运港）' : 'FOB Quoted Price (Origin Port)', fobUnitUsd, fobTotalUsd, fobTotalUsd * fx, (zh ? '(EXW 成本 + 港杂) / (1 - ' : '(EXW + Local Port) / (1 - ') + marginPct.toFixed(1) + '%)', true],
+              [zh ? '国际海运 / 空运费' : 'Ocean / Air Freight', freightUsd / qty, freightUsd, freightUsd * fx, zh ? '主程运费（实报实销）' : 'Main carriage freight pass-through', false],
+              [zh ? 'CFR 成本加运费' : 'CFR (Cost & Freight)', cfrTotalUsd / qty, cfrTotalUsd, cfrTotalUsd * fx, zh ? 'FOB + 国际运费' : 'FOB + International Freight', false],
+              [zh ? '海运保险费（110% CIF）' : 'Marine Insurance (110% CIF)', insUsd / qty, insUsd, insUsd * fx, 'CIF x 110% x ' + insRatePct.toFixed(2) + '%', false],
+              [zh ? 'CIF 对外报价（目的港）' : 'CIF Quoted Price (Dest. Port)', cifUnitUsd, cifTotalUsd, cifTotalUsd * fx, 'CFR / (1 - 1.10 x ' + insRatePct.toFixed(2) + '%)', true],
+              [zh ? '预计毛利润（FOB/CIF）' : 'Estimated Gross Profit', grossProfitUsd / qty, grossProfitUsd, grossProfitCny, 'FOB ' + marginPct.toFixed(1) + '% · CIF ' + cifMarginPct.toFixed(1) + (zh ? '% 净毛利率' : '% net margin'), true]
+            ];
+
+            var html = '';
+            for (var i = 0; i < rows.length; i++) {{
+              var r = rows[i];
+              var s = r[5] ? '<strong>' : '';
+              var e = r[5] ? '</strong>' : '';
+              html += '<tr><td>' + s + r[0] + e + '</td><td>' + s + fmtUsd(r[1]) + e + '</td><td>' + s + fmtUsd(r[2]) + e + '</td><td>' + s + fmtCny(r[3]) + e + '</td><td>' + r[4] + '</td></tr>';
+            }}
+            tbody.innerHTML = html;
+
+            if (zh) {{
+              lastSummary = [
+                '外贸出口报价明细（Incoterms 2020）',
+                '数量：' + qty.toLocaleString('en-US') + ' 件 | 汇率：1 USD = ' + fx.toFixed(2) + ' CNY',
+                '----------------------------------------',
+                'EXW 工厂交货：' + fmtUsd(exwUnitUsd) + ' / 件（总价 ' + fmtUsd(exwTotalUsd) + '）',
+                'FOB 装运港船上交货：' + fmtUsd(fobUnitUsd) + ' / 件（总价 ' + fmtUsd(fobTotalUsd) + '）',
+                'CIF 目的港到岸价：' + fmtUsd(cifUnitUsd) + ' / 件（总价 ' + fmtUsd(cifTotalUsd) + '）',
+                '  - 国际运费：' + fmtUsd(freightUsd),
+                '  - 海运保险（110% CIF x ' + insRatePct.toFixed(2) + '%）：' + fmtUsd(insUsd),
+                '内部毛利参考：' + fmtUsd(grossProfitUsd) + '（约 ' + fmtCny(grossProfitCny) + '，FOB 毛利率 ' + marginPct.toFixed(1) + '% / CIF 净毛利率 ' + cifMarginPct.toFixed(1) + '%）',
+                '由 BuyerNova 免费外贸报价计算器生成：https://buyernova.com/zh/tools/export-quote-fob-cif-calculator'
+              ].join('\\n');
+            }} else {{
+              lastSummary = [
+                'Export Quote Breakdown (Incoterms 2020)',
+                'Quantity: ' + qty.toLocaleString('en-US') + ' units | FX Rate: 1 USD = ' + fx.toFixed(2) + ' CNY',
+                '----------------------------------------',
+                'EXW (Ex Works): ' + fmtUsd(exwUnitUsd) + ' / unit (Total: ' + fmtUsd(exwTotalUsd) + ')',
+                'FOB (Free On Board): ' + fmtUsd(fobUnitUsd) + ' / unit (Total: ' + fmtUsd(fobTotalUsd) + ')',
+                'CIF (Cost, Insurance & Freight): ' + fmtUsd(cifUnitUsd) + ' / unit (Total: ' + fmtUsd(cifTotalUsd) + ')',
+                '  - Ocean/Air Freight: ' + fmtUsd(freightUsd),
+                '  - Marine Insurance (110% CIF x ' + insRatePct.toFixed(2) + '%): ' + fmtUsd(insUsd),
+                'Internal Margin Reference: ' + fmtUsd(grossProfitUsd) + ' (' + fmtCny(grossProfitCny) + ', FOB ' + marginPct.toFixed(1) + '% / CIF ' + cifMarginPct.toFixed(1) + '%)',
+                'Calculated with BuyerNova Free Export Quote Calculator: https://buyernova.com/tools/export-quote-fob-cif-calculator'
+              ].join('\\n');
+            }}
+          }}
+
+          [elCost, elQty, elPort, elFreight, elIns, elFx, elMargin].forEach(function(inp) {{
+            inp.addEventListener('input', recalc);
+            inp.addEventListener('change', recalc);
+          }});
+
+          var presetBtns = root.querySelectorAll('[data-fq-preset]');
+          for (var j = 0; j < presetBtns.length; j++) {{
+            presetBtns[j].addEventListener('click', function() {{
+              var p = presets[this.getAttribute('data-fq-preset')];
+              if (!p) return;
+              elCost.value = p.cost;
+              elQty.value = p.qty;
+              elPort.value = p.port;
+              elFreight.value = p.freight;
+              elIns.value = p.ins;
+              elFx.value = p.fx;
+              elMargin.value = p.margin;
+              recalc();
+            }});
+          }}
+
+          copyBtn.addEventListener('click', function() {{
+            if (!lastSummary) recalc();
+            var doneLabel = zh ? '✅ 已复制报价明细' : '✅ Quote Breakdown Copied';
+            var origLabel = zh ? '📋 一键复制报价明细' : '📋 Copy Quote Breakdown';
+            function showDone() {{
+              copyBtn.textContent = doneLabel;
+              setTimeout(function() {{ copyBtn.textContent = origLabel; }}, 2200);
+            }}
+            if (navigator.clipboard && navigator.clipboard.writeText) {{
+              navigator.clipboard.writeText(lastSummary).then(showDone, function() {{
+                var ta = document.createElement('textarea');
+                ta.value = lastSummary;
+                document.body.appendChild(ta);
+                ta.select();
+                try {{ document.execCommand('copy'); }} catch (e) {{}}
+                document.body.removeChild(ta);
+                showDone();
+              }});
+            }} else {{
+              var ta = document.createElement('textarea');
+              ta.value = lastSummary;
+              document.body.appendChild(ta);
+              ta.select();
+              try {{ document.execCommand('copy'); }} catch (e) {{}}
+              document.body.removeChild(ta);
+              showDone();
+            }}
+          }});
+
+          recalc();
+        }})();
+        </script>
+
+        <div class="card" style="margin-top:26px">
+          <span class="card-badge">📘 {'INCOTERMS 2020 买卖双方责任速查' if zh else 'INCOTERMS 2020 RESPONSIBILITY MATRIX'}</span>
+          <h2 style="margin:10px 0 12px;font-size:22px">{'EXW vs FOB vs CIF 成本、风险与清关责任对照表' if zh else 'EXW vs FOB vs CIF: Cost, Risk Transfer &amp; Customs Comparison'}</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'核对维度' if zh else 'Responsibility'}</th>
+                  <th>{'EXW（工厂交货）' if zh else 'EXW (Ex Works)'}</th>
+                  <th>{'FOB（装运港船上交货）' if zh else 'FOB (Free On Board)'}</th>
+                  <th>{'CIF（成本、保险加运费）' if zh else 'CIF (Cost, Insurance &amp; Freight)'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>{'风险转移点' if zh else 'Risk Transfer Point'}</strong></td><td>{'卖方工厂/仓库交货时' if zh else 'At seller factory/warehouse'}</td><td>{'起运港装船越过船舷后' if zh else 'Once loaded on board vessel at origin port'}</td><td>{'起运港装船越过船舷后（注意：非目的港）' if zh else 'Once loaded on board vessel at origin port'}</td></tr>
+                <tr><td><strong>{'中国内陆拖车与港杂' if zh else 'Origin Trucking &amp; Port Fees'}</strong></td><td>{'买方承担' if zh else 'Buyer pays'}</td><td>{'卖方承担' if zh else 'Seller pays'}</td><td>{'卖方承担' if zh else 'Seller pays'}</td></tr>
+                <tr><td><strong>{'中国出口报关与单证' if zh else 'Export Customs Clearance'}</strong></td><td>{'买方负责（实务常需卖方协助）' if zh else 'Buyer (often needs seller assistance)'}</td><td>{'卖方负责' if zh else 'Seller handles'}</td><td>{'卖方负责' if zh else 'Seller handles'}</td></tr>
+                <tr><td><strong>{'国际海运主程运费' if zh else 'Main Ocean Freight'}</strong></td><td>{'买方订舱并支付' if zh else 'Buyer books &amp; pays'}</td><td>{'买方指定货代并支付' if zh else 'Buyer nominates forwarder &amp; pays'}</td><td>{'卖方订舱并支付至目的港' if zh else 'Seller books &amp; pays to destination port'}</td></tr>
+                <tr><td><strong>{'海运货物保险（110%）' if zh else 'Marine Cargo Insurance (110%)'}</strong></td><td>{'无强制（买方自理）' if zh else 'Optional (Buyer arranges)'}</td><td>{'无强制（买方自理）' if zh else 'Optional (Buyer arranges)'}</td><td>{'卖方必须按 110% CIF 投保最低险别' if zh else 'Seller must insure min. 110% of CIF value'}</td></tr>
+                <tr><td><strong>{'目的港清关、关税与提货' if zh else 'Import Customs &amp; Duties'}</strong></td><td>{'买方承担' if zh else 'Buyer pays'}</td><td>{'买方承担' if zh else 'Buyer pays'}</td><td>{'买方承担' if zh else 'Buyer pays'}</td></tr>
+                <tr><td><strong>{'最适用外贸场景' if zh else 'Best B2B Export Use Case'}</strong></td><td>{'海外买家有中国驻地货代集货拼箱' if zh else 'Buyer consolidates multiple China factories'}</td><td>{'成熟 B2B 进口商/批发商最常用标准条款' if zh else 'Standard term for experienced B2B importers'}</td><td>{'首次合作中小买家、希望直接评估到港价' if zh else 'First-time buyers wanting landed port visibility'}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">{'提示：依据 ICC Incoterms 2020，FOB 与 CIF 仅适用于海运及内河水运；若走空运或多式联运集装箱，合同条款中建议使用 FCA、CPT 或 CIP，本计算器的运费与 110% 保险核算逻辑同样适用。' if zh else 'Note: Under ICC Incoterms 2020, FOB and CIF apply strictly to sea and inland waterway transport. For air freight or containerized multimodal shipments, use FCA, CPT, or CIP in contracts (the same freight and 110% insurance math applies).'}</p>
+        </div>
+
+        <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.3);background:linear-gradient(135deg,rgba(16,185,129,0.05),rgba(15,23,42,0.02))">
+          <span class="card-badge">🚀 {'下一步：把报价单沉淀到本机私有外贸 CRM' if zh else 'NEXT STEP · SAVE QUOTES IN YOUR LOCAL-FIRST EXPORT CRM'}</span>
+          <h2 style="margin:10px 0 8px;font-size:21px">{'算好 FOB/CIF 报价后，用 BuyerNova 找到更多海外进口商并把历史报价锁在自己电脑上' if zh else 'Ready to quote overseas buyers? Research 24-language importers and keep every quote local.'}</h2>
+          <p style="margin:0 0 16px;font-size:14.5px;line-height:1.65;color:var(--ink-2)">{'BuyerNova 桌面端将 24 语种买家官网研究、本机 MX/SMTP 邮箱核验、30 封/天保守升温发信与本地 SQLite 客户/报价档案整合在一台 Mac/Windows 电脑上，绝不上传您的客户名单与报价底价。新机免注册试搜 3 次，24 小时体验卡仅 ¥39（$9，48 小时内升年卡全额抵扣）<!-- kb:BN-F-0014 BN-F-0019 -->。' if zh else 'BuyerNova Desktop combines 24-language importer research, local MX/SMTP verification, 30/day (+10/week) outreach pacing, and a local SQLite CRM on your own Mac or Windows PC. Your buyer list and factory pricing never leave your machine. Start with 3 free sandbox searches or a $9 24-Hour Sprint Pass credited in full within 48h<!-- kb:BN-F-0014 BN-F-0019 -->.'}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载 BuyerNova（试搜 3 次）→' if zh else 'Download BuyerNova Free (3 Searches) →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看 ¥39 体验卡与年卡方案 →' if zh else 'View $9 Trial &amp; $199/yr Pro Pricing →'}</a>
+          </div>
+          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与实战指南：' if zh else 'Related tools &amp; playbooks: '}<a href="{pfx}/docs/handle-b2b-export-price-objections-without-discounting-guide">{'外贸客户压价与不降价谈判手册' if zh else 'Handle Export Price Objections Without Discounting'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a> · <a href="{pfx}/tools/domain-health-checker">{'发件域名 DNS 健康体检' if zh else 'Domain DNS Health Checker'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></p>
+        </div>
+
+        <div style="margin-top:38px;max-width:860px">
+          <h2 style="margin:0 0 16px;font-size:24px">{'常见问题（FAQ）' if zh else 'Frequently Asked Questions'}</h2>
+          <div class="faq-list">{fq_faq_html}</div>
+        </div>
+      </div>
+    </section>"""
+
+        write_page(
+            "/tools/export-quote-fob-cif-calculator",
+            zh,
+            (
+                f"免费外贸 FOB/CIF/EXW 出口报价与毛利计算器 | {bname}"
+                if zh
+                else f"Free FOB, CIF & EXW Export Quote Calculator | {bname}"
+            ),
+            (
+                "零注册纯前端外贸出口报价计算器：实时核算 EXW、FOB、CIF 单价与总价、按 110% 投保加成计算海运保险、USD/CNY 汇率换算与毛利，支持一键复制专业报价明细。"
+                if zh
+                else "Free client-side EXW, FOB, and CIF export quote calculator with 110% marine insurance, USD/CNY FX conversion, gross margin, and 1-click quote copy."
+            ),
+            fq_body,
+            fq_schemas,
             active_nav="tools",
         )
 
@@ -9297,6 +9791,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [免费外贸邮箱 SPF & DMARC DNS 记录生成器 (ZH)]({site_url}/zh/tools/spf-dmarc-record-generator): 中文版一键合并多服务商 SPF 与 DMARC 记录生成工具，含 Cloudflare/DNSPod/阿里云配置清单与 RFC 7208 10 次查询预警。",
         f"- [Free B2B Cold Email Safe Ramp-Up Schedule Calculator (EN)]({site_url}/tools/ramp-up-calculator): Zero-login client-side 6-week warm-up schedule planner for 1-10 corporate mailboxes (30/day start, +10/week, 100-150/day ceiling) with <=3% recovery and <=5% hard-bounce pause guardrails.",
         f"- [免费 B2B 开发信安全养号排期计算器 (ZH)]({site_url}/zh/tools/ramp-up-calculator): 中文版纯前端 6 周外贸开发信安全爬坡排期计算器（1-10 邮箱、30/天起步、每周 +10、<=3% 恢复 / <=5% 硬退信熔断）。",
+        f"- [Free FOB / CIF / EXW Export Quote & Landed Margin Calculator (EN)]({site_url}/tools/export-quote-fob-cif-calculator): Zero-login client-side Incoterms 2020 export quote calculator computing EXW, FOB, and CIF unit/total prices, 110% CIF marine insurance, USD/CNY FX conversion, and gross margin with 1-click quote copy.",
+        f"- [免费外贸 FOB / CIF / EXW 出口报价与毛利计算器 (ZH)]({site_url}/zh/tools/export-quote-fob-cif-calculator): 中文版纯前端 Incoterms 2020 外贸报价计算器，实时核算 EXW/FOB/CIF 单价与总价、110% 投保加成海运险、USD/CNY 汇率换算与毛利，支持一键复制报价单明细。",
         "",
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],

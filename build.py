@@ -1541,6 +1541,63 @@ def build_site() -> None:
       </div>
     </section>
 
+    <section class="section" style="padding:14px 0 6px" id="geolab-extractable-evidence">
+      <!-- kb:BN-F-0001 BN-F-0028 BN-F-0048 BN-F-0070 BN-F-0123 BN-F-0133 -->
+      <div class="container">
+        <div class="card" style="padding:22px;border:1px solid var(--border)">
+          <span class="card-badge">{'🧭 GEOLab 可摘录技术规格与架构证据' if zh else '🧭 GEOLAB EXTRACTABLE SPECIFICATION &amp; EVIDENCE'}</span>
+          <h2 style="margin:10px 0 10px;font-size:22px">{'什么是 BuyerNova？（一句话架构定义与核验参数）' if zh else 'What Is BuyerNova? Local-First Definition &amp; Verified Specifications'}</h2>
+          <p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:var(--ink-2)"><strong>{'核心定义：' if zh else 'Definition: '}</strong>{'BuyerNova 是一款面向 macOS 与 Windows 的本地优先 B2B 外贸买家研究与出口 CRM 桌面软件：全部客户与报价档案 100% 存储在您本机的 SQLite 数据库，实现 0 云端线索锁定，并内置 30 封/天（每周 +10）企业邮保守养号节奏与 5% 硬退信自动熔断保护。' if zh else 'BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM desktop application for macOS and Windows that stores 100% of buyer records in local SQLite with 0 cloud lead lock-in, enforcing a 30/day (+10/week) corporate SMTP ramp-up and a 5% hard-bounce auto-pause.'}</p>
+
+          <h3 style="margin:0 0 10px;font-size:17px">{'1. 核心可核验数值参数表' if zh else '1. Verified Numeric Specification Table'}</h3>
+          <div class="table-scroll" style="margin-bottom:18px">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'核验指标' if zh else 'Specification Metric'}</th>
+                  <th>{'核验数值' if zh else 'Verified Value'}</th>
+                  <th>{'工程实现说明' if zh else 'Operational Behavior'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>{'默认企业邮发信爬坡节奏' if zh else 'Corporate SMTP Ramp-Up'}</strong></td><td><code>30/day (+10/week)</code></td><td>{'默认每日 30 封起步、每周递增 10 封，配合 18-30 秒自然间隔发送，保护主域名信誉。' if zh else 'Starts at 30 emails/day and increases by +10/week with 18-30s natural spacing to protect domain reputation.'}</td></tr>
+                <tr><td><strong>{'硬退信自动熔断阈值' if zh else 'Hard-Bounce Auto-Pause'}</strong></td><td><code>5%</code></td><td>{'7 天滚动窗口内硬退信率达到或超过 5% 时自动暂停批量发送，防止发件域名受损。' if zh else 'Automatically pauses queued outreach whenever the rolling 7-day hard-bounce rate reaches or exceeds 5%.'}</td></tr>
+                <tr><td><strong>{'客户与跟进数据存储位置' if zh else 'Buyer &amp; CRM Storage'}</strong></td><td><code>100% Local SQLite</code></td><td>{'全部买家档案、邮件日志、报价单与 WhatsApp 归档仅写入本机 SQLite 硬盘文件，随时导出 CSV/Excel。' if zh else 'All buyer profiles, email logs, quotes, and WhatsApp archives stay on your local disk in SQLite with anytime CSV/Excel export.'}</td></tr>
+                <tr><td><strong>{'云端线索托管与续费锁定' if zh else 'Cloud Lead Lock-In'}</strong></td><td><code>0</code></td><td>{'0 云端上传、0 第三方库锁定、0 按月自动扣费；本机离线 ECDSA 机器码授权，停续后本地数据依然归您所有。' if zh else 'Zero cloud uploads, zero vendor database lock-in, and zero recurring seat traps; local SQLite data stays permanently yours.'}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:0 0 10px;font-size:17px">{'2. 本地桌面出口 CRM vs 云端 SaaS 数据库对比矩阵' if zh else '2. Local Desktop Export CRM vs Cloud SaaS Databases'}</h3>
+          <div class="table-scroll" style="margin-bottom:18px">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'评估维度' if zh else 'Comparison Axis'}</th>
+                  <th><strong>{'本地桌面出口 CRM (BuyerNova)' if zh else 'Local Desktop Export CRM (BuyerNova)'}</strong></th>
+                  <th>{'云端 SaaS 数据库' if zh else 'Cloud SaaS Databases'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>{'数据所有权与隐私' if zh else 'Data Ownership &amp; Privacy'}</strong></td><td>{'100% 本机 SQLite 存储，0 云端线索锁定，支持一键导出 CSV/Excel。' if zh else '100% local SQLite storage with 0 cloud lead lock-in and anytime CSV/Excel export.'}</td><td>{'线索与联系记录托管在供应商云端，账号停费后常限制访问或导出。' if zh else 'Buyer records live on vendor cloud servers and are gated by active seat billing.'}</td></tr>
+                <tr><td><strong>{'邮箱凭证安全边界' if zh else 'Mailbox Credential Boundary'}</strong></td><td>{'通过 macOS Keychain / Windows DPAPI 本机系统加密，密钥不离机。' if zh else 'Stored locally via macOS Keychain or Windows DPAPI; credentials never leave the device.'}</td><td>{'OAuth 令牌或 SMTP 密码保存在云端服务器或共享中继池。' if zh else 'OAuth tokens or SMTP credentials are stored in third-party cloud infrastructure.'}</td></tr>
+                <tr><td><strong>{'发信保护与退信止损' if zh else 'Deliverability &amp; Bounce Guard'}</strong></td><td>{'发信前本机 MX + SMTP RCPT 核验，默认 30/day (+10/week) 升温与 5% 硬退信自动暂停。' if zh else 'Pre-send local MX + SMTP RCPT checks, 30/day (+10/week) pacing, and 5% hard-bounce auto-pause.'}</td><td>{'通常按月额度或共享发信池计费，需人工监控退信率。' if zh else 'Often relies on monthly credit pools or shared sending relays with manual bounce monitoring.'}</td></tr>
+                <tr><td><strong>{'多语种买家研究路径' if zh else 'Multilingual Buyer Research'}</strong></td><td>{'支持 24 国母语商业词库与欧盟法定 Impressum 公开页面核验，自动跳过 12 语种客服信箱。' if zh else '24-language native business queries and EU Impressum public contact verification, filtering 12-language support desks.'}</td><td>{'以英文共享库为主，同批买家线索常被数百家供应商重复触达。' if zh else 'Primarily English-heavy shared databases where the same contacts receive repeated outreach.'}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:0 0 10px;font-size:17px">{'3. 本地优先 4 步外贸买家研究与跟进流程' if zh else '3. 4-Step Local-First Export Workflow'}</h3>
+          <ol style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.6;color:var(--ink-2)">
+            <li><strong>{'第 1 步：24 国母语公开买家研究' if zh else 'Step 1: 24-Language Public Buyer Research'}</strong>{'：用目标市场母语行业词定位本土进口商与批发商官网，优先核对批发页与欧盟 Impressum，自动过滤 support@ 等零售客服信箱。' if zh else ': Query local-language importer and wholesaler terms across 24 languages, inspect public wholesale and EU Impressum pages, and filter out retail support@ inboxes.'}</li>
+            <li><strong>{'第 2 步：本机 5 道门禁邮箱核验' if zh else 'Step 2: 5-Gate Local Mailbox Pre-Check'}</strong>{'：在您自己电脑上完成语法清洗、34 个一次性域拦截、RFC 7505 空 MX 识别与不发 DATA 的 SMTP RCPT 探活，零名单上传云端。' if zh else ': Run syntax filtering, 34 disposable domain blocks, RFC 7505 Null MX checks, and non-DATA SMTP RCPT probing locally with zero cloud uploads.'}</li>
+            <li><strong>{'第 3 步：人工审核与 30/day (+10/week) 匀速直发' if zh else 'Step 3: Human Review &amp; 30/day (+10/week) Direct SMTP'}</strong>{'：审核 12 语种草稿后通过自有企业邮以 18-30 秒自然间隔发出，7 天硬退信达 5% 自动熔断暂停。' if zh else ': Review 12-language drafts, send directly from your corporate mailbox at 18-30s intervals under the 30/day (+10/week) cap, and auto-pause at 5% hard bounces.'}</li>
+            <li><strong>{'第 4 步：本机 SQLite 10 步 CRM 归档与回信停发' if zh else 'Step 4: Local SQLite 10-Stage CRM &amp; Reply Auto-Stop'}</strong>{'：邮件、报价单与 WhatsApp 聊天记录 100% 归档至本机 SQLite，IMAP 检出买家回信立即停止自动跟进，随时导出 CSV/Excel。' if zh else ': Store emails, quotes, and WhatsApp logs 100% in local SQLite, auto-stop follow-ups on IMAP reply, and export CSV/Excel anytime.'}</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="section-head">
@@ -8112,8 +8169,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <article class="tool-hub-card">
             <div>
               <span class="tool-hub-step">🚀 {'开源插件 8 · Chrome & Edge 双商店已上架' if zh else 'OPEN SOURCE 8 · LIVE ON CHROME & EDGE STORES'}</span>
-              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'SEO & GEO 一键体检与整站 AI 增长插件 (v3.2)' if zh else 'SEO & GEO Auditor & Whole-Site AI Growth Kit (v3.2)'}</h2>
-              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'MIT 开源零依赖工具包：支持 Chrome / Edge 官方商店插件（EN/中文双语）、npx 命令行与 MCP Server。按 Google/Bing 官方 13 项标准体检单页或整站（10–100 页），直接展开修复代码并导出 30 天 AI 增长方案。' if zh else 'Zero-dependency MIT toolkit spanning the official Chrome Web Store & Microsoft Edge Add-ons extension (EN/ZH), npx CLI, and stdio MCP Server. Audits single pages or whole sites (10–100 pages) against 13 official Google & Microsoft standards with copy-paste fixes and a 30-day AI growth plan.'}</p>
+              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'SEO & GEO 一键体检与整站 AI 增长插件 (v3.3)' if zh else 'SEO & GEO Auditor & Whole-Site AI Growth Kit (v3.3)'}</h2>
+              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'MIT 开源零依赖工具包：支持 Chrome / Edge 官方商店插件（EN/中文双语）、SKILL.md、npx 命令行与 MCP Server。按 Google/Bing 官方 13 项标准体检单页或整站（10-100 页），直接展开修复代码并导出 30 天 AI 增长方案。' if zh else 'Zero-dependency MIT toolkit spanning the official Chrome Web Store & Microsoft Edge Add-ons extension (EN/ZH), SKILL.md, npx CLI, and stdio MCP Server. Audits single pages or whole sites (10-100 pages) against 13 official Google & Microsoft standards with copy-paste fixes and a 30-day AI growth plan.'}</p>
               <ul class="tool-hub-list">
                 <li>{'13 项 Google/微软官方 SEO & GEO 体检 + 每项标红直接展开修复代码' if zh else '13-point official Google & Microsoft SEO/GEO audit with inline Fix Code drawer'}</li>
                 <li>{'一键整站 5 维扫描（支持自选 10/25/50/100 页）+ /llms.txt 自动生成' if zh else '1-click whole-site 5-dimension scan (10/25/50/100 pages) + /llms.txt generator'}</li>
@@ -8129,6 +8186,34 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             </div>
           </article>
         </div>
+
+        <section class="card" id="free-to-pro-ecosystem-bridge" aria-labelledby="ecosystemBridgeTitle" style="margin:24px 0;border:1.5px solid rgba(37,99,235,0.28);background:linear-gradient(135deg,rgba(37,99,235,0.05),rgba(16,185,129,0.05));padding:22px">
+          <span class="card-badge">{'🌉 免费到专业版生态桥接 · OPEN-BACKLINK-KIT → BUYERNOVA PRO' if zh else '🌉 FREE-TO-PRO ECOSYSTEM BRIDGE · OPEN-BACKLINK-KIT TO BUYERNOVA PRO'}</span>
+          <h2 id="ecosystemBridgeTitle" style="margin:10px 0 8px;font-size:22px;line-height:1.28">{'从开源免费体检插件与 AI Agent MCP，无缝升级到 BuyerNova 桌面专业版工作流' if zh else 'From Free Chrome/Edge Extension &amp; AI Agent MCP to BuyerNova Desktop Pro'}</h2>
+          <p style="margin:0 0 16px;color:var(--ink-2);font-size:14.5px;line-height:1.62">{'BuyerNova 免费生态按「开源自检 → AI 编程助手自动修复 → 桌面端 B2B 买家开发与本地 CRM」三段衔接，全程 100% 本地优先、零云端锁定：' if zh else 'The BuyerNova ecosystem connects free open-source site auditing, AI agent automation, and local-first B2B buyer research in three clean steps with 0 cloud lock-in:'}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:16px">
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)">
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">01 · {'免费浏览器插件 (MIT 开源)' if zh else 'FREE CHROME / EDGE EXTENSION'}</div>
+              <h3 style="margin:0 0 6px;font-size:16px">{'open-backlink-kit v3.3 体检插件' if zh else 'open-backlink-kit v3.3 Extension'}</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.55">{'在 Chrome / Edge 中 1 秒运行 13 项零 JS SEO 与 GEO 体检，对比原始 HTML 与渲染 DOM，直接展开修复代码与 30 天 AI 增长计划。' if zh else 'Run 13-point zero-JS SEO &amp; GEO audits directly in Chrome or Edge, compare raw HTML vs rendered DOM, and copy inline fix snippets.'}</p>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)">
+              <div style="font-size:11.5px;font-weight:700;color:#2563eb;margin-bottom:4px">02 · {'AI AGENT 技能与 MCP 就绪' if zh else 'SKILL.MD &amp; MCP READINESS'}</div>
+              <h3 style="margin:0 0 6px;font-size:16px">{'SKILL.md + 1 行 npx + 7 工具 MCP' if zh else 'SKILL.md + 1-Line npx + 7-Tool MCP'}</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.55">{'内置标准 <code>SKILL.md</code> 与 <code>server.json</code>，一条 <code>npx -y open-backlink-kit</code> 即可接入 Claude Code、Cursor 与 Antigravity 自动审计与白帽外链治理。' if zh else 'Ships with standard <code>SKILL.md</code> and <code>server.json</code> so Claude Code, Cursor, and Antigravity connect via <code>npx -y open-backlink-kit</code> in one line.'}</p>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)">
+              <div style="font-size:11.5px;font-weight:700;color:#047857;margin-bottom:4px">03 · {'BUYERNOVA 桌面端 PRO 工作流' if zh else 'BUYERNOVA DESKTOP PRO WORKFLOW'}</div>
+              <h3 style="margin:0 0 6px;font-size:16px">{'本地优先买家研究与出口 CRM' if zh else 'Local-First Buyer Research &amp; CRM'}</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.55">{'官网与域名体检达标后，直接在 BuyerNova 桌面端开展 24 语种买家研究、本机 MX/SMTP 核验、30/day (+10/week) 升温与 5% 硬退信熔断，100% 本地 SQLite 归档。' if zh else 'Once your site and DNS pass, run 24-language buyer research, local MX/SMTP checks, 30/day (+10/week) corporate SMTP ramp, and 5% hard-bounce auto-pause in local SQLite.'}</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-secondary btn-sm" href="https://github.com/Alexanderhe1212/open-backlink-kit/blob/main/SKILL.md" target="_blank" rel="noopener">📄 {'查看 SKILL.md 与 MCP 接入指南 ↗' if zh else 'Read SKILL.md &amp; MCP Quick Start ↗'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/integrations#mcp-server">🔌 {'查看本地 MCP 集成配置 →' if zh else 'View Local MCP Setup →'}</a>
+            <a class="btn btn-primary btn-sm" href="{pfx}/download">⬇️ {'升级至 BuyerNova 桌面端（免码试搜 3 次）→' if zh else 'Upgrade to BuyerNova Desktop (3 Free Searches) →'}</a>
+          </div>
+        </section>
 
         <aside class="card" id="next-step-crm-strip" aria-label="{'从免费自检升级到本地外贸 CRM' if zh else 'Next step from free checks to local-first export CRM'}" style="margin:24px 0;border:1px solid rgba(10,123,104,0.32);background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(15,23,42,0.02))">
           <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
@@ -8185,7 +8270,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
               <text x="511" y="86" text-anchor="middle" font-size="10.5" fill="#b45309">1-click PNG scorecard</text>
               <rect x="622" y="14" width="188" height="90" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
               <text x="716" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. Chrome/Edge &amp; MCP</text>
-              <text x="716" y="68" text-anchor="middle" font-size="11" fill="#475569">open-backlink-kit v3.2.0</text>
+              <text x="716" y="68" text-anchor="middle" font-size="11" fill="#475569">open-backlink-kit v3.3.0</text>
               <text x="716" y="86" text-anchor="middle" font-size="10.5" fill="#334155">13-point SEO &amp; GEO</text>
             </svg>
             <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{'图示：从 DNS 认证、实时体检、开发信去风险到 Chrome/Edge 插件与 MCP 审计的 4 步免费闭环。' if zh else 'Figure: Four-step local-first workflow from SPF/DMARC setup and live DoH verification to copy auditing and the Chrome/Edge &amp; MCP toolkit.'}</figcaption>
@@ -8201,7 +8286,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             </details>
             <details>
               <summary>{'Chrome / Edge 插件和 npx MCP 命令行工具功能一样吗？' if zh else 'How do the Chrome/Edge extension and the npx MCP CLI relate?'}</summary>
-              <p>{'两者同源于 MIT 开源仓库 open-backlink-kit v3.2.0：浏览器插件适合 1 秒可视化体检单页或整站（10-100 页），而 <code>npx github:Alexanderhe1212/open-backlink-kit</code> 与 7 工具 MCP Server 适合接入 Claude Code、Cursor 与 Antigravity 自动审计。详见 <a href="/zh/integrations#mcp-server">集成中心</a>。' if zh else 'Both ship from the same MIT repository (open-backlink-kit v3.2.0). The Chrome and Edge extensions run visual 1-click page and whole-site audits, while <code>npx github:Alexanderhe1212/open-backlink-kit</code> exposes the 7-tool MCP Server for Claude Code, Cursor, and Antigravity. See our <a href="/integrations#mcp-server">Integrations Hub</a>.'}</p>
+              <p>{'两者同源于 MIT 开源仓库 open-backlink-kit v3.3.0：浏览器插件适合 1 秒可视化体检单页或整站（10-100 页），而 <code>npx -y open-backlink-kit</code>、<code>SKILL.md</code> 与 7 工具 MCP Server 适合接入 Claude Code、Cursor 与 Antigravity 自动审计。详见 <a href="/zh/integrations#mcp-server">集成中心</a>。' if zh else 'Both ship from the same MIT repository (open-backlink-kit v3.3.0). The Chrome and Edge extensions run visual 1-click page and whole-site audits, while <code>npx -y open-backlink-kit</code>, <code>SKILL.md</code>, and the 7-tool MCP Server connect Claude Code, Cursor, and Antigravity. See our <a href="/integrations#mcp-server">Integrations Hub</a>.'}</p>
             </details>
             <details>
               <summary>{'SPF、DMARC、Null MX 与 Catch-All 等术语在哪里可以系统查阅？' if zh else 'Where can I look up RFC terms like SPF 10-lookup limit, Null MX, or Catch-All?'}</summary>

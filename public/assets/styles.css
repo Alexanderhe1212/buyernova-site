@@ -1986,6 +1986,231 @@ a.tools-funnel-item:hover {
   padding-top: 16px;
   border-top: 1px solid rgba(11, 13, 18, 0.08);
 }
+.bn-pw-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.bn-pw-card {
+  background: rgba(30, 41, 59, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.bn-pw-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bn-pw-card-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  margin-bottom: 3px;
+}
+.bn-pw-card-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #F8FAFC;
+  line-height: 1.3;
+}
+.bn-pw-kv {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bn-pw-kv > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+.bn-pw-kv > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.bn-pw-kv dt {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.bn-pw-kv dd {
+  margin: 0;
+  font-size: 13px;
+  color: #E2E8F0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bn-pw-kv code {
+  background: rgba(148, 163, 184, 0.16);
+  color: #93C5FD;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.bn-pw-inline-ok {
+  font-size: 11px;
+  font-weight: 700;
+  color: #34D399;
+}
+.bn-pw-privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #34D399;
+  background: rgba(16, 185, 129, 0.13);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  border-radius: 10px;
+  padding: 8px 11px;
+}
+.bn-pw-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bn-pw-subtab {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.85);
+  color: #CBD5E1;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.bn-pw-subtab:hover {
+  color: #FFFFFF;
+  border-color: rgba(148, 163, 184, 0.5);
+}
+.bn-pw-subtab.active {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34D399;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+.bn-pw-metrics-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.bn-pw-text-ok {
+  color: #34D399 !important;
+}
+.bn-pw-meter-card {
+  background: rgba(30, 41, 59, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bn-pw-meter-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bn-pw-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #CBD5E1;
+}
+.bn-pw-meter-head strong {
+  color: #F8FAFC;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.bn-pw-meter-bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+.bn-pw-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.bn-pw-meter-fill.ok {
+  background: linear-gradient(90deg, #10B981, #34D399);
+}
+.bn-pw-meter-fill.safe {
+  background: linear-gradient(90deg, #0EA5E9, #34D399);
+}
+.bn-pw-inbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.bn-pw-inbox-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+.bn-pw-inbox-item strong {
+  display: block;
+  font-size: 13px;
+  color: #F8FAFC;
+  margin-bottom: 2px;
+}
+.bn-pw-inbox-item p {
+  margin: 0;
+  font-size: 12px;
+  color: #94A3B8;
+  line-height: 1.4;
+}
+.bn-pw-incoterm-row {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  padding: 3px;
+}
+.bn-pw-incoterm-btn {
+  border: none;
+  background: transparent;
+  color: #CBD5E1;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.bn-pw-incoterm-btn.active {
+  background: #10B981;
+  color: #06281E;
+}
 .bn-pw-foot-note {
   font-size: 13.5px;
   color: var(--ink-2);
@@ -1996,12 +2221,17 @@ a.tools-funnel-item:hover {
   gap: 10px;
   flex-wrap: wrap;
 }
+@media (max-width: 960px) {
+  .bn-pw-split { grid-template-columns: 1fr; }
+  .bn-pw-metrics-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 820px) {
   .bn-pw-shell { padding: 16px; border-radius: 20px; }
-  .bn-pw-metrics { grid-template-columns: 1fr; }
+  .bn-pw-metrics, .bn-pw-metrics-4 { grid-template-columns: 1fr; }
   .bn-pw-tabs { border-radius: 16px; width: 100%; }
   .bn-pw-tab { flex: 1 1 auto; text-align: center; padding: 8px 12px; font-size: 12.5px; }
   .bn-pw-footer { flex-direction: column; align-items: flex-start; }
+  .bn-pw-inbox-item { flex-direction: column; }
 }
 
 /* 5-Day Export Outreach & Deliverability Playbook (EEC Lead Magnet) */

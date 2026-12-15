@@ -2069,6 +2069,7 @@ Reply "no" if this is not relevant and I will not follow up.`,
         const active = t.getAttribute('data-pw-tab') === key;
         t.classList.toggle('active', active);
         t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.setAttribute('tabindex', active ? '0' : '-1');
       });
       pwPanels.forEach((p) => {
         const active = p.getAttribute('data-pw-panel') === key;
@@ -2086,12 +2087,145 @@ Reply "no" if this is not relevant and I will not follow up.`,
         if (key) selectPwTab(key);
       });
       btn.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % pwTabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx + pwTabs.length - 1) % pwTabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = pwTabs.length - 1;
+        if (nextIdx < 0) return;
         e.preventDefault();
-        const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : pwTabs.length - 1)) % pwTabs.length;
         pwTabs[nextIdx].focus();
         const key = pwTabs[nextIdx].getAttribute('data-pw-tab');
         if (key) selectPwTab(key);
+      });
+    });
+
+    /* Tab 1: Interactive Sample Buyer Company Card */
+    const pwBuyers = {
+      de: {
+        company: 'Nordlicht Kerzen GmbH',
+        fit: isZh ? '匹配度 94%' : 'Fit 94%',
+        domain: 'nordlicht-kerzen.example',
+        email: 'einkauf@nordlicht-kerzen.example',
+        mx: 'MX + SMTP 250 OK',
+        market: isZh
+          ? '🇩🇪 德国 · 德语原生匹配（Impressum 法定采购页）'
+          : '🇩🇪 Germany · Native German (Impressum Buying Page)',
+      },
+      fr: {
+        company: 'Maison Solene Parfums',
+        fit: isZh ? '匹配度 91%' : 'Fit 91%',
+        domain: 'maison-solene.example',
+        email: 'achats@maison-solene.example',
+        mx: 'MX + SMTP 250 OK',
+        market: isZh
+          ? '🇫🇷 法国 · 法语原生匹配（Wholesale 批发合作页）'
+          : '🇫🇷 France · Native French (Wholesale Contact Page)',
+      },
+      nl: {
+        company: 'Kustlijn Cosmetics BV',
+        fit: isZh ? '匹配度 87%' : 'Fit 87%',
+        domain: 'kustlijn-cosmetics.example',
+        email: 'inkoop@kustlijn-cosmetics.example',
+        mx: 'MX + SMTP 250 OK',
+        market: isZh
+          ? '🇳🇱 荷兰 · 荷语原生匹配（B2B 采购入口页）'
+          : '🇳🇱 Netherlands · Native Dutch (B2B Portal Page)',
+      },
+    };
+    const pwBuyerBtns = Array.from(document.querySelectorAll('[data-pw-buyer]'));
+    pwBuyerBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-pw-buyer');
+        const data = key ? pwBuyers[key] : null;
+        if (!data) return;
+        pwBuyerBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        Object.keys(data).forEach((field) => {
+          const el = document.querySelector('[data-pw-field="' + field + '"]');
+          if (el) el.textContent = data[field];
+        });
+      });
+    });
+
+    /* Tab 2: Interactive Weekly Ramp-Up Deliverability Meter */
+    const pwWeeks = {
+      '1': { cap: '30/day (+10/week)', sent: 18, max: 30, pct: 50 },
+      '2': { cap: '40/day (+10/week)', sent: 26, max: 40, pct: 65 },
+      '3': { cap: '50/day (+10/week)', sent: 38, max: 50, pct: 76 },
+      '4': { cap: '60/day (+10/week)', sent: 52, max: 60, pct: 87 },
+    };
+    const pwWeekBtns = Array.from(document.querySelectorAll('[data-pw-week]'));
+    pwWeekBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-pw-week');
+        const data = key ? pwWeeks[key] : null;
+        if (!data) return;
+        pwWeekBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        const capEl = document.querySelector('[data-pw-ramp="cap"]');
+        const progEl = document.querySelector('[data-pw-ramp="progress-label"]');
+        const fillEl = document.querySelector('[data-pw-ramp="bar-fill"]');
+        const wrapEl = document.querySelector('[data-pw-ramp="bar-wrap"]');
+        if (capEl) capEl.textContent = data.cap;
+        if (progEl) {
+          progEl.textContent = isZh
+            ? data.sent + ' / ' + data.max + ' 封（间隔 18-30 秒自然抖动）'
+            : data.sent + ' / ' + data.max + ' sent (18-30s natural jitter)';
+        }
+        if (fillEl) fillEl.style.width = data.pct + '%';
+        if (wrapEl) wrapEl.setAttribute('aria-valuenow', String(data.pct));
+      });
+    });
+
+    /* Tab 3: Interactive 1-Click Quote Draft (FOB / CIF / DDP) */
+    const pwQuotes = {
+      FOB: {
+        title: isZh ? 'FOB 宁波 · 样单报价草稿' : 'FOB Ningbo · Sample Quote Draft',
+        route: 'Nordlicht Kerzen GmbH · FOB Ningbo Port',
+        price: '$4.80 / unit · MOQ 1,000',
+        scope: isZh
+          ? '18-22 天 · 含出厂包装与出口报关（不含海运）'
+          : '18-22 days · Factory export packing & customs clearance',
+      },
+      CIF: {
+        title: isZh ? 'CIF 汉堡 · 样单报价草稿' : 'CIF Hamburg · Sample Quote Draft',
+        route: 'Nordlicht Kerzen GmbH · CIF Hamburg Port',
+        price: '$5.35 / unit · MOQ 1,000',
+        scope: isZh
+          ? '32-36 天 · 含出口报关、海运费与货运保险'
+          : '32-36 days · Includes ocean freight & cargo insurance to Hamburg',
+      },
+      DDP: {
+        title: isZh ? 'DDP 慕尼黑 · 样单报价草稿' : 'DDP Munich · Sample Quote Draft',
+        route: 'Nordlicht Kerzen GmbH · DDP Munich Warehouse',
+        price: '$6.15 / unit · MOQ 1,000',
+        scope: isZh
+          ? '35-40 天 · 含清关、关税与门到门派送'
+          : '35-40 days · Duty-paid customs clearance & door delivery',
+      },
+    };
+    const pwIncotermBtns = Array.from(document.querySelectorAll('[data-pw-incoterm]'));
+    pwIncotermBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-pw-incoterm');
+        const data = key ? pwQuotes[key] : null;
+        if (!data) return;
+        pwIncotermBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        Object.keys(data).forEach((field) => {
+          const el = document.querySelector('[data-pw-quote="' + field + '"]');
+          if (el) el.textContent = data[field];
+        });
       });
     });
   }

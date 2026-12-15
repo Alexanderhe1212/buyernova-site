@@ -826,212 +826,239 @@ def build_site() -> None:
 
         # 1. HOME PAGE (Apple x Framer Bright Pearl Precision + Golden 8 Kinetic Flagship)
         hero_preview_widget = f"""
-    <section class="bn-pw-section container" id="product-preview" aria-label="{'BuyerNova 三步工作流交互预览（示例数据）' if zh else 'BuyerNova 3-Step Interactive Product Preview (Sample Data)'}">
+    <section class="bn-pw-section container" id="product-preview" aria-label="{'BuyerNova 免登录三步交互预览（示例数据）' if zh else 'BuyerNova No-Login 3-Step Interactive Product Preview (Sample Data)'}">
       <div class="bn-pw-shell">
         <div class="bn-pw-header">
           <div class="bn-pw-title-group">
-            <span class="bn-pw-kicker">{'交互式产品预览 · 点击切换 3 大核心步骤' if zh else 'INTERACTIVE PRODUCT PREVIEW · CLICK ANY STEP'}</span>
-            <h2 class="bn-pw-heading">{'无需下载，30 秒看懂本地优先 B2B 买家研究与安全跟进闭环' if zh else 'Explore the Local-First B2B Buyer Research & Export CRM Workflow'}</h2>
+            <span class="bn-pw-kicker">{'免登录交互预览 · 示例外贸工作流（15 秒体验）' if zh else 'NO-LOGIN INTERACTIVE PREVIEW · SAMPLE EXPORT WORKFLOW'}</span>
+            <h2 class="bn-pw-heading">{'无需下载或注册，15 秒体验本地优先 B2B 买家研究与外贸 CRM' if zh else 'Experience BuyerNova in 15 Seconds, No Download or Login'}</h2>
           </div>
-          <div class="bn-pw-tabs" role="tablist" aria-label="{'工作流步骤切换' if zh else 'Workflow preview tabs'}">
-            <button type="button" role="tab" aria-selected="true" aria-controls="bn-pw-panel-search" id="bn-pw-tab-search" class="bn-pw-tab active" data-pw-tab="search">{'1. 24 国母语买家搜索' if zh else '1. 24-Language Buyer Search'}</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="bn-pw-panel-verify" id="bn-pw-tab-verify" class="bn-pw-tab" data-pw-tab="verify">{'2. 本机 MX/SMTP 核验' if zh else '2. Local MX/SMTP Verify'}</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="bn-pw-panel-followup" id="bn-pw-tab-followup" class="bn-pw-tab" data-pw-tab="followup">{'3. 30封/天安全跟进' if zh else '3. Safe 30/day Follow-Up'}</button>
+          <div class="bn-pw-tabs" role="tablist" aria-label="{'产品核心工作流步骤切换' if zh else 'Product workflow preview tabs'}">
+            <button type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="bn-pw-panel-discover" id="bn-pw-tab-discover" class="bn-pw-tab active" data-pw-tab="discover">{'1. 发现核验买家（本地 SQLite）' if zh else '1. Discover Verified Buyers (Local SQLite)'}</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="bn-pw-panel-outreach" id="bn-pw-tab-outreach" class="bn-pw-tab" data-pw-tab="outreach">{'2. 安全阶梯跟进（30/天 + 5% 熔断）' if zh else '2. Safe Ramp-Up Outreach (30/day + 5% Guard)'}</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="bn-pw-panel-crm" id="bn-pw-tab-crm" class="bn-pw-tab" data-pw-tab="crm">{'3. 本地外贸 CRM 与报价管线' if zh else '3. Local Export CRM &amp; Quote Pipeline'}</button>
           </div>
         </div>
 
         <div class="bn-pw-window">
           <div class="bn-pw-chrome">
             <div class="bn-pw-dots" aria-hidden="true"><i style="background:#FF5F56"></i><i style="background:#FFBD2E"></i><i style="background:#27C93F"></i></div>
-            <div class="bn-pw-win-title">BuyerNova Desktop v{esc(dl['latestVersion'])} · {'本地优先 B2B 买家研究与外贸 CRM' if zh else 'Local-First B2B Buyer Research & Export CRM'}</div>
-            <div class="bn-pw-sample-badge">{'虚构示例输出' if zh else 'Sample Output (Fictional)'}</div>
+            <div class="bn-pw-win-title">BuyerNova Desktop v{esc(dl['latestVersion'])} · {'本地优先 B2B 买家研究与外贸 CRM' if zh else 'Local-First B2B Buyer Research &amp; Export CRM'}</div>
+            <div class="bn-pw-sample-badge">{'示例外贸工作流（虚构样本）' if zh else 'Sample Export Workflow'}</div>
           </div>
 
           <div class="bn-pw-panels">
-            <div class="bn-pw-panel active" id="bn-pw-panel-search" role="tabpanel" aria-labelledby="bn-pw-tab-search" data-pw-panel="search">
+            <div class="bn-pw-panel active" id="bn-pw-panel-discover" role="tabpanel" aria-labelledby="bn-pw-tab-discover" data-pw-panel="discover">
               <div class="bn-pw-toolbar">
-                <span class="bn-pw-query">{'搜索词：' if zh else 'Query:'} <strong>"luxury rigid packaging"</strong></span>
-                <div class="bn-pw-pills">
-                  <span class="bn-pw-pill">🇩🇪 DE · Verpackungshersteller</span>
-                  <span class="bn-pw-pill">🇫🇷 FR · Coffret rigide luxe</span>
-                  <span class="bn-pw-pill">🇮🇹 IT · Scatole rigide</span>
-                  <span class="bn-pw-pill">🇳🇱 NL · Luxe verpakkingen</span>
+                <span class="bn-pw-query">{'点击切换示例买家档案：' if zh else 'Inspect sample buyer card:'}</span>
+                <div class="bn-pw-subtabs" role="group" aria-label="{'示例买家切换' if zh else 'Sample buyer selector'}">
+                  <button type="button" class="bn-pw-subtab active" data-pw-buyer="de" aria-pressed="true">🇩🇪 Nordlicht Kerzen</button>
+                  <button type="button" class="bn-pw-subtab" data-pw-buyer="fr" aria-pressed="false">🇫🇷 Maison Solene</button>
+                  <button type="button" class="bn-pw-subtab" data-pw-buyer="nl" aria-pressed="false">🇳🇱 Kustlijn Cosmetics</button>
                 </div>
               </div>
-              <div class="bn-pw-table-wrap">
-                <table class="bn-pw-table">
-                  <thead>
-                    <tr>
-                      <th>{'市场' if zh else 'Market'}</th>
-                      <th>{'买家品牌（虚构示例）' if zh else 'Buyer Brand (Sample)'}</th>
-                      <th>{'独立站域名' if zh else 'Official Domain'}</th>
-                      <th>{'官网公开商务邮箱' if zh else 'Published Business Inbox'}</th>
-                      <th>{'来源页面' if zh else 'Source Page'}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>🇩🇪 DE</td>
-                      <td><strong>Nordlicht Kerzen GmbH</strong></td>
-                      <td><code>nordlicht-kerzen.example</code></td>
-                      <td><code>einkauf@nordlicht-kerzen.example</code></td>
-                      <td><span class="bn-pw-tag ok">Impressum · Fit 94</span></td>
-                    </tr>
-                    <tr>
-                      <td>🇫🇷 FR</td>
-                      <td><strong>Maison Solene Parfums</strong></td>
-                      <td><code>maison-solene.example</code></td>
-                      <td><code>achats@maison-solene.example</code></td>
-                      <td><span class="bn-pw-tag ok">Wholesale · Fit 91</span></td>
-                    </tr>
-                    <tr>
-                      <td>🇮🇹 IT</td>
-                      <td><strong>Bottega Luce Milano</strong></td>
-                      <td><code>bottega-luce.example</code></td>
-                      <td><code>acquisti@bottega-luce.example</code></td>
-                      <td><span class="bn-pw-tag ok">Contatti B2B · Fit 89</span></td>
-                    </tr>
-                    <tr>
-                      <td>🇳🇱 NL</td>
-                      <td><strong>Kustlijn Cosmetics BV</strong></td>
-                      <td><code>kustlijn-cosmetics.example</code></td>
-                      <td><code>inkoop@kustlijn-cosmetics.example</code></td>
-                      <td><span class="bn-pw-tag ok">B2B Portal · Fit 87</span></td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="bn-pw-split">
+                <div class="bn-pw-card" aria-live="polite">
+                  <div class="bn-pw-card-top">
+                    <div>
+                      <span class="bn-pw-card-label">{'示例买家企业卡片' if zh else 'Sample Buyer Company Card'}</span>
+                      <h3 class="bn-pw-card-name" data-pw-field="company">Nordlicht Kerzen GmbH</h3>
+                    </div>
+                    <span class="bn-pw-tag ok" data-pw-field="fit">{'匹配度 94%' if zh else 'Fit 94%'}</span>
+                  </div>
+                  <dl class="bn-pw-kv">
+                    <div>
+                      <dt>{'官网域名' if zh else 'Official Domain'}</dt>
+                      <dd><code data-pw-field="domain">nordlicht-kerzen.example</code></dd>
+                    </div>
+                    <div>
+                      <dt>{'已核验采购角色邮箱' if zh else 'Verified Role Email'}</dt>
+                      <dd><code data-pw-field="email">einkauf@nordlicht-kerzen.example</code> <span class="bn-pw-inline-ok" data-pw-field="mx">MX + SMTP 250 OK</span></dd>
+                    </div>
+                    <div>
+                      <dt>{'国家与母语匹配' if zh else 'Country / Language Match'}</dt>
+                      <dd data-pw-field="market">{'🇩🇪 德国 · 德语原生匹配（Impressum 法定采购页）' if zh else '🇩🇪 Germany · Native German (Impressum Buying Page)'}</dd>
+                    </div>
+                  </dl>
+                  <div class="bn-pw-privacy-badge">
+                    <span>🔒</span>
+                    <span>{'仅存本机 SQLite (vault.sqlite) · 零云端上传' if zh else 'Local-Only SQLite (vault.sqlite) · Zero Cloud Upload'}</span>
+                  </div>
+                </div>
+
+                <div class="bn-pw-table-wrap">
+                  <table class="bn-pw-table">
+                    <thead>
+                      <tr>
+                        <th>{'候选商务邮箱（示例）' if zh else 'Sample Role Inbox'}</th>
+                        <th>{'核验与门禁判定' if zh else 'Local Check &amp; Filter'}</th>
+                        <th>{'状态' if zh else 'Status'}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>einkauf@nordlicht-kerzen.example</code></td>
+                        <td>{'德语采购信箱 · MX 250 OK' if zh else 'DE buying role · MX 250 OK'}</td>
+                        <td><span class="bn-pw-tag ok">{'已入本地库' if zh else 'Verified'}</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>achats@maison-solene.example</code></td>
+                        <td>{'法语批发信箱 · MX 250 OK' if zh else 'FR wholesale · MX 250 OK'}</td>
+                        <td><span class="bn-pw-tag ok">{'已入本地库' if zh else 'Verified'}</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>kundenservice@shop-demo.example</code></td>
+                        <td>{'零售客服前缀 · 自动跳过' if zh else 'Retail support desk · Auto-skip'}</td>
+                        <td><span class="bn-pw-tag warn">SKIPPED</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>datenschutz@firma-demo.example</code></td>
+                        <td>{'法务/隐私前缀 · 自动屏蔽' if zh else 'Legal/privacy prefix · Blocked'}</td>
+                        <td><span class="bn-pw-tag block">BLOCKED</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
               <div class="bn-pw-status">
-                <span>🔒 {'已写入本机 vault.sqlite（零云端上传）' if zh else 'Saved locally to vault.sqlite (zero cloud upload)'}</span>
-                <span>🛡️ {'已跳过 12 语种 retail support@ / sav@ / kundenservice@ 客服信箱' if zh else 'Skipped retail support@ / sav@ / kundenservice@ inboxes in 12 languages'}</span>
+                <span>🔒 {'客户名单仅写入本机 vault.sqlite，离线可用、绝不上传云端' if zh else 'Stored strictly in local vault.sqlite on your disk, zero cloud upload'}</span>
+                <span>🛡️ {'自动过滤 12 语种 retail support@ 与法务隐私信箱' if zh else 'Filters retail support@ and legal/privacy inboxes across 12 languages'}</span>
               </div>
             </div>
 
-            <div class="bn-pw-panel" id="bn-pw-panel-verify" role="tabpanel" aria-labelledby="bn-pw-tab-verify" data-pw-panel="verify">
-              <div class="bn-pw-metrics">
-                <div class="bn-pw-metric">
-                  <span>{'本机核验引擎' if zh else 'Local Verification'}</span>
-                  <strong>DNS MX + SMTP</strong>
-                </div>
-                <div class="bn-pw-metric">
-                  <span>{'发信前门禁' if zh else 'Pre-Send Filter'}</span>
-                  <strong>{'5 道风控门禁' if zh else '5-Gate Guard'}</strong>
-                </div>
-                <div class="bn-pw-metric">
-                  <span>{'硬退信熔断阈值' if zh else 'Hard-Bounce Auto-Pause'}</span>
-                  <strong>5% {'自动停发' if zh else 'Auto-Pause'}</strong>
+            <div class="bn-pw-panel" id="bn-pw-panel-outreach" role="tabpanel" aria-labelledby="bn-pw-tab-outreach" data-pw-panel="outreach">
+              <div class="bn-pw-toolbar">
+                <span class="bn-pw-query">{'切换养号周期，查看保守阶梯配额：' if zh else 'Preview conservative ramp-up schedule:'}</span>
+                <div class="bn-pw-subtabs" role="group" aria-label="{'每周阶梯配额预览' if zh else 'Weekly ramp-up selector'}">
+                  <button type="button" class="bn-pw-subtab active" data-pw-week="1" aria-pressed="true">{'第 1 周 · 30/天' if zh else 'Week 1 · 30/day'}</button>
+                  <button type="button" class="bn-pw-subtab" data-pw-week="2" aria-pressed="false">{'第 2 周 · 40/天' if zh else 'Week 2 · 40/day'}</button>
+                  <button type="button" class="bn-pw-subtab" data-pw-week="3" aria-pressed="false">{'第 3 周 · 50/天' if zh else 'Week 3 · 50/day'}</button>
+                  <button type="button" class="bn-pw-subtab" data-pw-week="4" aria-pressed="false">{'第 4 周 · 60/天' if zh else 'Week 4 · 60/day'}</button>
                 </div>
               </div>
-              <div class="bn-pw-table-wrap">
-                <table class="bn-pw-table">
-                  <thead>
-                    <tr>
-                      <th>{'候选邮箱（示例）' if zh else 'Candidate Inbox (Sample)'}</th>
-                      <th>{'本机 MX / SMTP 检查' if zh else 'Local MX / SMTP Check'}</th>
-                      <th>{'门禁判定' if zh else 'Gate Decision'}</th>
-                      <th>{'队列状态' if zh else 'Queue Status'}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><code>einkauf@nordlicht-kerzen.example</code></td>
-                      <td>MX mail.nordlicht-kerzen.example · 250 OK</td>
-                      <td>{'采购商务邮箱' if zh else 'Published buying inbox'}</td>
-                      <td><span class="bn-pw-tag ok">PASS · {'可入队' if zh else 'Ready'}</span></td>
-                    </tr>
-                    <tr>
-                      <td><code>achats@maison-solene.example</code></td>
-                      <td>MX aspmx.l.google.com · 250 OK</td>
-                      <td>{'批发合作邮箱' if zh else 'Wholesale contact'}</td>
-                      <td><span class="bn-pw-tag ok">PASS · {'可入队' if zh else 'Ready'}</span></td>
-                    </tr>
-                    <tr>
-                      <td><code>kundenservice@shop-demo.example</code></td>
-                      <td>MX valid · {'识别为售后客服台' if zh else 'Retail support desk'}</td>
-                      <td>{'门禁 2：跳过客服' if zh else 'Gate 2: Support desk'}</td>
-                      <td><span class="bn-pw-tag warn">SKIPPED</span></td>
-                    </tr>
-                    <tr>
-                      <td><code>datenschutz@firma-demo.example</code></td>
-                      <td>MX valid · {'法务/隐私高投诉前缀' if zh else 'Legal/privacy prefix'}</td>
-                      <td>{'门禁 1：法务屏蔽' if zh else 'Gate 1: Legal block'}</td>
-                      <td><span class="bn-pw-tag block">BLOCKED</span></td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="bn-pw-metrics bn-pw-metrics-4">
+                <div class="bn-pw-metric">
+                  <span>{'域名认证状态' if zh else 'Domain Auth'}</span>
+                  <strong class="bn-pw-text-ok">SPF / DKIM / DMARC: PASS</strong>
+                </div>
+                <div class="bn-pw-metric">
+                  <span>{'保守阶梯配额' if zh else 'Daily Ramp'}</span>
+                  <strong data-pw-ramp="cap">30/day (+10/week)</strong>
+                </div>
+                <div class="bn-pw-metric">
+                  <span>{'硬退信自动熔断' if zh else 'Hard-Bounce Auto-Pause'}</span>
+                  <strong class="bn-pw-text-ok">&lt;5% ({'当前示例 0.8%' if zh else '0.8% sample'})</strong>
+                </div>
+                <div class="bn-pw-metric">
+                  <span>{'买家时区发送窗口' if zh else 'Timezone Send Window'}</span>
+                  <strong>09:00-11:30 CET</strong>
+                </div>
+              </div>
+              <div class="bn-pw-meter-card" aria-live="polite">
+                <div class="bn-pw-meter-row">
+                  <div class="bn-pw-meter-head">
+                    <span>{'当日安全发送进度' if zh else 'Daily Safe Sending Pace'}</span>
+                    <strong data-pw-ramp="progress-label">{'18 / 30 封（间隔 18-30 秒自然抖动）' if zh else '18 / 30 sent (18-30s natural jitter)'}</strong>
+                  </div>
+                  <div class="bn-pw-meter-bar" role="progressbar" aria-label="{'当日阶梯配额进度' if zh else 'Daily ramp quota progress'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-pw-ramp="bar-wrap">
+                    <div class="bn-pw-meter-fill ok" style="width:50%" data-pw-ramp="bar-fill"></div>
+                  </div>
+                </div>
+                <div class="bn-pw-meter-row">
+                  <div class="bn-pw-meter-head">
+                    <span>{'7 天硬退信熔断保护仪' if zh else '7-Day Hard-Bounce Circuit Breaker'}</span>
+                    <strong class="bn-pw-text-ok">{'0.8% 安全区 · 达到 5.0% 自动暂停队列' if zh else '0.8% Safe Zone · Auto-Pauses at 5.0%'}</strong>
+                  </div>
+                  <div class="bn-pw-meter-bar" role="progressbar" aria-label="{'硬退信熔断阈值' if zh else 'Hard bounce guard meter'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="16">
+                    <div class="bn-pw-meter-fill safe" style="width:16%"></div>
+                  </div>
+                </div>
               </div>
               <div class="bn-pw-status">
-                <span>✓ {'发信前在本机完成 DNS MX 与 SMTP 握手核验，降低退信率' if zh else 'Runs local DNS MX and SMTP checks before sending to protect domain reputation'}</span>
-                <span>🛡️ {'硬退信达到 5% 立即自动暂停队列' if zh else 'Auto-pauses queue if hard bounces hit 5%'}</span>
+                <span>🔐 {'SMTP/IMAP 授权凭证由 macOS Keychain / Windows DPAPI 本机加密' if zh else 'SMTP/IMAP credentials encrypted locally in macOS Keychain / Windows DPAPI'}</span>
+                <span>✉️ {'直连您自己的企业邮箱 1 对 1 发送，保护主域名信誉' if zh else 'Sends 1-to-1 through your corporate mailbox to protect domain reputation'}</span>
               </div>
             </div>
 
-            <div class="bn-pw-panel" id="bn-pw-panel-followup" role="tabpanel" aria-labelledby="bn-pw-tab-followup" data-pw-panel="followup">
-              <div class="bn-pw-metrics">
-                <div class="bn-pw-metric">
-                  <span>{'保守阶梯节奏' if zh else 'Conservative Ramp'}</span>
-                  <strong>30/day (+10/week)</strong>
+            <div class="bn-pw-panel" id="bn-pw-panel-crm" role="tabpanel" aria-labelledby="bn-pw-tab-crm" data-pw-panel="crm">
+              <div class="bn-pw-split">
+                <div class="bn-pw-card">
+                  <div class="bn-pw-card-top">
+                    <div>
+                      <span class="bn-pw-card-label">{'统一收件箱回信状态（示例）' if zh else 'Unified Inbox Reply Status (Sample)'}</span>
+                      <h3 class="bn-pw-card-name">{'IMAP 自动检测回信并停止后续跟进' if zh else 'IMAP Reply Detection &amp; Auto-Stop'}</h3>
+                    </div>
+                  </div>
+                  <div class="bn-pw-inbox-list">
+                    <div class="bn-pw-inbox-item">
+                      <div>
+                        <strong>🇩🇪 Nordlicht Kerzen GmbH</strong>
+                        <p>{'客户回信询价 1,000 套硬质礼盒，已自动停发跟进信' if zh else 'Replied asking for 1,000-unit pricing; sequence auto-stopped'}</p>
+                      </div>
+                      <span class="bn-pw-tag info">{'已回信 · 已停发' if zh else 'Replied · Stopped'}</span>
+                    </div>
+                    <div class="bn-pw-inbox-item">
+                      <div>
+                        <strong>🇫🇷 Maison Solene Parfums</strong>
+                        <p>{'已归档法语报价邮件与 WhatsApp 沟通记录' if zh else 'French quote thread and WhatsApp notes synced locally'}</p>
+                      </div>
+                      <span class="bn-pw-tag ok">{'报价跟进中' if zh else 'Quote Active'}</span>
+                    </div>
+                    <div class="bn-pw-inbox-item">
+                      <div>
+                        <strong>🇳🇱 Kustlijn Cosmetics BV</strong>
+                        <p>{'待人工复核打样规格后发送下一步跟进' if zh else 'Awaiting human review of sample specs before next step'}</p>
+                      </div>
+                      <span class="bn-pw-tag warn">{'待人工确认' if zh else 'Review Draft'}</span>
+                    </div>
+                  </div>
                 </div>
-                <div class="bn-pw-metric">
-                  <span>{'随机发送间隔' if zh else 'Natural Jitter'}</span>
-                  <strong>18-30s {'逐封间隔' if zh else 'per email'}</strong>
+
+                <div class="bn-pw-card bn-pw-quote-card" aria-live="polite">
+                  <div class="bn-pw-card-top">
+                    <div>
+                      <span class="bn-pw-card-label">{'一键外贸报价草稿（示例）' if zh else '1-Click Export Quote Draft (Sample)'}</span>
+                      <h3 class="bn-pw-card-name" data-pw-quote="title">{'FOB 宁波 · 样单报价草稿' if zh else 'FOB Ningbo · Sample Quote Draft'}</h3>
+                    </div>
+                    <div class="bn-pw-incoterm-row" role="group" aria-label="{'贸易术语切换' if zh else 'Incoterms selector'}">
+                      <button type="button" class="bn-pw-incoterm-btn active" data-pw-incoterm="FOB" aria-pressed="true">FOB</button>
+                      <button type="button" class="bn-pw-incoterm-btn" data-pw-incoterm="CIF" aria-pressed="false">CIF</button>
+                      <button type="button" class="bn-pw-incoterm-btn" data-pw-incoterm="DDP" aria-pressed="false">DDP</button>
+                    </div>
+                  </div>
+                  <dl class="bn-pw-kv">
+                    <div>
+                      <dt>{'示例买家与条款' if zh else 'Buyer &amp; Incoterm'}</dt>
+                      <dd data-pw-quote="route">{'Nordlicht Kerzen GmbH · FOB Ningbo Port' if zh else 'Nordlicht Kerzen GmbH · FOB Ningbo Port'}</dd>
+                    </div>
+                    <div>
+                      <dt>{'示例单价与起订量' if zh else 'Sample Unit Price &amp; MOQ'}</dt>
+                      <dd><strong data-pw-quote="price">$4.80 / unit · MOQ 1,000</strong></dd>
+                    </div>
+                    <div>
+                      <dt>{'预计交期与包含项' if zh else 'Lead Time &amp; Included Scope'}</dt>
+                      <dd data-pw-quote="scope">{'18-22 天 · 含出厂包装与出口报关（不含海运）' if zh else '18-22 days · Factory export packing &amp; customs clearance'}</dd>
+                    </div>
+                  </dl>
+                  <div class="bn-pw-privacy-badge">
+                    <span>💾</span>
+                    <span>{'本地桌面存储 (SQLite) · 零云端锁定，随时导出备份' if zh else 'Local Desktop Storage (SQLite) · Zero Cloud Lock-In'}</span>
+                  </div>
                 </div>
-                <div class="bn-pw-metric">
-                  <span>{'熔断与回信保护' if zh else 'Safety Circuit Breakers'}</span>
-                  <strong>5% {'熔断 + IMAP 回信即停' if zh else 'Pause + IMAP Stop'}</strong>
-                </div>
-              </div>
-              <div class="bn-pw-table-wrap">
-                <table class="bn-pw-table">
-                  <thead>
-                    <tr>
-                      <th>{'买家（示例）' if zh else 'Buyer (Sample)'}</th>
-                      <th>{'收件商务邮箱' if zh else 'Business Inbox'}</th>
-                      <th>{'人工审核与状态' if zh else 'Review &amp; Delivery State'}</th>
-                      <th>{'跟进节奏' if zh else 'Follow-Up Slot'}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>🇫🇷 <strong>Maison Solene</strong></td>
-                      <td><code>achats@maison-solene.example</code></td>
-                      <td>{'已人工审核法语草稿' if zh else 'French draft approved by you'}</td>
-                      <td><span class="bn-pw-tag ok">{'已排程 · 04/30' if zh else 'Scheduled · 04/30'}</span></td>
-                    </tr>
-                    <tr>
-                      <td>🇩🇪 <strong>Nordlicht Kerzen</strong></td>
-                      <td><code>einkauf@nordlicht-kerzen.example</code></td>
-                      <td>{'等待人工点击确认' if zh else 'Awaiting human approval'}</td>
-                      <td><span class="bn-pw-tag warn">{'待审草稿 · DE' if zh else 'Draft · Native DE'}</span></td>
-                    </tr>
-                    <tr>
-                      <td>🇮🇹 <strong>Bottega Luce</strong></td>
-                      <td><code>acquisti@bottega-luce.example</code></td>
-                      <td>{'检测到客户 IMAP 回信' if zh else 'Buyer reply detected via IMAP'}</td>
-                      <td><span class="bn-pw-tag info">{'已自动停止跟进' if zh else 'Follow-Up Stopped'}</span></td>
-                    </tr>
-                    <tr>
-                      <td>🇳🇱 <strong>Kustlijn Cosmetics</strong></td>
-                      <td><code>inkoop@kustlijn-cosmetics.example</code></td>
-                      <td>{'报价单与 WhatsApp 已归档本机' if zh else 'Quote &amp; WhatsApp logged locally'}</td>
-                      <td><span class="bn-pw-tag ok">{'CRM 跟进中' if zh else 'Active in CRM'}</span></td>
-                    </tr>
-                  </tbody>
-                </table>
               </div>
               <div class="bn-pw-status">
-                <span>🔐 {'SMTP/IMAP 授权码由 macOS Keychain / Windows DPAPI 本机加密' if zh else 'SMTP/IMAP credentials encrypted in macOS Keychain / Windows DPAPI'}</span>
-                <span>✉️ {'经您自己的企业邮箱 1 对 1 发送，绝不走共享群发池' if zh else 'Sent 1-to-1 through your own corporate mailbox, never shared blast IPs'}</span>
+                <span>📁 {'客户档案、历史报价单与沟通记录全部留存公司自有硬盘' if zh else 'Buyer records, quote drafts, and reply history stay on your own computer'}</span>
+                <span>⚡ {'无需按席位月付云端 SaaS，离线也能查阅全部客户资产' if zh else 'No per-seat cloud lock-in, full offline access to your export pipeline'}</span>
               </div>
             </div>
           </div>
         </div>
 
         <div class="bn-pw-footer">
-          <span class="bn-pw-foot-note">{'想先免费测一测？新电脑免激活码试搜 3 次，或直接使用免费网页工具与 Chrome/Edge 插件。' if zh else 'Want to test with zero commitment? Run 3 free sandbox searches on desktop, or open our free browser tools.'}</span>
+          <span class="bn-pw-foot-note">{'想在本机真实跑一遍？下载官方 macOS / Windows 桌面端，新机免激活码免费试搜 3 次。' if zh else 'Ready to test on your own product keywords? Download the desktop app for 3 free sandbox searches, no code required.'}</span>
           <div class="bn-pw-foot-actions">
-            <a class="btn btn-primary btn-sm" href="{pfx}/products/buyer-radar">{'⬇️ 免费下载体验（免码试搜 3 次）→' if zh else '⬇️ Download Free (3 Sandbox Searches) →'}</a>
-            <a class="btn btn-secondary btn-sm" href="{pfx}/tools">{'🧰 打开免费工具与浏览器插件 →' if zh else '🧰 Free Tools &amp; Chrome/Edge Extension →'}</a>
+            <a class="btn btn-primary btn-sm" href="{pfx}/download">{'⬇️ 免费下载桌面端（免码试搜 3 次）→' if zh else '⬇️ Download Free Desktop App (3 Sandbox Searches) →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/tools">{'🧰 免费发信诊断工具 →' if zh else '🧰 Free Deliverability Tools →'}</a>
           </div>
         </div>
       </div>
@@ -1071,6 +1098,7 @@ def build_site() -> None:
         </div>
       </div>
     </section>
+{hero_preview_widget}
 {verified_trust_bar_html(zh)}
 
     <section class="section" style="padding:14px 0 6px" id="verified-field-benchmark">
@@ -1136,7 +1164,6 @@ def build_site() -> None:
         </div>
       </div>
     </section>
-{hero_preview_widget}
 
     <section class="stage-3d-outer container" id="stage">
       <div class="stage-tabs" role="tablist" aria-label="{'BuyerNova 真实界面预览' if zh else 'BuyerNova Live Interface Preview'}">

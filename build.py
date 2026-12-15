@@ -252,6 +252,7 @@ def build_site() -> None:
             <li><a href="{'/zh/solutions/japan-korea-b2b-importer-research' if zh else '/solutions/japan-korea-b2b-importer-research'}">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a></li>
             <li><a href="{'/zh/solutions/latin-america-spanish-portuguese-buyer-discovery' if zh else '/solutions/latin-america-spanish-portuguese-buyer-discovery'}">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a></li>
             <li><a href="{'/zh/solutions/france-benelux-b2b-distributor-research' if zh else '/solutions/france-benelux-b2b-distributor-research'}">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a></li>
+            <li><a href="{'/zh/solutions/industrial-machinery-oem-buyer-discovery' if zh else '/solutions/industrial-machinery-oem-buyer-discovery'}">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a></li>
             <li><a href="{'/zh/solutions/export-factory-local-crm' if zh else '/solutions/export-factory-local-crm'}">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a></li>
             <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
@@ -1611,7 +1612,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
@@ -3676,6 +3677,12 @@ def build_site() -> None:
             <p>{'面向法国（.fr）、比利时（.be）与荷兰（.nl）区域进口商和品牌分销商：内置法语（fr）与荷兰语（nl）母语检索、CNIL B2B 退出制合规护栏、CET/CEST 08:30-17:30 窗口 30 封/天直发与本机 SQLite 档案库。' if zh else 'Built for France (.fr), Belgium (.be), and Netherlands (.nl) importers and wholesale distributors: native French (fr) and Dutch (nl) buyer research, CNIL B2B opt-out compliance, CET/CEST 08:30-17:30 pacing, and local SQLite CRM.'}</p>
             <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'进入法国与比荷卢开发方案 →' if zh else 'Open France &amp; Benelux Playbook →'}</a></p>
           </div>
+          <div class="card" style="border:1.5px solid var(--accent)">
+            <span class="card-badge">SOLUTION 09 · INDUSTRIAL MACHINERY &amp; OEM</span>
+            <h3><a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 工厂买家开发及本地出口 CRM 方案' if zh else 'Industrial Machinery OEM Buyer Discovery for Factories'}</a></h3>
+            <p>{'面向 CNC 机加工、液压气动、包装机械与工业设备出口工厂：24 语种母语检索海外 OEM 采购商与区域设备代理，本机 MX/SMTP 预检与 30 封/天安全升温，内置锁版报价（Q-001→R1）与 CBM 计费重算柜。' if zh else 'Built for CNC machining, hydraulic, packaging machinery, and OEM export factories: 24-language native distributor research, local MX/SMTP pre-checks, 30/day (+10/week) ramp, and locked-quote SQLite CRM with CBM costing.'}</p>
+            <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'进入工业机械 OEM 方案 →' if zh else 'Open Industrial Machinery Playbook →'}</a></p>
+          </div>
         </div>
 
         <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
@@ -3751,6 +3758,11 @@ def build_site() -> None:
                 <td><strong>{'法国、比利时与荷兰经销商开发' if zh else 'France &amp; Benelux (FR &amp; NL) Distributors'}</strong></td>
                 <td>{'法荷本土批发商依赖法语/荷兰语官网，且需同时兼顾 CNIL 退出制与 GDPR 数据最小化' if zh else 'French and Dutch wholesalers require native fr/nl search plus GDPR/CNIL opt-out hygiene'}</td>
                 <td><a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国、比利时与荷兰 B2B 经销商与进口商开发方案' if zh else 'France, Belgium &amp; Netherlands B2B Distributor Outreach'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'工业机械与 CNC / OEM 设备工厂' if zh else 'Industrial Machinery &amp; CNC / OEM Factories'}</strong></td>
+                <td>{'长周期工程审图、多版本报价易混乱、英文检索漏掉欧陆本土设备代理商' if zh else 'Long engineering RFQ cycles, revision drift on quotes/PIs, and missed local machinery distributors'}</td>
+                <td><a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 工厂买家开发及本地出口 CRM 方案' if zh else 'Industrial Machinery OEM Buyer Discovery for Factories'}</a></td>
               </tr>
               <tr>
                 <td><strong>{'OEM / ODM 制造工厂' if zh else 'OEM / ODM Export Factories'}</strong></td>
@@ -4390,6 +4402,71 @@ def build_site() -> None:
         <h1>{'BuyerNova 集成中心：企业邮箱直连、WhatsApp 云 API 与开源 MCP' if zh else 'BuyerNova Integrations: Mailboxes, WhatsApp Cloud API & MCP'}</h1>
         <p class="lead" style="max-width:860px">{'本页仅记录 BuyerNova v' + esc(dl['latestVersion']) + ' 桌面端与 MIT 开源套件 open-backlink-kit v3.2.0 中已代码核验、实际可运行的集成能力，并明确区分「桌面端开箱内置」与「用户自配置 / 自部署」。全部邮箱凭据均通过 macOS Keychain 或 Windows DPAPI 本机加密存储，绝不经过第三方云发信池<!-- kb:BN-F-0040 -->。' if zh else 'This hub documents only verified, shipping integrations in BuyerNova Desktop v' + esc(dl['latestVersion']) + ' and the MIT-licensed open-backlink-kit v3.2.0 toolkit. Every entry clearly separates Built-In Today desktop capabilities from User-Configured self-hosted workflows. All mailbox credentials stay encrypted locally in macOS Keychain or Windows DPAPI with zero shared cloud sending pools<!-- kb:BN-F-0040 -->.'}</p>
         <p style="font-size:13px;color:var(--muted);margin:10px 0 22px">{'作者：Hugo He · 更新日期：Updated ' + LASTMOD_TOKEN + ' · 6 项已核验集成' if zh else 'By Hugo He · Updated ' + LASTMOD_TOKEN + ' · 6 verified integrations'}</p>
+
+        <div class="card" id="mailbox-compatibility-strip" style="margin-bottom:26px;border:1.5px solid var(--accent);background:linear-gradient(135deg,rgba(10,123,104,0.05),rgba(37,99,235,0.03))">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+            <div>
+              <div class="eyebrow" style="margin-bottom:6px">⚡ {'2 分钟选型自查 · 零云端中转' if zh else '2-MINUTE COMPATIBILITY CHECK · ZERO CLOUD RELAY'}</div>
+              <h2 style="margin:0;font-size:21px">{'2 分钟企业邮箱兼容性速查矩阵' if zh else '2-Minute Corporate Mailbox Compatibility Matrix'}</h2>
+              <p style="margin:6px 0 0;font-size:14px;color:var(--ink-2)">{'核对贵司正在使用的企业邮箱服务商：BuyerNova 桌面端直接经本机 TLS 连接官方 IMAP/SMTP 端口，默认 30 封/天（每周 +10）保守升温，7 天硬退信超 5% 自动暂停<!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 -->。' if zh else 'Confirm your current corporate mailbox in two minutes. BuyerNova connects directly over local TLS to official IMAP/SMTP ports with 30/day (+10/week) warm-up pacing and automatic 5% hard-bounce pause<!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 -->.'}</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <a class="btn btn-primary btn-sm" href="{pfx}/download">{'⬇️ 免费下载试连邮箱 →' if zh else '⬇️ Download &amp; Connect Free →'}</a>
+              <a class="btn btn-secondary btn-sm" href="{pfx}/tools/domain-health-checker">{'🔍 免费体检 SPF/DKIM/DMARC →' if zh else '🔍 Free Domain DNS Health Check →'}</a>
+            </div>
+          </div>
+          <div class="table-scroll" style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch">
+            <table style="min-width:620px">
+              <thead>
+                <tr>
+                  <th>{'企业邮箱服务商' if zh else 'Mailbox Provider'}</th>
+                  <th>{'认证方式' if zh else 'Auth Method'}</th>
+                  <th>{'官方 IMAP / SMTP 端口' if zh else 'Official IMAP / SMTP Ports'}</th>
+                  <th>{'本机安全与送达保护' if zh else 'Local Security &amp; Deliverability Guard'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>{'Gmail / Google Workspace' if zh else 'Gmail OAuth / Google Workspace'}</strong></td>
+                  <td>{'OAuth 2.0 桌面授权或 16 位应用专用密码' if zh else 'Desktop OAuth 2.0 or 16-char App Password'}</td>
+                  <td><code>imap.gmail.com:993</code> · <code>smtp.gmail.com:465/587</code></td>
+                  <td>{'OS Keychain/DPAPI 加密 + 发前 SPF/DKIM/DMARC 门禁<!-- kb:BN-F-0040 -->' if zh else 'OS Keychain/DPAPI vault + pre-send DNS auth gate<!-- kb:BN-F-0040 -->'}</td>
+                </tr>
+                <tr>
+                  <td><strong>{'Outlook / Microsoft 365' if zh else 'Outlook / Microsoft 365'}</strong></td>
+                  <td>{'Authenticated SMTP + M365 应用密码' if zh else 'Authenticated SMTP + M365 App Password'}</td>
+                  <td><code>outlook.office365.com:993</code> · <code>smtp.office365.com:587</code></td>
+                  <td>{'收发双向同步 + 客户回复/退订立即停发序列<!-- kb:BN-F-0064 -->' if zh else 'Inbox/sent sync + instant sequence stop on reply/opt-out<!-- kb:BN-F-0064 -->'}</td>
+                </tr>
+                <tr>
+                  <td><strong>{'腾讯企业邮 (Tencent Exmail)' if zh else 'Tencent Exmail (WeCom Mail)'}</strong></td>
+                  <td>{'16 位客户端专用密码' if zh else '16-char Dedicated Client Password'}</td>
+                  <td><code>imap.exmail.qq.com:993</code> · <code>smtp.exmail.qq.com:465</code></td>
+                  <td>{'中/德/法/西语退信自动识别 + 5% 硬退信熔断<!-- kb:BN-F-0053 -->' if zh else 'Multilingual bounce detection + 5% hard-bounce pause<!-- kb:BN-F-0053 -->'}</td>
+                </tr>
+                <tr>
+                  <td><strong>{'网易企业邮 (NetEase Exmail)' if zh else 'NetEase Exmail'}</strong></td>
+                  <td>{'16 位客户端授权码' if zh else '16-char Client Authorization Password'}</td>
+                  <td><code>imaphz.qiye.163.com:993</code> · <code>smtphz.qiye.163.com:465</code></td>
+                  <td>{'每 10 分钟与本机 SQLite CRM 自动对账同步<!-- kb:BN-F-0055 -->' if zh else '10-minute auto-sync with local SQLite CRM<!-- kb:BN-F-0055 -->'}</td>
+                </tr>
+                <tr>
+                  <td><strong>{'Zoho Mail（自定义域名）' if zh else 'Zoho Mail (Custom Domain)'}</strong></td>
+                  <td>{'12 位 Zoho 应用专用密码' if zh else '12-char Zoho App-Specific Password'}</td>
+                  <td><code>imappro.zoho.com:993</code> · <code>smtppro.zoho.com:465</code></td>
+                  <td>{'内置 <code>zoho</code> DKIM 选择器探测 + .eu/.com.cn 区域端点支持<!-- kb:BN-F-0047 -->' if zh else 'Probes <code>zoho</code> DKIM selector + .eu/.com.cn hosts<!-- kb:BN-F-0047 -->'}</td>
+                </tr>
+                <tr>
+                  <td><strong>{'标准 IMAP / SMTP（阿里企业邮 / Hostinger / Titan / cPanel）' if zh else 'Standard IMAP / SMTP (Alibaba / Hostinger / Titan / cPanel)'}</strong></td>
+                  <td>{'第三方客户端安全密码' if zh else 'Third-party client mailbox password'}</td>
+                  <td>{'自定义主机 SSL <code>993</code> / <code>465</code> 或 STARTTLS <code>587</code>' if zh else 'Custom host SSL <code>993</code> / <code>465</code> or STARTTLS <code>587</code>'}</td>
+                  <td>{'本机 MX/SMTP RCPT 预检 + 30 封/天保守升温<!-- kb:BN-F-0072 -->' if zh else 'Local MX/SMTP RCPT check + 30/day safe ramp<!-- kb:BN-F-0072 -->'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">{'不确定域名 SPF/DKIM/DMARC 是否达标？先运行免费 <a href="/zh/tools/domain-health-checker">企业邮箱域名健康体检工具</a>，再 <a href="/zh/download">免费下载 BuyerNova 桌面端</a>（内置 3 次免码沙盒检索）。' if zh else 'Unsure if your domain SPF/DKIM/DMARC passes? Run the free <a href="/tools/domain-health-checker">Domain Health Checker</a> first, then <a href="/download">download BuyerNova Desktop</a> (3 free sandbox searches included).'}</p>
+        </div>
 
         <div class="card" style="margin-bottom:26px">
           <h2 style="margin:0 0 12px;font-size:21px">{'已验证集成能力与部署边界对照表' if zh else 'Verified Integrations Matrix: Built-In Today vs. User-Configured'}</h2>
@@ -6616,6 +6693,204 @@ def build_site() -> None:
             ),
             frnl_sol_body,
             frnl_sol_graph,
+            active_nav="solutions",
+        )
+
+        # 3J. HIGH-INTENT SOLUTION PAGE: /solutions/industrial-machinery-oem-buyer-discovery
+        mach_sol_url = f"{site_url}{pfx}/solutions/industrial-machinery-oem-buyer-discovery"
+        mach_matrix_rows = (
+            [
+                ("CNC 精密机加工与非标零件", "de: CNC Zerspanung Zulieferer · fr: usinage CNC sous-traitance", "engineering@, einkauf@, purchasing@", "EXW + DDP 双轨报价，分档起订量", "本机锁版报价 Q-001→R1，零图纸外泄"),
+                ("液压气动阀件与泵组", "de: Hydraulik Komponenten Großhandel · es: hidráulica distribuidor", "purchasing@, einkauf@, compras@", "含箱规/毛重/空运计费重一键核算", "24 语种母语检索 + 30 封/天温和直发"),
+                ("包装机械与食品加工产线", "fr: machines emballage distributeur · nl: verpakkingsmachines importeur", "achats@, inkoop@, technical@", "高客单整机 + 配件复购 10 阶段管道", "已发 PI 锁死明细，仅交期与提单号可改"),
+                ("农机、工程机械与五金工具", "de: Werkzeug Beschläge Großhandel · pt: ferramentas atacado", "compras@, purchasing@, ventas@", "整柜/拼箱 CBM 自动计算与毛利核对", "本机 MX/SMTP 核验（实测硬退信 1.02%）"),
+                ("工业自动化传感器与电控", "it: automazione industriale distributore · pl: narzędzia okucia hurtownia", "procurement@, ufficio.acquisti@, zakupy@", "沉默 3 天重点提醒，7 天升级紧急跟进", "每 10 分钟 IMAP 同步收发邮件入本地库"),
+            ]
+            if zh
+            else [
+                ("CNC Machining & Precision Parts", "de: CNC Zerspanung Zulieferer / fr: usinage CNC sous-traitance", "engineering@, einkauf@, purchasing@", "Side-by-side EXW and DDP quantity tiers", "Locked Q-001 to R1 revisions; zero cloud uploads"),
+                ("Hydraulic & Pneumatic Assemblies", "de: Hydraulik Komponenten Großhandel / es: hidráulica distribuidor", "purchasing@, einkauf@, compras@", "Built-in carton CBM and air chargeable weight", "24-language native search + 30/day safe ramp"),
+                ("Packaging & Food Processing Lines", "fr: machines emballage distributeur / nl: verpakkingsmachines importeur", "achats@, inkoop@, technical@", "10-stage CRM pipeline from RFQ to repeat order", "Sent PIs lock line items; ship date and B/L editable"),
+                ("Construction, Ag & Hardware Tooling", "de: Werkzeug Beschläge Großhandel / pt: ferramentas atacado", "compras@, purchasing@, ventas@", "Container CBM load math and target margin check", "Local MX/SMTP gate (1.02% audited hard bounce)"),
+                ("Industrial Automation & Controls", "it: automazione industriale distributore / pl: narzędzia okucia hurtownia", "procurement@, ufficio.acquisti@, zakupy@", "3-day silent quote reminder, urgent at 7 days", "10-minute IMAP inbox sync into local SQLite WAL"),
+            ]
+        )
+        mach_table_html = "".join(
+            f"<tr><td><strong>{esc(r[0])}</strong></td><td><code>{esc(r[1])}</code></td><td><code>{esc(r[2])}</code></td><td>{esc(r[3])}</td><td>{esc(r[4])}</td></tr>"
+            for r in mach_matrix_rows
+        )
+        mach_faqs = (
+            [
+                (
+                    "工业机械与 OEM 工厂为什么很难用英文通用词找到海外主机厂与设备代理？",
+                    "欧美与拉美的机械设备代理商、工业集成商和 OEM 采购部通常按本国工程术语建站。BuyerNova 内置 24 种检索语种。系统自动把五金、工具、机械和 CNC 等词映射到德、法、荷、西、葡、意及波兰语商事词库。这样能直接定位真实采购方，避开中间目录站。",
+                ),
+                (
+                    "高客单机械设备的图纸、BOM 报价与 PI 为什么更适合本地 SQLite CRM？",
+                    "工业 OEM 订单涉及客户图纸、阶梯价与多轮修订。上传至第三方云端 SaaS 会增加泄露与续费锁死风险。BuyerNova 将客户档案、邮件来往、报价单与 PI 原件全部存在本机 SQLite WAL 数据库中。已发送报价自动锁版，修订自动生成 R1 或 R2 版本，有效防止发错旧价或客户资产外流。",
+                ),
+                (
+                    "机械配件与整机报价时，BuyerNova 如何帮助业务员核算运费体积与跟进节奏？",
+                    "软件报价弹窗内置 CBM 与空运计费重计算器。只需输入箱规、每箱数量、毛重与目标毛利，即可自动算出总箱数、总方数与建议单价。团队可直接通过企业邮箱 SMTP 发送报价单、PI、CI 与装箱单。已发报价 3 天未回复触发重点提醒，满 7 天自动升级为紧急跟进。",
+                ),
+                (
+                    "重工与机械工厂发开发信如何避免企业主域名进垃圾箱？",
+                    "发信前先核验域名 SPF（RFC 7208）、DKIM（RFC 6376）与 DMARC（RFC 7489）。接着在本机完成语法清洗、RFC 7505 空 MX 拦截与不发 DATA 的 SMTP RCPT 预检。在 1,263 家海外买家实测中，硬退信率从 6.20% 降至 1.02%。发信采用 30 封/天（每周 +10）保守升温，7 天硬退信超 5% 自动暂停。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why do English-only searches miss overseas OEM machinery buyers and distributors?",
+                    "Regional equipment distributors, system integrators, and OEM sourcing teams publish spec sheets in their native languages. BuyerNova searches in 24 languages and maps hardware, machinery, and CNC terms into built-in German, French, Dutch, Spanish, Portuguese, Italian, and Polish commercial vocabularies.",
+                ),
+                (
+                    "Why should OEM factories keep machinery drawings, quotes, and PIs in a local SQLite CRM?",
+                    "Industrial OEM RFQs carry custom tolerances, tiered pricing, and long revision histories. BuyerNova stores every buyer profile, email thread, and HTML quote archive locally in SQLite WAL with zero cloud SaaS lock-in. Sent quotes lock automatically so revisions create versioned R1/R2 records.",
+                ),
+                (
+                    "How does BuyerNova streamline machinery freight math and multi-week RFQ follow-ups?",
+                    "The built-in quote dialog calculates cartons, total CBM, air chargeable weight, and suggested unit prices from carton dimensions, gross weight, and target margin. Teams email quotes, PIs, CIs, and packing lists directly via corporate SMTP, with silent-quote reminders at 3 days and urgent escalation at 7 days.",
+                ),
+                (
+                    "How does BuyerNova protect a machinery factory's corporate domain during outreach?",
+                    "Before sending, BuyerNova checks SPF (RFC 7208), DKIM (RFC 6376), and DMARC (RFC 7489), then filters invalid addresses with RFC 7505 Null MX and non-DATA SMTP RCPT checks (cutting hard bounces 6.1x from 6.20% to 1.02% across 1,263 domains). Default pacing starts at 30/day (+10/week) and pauses automatically above 5% hard bounces.",
+                ),
+            ]
+        )
+        mach_faq_html = "".join(
+            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            for q, a in mach_faqs
+        )
+        mach_sol_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0014 BN-F-0019 BN-F-0021 BN-F-0028 BN-F-0030 BN-F-0040 BN-F-0048 BN-F-0055 BN-F-0065 BN-F-0072 BN-F-0138 BN-F-0146 BN-F-0148 BN-F-0150 BN-F-0153 BN-F-0154 BN-F-0159 BN-F-0179 BN-F-0203 BN-F-0204 BN-F-0205 BN-F-0206 -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">⚙️ {'工业机械与 OEM 出口方案 · 更新于 ' + LASTMOD_TOKEN + ' · 作者：Hugo He' if zh else 'INDUSTRIAL MACHINERY &amp; OEM PLAYBOOK · Updated ' + LASTMOD_TOKEN + ' · By Hugo He'}</div>
+        <h1>{'工业机械与 OEM 买家开发及本地出口 CRM 方案' if zh else 'Industrial Machinery OEM Buyer Discovery for Factories'}</h1>
+        <p class="hero-sub">{'这套工业机械与 OEM 买家开发及本地出口 CRM 方案专为 CNC 机加工、液压气动与包装机械工厂打造。BuyerNova 作为本地优先外贸买家研究与出口 CRM，支持 24 种母语检索海外 OEM 采购商与设备代理。系统先做本机 MX/SMTP 预检，再按 30 封/天（每周 +10）保守升温直发，并在本机 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> 档案库中完成 CBM 核算、锁版报价与 10 阶段跟进。' if zh else 'Industrial machinery OEM buyer discovery for factories requires native-language technical search, strict domain protection, and version-controlled quoting. BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM built for Mac and Windows. It pairs 24-language distributor research with <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a>/<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> authentication, local MX/SMTP checks, 30/day (+10/week) corporate SMTP pacing, 5% hard-bounce auto-pause, CBM costing, and locked quotes in local <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a>.'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="{pfx}/download">{'⬇️ 免费下载桌面端（免码试搜 3 次）' if zh else '⬇️ Free Download (3 Sandbox Searches)'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/tools/container-cbm-load-calculator">{'📦 免费集装箱 CBM 装柜计算器' if zh else '📦 Free Container CBM Calculator'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/pricing">{'💳 查看工厂年卡与 5 席团队版' if zh else '💳 View Pro &amp; 5-Seat Team Pricing'}</a>
+        </div>
+      </div>
+    </section>
+
+    {trust_strip_html(zh)}
+
+    <section class="section" id="machinery-oem-matrix">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🏭 {'重工、CNC 与 OEM 细分赛道开发矩阵' if zh else 'MACHINERY &amp; OEM VERTICAL DISCOVERY MATRIX'}</div>
+          <h2>{'五大工业机械与 OEM 出口赛道的母语检索、报价与本地 CRM 配置' if zh else 'Five Industrial Machinery &amp; OEM Verticals: Native Search, Quoting &amp; CRM'}</h2>
+          <p>{'结合 <a href="https://www.iso.org/standard/62085.html" target="_blank" rel="noopener">ISO 9001</a> 质量追溯思路与 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> 邮件核验标准。把海外主机厂调研、安全送达与多轮工程报价收敛在同一本机工作台。' if zh else 'Aligned with <a href="https://www.iso.org/standard/62085.html" target="_blank" rel="noopener">ISO 9001</a> manufacturing traceability habits and <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> email verification standards across global OEM sourcing teams.'}</p>
+        </div>
+        <figure id="machinery-workflow-diagram" style="margin:0 0 24px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 840 175" width="840" height="175" style="display:block;width:100%;height:auto" role="img" aria-label="{'工业机械与 OEM 出口开发四步流程图：24 语种母语检索、本机 MX/SMTP 核验、30 封/天安全直发与本地 SQLite 锁版报价 CRM' if zh else 'Four-stage industrial machinery OEM export pipeline: 24-language native search, local MX/SMTP verification, 30/day safe corporate SMTP ramp, and locked-quote local SQLite CRM'}">
+            <rect x="10" y="18" width="190" height="138" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="105" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'1. 母语 OEM 与代理检索' if zh else '1. Native OEM Search'}</text>
+            <text x="105" y="72" text-anchor="middle" font-size="11" fill="#334155">{'覆盖 CNC/液压/机械/五金' if zh else 'CNC, hydraulic &amp; tooling'}</text>
+            <text x="105" y="94" text-anchor="middle" font-size="11" fill="#334155">{'24 语种本土词库映射' if zh else '24 native search languages'}</text>
+            <text x="105" y="116" text-anchor="middle" font-size="11" fill="#1d4ed8">{'精准定位工程与采购箱' if zh else 'Engineering &amp; buyer roles'}</text>
+            <line x1="200" y1="87" x2="220" y2="87" stroke="#2563eb" stroke-width="2"/>
+            <polygon points="220,82 230,87 220,92" fill="#2563eb"/>
+            <rect x="230" y="18" width="190" height="138" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+            <text x="325" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'2. 本机 MX/SMTP 预检' if zh else '2. Local MX/SMTP Gate'}</text>
+            <text x="325" y="72" text-anchor="middle" font-size="11" fill="#334155">{'RFC 7505 空 MX 拦截' if zh else 'RFC 7505 Null MX filter'}</text>
+            <text x="325" y="94" text-anchor="middle" font-size="11" fill="#334155">{'不发 DATA 的 RCPT 校验' if zh else 'Non-DATA RCPT probe'}</text>
+            <text x="325" y="116" text-anchor="middle" font-size="11" fill="#15803d">{'1,263 家实测退信 1.02%' if zh else '1.02% audited bounce rate'}</text>
+            <line x1="420" y1="87" x2="440" y2="87" stroke="#16a34a" stroke-width="2"/>
+            <polygon points="440,82 450,87 440,92" fill="#16a34a"/>
+            <rect x="450" y="18" width="180" height="138" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+            <text x="540" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'3. 企业邮温和升温直发' if zh else '3. Safe Corporate SMTP'}</text>
+            <text x="540" y="72" text-anchor="middle" font-size="11" fill="#334155">{'30 封/天 (+10/周) 爬坡' if zh else '30/day (+10/week) ramp'}</text>
+            <text x="540" y="94" text-anchor="middle" font-size="11" fill="#334155">{'买家当地 08:30-17:30' if zh else '08:30-17:30 local window'}</text>
+            <text x="540" y="116" text-anchor="middle" font-size="11" fill="#b45309">{'7 天硬退信超 5% 暂停' if zh else '5% hard-bounce pause'}</text>
+            <line x1="630" y1="87" x2="650" y2="87" stroke="#d97706" stroke-width="2"/>
+            <polygon points="650,82 660,87 650,92" fill="#d97706"/>
+            <rect x="660" y="18" width="170" height="138" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4"/>
+            <text x="745" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'4. 锁版报价与本地 CRM' if zh else '4. Locked Quote CRM'}</text>
+            <text x="745" y="72" text-anchor="middle" font-size="11" fill="#334155">{'CBM/空运重 + Q-001→R1' if zh else 'CBM math + Q-001 to R1'}</text>
+            <text x="745" y="94" text-anchor="middle" font-size="11" fill="#334155">{'3 天提醒 / 7 天紧急' if zh else '3-day &amp; 7-day reminders'}</text>
+            <text x="745" y="116" text-anchor="middle" font-size="11" fill="#6d28d9">{'本机 SQLite 资产防飞单' if zh else 'Local SQLite ownership'}</text>
+          </svg>
+          <figcaption>{'工业机械与 OEM 工厂本地优先外贸开发与报价四步架构图。' if zh else 'Four-stage local-first buyer research, safe outreach, and locked-quote CRM pipeline for industrial machinery OEM factories.'}</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{'工业机械与 OEM 细分赛道' if zh else 'Machinery &amp; OEM Vertical'}</th>
+                <th>{'推荐母语检索词示例' if zh else 'Native Search Terms'}</th>
+                <th>{'高频采购与工程邮箱' if zh else 'Target Buyer Mailboxes'}</th>
+                <th>{'报价与装柜工作流' if zh else 'Quoting &amp; Freight Workflow'}</th>
+                <th>{'本地 CRM 与送达护栏' if zh else 'Local CRM &amp; Deliverability Guard'}</th>
+              </tr>
+            </thead>
+            <tbody>{mach_table_html}</tbody>
+          </table>
+        </div>
+        <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸方案、竞品对比与免费工具：' if zh else 'Related hubs, alternatives &amp; free tools: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local CRM'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a> · <a href="{pfx}/integrations">{'企业邮箱直连集成中心' if zh else 'Corporate Mailbox Integrations'}</a> · <a href="{pfx}/tools">{'免费合规与装柜工具箱' if zh else 'Free Deliverability &amp; CBM Tools'}</a> · <a href="{pfx}/docs/hardware-tools-b2b-distributor-outreach-guide">{'五金工具海外经销商开发指南' if zh else 'Hardware Tools Distributor Guide'}</a> · <a href="{pfx}/pricing">{'查看年卡价格 ($199/年)' if zh else 'Flat Annual Pricing ($199/yr)'}</a> · <a href="{pfx}/download">{'下载桌面端' if zh else 'Download Desktop'}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="machinery-faq">
+      <div class="container prose" style="max-width:900px">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">❓ {'工业机械与 OEM 开发常见问题' if zh else 'INDUSTRIAL MACHINERY OEM FAQ'}</div>
+          <h2>{'关于母语检索、锁版报价、CBM 核算与发信安全的 4 个问题' if zh else 'Four Practical Questions on Industrial Machinery OEM Buyer Discovery'}</h2>
+        </div>
+        {mach_faq_html}
+      </div>
+    </section>"""
+
+        mach_sol_graph = [
+            software_schema,
+            {
+                "@type": "Article",
+                "headline": "工业机械与 OEM 工厂买家开发及本地出口 CRM 方案" if zh else "Industrial Machinery OEM Buyer Discovery for Factories",
+                "author": {"@type": "Person", "name": brand["founderName"], "url": f"{site_url}{pfx}/about"},
+                "publisher": {"@id": f"{site_url}/#organization"},
+                "datePublished": "2026-12-15T00:00:00+08:00",
+                "dateModified": f"{LASTMOD_TOKEN}T00:00:00+08:00",
+                "image": f"{site_url}/assets/og-cover.png",
+                "mainEntityOfPage": mach_sol_url,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "解决方案" if zh else "Solutions", "item": f"{site_url}{pfx}/solutions"},
+                    {"@type": "ListItem", "position": 3, "name": "工业机械 OEM 买家开发" if zh else "Industrial Machinery OEM Buyers", "item": mach_sol_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in mach_faqs
+                ],
+            },
+        ]
+
+        write_page(
+            "/solutions/industrial-machinery-oem-buyer-discovery",
+            zh,
+            (
+                f"工业机械与 OEM 买家开发及本地出口 CRM 方案 | {bname}"
+                if zh
+                else f"Industrial Machinery OEM Buyer Discovery | {bname}"
+            ),
+            (
+                "面向工业机械与 CNC/OEM 出口工厂的 24 语种母语买家研究、本机 MX/SMTP 核验、30 封/天保守升温、CBM 锁版报价与本机 SQLite 出口 CRM 方案。"
+                if zh
+                else "Industrial machinery OEM buyer discovery for export factories: 24-language native search, local MX/SMTP check, 30/day ramp, and locked-quote SQLite CRM."
+            ),
+            mach_sol_body,
+            mach_sol_graph,
             active_nav="solutions",
         )
 
@@ -9939,7 +10214,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载 BuyerNova（试搜 3 次）→' if zh else 'Download BuyerNova Free (3 Searches) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看 ¥39 体验卡与年卡方案 →' if zh else 'View $9 Trial &amp; $199/yr Pro Pricing →'}</a>
           </div>
-          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与实战指南：' if zh else 'Related tools &amp; playbooks: '}<a href="{pfx}/docs/b2b-cold-email-time-zone-send-window">{'外贸开发信跨时区 08:30-17:30 发送窗口指南' if zh else 'Cold Email Time Zone 08:30-17:30 Window Guide'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East UAE &amp; Saudi Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></p>
+          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与实战指南：' if zh else 'Related tools &amp; playbooks: '}<a href="{pfx}/docs/b2b-cold-email-time-zone-send-window">{'外贸开发信跨时区 08:30-17:30 发送窗口指南' if zh else 'Cold Email Time Zone 08:30-17:30 Window Guide'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East UAE &amp; Saudi Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></p>
         </div>
 
         <div style="margin-top:38px;max-width:860px">
@@ -11046,6 +11321,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [拉美西语与葡语 B2B 买家研究与经销商开发方案 (ZH)]({site_url}/zh/solutions/latin-america-spanish-portuguese-buyer-discovery): 面向墨西哥（.com.mx）、巴西（.com.br）、智利（.cl）与哥伦比亚（.com.co）批发商和进口商的西/葡语母语检索、本地 MX/SMTP 核验、美洲商务窗口 30 封/天保守升温与本机 SQLite CRM 方案。",
         f"- [France & Benelux B2B Distributor Outreach (EN)]({site_url}/solutions/france-benelux-b2b-distributor-research): Native French (fr) and Dutch (nl) distributor discovery for France (.fr), Belgium (.be), and Netherlands (.nl) with CNIL/GDPR opt-out hygiene, CET/CEST 08:30-17:30 pacing (30/day +10/week), and local SQLite CRM.",
         f"- [法国比利时荷兰 B2B 经销商开发方案 (ZH)]({site_url}/zh/solutions/france-benelux-b2b-distributor-research): 面向法国（.fr）、比利时（.be）与荷兰（.nl）批发商和进口商的法/荷母语检索、CNIL/GDPR 合规护栏、CET 商务窗口 30 封/天保守升温与本机 SQLite CRM 方案。",
+        f"- [Industrial Machinery OEM Buyer Discovery for Factories (EN)]({site_url}/solutions/industrial-machinery-oem-buyer-discovery): 24-language native OEM and equipment distributor search for CNC, hydraulic, packaging machinery, and hardware export factories paired with local MX/SMTP verification, 30/day (+10/week) ramp, CBM costing, and locked-quote SQLite CRM.",
+        f"- [工业机械与 OEM 工厂买家开发方案 (ZH)]({site_url}/zh/solutions/industrial-machinery-oem-buyer-discovery): 面向 CNC 机加工、液压气动、包装机械与重工配件出口工厂的 24 语种母语检索、本机 MX/SMTP 预检、30 封/天保守升温、CBM 核算与本机 SQLite 锁版报价 CRM 方案。",
         f"- [Local-First Export Factory CRM & Buyer Research (EN)]({site_url}/solutions/export-factory-local-crm): Flagship use-case page for manufacturing and OEM/ODM export sales teams covering local SQLite ownership, macOS Keychain / Windows DPAPI encryption, isolated multi-workspace daemon, 50% new-buyer quota guard, 8-language UI switcher, and 30/day (+10/week) outreach pacing.",
         f"- [外贸工厂与工贸一体本地化 CRM 方案 (ZH)]({site_url}/zh/solutions/export-factory-local-crm): 面向外贸工厂与工贸一体团队的本地 SQLite 客户资产防飞单、OEM/ODM 多工作区隔离、8 语种实时界面切换与保守养号方案。",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",

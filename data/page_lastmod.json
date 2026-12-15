@@ -72,8 +72,8 @@
     "lastmod": "2026-12-13"
   },
   "/integrations": {
-    "fp": "1703b2f12b2325a9",
-    "lastmod": "2026-12-13"
+    "fp": "4d7b33dd8039646a",
+    "lastmod": "2026-12-15"
   },
   "/open-source": {
     "fp": "3dc4c3c17395513a",
@@ -92,7 +92,7 @@
     "lastmod": "2026-12-13"
   },
   "/products/buyer-radar": {
-    "fp": "1a2ac378e36d96d1",
+    "fp": "20ef8fb3197b722b",
     "lastmod": "2026-12-15"
   },
   "/refund": {
@@ -104,7 +104,7 @@
     "lastmod": "2026-12-14"
   },
   "/solutions": {
-    "fp": "09ce0e2003136f21",
+    "fp": "57bdab993b07480a",
     "lastmod": "2026-12-15"
   },
   "/solutions/dach-b2b-distributor-outreach": {
@@ -121,6 +121,10 @@
   },
   "/solutions/france-benelux-b2b-distributor-research": {
     "fp": "144267bc97393977",
+    "lastmod": "2026-12-15"
+  },
+  "/solutions/industrial-machinery-oem-buyer-discovery": {
+    "fp": "e838849983b889c6",
     "lastmod": "2026-12-15"
   },
   "/solutions/japan-korea-b2b-importer-research": {
@@ -168,7 +172,7 @@
     "lastmod": "2026-12-15"
   },
   "/tools/send-time-window-planner": {
-    "fp": "da1d7b9fc0f24006",
+    "fp": "584f19d45a24d067",
     "lastmod": "2026-12-15"
   },
   "/tools/spf-dmarc-record-generator": {
@@ -248,8 +252,8 @@
     "lastmod": "2026-12-13"
   },
   "/zh/integrations": {
-    "fp": "97d882cf0fa24f31",
-    "lastmod": "2026-12-13"
+    "fp": "e322b93502e5c7c7",
+    "lastmod": "2026-12-15"
   },
   "/zh/open-source": {
     "fp": "07f1d76cac03b1a1",
@@ -268,7 +272,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh/products/buyer-radar": {
-    "fp": "d8a54e0864fa2e70",
+    "fp": "0b8964d620b82dae",
     "lastmod": "2026-12-15"
   },
   "/zh/refund": {
@@ -280,7 +284,7 @@
     "lastmod": "2026-12-14"
   },
   "/zh/solutions": {
-    "fp": "2f68aeebdcc32c1b",
+    "fp": "c2a272cb7ff9f27a",
     "lastmod": "2026-12-15"
   },
   "/zh/solutions/dach-b2b-distributor-outreach": {
@@ -297,6 +301,10 @@
   },
   "/zh/solutions/france-benelux-b2b-distributor-research": {
     "fp": "e87f54ce9b4489bb",
+    "lastmod": "2026-12-15"
+  },
+  "/zh/solutions/industrial-machinery-oem-buyer-discovery": {
+    "fp": "919da295062689e8",
     "lastmod": "2026-12-15"
   },
   "/zh/solutions/japan-korea-b2b-importer-research": {
@@ -344,7 +352,7 @@
     "lastmod": "2026-12-15"
   },
   "/zh/tools/send-time-window-planner": {
-    "fp": "e43c109dc6ddfb0d",
+    "fp": "0c25f69b911e1f96",
     "lastmod": "2026-12-15"
   },
   "/zh/tools/spf-dmarc-record-generator": {

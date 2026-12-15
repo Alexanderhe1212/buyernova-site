@@ -1,7 +1,7 @@
 {
   "/": {
-    "fp": "c6080f494e24869b",
-    "lastmod": "2026-12-14"
+    "fp": "ec6290861ceed89e",
+    "lastmod": "2026-12-15"
   },
   "/about": {
     "fp": "6a28b8bf896c29e0",
@@ -60,8 +60,8 @@
     "lastmod": "2026-12-09"
   },
   "/docs": {
-    "fp": "238255ad5a0e358c",
-    "lastmod": "2026-12-14"
+    "fp": "cbf1a88631c0e234",
+    "lastmod": "2026-12-15"
   },
   "/download": {
     "fp": "5ae6dc73954641b3",
@@ -92,7 +92,7 @@
     "lastmod": "2026-12-13"
   },
   "/products/buyer-radar": {
-    "fp": "f9666e99a30da11b",
+    "fp": "1a2ac378e36d96d1",
     "lastmod": "2026-12-15"
   },
   "/refund": {
@@ -104,7 +104,7 @@
     "lastmod": "2026-12-14"
   },
   "/solutions": {
-    "fp": "b2f49d9eed5e3472",
+    "fp": "09ce0e2003136f21",
     "lastmod": "2026-12-15"
   },
   "/solutions/dach-b2b-distributor-outreach": {
@@ -117,6 +117,10 @@
   },
   "/solutions/export-factory-local-crm": {
     "fp": "54bb26cae1e88f19",
+    "lastmod": "2026-12-15"
+  },
+  "/solutions/france-benelux-b2b-distributor-research": {
+    "fp": "144267bc97393977",
     "lastmod": "2026-12-15"
   },
   "/solutions/japan-korea-b2b-importer-research": {
@@ -160,7 +164,7 @@
     "lastmod": "2026-12-15"
   },
   "/tools/send-time-window-planner": {
-    "fp": "e6a82b2319e05fc1",
+    "fp": "40ec82a9cfe96155",
     "lastmod": "2026-12-15"
   },
   "/tools/spf-dmarc-record-generator": {
@@ -168,8 +172,8 @@
     "lastmod": "2026-12-15"
   },
   "/zh": {
-    "fp": "2051c770ba6812c2",
-    "lastmod": "2026-12-14"
+    "fp": "d72b62f4c90094e7",
+    "lastmod": "2026-12-15"
   },
   "/zh/about": {
     "fp": "e30ea17a0e31c296",
@@ -228,8 +232,8 @@
     "lastmod": "2026-12-09"
   },
   "/zh/docs": {
-    "fp": "058fcd7c71d38026",
-    "lastmod": "2026-12-14"
+    "fp": "c5b1f4dc610f2500",
+    "lastmod": "2026-12-15"
   },
   "/zh/download": {
     "fp": "a1e8264aae837e3f",
@@ -260,7 +264,7 @@
     "lastmod": "2026-12-13"
   },
   "/zh/products/buyer-radar": {
-    "fp": "428d58a6b5b0dd12",
+    "fp": "d8a54e0864fa2e70",
     "lastmod": "2026-12-15"
   },
   "/zh/refund": {
@@ -272,7 +276,7 @@
     "lastmod": "2026-12-14"
   },
   "/zh/solutions": {
-    "fp": "7ce46485ed14ef8f",
+    "fp": "2f68aeebdcc32c1b",
     "lastmod": "2026-12-15"
   },
   "/zh/solutions/dach-b2b-distributor-outreach": {
@@ -285,6 +289,10 @@
   },
   "/zh/solutions/export-factory-local-crm": {
     "fp": "22383f0e0044f4eb",
+    "lastmod": "2026-12-15"
+  },
+  "/zh/solutions/france-benelux-b2b-distributor-research": {
+    "fp": "e87f54ce9b4489bb",
     "lastmod": "2026-12-15"
   },
   "/zh/solutions/japan-korea-b2b-importer-research": {
@@ -328,7 +336,7 @@
     "lastmod": "2026-12-15"
   },
   "/zh/tools/send-time-window-planner": {
-    "fp": "c1316d820a3c1fd4",
+    "fp": "09918e5f2110e79f",
     "lastmod": "2026-12-15"
   },
   "/zh/tools/spf-dmarc-record-generator": {

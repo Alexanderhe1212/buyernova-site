@@ -80,7 +80,7 @@ def main() -> int:
     url_lastmod = dict(zip(urls, lastmods))
     articles = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
     # 41 bilingual static route pairs (payment success page is noindex and excluded) + articles
-    expected_urls = 82 + 2 * len(articles)
+    expected_urls = 84 + 2 * len(articles)
     assert len(urls) == expected_urls and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm) for lm in lastmods), (
         f"Expected {expected_urls} YYYY-MM-DD sitemap URLs, got {len(urls)}"
     )

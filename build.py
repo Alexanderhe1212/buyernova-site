@@ -251,6 +251,7 @@ def build_site() -> None:
             <li><a href="{'/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery' if zh else '/solutions/middle-east-uae-saudi-b2b-buyer-discovery'}">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a></li>
             <li><a href="{'/zh/solutions/japan-korea-b2b-importer-research' if zh else '/solutions/japan-korea-b2b-importer-research'}">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a></li>
             <li><a href="{'/zh/solutions/latin-america-spanish-portuguese-buyer-discovery' if zh else '/solutions/latin-america-spanish-portuguese-buyer-discovery'}">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a></li>
+            <li><a href="{'/zh/solutions/france-benelux-b2b-distributor-research' if zh else '/solutions/france-benelux-b2b-distributor-research'}">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a></li>
             <li><a href="{'/zh/solutions/export-factory-local-crm' if zh else '/solutions/export-factory-local-crm'}">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a></li>
             <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
@@ -1609,7 +1610,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
@@ -3668,6 +3669,12 @@ def build_site() -> None:
             <p>{'面向墨西哥（.com.mx）、巴西（.com.br）、智利（.cl）与哥伦比亚（.com.co）批发商和进口商：内置西班牙语（es）与葡萄牙语（pt）双轨检索、西葡语自动退订识别、美洲 UTC-6 至 UTC-3 商务窗口与本地 SQLite CRM。' if zh else 'Built for Mexico (.com.mx), Brazil (.com.br), Chile (.cl), and Colombia (.com.co) wholesalers and importers: native Spanish (es) and Portuguese (pt) search, multilingual opt-out detection, UTC-6 to UTC-3 business-window pacing, and local SQLite CRM.'}</p>
             <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'进入拉美西葡语开发方案 →' if zh else 'Open Latin America Buyer Playbook →'}</a></p>
           </div>
+          <div class="card" style="border:1.5px solid var(--accent)">
+            <span class="card-badge">SOLUTION 08 · FRANCE &amp; BENELUX (FR / NL)</span>
+            <h3><a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国、比利时与荷兰 B2B 经销商与进口商开发方案' if zh else 'France, Belgium &amp; Netherlands B2B Distributor Outreach'}</a></h3>
+            <p>{'面向法国（.fr）、比利时（.be）与荷兰（.nl）区域进口商和品牌分销商：内置法语（fr）与荷兰语（nl）母语检索、CNIL B2B 退出制合规护栏、CET/CEST 08:30-17:30 窗口 30 封/天直发与本机 SQLite 档案库。' if zh else 'Built for France (.fr), Belgium (.be), and Netherlands (.nl) importers and wholesale distributors: native French (fr) and Dutch (nl) buyer research, CNIL B2B opt-out compliance, CET/CEST 08:30-17:30 pacing, and local SQLite CRM.'}</p>
+            <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'进入法国与比荷卢开发方案 →' if zh else 'Open France &amp; Benelux Playbook →'}</a></p>
+          </div>
         </div>
 
         <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
@@ -3738,6 +3745,11 @@ def build_site() -> None:
                 <td><strong>{'拉美西语与葡语经销商开发' if zh else 'Latin America (ES &amp; PT) Distributors'}</strong></td>
                 <td>{'墨巴智哥批发商仅用西/葡语建站，跨时区发信与西葡语退信/退订难追踪' if zh else 'Spanish/Portuguese wholesalers missed by English queries; multi-zone UTC-6 to UTC-3 pacing'}</td>
                 <td><a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语 B2B 买家研究与经销商开发方案' if zh else 'Latin America Spanish &amp; Portuguese B2B Buyer Research'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'法国、比利时与荷兰经销商开发' if zh else 'France &amp; Benelux (FR &amp; NL) Distributors'}</strong></td>
+                <td>{'法荷本土批发商依赖法语/荷兰语官网，且需同时兼顾 CNIL 退出制与 GDPR 数据最小化' if zh else 'French and Dutch wholesalers require native fr/nl search plus GDPR/CNIL opt-out hygiene'}</td>
+                <td><a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国、比利时与荷兰 B2B 经销商与进口商开发方案' if zh else 'France, Belgium &amp; Netherlands B2B Distributor Outreach'}</a></td>
               </tr>
               <tr>
                 <td><strong>{'OEM / ODM 制造工厂' if zh else 'OEM / ODM Export Factories'}</strong></td>
@@ -6407,6 +6419,202 @@ def build_site() -> None:
             ),
             latam_sol_body,
             latam_sol_graph,
+            active_nav="solutions",
+        )
+
+        # 3I. HIGH-INTENT SOLUTION PAGE: /solutions/france-benelux-b2b-distributor-research
+        frnl_sol_url = f"{site_url}{pfx}/solutions/france-benelux-b2b-distributor-research"
+        frnl_matrix_rows = (
+            [
+                ("法国专业批发与品牌代理 (.fr)", "grossiste, distributeur, importateur", "achats@, commercial@, contact@", "CET/CEST (UTC+1/+2) · 08:30-17:30", "法语 (fr) 检索 + CNIL B2B 退出制护栏"),
+                ("荷兰全国进口与电商分销 (.nl)", "groothandel, distributeur, importeur", "inkoop@, verkoop@, info@", "CET/CEST (UTC+1/+2) · 08:30-17:30", "荷兰语 (nl) 检索 + 荷兰语退订自动识别"),
+                ("比利时双语区域代理 (.be)", "grossiste / groothandel, distributeur", "achats@, inkoop@, sales@", "CET/CEST (UTC+1/+2) · 08:30-17:30", "法/荷双轨关键词 + 本机 MX/SMTP 预检"),
+                ("卢森堡及西欧跨境贸易商 (.lu)", "distributeur, importateur Europe", "procurement@, contact@, info@", "CET/CEST (UTC+1/+2) · 08:30-17:30", "本机 SQLite 零云端上传 + 30 封/天升温"),
+            ]
+            if zh
+            else [
+                ("France Wholesale & Brand Distributors (.fr)", "grossiste, distributeur, importateur", "achats@, commercial@, contact@", "CET/CEST (UTC+1/+2) / 08:30-17:30", "fr native search + CNIL B2B opt-out guard"),
+                ("Netherlands Importers & Wholesalers (.nl)", "groothandel, distributeur, importeur", "inkoop@, verkoop@, info@", "CET/CEST (UTC+1/+2) / 08:30-17:30", "nl native search + Dutch opt-out detection"),
+                ("Belgium Bilingual Distributors (.be)", "grossiste / groothandel, distributeur", "achats@, inkoop@, sales@", "CET/CEST (UTC+1/+2) / 08:30-17:30", "fr/nl dual-track search + local MX/SMTP check"),
+                ("Luxembourg Cross-Border Traders (.lu)", "distributeur, importateur Europe", "procurement@, contact@, info@", "CET/CEST (UTC+1/+2) / 08:30-17:30", "Local SQLite zero-cloud + 30/day ramp"),
+            ]
+        )
+        frnl_table_html = "".join(
+            f"<tr><td><strong>{esc(r[0])}</strong></td><td><code>{esc(r[1])}</code></td><td><code>{esc(r[2])}</code></td><td>{esc(r[3])}</td><td>{esc(r[4])}</td></tr>"
+            for r in frnl_matrix_rows
+        )
+        frnl_faqs = (
+            [
+                (
+                    "为什么开发法国、比利时和荷兰批发商不能只用英文关键词？",
+                    "法国与比荷卢地区的垂直批发商、独立品牌采购部与区域总代大多以法语（fr）或荷兰语（nl）发布产品目录与联系页。BuyerNova 原生支持含法语、荷兰语在内的 24 种检索语种，精准定位 grossiste、groothandel 等本土商事主体。",
+                ),
+                (
+                    "向法国与比荷卢发 B2B 开发信如何兼顾 GDPR 与 CNIL 合规？",
+                    "依据欧盟 GDPR 第 6(1)(f) 条与法国 CNIL 指南，B2B 触达必须与收件人公司岗位直接相关，首封写明企业信息并附清晰的退订方式。BuyerNova 将全部客户数据保存在本机 SQLite WAL（零第三方云端上传），每 10 分钟通过 IMAP 自动识别含法语与荷兰语在内的 11 语种退订回复并永久停发。",
+                ),
+                (
+                    "跨时区发送法国、比利时、荷兰开发信如何守住高送达率？",
+                    "先通过免费工具核验发件域名 SPF（RFC 7208）、DKIM（RFC 6376）与 DMARC（RFC 7489），再由本机执行语法清洗、RFC 7505 空 MX 拦截与不发 DATA 的 SMTP RCPT 核验（1,263 家海外买家实测硬退信率由 6.20% 降至 1.02%）。开启欧洲中部时间 08:30-17:30 发送窗口，30 封/天（每周 +10）保守升温，7 天硬退信超 5% 自动暂停。",
+                ),
+                (
+                    "如果团队同时开发法国、荷兰与德国买家，规则有什么区别？",
+                    "法国 CNIL 允许岗位相关的 B2B 退出制触达，而德国 UWG 第 7 条原则上要求事先明确同意。建议查阅我们的《欧洲外贸开发信 GDPR 合规与法德荷合法触达实操指南》，按目标国后缀区分触达策略。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why do English-only searches miss French, Belgian, and Dutch B2B distributors?",
+                    "Regional wholesalers, specialty importers, and brand distributors across France, Belgium, and the Netherlands publish catalogs and purchasing portals primarily in French (fr) or Dutch (nl). BuyerNova supports 24 search languages including French and Dutch so export teams surface grossiste and groothandel accounts missed by English queries.",
+                ),
+                (
+                    "How does BuyerNova support GDPR and CNIL B2B opt-out compliance in France and Benelux?",
+                    "Under GDPR Article 6(1)(f) and French CNIL guidance, B2B outreach must match the recipient's corporate role and include a transparent sender identity plus an easy opt-out. BuyerNova stores all prospect records locally in SQLite WAL (zero third-party SaaS cloud transfers) and polls IMAP every 10 minutes to suppress opt-outs automatically across 11 languages including French and Dutch.",
+                ),
+                (
+                    "How do I protect sender reputation when emailing .fr, .be, and .nl corporate domains?",
+                    "Verify SPF (RFC 7208), DKIM (RFC 6376), and DMARC (RFC 7489) first, then run local syntax checks, RFC 7505 Null MX filtering, and non-DATA SMTP RCPT verification (which cut hard bounces 6.1x from 6.20% to 1.02% across 1,263 audited domains). Deliver inside CET/CEST 08:30-17:30 weekday windows at 30/day (+10/week) with automatic 5% hard-bounce pause.",
+                ),
+                (
+                    "How do France and Benelux outreach rules differ from neighboring Germany?",
+                    "While France (CNIL) permits role-relevant B2B opt-out outreach, Germany (UWG Section 7) generally requires prior express consent outside existing customer relationships. Review our GDPR Compliant EU Buyer Research Guide before queuing mixed European campaigns.",
+                ),
+            ]
+        )
+        frnl_faq_html = "".join(
+            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            for q, a in frnl_faqs
+        )
+        frnl_sol_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0014 BN-F-0017 BN-F-0019 BN-F-0021 BN-F-0032 BN-F-0040 BN-F-0048 BN-F-0053 BN-F-0055 BN-F-0062 BN-F-0065 BN-F-0070 BN-F-0071 BN-F-0076 BN-F-0082 BN-F-0123 BN-F-0148 BN-F-0202 -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">🇫🇷🇧🇪🇳🇱 {'法国与比荷卢 B2B 方案 · 更新于 ' + LASTMOD_TOKEN + ' · 作者：Hugo He' if zh else 'FRANCE &amp; BENELUX FR / NL PLAYBOOK · Updated ' + LASTMOD_TOKEN + ' · By Hugo He'}</div>
+        <h1>{'法国、比利时与荷兰 B2B 经销商开发与本地出口 CRM 方案' if zh else 'France, Belgium &amp; Netherlands B2B Distributor Outreach &amp; Local Export CRM'}</h1>
+        <p class="hero-sub">{'面向出口法国（.fr）、比利时（.be）与荷兰（.nl）的制造工厂与外贸团队。BuyerNova 作为本地优先外贸买家研究与出口 CRM，原生支持法语（fr）与荷兰语（nl）等 24 种语种检索、本机 MX/SMTP 核验、CET/CEST 08:30-17:30 窗口 30 封/天（每周 +10）保守升温、11 语种退订自动压制，全部客户档案留存在本机 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a>。' if zh else 'Effective France, Belgium, and Netherlands B2B distributor outreach combines native French (fr) and Dutch (nl) buyer research with local MX/SMTP verification, CET/CEST 08:30-17:30 pacing, and GDPR/CNIL opt-out discipline. BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM supporting 24 search languages, <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a>/<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> authentication gates, 30/day (+10/week) corporate SMTP pacing, 5% hard-bounce auto-pause, and local <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> CRM vaults.'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="{pfx}/download">{'⬇️ 免费下载桌面端（免码试搜 3 次）' if zh else '⬇️ Free Download (3 Sandbox Searches)'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/tools/domain-health-checker">{'🔍 发信前免费检测 SPF/DKIM/DMARC' if zh else '🔍 Check Domain SPF/DKIM/DMARC'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'⚖️ 查看欧洲 GDPR 合规实操指南' if zh else '⚖️ Read EU GDPR Compliance Guide'}</a>
+        </div>
+      </div>
+    </section>
+
+    {trust_strip_html(zh)}
+
+    <section class="section" id="frnl-market-matrix">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🇪🇺 {'法语与荷兰语母语开发参数矩阵' if zh else 'FRANCE &amp; BENELUX NATIVE DISCOVERY MATRIX'}</div>
+          <h2>{'法国、荷兰、比利时与卢森堡 B2B 批发商开发对照表' if zh else 'France, Netherlands, Belgium &amp; Luxembourg Distributor Matrix'}</h2>
+          <p>{'结合 <a href="https://www.cnil.fr/en/home" target="_blank" rel="noopener">CNIL</a> 商务邮箱合规要求与 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> 邮件认证标准，按国家后缀、本土采购词与欧洲中部时区精准推进。' if zh else 'Aligned with <a href="https://www.cnil.fr/en/home" target="_blank" rel="noopener">CNIL</a> B2B outreach expectations and <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> authentication standards across Western European corporate mail servers.'}</p>
+        </div>
+        <figure id="frnl-workflow-diagram" style="margin:0 0 24px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 840 175" width="840" height="175" style="display:block;width:100%;height:auto" role="img" aria-label="{'法国与比荷卢 B2B 买家开发流程图：法语/荷兰语母语检索、本机 MX/SMTP 核验、CET 商务窗口 30 封/天直发与 10 分钟自动退订压制' if zh else 'France and Benelux B2B distributor workflow: fr/nl native search, local MX/SMTP check, CET 30/day direct SMTP ramp, and 10-minute opt-out suppression'}">
+            <rect x="10" y="18" width="190" height="138" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="105" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'1. 法/荷母语检索' if zh else '1. fr / nl Native Search'}</text>
+            <text x="105" y="72" text-anchor="middle" font-size="11" fill="#334155">{'覆盖 .fr / .be / .nl / .lu' if zh else 'Target .fr / .be / .nl / .lu'}</text>
+            <text x="105" y="94" text-anchor="middle" font-size="11" fill="#334155">{'grossiste &amp; groothandel' if zh else 'grossiste &amp; groothandel'}</text>
+            <text x="105" y="116" text-anchor="middle" font-size="11" fill="#1d4ed8">{'24 语种原生母语词库' if zh else '24 native languages'}</text>
+            <line x1="200" y1="87" x2="220" y2="87" stroke="#2563eb" stroke-width="2"/>
+            <polygon points="220,82 230,87 220,92" fill="#2563eb"/>
+            <rect x="230" y="18" width="190" height="138" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+            <text x="325" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'2. 本机 MX/SMTP 核验' if zh else '2. Local MX/SMTP Gate'}</text>
+            <text x="325" y="72" text-anchor="middle" font-size="11" fill="#334155">{'RFC 7505 空 MX 拦截' if zh else 'RFC 7505 Null MX filter'}</text>
+            <text x="325" y="94" text-anchor="middle" font-size="11" fill="#334155">{'不发 DATA 的 RCPT 预检' if zh else 'Non-DATA RCPT verify'}</text>
+            <text x="325" y="116" text-anchor="middle" font-size="11" fill="#15803d">{'实测硬退信率 1.02%' if zh else '1.02% audited bounce rate'}</text>
+            <line x1="420" y1="87" x2="440" y2="87" stroke="#16a34a" stroke-width="2"/>
+            <polygon points="440,82 450,87 440,92" fill="#16a34a"/>
+            <rect x="450" y="18" width="180" height="138" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+            <text x="540" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'3. CET 窗口温和直发' if zh else '3. CET Window Pacing'}</text>
+            <text x="540" y="72" text-anchor="middle" font-size="11" fill="#334155">{'08:30-17:30 欧洲工作日' if zh else '08:30-17:30 CET weekdays'}</text>
+            <text x="540" y="94" text-anchor="middle" font-size="11" fill="#334155">{'30 封/天 (+10/周)' if zh else '30/day (+10/week) ramp'}</text>
+            <text x="540" y="116" text-anchor="middle" font-size="11" fill="#b45309">{'超 5% 退信自动暂停' if zh else '5% hard-bounce pause'}</text>
+            <line x1="630" y1="87" x2="650" y2="87" stroke="#d97706" stroke-width="2"/>
+            <polygon points="650,82 660,87 650,92" fill="#d97706"/>
+            <rect x="660" y="18" width="170" height="138" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4"/>
+            <text x="745" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'4. 本地 CRM 与退订' if zh else '4. Local CRM &amp; Opt-Out'}</text>
+            <text x="745" y="72" text-anchor="middle" font-size="11" fill="#334155">{'法/荷退订 10 分钟停发' if zh else 'fr/nl 10-min suppression'}</text>
+            <text x="745" y="94" text-anchor="middle" font-size="11" fill="#334155">{'本机 SQLite WAL 留档' if zh else 'Local SQLite WAL vault'}</text>
+            <text x="745" y="116" text-anchor="middle" font-size="11" fill="#6d28d9">{'零第三方云端上传' if zh else 'Zero cloud sub-processors'}</text>
+          </svg>
+          <figcaption>{'法国与比荷卢本地优先外贸开发四步架构图。' if zh else 'Four-stage local-first outreach architecture for France, Belgium, and the Netherlands.'}</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{'目标市场与后缀' if zh else 'Market &amp; ccTLD'}</th>
+                <th>{'推荐母语商事词' if zh else 'Native Commercial Terms'}</th>
+                <th>{'常见采购职能邮箱' if zh else 'Common Role Mailboxes'}</th>
+                <th>{'欧洲发送窗口' if zh else 'CET/CEST Window'}</th>
+                <th>{'核心合规与送达配置' if zh else 'Compliance &amp; Pacing Setup'}</th>
+              </tr>
+            </thead>
+            <tbody>{frnl_table_html}</tbody>
+          </table>
+        </div>
+        <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸方案与免费工具：' if zh else 'Related hubs &amp; free tools: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH Distributor Outreach'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国进口商开发方案' if zh else 'Europe Importer Discovery'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/tools/send-time-window-planner">{'跨时区发信窗口计算器' if zh else 'Global Send-Time Window Planner'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/security">{'本地安全架构' if zh else 'Local Security Architecture'}</a> · <a href="{pfx}/pricing">{'查看一次性年卡价格' if zh else 'Flat Annual Pricing'}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="frnl-faq">
+      <div class="container prose" style="max-width:900px">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">❓ {'法国与比荷卢开发常见问题' if zh else 'FRANCE &amp; BENELUX FAQ'}</div>
+          <h2>{'关于法荷母语检索、CNIL/GDPR 合规与 CET 窗口发送的 4 个问题' if zh else 'Four Practical Questions on France &amp; Benelux B2B Distributor Outreach'}</h2>
+        </div>
+        {frnl_faq_html}
+      </div>
+    </section>"""
+
+        frnl_sol_graph = [
+            software_schema,
+            {
+                "@type": "Article",
+                "headline": "法国、比利时与荷兰 B2B 经销商开发与本地出口 CRM 方案" if zh else "France, Belgium & Netherlands B2B Distributor Outreach & Local Export CRM",
+                "author": {"@type": "Person", "name": brand["founderName"], "url": f"{site_url}{pfx}/about"},
+                "publisher": {"@id": f"{site_url}/#organization"},
+                "datePublished": "2026-12-15T00:00:00+08:00",
+                "dateModified": f"{LASTMOD_TOKEN}T00:00:00+08:00",
+                "image": f"{site_url}/assets/og-cover.png",
+                "mainEntityOfPage": frnl_sol_url,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "解决方案" if zh else "Solutions", "item": f"{site_url}{pfx}/solutions"},
+                    {"@type": "ListItem", "position": 3, "name": "法国与比荷卢经销商开发" if zh else "France & Benelux B2B Distributors", "item": frnl_sol_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in frnl_faqs
+                ],
+            },
+        ]
+
+        write_page(
+            "/solutions/france-benelux-b2b-distributor-research",
+            zh,
+            (
+                f"法国比利时荷兰 B2B 经销商开发与本地 CRM 方案 | {bname}"
+                if zh
+                else f"France & Benelux B2B Distributor Outreach | {bname}"
+            ),
+            (
+                "面向法国（.fr）、比利时（.be）与荷兰（.nl）进口商的法/荷母语研究、CNIL/GDPR 合规护栏、CET 窗口 30 封/天升温与本机 SQLite CRM。"
+                if zh
+                else "France, Belgium, and Netherlands B2B distributor outreach with native fr/nl search, CNIL/GDPR opt-out hygiene, CET 30/day ramp, and local SQLite CRM."
+            ),
+            frnl_sol_body,
+            frnl_sol_graph,
             active_nav="solutions",
         )
 
@@ -9701,7 +9909,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载 BuyerNova（试搜 3 次）→' if zh else 'Download BuyerNova Free (3 Searches) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看 ¥39 体验卡与年卡方案 →' if zh else 'View $9 Trial &amp; $199/yr Pro Pricing →'}</a>
           </div>
-          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与实战指南：' if zh else 'Related tools &amp; playbooks: '}<a href="{pfx}/docs/b2b-cold-email-time-zone-send-window">{'外贸开发信跨时区 08:30-17:30 发送窗口指南' if zh else 'Cold Email Time Zone 08:30-17:30 Window Guide'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East UAE &amp; Saudi Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></p>
+          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与实战指南：' if zh else 'Related tools &amp; playbooks: '}<a href="{pfx}/docs/b2b-cold-email-time-zone-send-window">{'外贸开发信跨时区 08:30-17:30 发送窗口指南' if zh else 'Cold Email Time Zone 08:30-17:30 Window Guide'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East UAE &amp; Saudi Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></p>
         </div>
 
         <div style="margin-top:38px;max-width:860px">
@@ -10298,6 +10506,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [日本与韩国 B2B 贸易商与进口商开发方案 (ZH)]({site_url}/zh/solutions/japan-korea-b2b-importer-research): 面向日本专门商社（.co.jp）与韩国进口贸易商（.co.kr）的日韩母语双轨检索、本地 MX/SMTP 核验、UTC+9 商务窗口 30 封/天保守升温与本机 SQLite 锁版报价方案。",
         f"- [Latin America Spanish & Portuguese B2B Buyer Research (EN)]({site_url}/solutions/latin-america-spanish-portuguese-buyer-discovery): Native Spanish (es) and Portuguese (pt) B2B buyer research for Mexico (.com.mx), Brazil (.com.br), Chile (.cl), and Colombia (.com.co) importers paired with local MX/SMTP verification, UTC-6 to UTC-3 08:30-17:30 pacing (30/day +10/week), and local SQLite CRM.",
         f"- [拉美西语与葡语 B2B 买家研究与经销商开发方案 (ZH)]({site_url}/zh/solutions/latin-america-spanish-portuguese-buyer-discovery): 面向墨西哥（.com.mx）、巴西（.com.br）、智利（.cl）与哥伦比亚（.com.co）批发商和进口商的西/葡语母语检索、本地 MX/SMTP 核验、美洲商务窗口 30 封/天保守升温与本机 SQLite CRM 方案。",
+        f"- [France & Benelux B2B Distributor Outreach (EN)]({site_url}/solutions/france-benelux-b2b-distributor-research): Native French (fr) and Dutch (nl) distributor discovery for France (.fr), Belgium (.be), and Netherlands (.nl) with CNIL/GDPR opt-out hygiene, CET/CEST 08:30-17:30 pacing (30/day +10/week), and local SQLite CRM.",
+        f"- [法国比利时荷兰 B2B 经销商开发方案 (ZH)]({site_url}/zh/solutions/france-benelux-b2b-distributor-research): 面向法国（.fr）、比利时（.be）与荷兰（.nl）批发商和进口商的法/荷母语检索、CNIL/GDPR 合规护栏、CET 商务窗口 30 封/天保守升温与本机 SQLite CRM 方案。",
         f"- [Local-First Export Factory CRM & Buyer Research (EN)]({site_url}/solutions/export-factory-local-crm): Flagship use-case page for manufacturing and OEM/ODM export sales teams covering local SQLite ownership, macOS Keychain / Windows DPAPI encryption, isolated multi-workspace daemon, 50% new-buyer quota guard, 8-language UI switcher, and 30/day (+10/week) outreach pacing.",
         f"- [外贸工厂与工贸一体本地化 CRM 方案 (ZH)]({site_url}/zh/solutions/export-factory-local-crm): 面向外贸工厂与工贸一体团队的本地 SQLite 客户资产防飞单、OEM/ODM 多工作区隔离、8 语种实时界面切换与保守养号方案。",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",

@@ -250,6 +250,7 @@ def build_site() -> None:
             <li><a href="{'/zh/solutions/uk-us-wholesale-buyer-discovery' if zh else '/solutions/uk-us-wholesale-buyer-discovery'}">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a></li>
             <li><a href="{'/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery' if zh else '/solutions/middle-east-uae-saudi-b2b-buyer-discovery'}">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a></li>
             <li><a href="{'/zh/solutions/japan-korea-b2b-importer-research' if zh else '/solutions/japan-korea-b2b-importer-research'}">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a></li>
+            <li><a href="{'/zh/solutions/latin-america-spanish-portuguese-buyer-discovery' if zh else '/solutions/latin-america-spanish-portuguese-buyer-discovery'}">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a></li>
             <li><a href="{'/zh/solutions/export-factory-local-crm' if zh else '/solutions/export-factory-local-crm'}">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a></li>
             <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
@@ -1606,7 +1607,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
@@ -2306,7 +2307,7 @@ def build_site() -> None:
             else "B2B prospecting and export CRM selection framework: match your workflow to a cloud contact database, lightweight email finder API, cloud sequence suite, or local-first desktop CRM."
         )
         alternatives_body = f"""
-    <!-- kb:BN-F-0001 BN-F-0007 BN-F-0011 BN-F-0041 BN-F-0048 BN-F-0205 -->
+    <!-- kb:BN-F-0001 BN-F-0007 BN-F-0011 BN-F-0014 BN-F-0019 BN-F-0021 BN-F-0040 BN-F-0041 BN-F-0048 BN-F-0138 BN-F-0205 -->
     <section class="hero" style="padding-bottom:24px">
       <div class="container">
         <div class="eyebrow">⚖️ {'客观选型枢纽 · 核验于 ' + LASTMOD_TOKEN + ' · 维护者：Hugo He' if zh else 'OBJECTIVE COMPARISON HUB · Verified ' + LASTMOD_TOKEN + ' · Maintained by Hugo He'}</div>
@@ -2432,8 +2433,35 @@ def build_site() -> None:
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
+    <section class="section" style="padding-top:0" id="decision-matrix-30s">
       <div class="container">
+        <div class="card" style="border:1.5px solid rgba(10,123,104,0.34);background:rgba(16,185,129,0.04);padding:20px;margin-bottom:28px">
+          <div class="eyebrow" style="margin-bottom:6px">⚡ {'30 秒选型速查矩阵 · BuyerNova vs 云端 SaaS' if zh else '30-SECOND DECISION MATRIX · BuyerNova vs Cloud SaaS'}</div>
+          <h2 style="margin:0 0 8px;font-size:21px">{'30 秒看懂：按团队规模与数据主权，哪套架构更省钱、更稳妥？' if zh else '30-Second Decision Matrix: BuyerNova vs Cloud SaaS'}</h2>
+          <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted)">{'基于各厂商 2026-12 公开定价页（参考 <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">Apollo.io</a> 与 <a href="https://www.lemlist.com/pricing" target="_blank" rel="noopener">Lemlist</a> 典型 $99-$109/席位/月档位）与 BuyerNova 官方一次性年卡对比。' if zh else 'Benchmarked against December 2026 public vendor pricing (<a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">Apollo.io</a> and <a href="https://www.lemlist.com/pricing" target="_blank" rel="noopener">Lemlist</a> $99-$109/seat/mo tiers) vs BuyerNova flat annual licensing.'}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px">
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">01 · {'外贸 SOHO / 单人开发' if zh else 'SOLO EXPORTER'}</div>
+              <div style="font-size:22px;font-weight:800;line-height:1.2;color:var(--text);margin-bottom:6px">{'$199/年' if zh else '$199/yr flat'} <span style="font-size:12.5px;font-weight:600;color:var(--muted)">{'(¥1,280) vs <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">云端 $1,188+/年</a>' if zh else 'vs <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">$1,188+/yr cloud</a>'}</span></div>
+              <p style="margin:0;font-size:13px;color:var(--muted)">{'1 台主设备免云端月费（含每年 2 次免费换机），24 国母语搜客、本机 MX/SMTP 核验与自有企业邮直发一步到位。' if zh else 'Flat annual Pro license (2 free PC transfers/yr) replaces recurring <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">$99+/mo</a> cloud seats while keeping 24-language research and direct SMTP in one app.'}</p>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">02 · {'5 人外贸业务团队' if zh else '5-SEAT EXPORT TEAM'}</div>
+              <div style="font-size:22px;font-weight:800;line-height:1.2;color:var(--text);margin-bottom:6px">{'$499/年总计' if zh else '$499/yr total'} <span style="font-size:12.5px;font-weight:600;color:var(--muted)">{'(¥2,980) vs <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">云端 $5,000+/年</a>' if zh else 'vs <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">$5,000+/yr per-seat</a>'}</span></div>
+              <p style="margin:0;font-size:13px;color:var(--muted)">{'5 台 Windows/Mac 独立席位合算约 $99/席位/年（含每年 5 次免费席位换绑），免去按人头递增的云端续费与积分包。' if zh else 'Up to 5 Windows/Mac seats (~$99/seat/yr with 5 free annual re-bindings), eliminating recurring per-seat cloud renewals and credit add-ons.'}</p>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">03 · {'重视客户资产防飞单工厂' if zh else 'PRIVACY-FIRST FACTORY'}</div>
+              <div style="font-size:22px;font-weight:800;line-height:1.2;color:var(--text);margin-bottom:6px">{'100% 本机 SQLite' if zh else '100% Local SQLite'} <span style="font-size:12.5px;font-weight:600;color:var(--muted)">{'+ 系统密钥链' if zh else '+ OS Keychain'}</span></div>
+              <p style="margin:0;font-size:13px;color:var(--muted)">{'客户名单、报价记录与往来邮件落盘本机 SQLite WAL，邮箱密码与 API 密钥经 macOS Keychain / Windows DPAPI 加密，零云端托管。' if zh else 'Buyer dossiers, quotes, and IMAP threads stay in on-device SQLite WAL, with credentials encrypted in macOS Keychain or Windows DPAPI.'}</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+            <a class="btn btn-primary btn-sm" href="{pfx}/download">{'⬇️ 免费下载试搜 3 次 →' if zh else '⬇️ Free Download (3 Sandbox Searches) →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/pricing">{'💳 对比 $199 / $499 一次性年卡 →' if zh else '💳 Compare $199 Pro &amp; $499 Team Pricing →'}</a>
+          </div>
+        </div>
+
         <div class="section-head">
           <h2>{'何时应直接选择竞品（明确边界）' if zh else 'When to Choose a Competitor Instead'}</h2>
           <p>{'清楚了解工具边界可以帮外贸团队少走弯路、避免为用不上的云端积分或本地部署买单。' if zh else 'Clear decision boundaries help export teams avoid paying for cloud credits or desktop workflows they do not need.'}</p>
@@ -3632,6 +3660,12 @@ def build_site() -> None:
             <p>{'面向日本（.co.jp / .jp）专门商社与韩国（.co.kr / .kr）进口贸易公司：结合日语（ja）/韩语（ko）+ 英文双轨研究、JST/KST UTC+9 商务窗口发送、本地 MX/SMTP 核验与版本化报价本地 SQLite CRM。' if zh else 'Built for Japan (.co.jp / .jp) trading houses and South Korea (.co.kr / .kr) importers: Japanese (ja) and Korean (ko) dual-track discovery, JST/KST UTC+9 business-window pacing, local MX/SMTP verification, and versioned SQLite CRM.'}</p>
             <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/japan-korea-b2b-importer-research">{'进入日韩贸易商开发方案 →' if zh else 'Open Japan &amp; Korea Importer Playbook →'}</a></p>
           </div>
+          <div class="card" style="border:1.5px solid var(--accent)">
+            <span class="card-badge">SOLUTION 07 · LATIN AMERICA (ES / PT)</span>
+            <h3><a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语 B2B 买家研究与经销商开发方案' if zh else 'Latin America Spanish &amp; Portuguese B2B Buyer Research'}</a></h3>
+            <p>{'面向墨西哥（.com.mx）、巴西（.com.br）、智利（.cl）与哥伦比亚（.com.co）批发商和进口商：内置西班牙语（es）与葡萄牙语（pt）双轨检索、西葡语自动退订识别、美洲 UTC-6 至 UTC-3 商务窗口与本地 SQLite CRM。' if zh else 'Built for Mexico (.com.mx), Brazil (.com.br), Chile (.cl), and Colombia (.com.co) wholesalers and importers: native Spanish (es) and Portuguese (pt) search, multilingual opt-out detection, UTC-6 to UTC-3 business-window pacing, and local SQLite CRM.'}</p>
+            <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'进入拉美西葡语开发方案 →' if zh else 'Open Latin America Buyer Playbook →'}</a></p>
+          </div>
         </div>
 
         <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
@@ -3697,6 +3731,11 @@ def build_site() -> None:
                 <td><strong>{'日本与韩国 B2B 贸易商开发' if zh else 'Japan &amp; Korea Trading Companies'}</strong></td>
                 <td>{'纯英文搜不到本土商社与总代，规格报价与 UTC+9 商务窗口要求严格' if zh else 'English queries miss local .co.jp/.co.kr trading houses and spec-heavy workflows'}</td>
                 <td><a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日本与韩国 B2B 贸易商与进口商开发方案' if zh else 'Japan and Korea B2B Importer Research'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'拉美西语与葡语经销商开发' if zh else 'Latin America (ES &amp; PT) Distributors'}</strong></td>
+                <td>{'墨巴智哥批发商仅用西/葡语建站，跨时区发信与西葡语退信/退订难追踪' if zh else 'Spanish/Portuguese wholesalers missed by English queries; multi-zone UTC-6 to UTC-3 pacing'}</td>
+                <td><a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语 B2B 买家研究与经销商开发方案' if zh else 'Latin America Spanish &amp; Portuguese B2B Buyer Research'}</a></td>
               </tr>
               <tr>
                 <td><strong>{'OEM / ODM 制造工厂' if zh else 'OEM / ODM Export Factories'}</strong></td>
@@ -6113,6 +6152,259 @@ def build_site() -> None:
             ),
             jk_sol_body,
             jk_sol_graph,
+            active_nav="solutions",
+        )
+
+        # 3H. HIGH-INTENT SOLUTION PAGE: /solutions/latin-america-spanish-portuguese-buyer-discovery
+        latam_sol_url = f"{site_url}{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery"
+        latam_matrix_rows = (
+            [
+                ("墨西哥工业与五金批发商 (.com.mx)", "ferretería herramientas mayorista, distribuidor", "compras@, ventas@, importaciones@, contacto@", "UTC-6 (CST) · 08:30-17:30 窗口", "西语双轨检索 + 西语 6 语种跟进模板"),
+                ("巴西全国与州级进口代理 (.com.br)", "ferragens ferramentas atacado, importadora", "compras@, comercial@, importacao@, contato@", "UTC-3 (BRT) · 08:30-17:30 窗口", "葡语母语检索 + 葡语退订意图自动识别"),
+                ("智利区域分销与品牌进口商 (.cl)", "mayorista, importadora, cosmética cuidado de la piel", "compras@, ventas@, adquisiciones@, info@", "UTC-4 / UTC-3 · 08:30-17:30 窗口", "本地 MX/SMTP 预检 + 30 封/天安全升温"),
+                ("哥伦比亚与秘鲁贸易批发 (.com.co / .pe)", "distribuidora, importador directo, ferretería", "compras@, comercioexterior@, ventas@", "UTC-5 (COT/PET) · 08:30-17:30 窗口", "CBM 报价锁版 + 本机 SQLite 客户留档"),
+            ]
+            if zh
+            else [
+                ("Mexico Hardware & Wholesale Importers (.com.mx)", "ferretería herramientas mayorista, distribuidor", "compras@, ventas@, importaciones@, contacto@", "UTC-6 (CST) / 08:30-17:30 window", "es dual-track search + built-in Spanish follow-ups"),
+                ("Brazil National & State Importers (.com.br)", "ferragens ferramentas atacado, importadora", "compras@, comercial@, importacao@, contato@", "UTC-3 (BRT) / 08:30-17:30 window", "pt native search + Portuguese opt-out detection"),
+                ("Chile Regional Distributors (.cl)", "mayorista, importadora, cosmética cuidado de la piel", "compras@, ventas@, adquisiciones@, info@", "UTC-4 / UTC-3 / 08:30-17:30 window", "Local MX/SMTP pre-check + 30/day safe ramp"),
+                ("Colombia & Peru Direct Importers (.com.co / .pe)", "distribuidora, importador directo, ferretería", "compras@, comercioexterior@, ventas@", "UTC-5 (COT/PET) / 08:30-17:30 window", "Locked CBM quotes + local SQLite CRM vault"),
+            ]
+        )
+        latam_table_html = "".join(
+            f"<tr><td><strong>{esc(r[0])}</strong></td><td><code>{esc(r[1])}</code></td><td><code>{esc(r[2])}</code></td><td>{esc(r[3])}</td><td>{esc(r[4])}</td></tr>"
+            for r in latam_matrix_rows
+        )
+        latam_faqs = (
+            [
+                (
+                    "为什么开发墨西哥、巴西和智利 B2B 批发商必须用西语和葡语检索？",
+                    "拉美本地五金批发商、美妆代理与工业进口商大多只用西语或葡语建站。BuyerNova 原生支持含西班牙语（es）与葡萄牙语（pt）在内的 24 种检索语种。系统内置西语 ferretería herramientas mayorista 与葡语 ferragens ferramentas atacado 等词库，并可定位西语联系页与 Shopify /pages/wholesale 页面。",
+                ),
+                (
+                    "跨 UTC-6 到 UTC-3 的拉美多时区发信，BuyerNova 如何按当地时间送达？",
+                    "BuyerNova 内置 66 个国家键的时区映射表。系统按线索国家或邮箱后缀（.mx、.br、.cl、.co、.pe）自动识别时区。开启收件人工作时间窗口后，邮件仅在对方工作日 08:30-17:30（附 0-50 分钟随机偏移）发出。",
+                ),
+                (
+                    "BuyerNova 支持西班牙语和葡萄牙语的自动退信识别、退订屏蔽与跟进模板吗？",
+                    "支持。IMAP 同步引擎每 10 分钟检查一次收件箱。它内置西语退信主题识别，并在 11 种语言（含西语与葡语）中自动检测退订或无意向回复，命中即自动压制。系统还内置含西语在内的 6 语种跟进模板，自动匹配首封正文语种。",
+                ),
+                (
+                    "发往拉美企业邮容易遇到旧域名退信，如何守住 5% 硬退信红线？",
+                    "发信前先校验 SPF（RFC 7208）、DKIM 与 DMARC（RFC 7489）。随后在本机执行语法清洗、34 个一次性域拦截、RFC 7505 空 MX 过滤与不发 DATA 的 SMTP RCPT 核验。在 1,263 家海外买家实测中，硬退信率从 6.20% 降至 1.02%（降幅 6.1 倍）。默认 30 封/天起步（每周 +10），7 天硬退信超 5% 自动暂停。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why do English-only searches miss Mexican, Brazilian, and Chilean B2B wholesalers?",
+                    "Most regional hardware distributors, cosmetics importers, and industrial wholesalers across Latin America publish catalogs and buyer portals strictly in Spanish or Portuguese. BuyerNova supports 24 search languages including Spanish (es) and Portuguese (pt), ships built-in commercial glossaries such as ferretería herramientas mayorista and ferragens ferramentas atacado, and extracts Spanish contact and Shopify /pages/wholesale pages.",
+                ),
+                (
+                    "How does BuyerNova schedule outreach across UTC-6 to UTC-3 Latin American time zones?",
+                    "BuyerNova infers recipient time zones across 66 country keys using the lead country or ccTLD (.mx, .br, .cl, .co, .pe). When the opt-in recipient business-hours switch is enabled, batch sends and follow-ups queue inside 08:30-17:30 local weekday hours with 0-50 minutes of random jitter so messages arrive during morning office hours rather than overnight.",
+                ),
+                (
+                    "Does BuyerNova handle Spanish and Portuguese opt-outs, bounces, and follow-up templates?",
+                    "Yes. Local IMAP polling checks replies every 10 minutes, detects Spanish bounce subjects automatically, and suppresses Spanish and Portuguese unsubscribe or not-interested intent across 11 supported languages. Built-in follow-up templates cover 6 languages including Spanish and match the language of your first email automatically.",
+                ),
+                (
+                    "How do I avoid high hard-bounce rates on regional Latin American corporate domains?",
+                    "Verify your sender domain SPF (RFC 7208), DKIM, and DMARC (RFC 7489) first, then run local syntax checks, 34 disposable domain blocks, RFC 7505 Null MX rejection, and non-DATA SMTP RCPT probes. Across 1,263 audited overseas buyer domains, local pre-checking cut hard bounces 6.1x from 6.20% to 1.02%. Default pacing starts at 30/day (+10/week) with automatic pause above 5% 7-day hard bounces.",
+                ),
+            ]
+        )
+        latam_faq_html = "".join(
+            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            for q, a in latam_faqs
+        )
+        latam_sol_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0014 BN-F-0017 BN-F-0019 BN-F-0021 BN-F-0028 BN-F-0032 BN-F-0040 BN-F-0041 BN-F-0042 BN-F-0048 BN-F-0053 BN-F-0055 BN-F-0056 BN-F-0062 BN-F-0065 BN-F-0066 BN-F-0067 BN-F-0070 BN-F-0071 BN-F-0072 BN-F-0073 BN-F-0076 BN-F-0082 BN-F-0123 BN-F-0126 BN-F-0127 BN-F-0130 BN-F-0131 BN-F-0132 BN-F-0135 BN-F-0138 BN-F-0140 BN-F-0148 BN-F-0149 BN-F-0153 BN-F-0197 BN-F-0202 BN-F-0203 BN-F-0205 BN-F-0206 -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">🇲🇽🇧🇷 {'拉美西语与葡语买家方案 · 更新于 ' + LASTMOD_TOKEN + ' · 作者：Hugo He' if zh else 'LATIN AMERICA ES / PT PLAYBOOK · Updated ' + LASTMOD_TOKEN + ' · By Hugo He'}</div>
+        <h1>{'拉美西语与葡语 B2B 买家研究与经销商开发方案' if zh else 'Latin America Spanish Portuguese B2B Buyer Research &amp; Local Export CRM'}</h1>
+        <p class="hero-sub">{'这套拉美西语与葡语 B2B 买家研究与经销商开发方案，面向出口墨西哥、巴西、智利与哥伦比亚的外贸团队。BuyerNova 原生支持西语（es）与葡语（pt）等 24 种语种，内置本机 MX/SMTP 核验、UTC-6 至 UTC-3 窗口 30 封/天（每周 +10）升温与 5% 退信暂停，客户档案全部保存于本机 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a>。' if zh else 'Effective Latin America Spanish Portuguese B2B buyer research pairs native Spanish (es) and Portuguese (pt) distributor queries with local MX/SMTP verification and UTC-6 to UTC-3 business-hours outreach. BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM supporting 24 search languages, <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a>/<a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> sender gates, 30/day (+10/week) corporate SMTP pacing, 5% hard-bounce auto-pause, and local <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> CRM vaults.'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="{pfx}/download">{'⬇️ 免费下载桌面端（免码试搜 3 次）' if zh else '⬇️ Free Download (3 Sandbox Searches)'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/tools/domain-health-checker">{'🔍 发信前免费检测 SPF/DKIM/DMARC' if zh else '🔍 Check Domain SPF/DKIM/DMARC'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/pricing">{'💳 查看一次性透明年卡价格' if zh else '💳 View Flat Annual Pricing'}</a>
+        </div>
+      </div>
+    </section>
+
+    {trust_strip_html(zh)}
+
+    <section class="section" id="latam-market-matrix">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🌎 {'墨西哥、巴西、智利与哥伦比亚母语开发参数矩阵' if zh else 'MEXICO, BRAZIL, CHILE &amp; COLOMBIA DISCOVERY MATRIX'}</div>
+          <h2>{'拉美西语与葡语 B2B 批发商、进口商与区域代理开发对照表' if zh else 'Latin America Spanish &amp; Portuguese B2B Distributor Research Matrix'}</h2>
+          <p>{'遵循 <a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites" target="_blank" rel="noopener">Google 多地区多语言站点规范</a> 与 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> 邮件认证标准，按国家后缀、西/葡语商事词与美洲时区规划拉美开发节奏。' if zh else 'Built around <a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites" target="_blank" rel="noopener">Google multi-regional site guidelines</a> and <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> authentication standards for Latin American corporate domains.'}</p>
+        </div>
+
+        <figure id="latam-workflow-diagram" style="margin:0 0 24px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 840 175" width="840" height="175" style="display:block;width:100%;height:auto" role="img" aria-label="{'拉美西语与葡语 B2B 买家本地优先开发流程图：西葡语母语双轨检索、本机 MX/SMTP 预检、UTC-6 至 UTC-3 商务窗口 30 封/天直发与本机 SQLite 锁版报价管理' if zh else 'Latin America Spanish and Portuguese B2B buyer workflow: es/pt native search, local MX/SMTP pre-check, UTC-6 to UTC-3 30/day direct corporate SMTP ramp, and local SQLite CRM'}">
+            <rect x="10" y="18" width="190" height="138" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="105" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'1. 西语/葡语母语检索' if zh else '1. es / pt Native Search'}</text>
+            <text x="105" y="72" text-anchor="middle" font-size="11" fill="#334155">{'24 语种原生含 es 与 pt' if zh else '24 languages incl. es &amp; pt'}</text>
+            <text x="105" y="94" text-anchor="middle" font-size="11" fill="#334155">{'覆盖 .com.mx / .com.br / .cl' if zh else 'Target .mx / .br / .cl / .co'}</text>
+            <text x="105" y="116" text-anchor="middle" font-size="11" fill="#1d4ed8">{'内置五金/美妆西葡词库' if zh else 'Built-in es/pt glossaries'}</text>
+
+            <rect x="220" y="18" width="190" height="138" rx="12" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.4"/>
+            <text x="315" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'2. 本机 MX/SMTP 核验' if zh else '2. Local MX/SMTP Gate'}</text>
+            <text x="315" y="72" text-anchor="middle" font-size="11" fill="#334155">{'34 一次性域 + RFC 7505' if zh else '34 disposable + Null MX'}</text>
+            <text x="315" y="94" text-anchor="middle" font-size="11" fill="#334155">{'SMTP RCPT 探活不发 DATA' if zh else 'RCPT probe without DATA'}</text>
+            <text x="315" y="116" text-anchor="middle" font-size="11" fill="#047857">{'实测硬退信 6.20% → 1.02%' if zh else '6.20% to 1.02% bounce drop'}</text>
+
+            <rect x="430" y="18" width="190" height="138" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+            <text x="525" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'3. 美洲窗口温和直发' if zh else '3. LatAm Safe SMTP'}</text>
+            <text x="525" y="72" text-anchor="middle" font-size="11" fill="#334155">{'30 封/天起 · 每周 +10' if zh else '30/day start · +10/week'}</text>
+            <text x="525" y="94" text-anchor="middle" font-size="11" fill="#334155">{'UTC-6 至 UTC-3 08:30-17:30' if zh else 'UTC-6 to UTC-3 08:30-17:30'}</text>
+            <text x="525" y="116" text-anchor="middle" font-size="11" fill="#b45309">{'西葡语退订识别 · 5% 熔断' if zh else 'es/pt opt-out · 5% pause'}</text>
+
+            <rect x="640" y="18" width="190" height="138" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+            <text x="735" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'4. 本地 SQLite CRM' if zh else '4. Local SQLite CRM'}</text>
+            <text x="735" y="72" text-anchor="middle" font-size="11" fill="#334155">{'IMAP 10 分钟同步回信' if zh else '10-min IMAP reply sync'}</text>
+            <text x="735" y="94" text-anchor="middle" font-size="11" fill="#334155">{'报价发出即锁版留档 R1/R2' if zh else 'Locked R1/R2 quote vault'}</text>
+            <text x="735" y="116" text-anchor="middle" font-size="11" fill="#334155">{'30 日备 + 12 月备防丢单' if zh else '30 daily + 12 monthly backups'}</text>
+          </svg>
+          <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{'图 1：拉美西语与葡语 B2B 买家本地优先开发闭环，覆盖 es/pt 双轨母语研究、本地 MX/SMTP 核验、UTC-6 至 UTC-3 商务窗口 30 封/天温和升温与本机 SQLite 锁版报价留痕。' if zh else 'Figure 1: Local-first Latin America Spanish and Portuguese B2B buyer workflow covering es/pt native discovery, local MX/SMTP verification, UTC-6 to UTC-3 30/day corporate SMTP pacing, and local SQLite CRM.'}</figcaption>
+        </figure>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{'目标买家类型' if zh else 'Target Buyer Segment'}</th>
+                <th>{'西/葡语母语检索词' if zh else 'Native es / pt Query Signals'}</th>
+                <th>{'优先采购邮箱前缀' if zh else 'Preferred Corporate Prefixes'}</th>
+                <th>{'时区与发送窗口' if zh else 'Time Zone &amp; Window'}</th>
+                <th>{'推荐 CRM 与跟进配合' if zh else 'CRM &amp; Follow-Up Workflow'}</th>
+              </tr>
+            </thead>
+            <tbody>{latam_table_html}</tbody>
+          </table>
+        </div>
+        <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">{'规则与数据来源：BuyerNova 24 语种检索引擎（含 es / pt 内置五金与美妆词库）、66 国时区映射表、11 语种退订识别器、本地 MX/SMTP 校验器及 1,263 家海外买家匿名退信实测基准。' if zh else 'Source: BuyerNova 24-language research module (es/pt built-in hardware and skincare glossaries), 66-country timezone table, 11-language opt-out detector, local MX/SMTP verifier, and anonymized 1,263-domain export outreach benchmark.'}</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="latam-workflow">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">⚙️ {'拉美西葡语 B2B 经销商 4 步实操工作流' if zh else '4-STEP LATIN AMERICA DISTRIBUTOR WORKFLOW'}</div>
+          <h2>{'从西语/葡语母语搜批发商到本地锁版报价的 4 步落地' if zh else 'Four Practical Steps From es/pt Discovery to Locked Quotes'}</h2>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>{'西语/葡语双轨深挖本土批发商与进口商' if zh else 'Run Spanish &amp; Portuguese Native Queries'}</h3>
+            <p>{'针对墨西哥、智利、哥伦比亚启用西班牙语（es）检索，针对巴西启用葡萄牙语（pt）检索。直接调用内置五金词（<code>ferretería herramientas mayorista</code> / <code>ferragens ferramentas atacado</code>）与美妆词，定位真实批发商与 Shopify /pages/wholesale 页面。' if zh else 'Run native Spanish (es) queries for Mexico, Chile, and Colombia, and Portuguese (pt) queries for Brazil. Built-in hardware (<code>ferretería herramientas mayorista</code> / <code>ferragens ferramentas atacado</code>) and skincare terms surface real importers and /pages/wholesale portals.'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>{'本机核验企业邮 DNS 与拉美域名可达性' if zh else 'Verify Corporate DNS &amp; Local MX/SMTP'}</h3>
+            <p>{'发信前先确认自有企业邮通过 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">SPF</a> 与 <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">DMARC</a>。本机自动剔除 34 个一次性域、<a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> 空 MX 与 SMTP 死地址，客户名单全程不上传云端。' if zh else 'Confirm your corporate domain passes <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">SPF</a> and <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">DMARC</a>, then filter 34 disposable domains, <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> Null MX, and dead SMTP addresses locally before sending.'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>{'按美洲时区窗口与 30 封/天保守爬坡直发' if zh else 'Pace at 30/Day (+10/Week) Inside LatAm Hours'}</h3>
+            <p>{'开启收件人工作时间窗口（工作日 08:30-17:30，附 0-50 分钟偏移），覆盖墨西哥 UTC-6 到巴西 UTC-3。默认 30 封/天起步（每周 +10、18-30 秒间隔）。7 天硬退信超 5% 自动暂停。' if zh else 'Enable the opt-in 08:30-17:30 weekday business window (with 0-50 min random jitter) across UTC-6 to UTC-3. Send via your own corporate SMTP at 30/day (+10/week) with 18-30s spacing and automatic 5% hard-bounce pause.'}</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>{'西葡语退订/回信自动同步与本地报价锁版' if zh else 'Auto-Sync es/pt Replies &amp; Lock Local Quotes'}</h3>
+            <p>{'IMAP 每 10 分钟同步拉美回信，自动识别西语退信与西/葡语退订并停发。进入报价阶段后，用内置 CBM 计算器生成报价单。发出即锁版归档至本机 SQLite WAL。' if zh else 'IMAP checks replies every 10 minutes, recognizing Spanish bounces and Spanish/Portuguese opt-out intent automatically. Use the built-in CBM calculator for ocean/air freight quotes and lock sent versions in local SQLite WAL.'}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="latam-fit">
+      <div class="container">
+        <div class="bento-grid">
+          <div class="card">
+            <span class="card-badge">{'适用团队' if zh else 'BEST FIT'}</span>
+            <h3>{'✅ 适合本方案的拉美出口团队' if zh else '✅ Who Should Use This Latin America Workflow'}</h3>
+            <ul class="check-list">
+              <li>{'向墨西哥、巴西、智利、哥伦比亚及秘鲁出口五金工具、汽配、机械、日用消费品或美妆包材的制造工厂与出口贸易团队。' if zh else 'Export factories and trading teams supplying hardware, auto parts, machinery, consumer goods, or beauty packaging to Mexico, Brazil, Chile, Colombia, and Peru.'}</li>
+              <li>{'需要把西/葡语客户档案、多轮报价与跟进记录留在公司本机 SQLite 硬盘（30 日备 + 12 月备）的 1-5 人团队。' if zh else '1-5 rep export teams wanting Spanish/Portuguese buyer dossiers, locked quote revisions, and daily local SQLite backups (30 daily + 12 monthly).'}</li>
+              <li>{'希望用一次性透明年卡（专业版 $199 / ¥1,280，5 席团队版 $499 / ¥2,980）替代云端按席位高价订阅的实干型出口企业。' if zh else 'Exporters replacing recurring per-seat cloud SaaS bills with flat annual licensing ($199/yr Pro or $499/yr 5-Seat Team).'}</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-badge">{'边界说明' if zh else 'WHEN TO PICK ANOTHER TOOL'}</span>
+            <h3>{'🧭 更适合其他工具的场景' if zh else '🧭 When Another Stack Fits Better'}</h3>
+            <ul class="check-list">
+              <li>{'需要北美企业级直拨手机号码库与电销拨号器的团队（见 <a href="/zh/alternatives/zoominfo">ZoomInfo 对比</a> 与 <a href="/zh/alternatives/lusha">Lusha 对比</a>）。' if zh else 'Outbound call centers needing pre-built US enterprise mobile dialer lists (see <a href="/alternatives/zoominfo">ZoomInfo</a> and <a href="/alternatives/lusha">Lusha</a> comparisons).'}</li>
+              <li>{'需要跨国数十人在浏览器中实时协同编辑同一商机的纯云端 CRM 组织（见 <a href="/zh/alternatives">竞品对比枢纽</a>）。' if zh else 'Large distributed sales orgs requiring browser-based multi-user cloud CRM editing (see our <a href="/alternatives">Alternatives Hub</a>).'}</li>
+              <li>{'当前只开发欧洲德法意西本土进口商的团队，可直接查看 <a href="/zh/solutions/europe-b2b-importer-discovery">欧洲小语种进口商开发方案</a>。' if zh else 'Teams focused strictly on European EU importers can jump directly to our <a href="/solutions/europe-b2b-importer-discovery">Europe B2B Importer Discovery Playbook</a>.'}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
+          <p style="margin:0 0 10px;font-size:14.5px">{'<strong>立即开始拉美西葡语买家研究：</strong>先免费检测企业邮 DNS 健康度与规划安全升温排期，再下载 BuyerNova 免激活码试搜 3 次真实拉美批发商。' if zh else '<strong>Start Your Latin America Buyer Research Safely:</strong> Check your corporate DNS and 6-week ramp plan with our free tools, then download BuyerNova for 3 free sandbox searches.'}</p>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'关联方案、对比与免费工具：' if zh else 'Related hubs &amp; free tools: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲小语种进口商开发方案' if zh else 'Europe Importer Discovery'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商开发方案' if zh else 'Japan &amp; Korea Importer Research'}</a> · <a href="{pfx}/alternatives">{'竞品替代对比枢纽' if zh else 'Alternatives Hub'}</a> · <a href="{pfx}/tools">{'免费外贸邮箱合规工具箱' if zh else 'Free Deliverability Tools'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/security">{'本地安全架构' if zh else 'Security Architecture'}</a> · <a href="{pfx}/pricing">{'查看一次性年卡价格' if zh else 'Flat Annual Pricing'}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="latam-faq">
+      <div class="container prose" style="max-width:900px">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">❓ {'拉美西葡语买家开发常见问题' if zh else 'LATIN AMERICA BUYER RESEARCH FAQ'}</div>
+          <h2>{'关于墨西哥、巴西与智利西葡语检索、美洲时区发信与退订处理的 4 个问题' if zh else 'Four Practical Questions on Latin America Spanish &amp; Portuguese B2B Research'}</h2>
+        </div>
+        {latam_faq_html}
+      </div>
+    </section>"""
+
+        latam_sol_graph = [
+            software_schema,
+            {
+                "@type": "Article",
+                "headline": "拉美西语与葡语 B2B 买家研究与经销商开发方案" if zh else "Latin America Spanish Portuguese B2B Buyer Research & Local Export CRM",
+                "author": {"@type": "Person", "name": brand["founderName"], "url": f"{site_url}{pfx}/about"},
+                "publisher": {"@id": f"{site_url}/#organization"},
+                "datePublished": "2026-12-15T00:00:00+08:00",
+                "dateModified": f"{LASTMOD_TOKEN}T00:00:00+08:00",
+                "image": f"{site_url}/assets/og-cover.png",
+                "mainEntityOfPage": latam_sol_url,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "解决方案" if zh else "Solutions", "item": f"{site_url}{pfx}/solutions"},
+                    {"@type": "ListItem", "position": 3, "name": "拉美西语与葡语 B2B 买家开发" if zh else "Latin America Spanish & Portuguese B2B Research", "item": latam_sol_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in latam_faqs
+                ],
+            },
+        ]
+
+        write_page(
+            "/solutions/latin-america-spanish-portuguese-buyer-discovery",
+            zh,
+            (
+                f"拉美西语与葡语 B2B 买家研究与经销商开发方案 | {bname}"
+                if zh
+                else f"Latin America Spanish Portuguese Buyer Research | {bname}"
+            ),
+            (
+                "面向墨西哥、巴西、智利与哥伦比亚批发商的西/葡语 B2B 买家研究方案：本地 MX/SMTP 核验、美洲窗口 30 封/天安全升温与本机 SQLite CRM。"
+                if zh
+                else "Latin America Spanish Portuguese B2B buyer research for Mexico, Brazil, and Chile with local MX/SMTP checks, 30/day SMTP ramp, and SQLite CRM."
+            ),
+            latam_sol_body,
+            latam_sol_graph,
             active_nav="solutions",
         )
 
@@ -8986,6 +9278,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [中东阿联酋与沙特 B2B 进口商开发方案 (ZH)]({site_url}/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery): 面向阿联酋、沙特及海湾六国贸易商的阿英双轨研究、本地 MX/SMTP 核验、30 封/天保守养号与邮件加 WhatsApp 本地 SQLite 归档方案。",
         f"- [Japan and Korea B2B Importer Research & Local Export CRM (EN)]({site_url}/solutions/japan-korea-b2b-importer-research): Japanese (ja) and Korean (ko) dual-track discovery for .co.jp trading houses and .co.kr importers paired with local MX/SMTP verification, UTC+9 08:30-17:30 pacing (30/day +10/week), and locked-quote SQLite CRM.",
         f"- [日本与韩国 B2B 贸易商与进口商开发方案 (ZH)]({site_url}/zh/solutions/japan-korea-b2b-importer-research): 面向日本专门商社（.co.jp）与韩国进口贸易商（.co.kr）的日韩母语双轨检索、本地 MX/SMTP 核验、UTC+9 商务窗口 30 封/天保守升温与本机 SQLite 锁版报价方案。",
+        f"- [Latin America Spanish & Portuguese B2B Buyer Research (EN)]({site_url}/solutions/latin-america-spanish-portuguese-buyer-discovery): Native Spanish (es) and Portuguese (pt) B2B buyer research for Mexico (.com.mx), Brazil (.com.br), Chile (.cl), and Colombia (.com.co) importers paired with local MX/SMTP verification, UTC-6 to UTC-3 08:30-17:30 pacing (30/day +10/week), and local SQLite CRM.",
+        f"- [拉美西语与葡语 B2B 买家研究与经销商开发方案 (ZH)]({site_url}/zh/solutions/latin-america-spanish-portuguese-buyer-discovery): 面向墨西哥（.com.mx）、巴西（.com.br）、智利（.cl）与哥伦比亚（.com.co）批发商和进口商的西/葡语母语检索、本地 MX/SMTP 核验、美洲商务窗口 30 封/天保守升温与本机 SQLite CRM 方案。",
         f"- [Local-First Export Factory CRM & Buyer Research (EN)]({site_url}/solutions/export-factory-local-crm): Flagship use-case page for manufacturing and OEM/ODM export sales teams covering local SQLite ownership, macOS Keychain / Windows DPAPI encryption, isolated multi-workspace daemon, 50% new-buyer quota guard, 8-language UI switcher, and 30/day (+10/week) outreach pacing.",
         f"- [外贸工厂与工贸一体本地化 CRM 方案 (ZH)]({site_url}/zh/solutions/export-factory-local-crm): 面向外贸工厂与工贸一体团队的本地 SQLite 客户资产防飞单、OEM/ODM 多工作区隔离、8 语种实时界面切换与保守养号方案。",
         f"- [Pricing & Licensing]({site_url}/pricing): 3 Free No-Key Sandbox Searches, 24-Hour Live Sprint Pass ($9 / ¥39, 1x per machine, credited on upgrade within 48h), Pro Commercial Annual ($199 / ¥1,280 with 2 free PC transfers/yr), and 5-Seat Team Suite ($499 / ¥2,980).",

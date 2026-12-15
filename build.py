@@ -255,13 +255,14 @@ def build_site() -> None:
             <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
-            <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费工具箱与 Chrome/Edge 插件（6 款）' if zh else 'Free Tools &amp; Chrome/Edge Extension (6)'}</a></li>
+            <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费工具箱与 Chrome/Edge 插件（7 款）' if zh else 'Free Tools &amp; Chrome/Edge Extension (7)'}</a></li>
             <li><a href="{'/zh/glossary' if zh else '/glossary'}">{'外贸开发信送达率与本地 CRM 术语表（32 项）' if zh else 'B2B Deliverability &amp; Local CRM Glossary (32)'}</a></li>
             <li><a href="{'/zh/tools/domain-health-checker' if zh else '/tools/domain-health-checker'}">{'免费域名邮箱 SPF/DKIM/DMARC 体检' if zh else 'Free Domain Email Health Checker'}</a></li>
             <li><a href="{'/zh/tools/cold-email-deliverability-checker' if zh else '/tools/cold-email-deliverability-checker'}">{'免费开发信送达率与垃圾词检测' if zh else 'Free Cold Email Spam-Trigger Checker'}</a></li>
             <li><a href="{'/zh/tools/spf-dmarc-record-generator' if zh else '/tools/spf-dmarc-record-generator'}">{'免费 SPF & DMARC DNS 记录生成器' if zh else 'Free SPF & DMARC Record Generator'}</a></li>
             <li><a href="{'/zh/tools/ramp-up-calculator' if zh else '/tools/ramp-up-calculator'}">{'免费 B2B 开发信安全养号排期计算器' if zh else 'Free Cold Email Safe Ramp-Up Calculator'}</a></li>
             <li><a href="{'/zh/tools/export-quote-fob-cif-calculator' if zh else '/tools/export-quote-fob-cif-calculator'}">{'免费外贸 FOB/CIF/EXW 报价与毛利计算器' if zh else 'Free FOB/CIF/EXW Export Quote Calculator'}</a></li>
+            <li><a href="{'/zh/tools/send-time-window-planner' if zh else '/tools/send-time-window-planner'}">{'免费外贸开发信跨时区发送时间计算器' if zh else 'Free B2B Cold Email Send-Time Planner'}</a></li>
             <li><a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">GitHub Releases ↗</a></li>
           </ul>
         </div>
@@ -5328,7 +5329,7 @@ def build_site() -> None:
         </div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
           <p style="margin:0 0 10px;font-size:14.5px">{'<strong>下一步建议：</strong>先用免费工具检查您的企业邮 DNS 与德语开发信草稿，再下载 BuyerNova 免费试搜 3 次真实 DACH 行业词。' if zh else '<strong>Recommended Next Step:</strong> Audit your corporate domain DNS and German draft copy with our free tools, then download BuyerNova for 3 free live DACH searches.'}</p>
-          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'关联方案与工具：' if zh else 'Related playbooks &amp; tools: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达与回复实测基准（1,263 家）' if zh else '2026 Deliverability Benchmark (1,263 Domains)'}</a> · <a href="{pfx}/tools/domain-health-checker">{'免费 SPF/DKIM/DMARC 体检' if zh else 'Free Domain Health Checker'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/pricing">{'查看一次性授权价格' if zh else 'Transparent Pricing'}</a></p>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'关联方案与工具：' if zh else 'Related playbooks &amp; tools: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达与回复实测基准（1,263 家）' if zh else '2026 Deliverability Benchmark (1,263 Domains)'}</a> · <a href="{pfx}/tools/domain-health-checker">{'免费 SPF/DKIM/DMARC 体检' if zh else 'Free Domain Health Checker'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/tools/send-time-window-planner">{'跨时区发信窗口计算器（CET 08:30-17:30）' if zh else 'Global Send-Time &amp; Timezone Planner (CET 08:30-17:30)'}</a> · <a href="{pfx}/pricing">{'查看一次性授权价格' if zh else 'Transparent Pricing'}</a></p>
         </div>
       </div>
     </section>
@@ -5841,7 +5842,7 @@ def build_site() -> None:
         </div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
           <p style="margin:0 0 10px;font-size:14.5px">{'<strong>立即开始中东买家研究：</strong>先免费检测企业邮 DNS 健康度与规划 6 周养号排期，再下载 BuyerNova 免激活码试搜 3 次真实阿联酋/沙特进口商。' if zh else '<strong>Start Your Gulf Research Safely:</strong> Check your sending domain DNS and 6-week ramp plan with our free tools, then download BuyerNova for 3 free sandbox searches.'}</p>
-          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'关联方案、对比与免费工具：' if zh else 'Related hubs &amp; free tools: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲小语种进口商开发方案' if zh else 'Europe Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local CRM'}</a> · <a href="{pfx}/alternatives">{'竞品替代对比枢纽' if zh else 'Alternatives Hub'}</a> · <a href="{pfx}/tools">{'免费外贸邮箱合规工具箱' if zh else 'Free Deliverability Tools'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/security">{'本地安全架构' if zh else 'Security Architecture'}</a> · <a href="{pfx}/pricing">{'查看一次性年卡价格' if zh else 'Flat Annual Pricing'}</a></p>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'关联方案、对比与免费工具：' if zh else 'Related hubs &amp; free tools: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲小语种进口商开发方案' if zh else 'Europe Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local CRM'}</a> · <a href="{pfx}/alternatives">{'竞品替代对比枢纽' if zh else 'Alternatives Hub'}</a> · <a href="{pfx}/tools">{'免费外贸邮箱合规工具箱' if zh else 'Free Deliverability Tools'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/tools/send-time-window-planner">{'跨时区发信窗口计算器（UAE/沙特 UTC+4）' if zh else 'Global Send-Time &amp; Timezone Planner (UAE/Saudi UTC+4)'}</a> · <a href="{pfx}/security">{'本地安全架构' if zh else 'Security Architecture'}</a> · <a href="{pfx}/pricing">{'查看一次性年卡价格' if zh else 'Flat Annual Pricing'}</a></p>
         </div>
       </div>
     </section>
@@ -6347,7 +6348,7 @@ def build_site() -> None:
         </div>
         <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
           <p style="margin:0 0 10px;font-size:14.5px">{'<strong>立即开始拉美西葡语买家研究：</strong>先免费检测企业邮 DNS 健康度与规划安全升温排期，再下载 BuyerNova 免激活码试搜 3 次真实拉美批发商。' if zh else '<strong>Start Your Latin America Buyer Research Safely:</strong> Check your corporate DNS and 6-week ramp plan with our free tools, then download BuyerNova for 3 free sandbox searches.'}</p>
-          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'关联方案、对比与免费工具：' if zh else 'Related hubs &amp; free tools: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲小语种进口商开发方案' if zh else 'Europe Importer Discovery'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商开发方案' if zh else 'Japan &amp; Korea Importer Research'}</a> · <a href="{pfx}/alternatives">{'竞品替代对比枢纽' if zh else 'Alternatives Hub'}</a> · <a href="{pfx}/tools">{'免费外贸邮箱合规工具箱' if zh else 'Free Deliverability Tools'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/security">{'本地安全架构' if zh else 'Security Architecture'}</a> · <a href="{pfx}/pricing">{'查看一次性年卡价格' if zh else 'Flat Annual Pricing'}</a></p>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'关联方案、对比与免费工具：' if zh else 'Related hubs &amp; free tools: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲小语种进口商开发方案' if zh else 'Europe Importer Discovery'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商开发方案' if zh else 'Japan &amp; Korea Importer Research'}</a> · <a href="{pfx}/alternatives">{'竞品替代对比枢纽' if zh else 'Alternatives Hub'}</a> · <a href="{pfx}/tools">{'免费外贸邮箱合规工具箱' if zh else 'Free Deliverability Tools'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/tools/send-time-window-planner">{'跨时区发信窗口计算器（拉美 UTC-6 至 UTC-3）' if zh else 'Global Send-Time &amp; Timezone Planner (LatAm UTC-6 to UTC-3)'}</a> · <a href="{pfx}/security">{'本地安全架构' if zh else 'Security Architecture'}</a> · <a href="{pfx}/pricing">{'查看一次性年卡价格' if zh else 'Flat Annual Pricing'}</a></p>
         </div>
       </div>
     </section>
@@ -7161,6 +7162,12 @@ def build_site() -> None:
                         "name": "FOB, CIF & EXW Export Quote Calculator" if not zh else "外贸 FOB/CIF/EXW 出口报价与毛利计算器",
                         "url": f"{site_url}{pfx}/tools/export-quote-fob-cif-calculator",
                     },
+                    {
+                        "@type": "ListItem",
+                        "position": 6,
+                        "name": "Global B2B Cold Email Send-Time & Timezone Window Planner" if not zh else "外贸开发信跨时区发送时间排期计算器",
+                        "url": f"{site_url}{pfx}/tools/send-time-window-planner",
+                    },
                 ],
             },
             {
@@ -7545,7 +7552,23 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
 
           <article class="tool-hub-card">
             <div>
-              <span class="tool-hub-step">🚀 {'开源插件 6 · Chrome & Edge 双商店已上架' if zh else 'OPEN SOURCE 6 · LIVE ON CHROME & EDGE STORES'}</span>
+              <span class="tool-hub-step">🌍 {'工具 6 · 跨时区发信排期' if zh else 'TOOL 6 · GLOBAL SEND-TIME PLANNER'}</span>
+              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'外贸开发信跨时区发送时间排期计算器' if zh else 'Global B2B Cold Email Send-Time &amp; Timezone Planner'}</h2>
+              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'选择发件方时区（默认中国 UTC+8）与全球 10 大买家市场，将买家当地 08:30-17:30 工作日窗口实时换算为您的本地发送时段，标出周二至周四上午黄金重叠与周五下午/周末预警。' if zh else 'Pick your exporter timezone (default China UTC+8) and up to 10 target buyer regions to convert 08:30-17:30 buyer business hours into exact local send slots with Tue-Thu morning highlights and weekend guardrails.'}</p>
+              <ul class="tool-hub-list">
+                <li>{'覆盖欧美、DACH、法国、UAE/沙特、日韩、巴西、墨西哥与澳洲' if zh else 'Covers US East/West, UK, DACH, France, UAE/Saudi, JP/KR, BR, MX &amp; AU'}</li>
+                <li>{'高亮周二至周四 08:30-10:30 买家晨间黄金到达窗口与周末避坑提示' if zh else 'Highlights Tue-Thu 08:30-10:30 morning arrival &amp; Friday PM warnings'}</li>
+                <li>{'100% 浏览器本地计算，支持一键复制完整跨时区发信排期表' if zh else '100% client-side with 1-click Copy Send Schedule button'}</li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/send-time-window-planner">{'打开跨时区发信排期工具 →' if zh else 'Open Send-Time Planner →'}</a>
+            </div>
+          </article>
+
+          <article class="tool-hub-card">
+            <div>
+              <span class="tool-hub-step">🚀 {'开源插件 7 · Chrome & Edge 双商店已上架' if zh else 'OPEN SOURCE 7 · LIVE ON CHROME & EDGE STORES'}</span>
               <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'SEO & GEO 一键体检与整站 AI 增长插件 (v3.2)' if zh else 'SEO & GEO Auditor & Whole-Site AI Growth Kit (v3.2)'}</h2>
               <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'MIT 开源零依赖工具包：支持 Chrome / Edge 官方商店插件（EN/中文双语）、npx 命令行与 MCP Server。按 Google/Bing 官方 13 项标准体检单页或整站（10–100 页），直接展开修复代码并导出 30 天 AI 增长方案。' if zh else 'Zero-dependency MIT toolkit spanning the official Chrome Web Store & Microsoft Edge Add-ons extension (EN/ZH), npx CLI, and stdio MCP Server. Audits single pages or whole sites (10–100 pages) against 13 official Google & Microsoft standards with copy-paste fixes and a 30-day AI growth plan.'}</p>
               <ul class="tool-hub-list">
@@ -7580,7 +7603,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
 
         <div class="card" style="margin:24px 0">
           <span class="card-badge">{'📊 免费工具能力对照表 · 零注册零数据上传' if zh else '📊 FREE TOOLKIT MATRIX · ZERO SIGNUP & LOCAL-FIRST'}</span>
-          <h2 style="margin:10px 0 12px;font-size:22px">{'6 款免费外贸工具适用场景与核心输出一览' if zh else 'Quick Comparison: Which Free Tool to Run First'}</h2>
+          <h2 style="margin:10px 0 12px;font-size:22px">{'7 款免费外贸工具适用场景与核心输出一览' if zh else 'Quick Comparison: Which Free Tool to Run First'}</h2>
           <div class="table-scroll">
             <table>
               <thead>
@@ -7597,6 +7620,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                 <tr><td><strong><a href="{pfx}/tools/cold-email-deliverability-checker">{'开发信垃圾词检测' if zh else 'Cold Email Copy Checker'}</a></strong></td><td>{'排查 35+ 垃圾触发词、伪造 Re:、短链与过长篇幅' if zh else 'Catch 35+ spam phrases, fake Re:, short links, and bloated drafts'}</td><td>{'100% 浏览器本地，零上传' if zh else '100% client-side, zero upload'}</td><td>{'风险高亮 + 50-125 词精简建议' if zh else 'Inline risk highlights + length guidance'}</td></tr>
                 <tr><td><strong><a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></strong></td><td>{'为 1-10 个企业邮箱规划 6 周 30/天 (+10/周) 爬坡节奏与退信止损线' if zh else 'Plan 6-week 30/day (+10/wk) warm-up caps across 1-10 mailboxes'}</td><td>{'100% 浏览器本地，零登录' if zh else '100% client-side, zero login'}</td><td>{'6 周排期表 + 累计量 + <=3%/<=5% 熔断值' if zh else '6-week table + cumulative volume + <=3%/<=5% caps'}</td></tr>
                 <tr><td><strong><a href="{pfx}/tools/export-quote-fob-cif-calculator">{'FOB / CIF / EXW 报价计算器' if zh else 'FOB / CIF / EXW Quote Calculator'}</a></strong></td><td>{'核算外贸工厂 EXW/FOB/CIF 单价、110% 海运险、汇率换算与落地毛利' if zh else 'Calculate EXW, FOB &amp; CIF unit/total prices, 110% marine insurance &amp; margin'}</td><td>{'100% 浏览器本地，零登录' if zh else '100% client-side, zero login'}</td><td>{'EXW/FOB/CIF 报价单 + 一键复制明细' if zh else 'EXW/FOB/CIF breakdown + 1-click quote copy'}</td></tr>
+                <tr><td><strong><a href="{pfx}/tools/send-time-window-planner">{'跨时区发送时间排期计算器' if zh else 'Global Send-Time &amp; Timezone Planner'}</a></strong></td><td>{'将全球 10 大市场 08:30-17:30 买家工作时间换算为发件方本地发送窗口' if zh else 'Convert 08:30-17:30 buyer hours across 10 global regions into local send windows'}</td><td>{'100% 浏览器本地，零登录' if zh else '100% client-side, zero login'}</td><td>{'本地发信窗口表 + 周二至周四晨间黄金段 + 一键复制' if zh else 'Local send windows + Tue-Thu morning slots + 1-click copy'}</td></tr>
                 <tr><td><strong><a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'SEO & GEO 一键体检插件' if zh else 'SEO & GEO One-Click Auditor'}</a></strong></td><td>{'排查官网零 JS 可读性、Schema/表格缺失与 AI 抓取机器人拦截' if zh else 'Detect CSR/JS invisibility, missing Schema/tables & blocked AI bots'}</td><td>{'本地 Chrome 扩展 / npx / MCP' if zh else 'Local Chrome Ext / npx / MCP'}</td><td>{'代码补丁 + AI 提示词 + 30 天增长方案' if zh else 'Fix snippets + AI prompt + 30d plan'}</td></tr>
               </tbody>
             </table>
@@ -7814,6 +7838,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/send-time-window-planner">🌍 {'6. 跨时区发信排期' if zh else '6. Send-Time Planner'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:860px;margin:0 0 28px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 实时 Cloudflare DNS-over-HTTPS 检测' if zh else 'FREE ONLINE TOOL · LIVE CLOUDFLARE DNS-OVER-HTTPS'}</div>
@@ -8035,6 +8060,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/send-time-window-planner">🌍 {'6. 跨时区发信排期' if zh else '6. Send-Time Planner'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 本地纯前端运行 · 零数据上传' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · ZERO UPLOAD'}</div>
@@ -8243,6 +8269,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab active" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/send-time-window-planner">🌍 {'6. 跨时区发信排期' if zh else '6. Send-Time Planner'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 本地即时生成 · RFC 7208 查询上限预警' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · RFC 7208 LOOKUP GUARD'}</div>
@@ -8589,6 +8616,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
           <a class="tool-switch-tab active" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/send-time-window-planner">🌍 {'6. 跨时区发信排期' if zh else '6. Send-Time Planner'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 24px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 浏览器本地计算 · 30/天 (+10/周) 保守升温' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · 30/DAY (+10/WEEK) GUARDRAILS'}</div>
@@ -8840,6 +8868,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
           <a class="tool-switch-tab active" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/send-time-window-planner">🌍 {'6. 跨时区发信排期' if zh else '6. Send-Time Planner'}</a>
         </div>
 
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 24px">
@@ -9202,6 +9231,501 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             ),
             fq_body,
             fq_schemas,
+            active_nav="tools",
+        )
+
+        # 8H. FREE INTERACTIVE TOOL #6 (N5): /tools/send-time-window-planner (+ /zh/tools/send-time-window-planner)
+        st_url = f"{site_url}{pfx}/tools/send-time-window-planner"
+        st_faqs = (
+            [
+                (
+                    "为什么外贸 B2B 开发信建议落在买家当地 08:30-17:30，而不是北京时间上午统一发送？",
+                    "北京时间上午 10:00 对应柏林凌晨 03:00、纽约前一天晚上 21:00。此时发出的开发信会被隔夜推送和营销邮件压在收件箱底部；落在买家当地工作日 08:30-17:30（尤其是 08:30-10:30 晨间首屏时段）能显著提升打开可见度，并让发件流量分布更符合 Google 与微软发件人规范。",
+                ),
+                (
+                    "为什么周二至周四上午通常是跨时区 B2B 开发信的黄金发送时段？",
+                    "周一上午海外采购人员通常在集中清理周末积压邮件与内部例会，而周五下午（当地时间 14:00 以后）许多欧美采购已开始收尾工作或提前下班。周二至周四当地 08:30-10:30 既避开了周一早高峰，又保证了当天有充足时间回复询盘或转发给技术团队。",
+                ),
+                (
+                    "阿联酋（UAE）和沙特（Saudi Arabia）的工作日与欧美一样吗？",
+                    "不完全一样。阿联酋自 2022 年起已将主流商业工作周调整为周一至周五（UTC+4），但周五中午仍有礼拜与半天办公习惯；沙特阿拉伯（UTC+3）主流商业工作周仍为周日至周四（周五、周六为周末）。向海湾市场排期时，建议避开当地周五全天并优先安排周二至周四上午。",
+                ),
+                (
+                    "欧美实行夏令时（DST）时，北京时间发送窗口会变化吗？",
+                    "会提前 1 小时。每年约 3 月至 10/11 月北美与欧洲进入夏令时（如美东变为 UTC-4、英国 UTC+1、德法 UTC+2）时，对应的北京时间发送窗口整体提前 1 小时。中国（UTC+8）、日本/韩国（UTC+9）、阿联酋/沙特及墨西哥大部分地区不实行夏令时。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why should B2B cold emails land during 08:30-17:30 buyer local time instead of Asia morning hours?",
+                    "Sending at 10:00 Beijing time lands at 03:00 in Berlin and 21:00 the previous evening in New York, burying your message beneath overnight newsletters. Targeting 08:30-17:30 in the buyer's local weekday window (especially 08:30-10:30 morning arrival) improves top-of-inbox visibility and produces natural, steady sending patterns.",
+                ),
+                (
+                    "Why is Tuesday to Thursday morning highlighted as the prime B2B send overlap?",
+                    "Monday mornings are crowded with weekend inbox backlogs and internal meetings, while Friday afternoons (after 14:00 buyer local time) see lower B2B response rates as teams wrap up the week. Tuesday through Thursday between 08:30 and 10:30 buyer local time gives procurement managers same-day bandwidth to reply or forward your inquiry.",
+                ),
+                (
+                    "Do UAE and Saudi Arabia follow the same Monday-to-Friday workweek as Europe and the US?",
+                    "Not identically. The UAE transitioned its primary business week to Monday-Friday (UTC+4), though Friday midday often runs shorter hours, while Saudi Arabia (UTC+3) operates primarily Sunday-Thursday with Friday-Saturday as the weekend. Avoid Friday afternoon Gulf sends and prioritize Tuesday-Thursday mornings.",
+                ),
+                (
+                    "How does Daylight Saving Time (DST) affect my send-time schedule from China (UTC+8)?",
+                    "During Northern Hemisphere DST (roughly March to October/November), US East shifts to UTC-4, US West to UTC-7, UK to UTC+1, and DACH/France to UTC+2, shifting your Beijing-time send window 1 hour earlier. China (UTC+8), Japan/Korea (UTC+9), UAE/Saudi, and most of Mexico do not observe DST.",
+                ),
+            ]
+        )
+        st_faq_html = "".join(
+            f"""
+            <details class="faq-item" {'open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <p>{esc(ans)}</p>
+            </details>"""
+            for i, (q, ans) in enumerate(st_faqs)
+        )
+        st_schemas = [
+            {
+                "@type": "WebApplication",
+                "@id": f"{st_url}#app",
+                "name": "BuyerNova Global B2B Cold Email Send-Time & Timezone Window Planner" if not zh else "BuyerNova 外贸开发信跨时区发送时间排期计算器",
+                "url": st_url,
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "publisher": {"@id": f"{site_url}#org"},
+                "description": (
+                    "零注册纯前端外贸开发信跨时区发送时间计算器：选择发件方时区（默认中国 UTC+8）与全球 10 大买家市场，即时换算 08:30-17:30 买家工作时间对应的本地发送窗口、周二至周四晨间黄金段与周五/周末提醒，支持一键复制排期表。"
+                    if zh
+                    else "Zero-login, client-side B2B cold email timezone window planner converting 08:30-17:30 buyer business hours across 10 global regions into your exporter local send window with Tue-Thu morning highlights, weekend warnings, and 1-click schedule copy."
+                ),
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Free Tools", "item": f"{site_url}{pfx}/tools"},
+                    {"@type": "ListItem", "position": 3, "name": "跨时区发送时间排期计算器" if zh else "Send-Time & Timezone Planner", "item": st_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in st_faqs
+                ],
+            },
+        ]
+
+        st_body = f"""
+    <!-- kb:BN-F-0065 BN-F-0066 BN-F-0067 BN-F-0197 -->
+    <section class="section">
+      <div class="container">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/tools">{'免费工具' if zh else 'Free Tools'}</a> / {'跨时区发送时间排期计算器' if zh else 'Send-Time &amp; Timezone Planner'}</p>
+        <div class="tool-switcher" role="navigation" aria-label="{'免费外贸合规与发信工具切换' if zh else 'Free export deliverability and outreach tools'}">
+          <a class="tool-switch-tab" href="{pfx}/tools">🧰 {'全部工具' if zh else 'All Tools'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
+          <a class="tool-switch-tab active" href="{pfx}/tools/send-time-window-planner">🌍 {'6. 跨时区发信排期' if zh else '6. Send-Time Planner'}</a>
+        </div>
+
+        <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 24px">
+          <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 浏览器本地计算 · 08:30-17:30 买家工作时间窗口' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · 08:30-17:30 BUYER BUSINESS HOURS'}</div>
+          <h1 style="font-size:clamp(28px,4.5vw,44px);line-height:1.12;margin:0 0 14px">{'免费外贸开发信跨时区发送时间排期计算器' if zh else 'Global B2B Cold Email Send-Time &amp; Timezone Window Planner'}</h1>
+          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.68">{'直接答案：选择您的发件方时区（默认中国北京时间 UTC+8）、勾选目标买家市场（支持欧美、DACH 德语区、法国、阿联酋/沙特、日韩、巴西、墨西哥与澳洲 10 大区域）并设置买家工作时间（默认 08:30-17:30），本纯前端工具即时换算出每个市场的准确本地发送时段、周二至周四晨间黄金到达窗口与周五下午/周末避坑提示，支持一键复制发信排期表。' if zh else 'Quick answer: Select your exporter timezone (default China UTC+8), pick target buyer regions across 10 global markets (US East/West, UK, DACH, France, UAE/Saudi, Japan/Korea, Brazil, Mexico, and Australia), and set your buyer business-hours window (default 08:30-17:30). This zero-login client-side planner computes exact local send windows, highlights prime Tue-Thu morning arrival slots, flags Friday-afternoon and weekend risks, and copies your schedule in 1 click.'}</p>
+          <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">{'作者：' if zh else 'By '}<a href="{pfx}/about">Hugo He</a> · Updated 2026-12-15 · {'参考标准：' if zh else 'Reference: '}<a href="https://www.iana.org/time-zones" target="_blank" rel="noopener">{'IANA 时区数据库 (tzdb) ↗' if zh else 'IANA Time Zone Database (tzdb) ↗'}</a></p>
+        </div>
+
+        <div class="dhc-shell" id="bnSendPlanner" data-zh="{'1' if zh else '0'}">
+          <h2 style="margin:0 0 14px;font-size:21px">{'交互式全球 B2B 跨时区发信窗口排期表' if zh else 'Interactive Global B2B Send-Time Window Planner'}</h2>
+
+          <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:18px">
+            <div class="card" style="padding:14px">
+              <label for="stExporterTz" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'发件方所在时区（Exporter Timezone）' if zh else 'Exporter Timezone'}</label>
+              <select id="stExporterTz" class="qec-input">
+                <option value="480" selected>{'中国 / 北京时间 (UTC+8)' if zh else 'China / Beijing (UTC+8)'}</option>
+                <option value="-300">{'美国东部 / 纽约 (UTC-5)' if zh else 'US East / New York (UTC-5)'}</option>
+                <option value="-480">{'美国西部 / 洛杉矶 (UTC-8)' if zh else 'US West / Los Angeles (UTC-8)'}</option>
+                <option value="0">{'英国 / 伦敦 (UTC+0)' if zh else 'UK / London (UTC+0)'}</option>
+                <option value="60">{'欧洲中部 CET / 柏林 (UTC+1)' if zh else 'Central Europe CET / Berlin (UTC+1)'}</option>
+                <option value="330">{'印度标准时间 IST (UTC+5:30)' if zh else 'India Standard Time IST (UTC+5:30)'}</option>
+              </select>
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'所有输出时间均自动换算为此处选定的本地时间' if zh else 'All output send windows convert to this local clock'}</p>
+            </div>
+            <div class="card" style="padding:14px">
+              <label for="stWinStart" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'买家工作时间起点（默认 08:30）' if zh else 'Buyer Workday Start (Default 08:30)'}</label>
+              <input id="stWinStart" class="qec-input" type="time" value="08:30" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'与 BuyerNova 桌面端默认买家窗口起点一致' if zh else 'Matches BuyerNova desktop default window start'}</p>
+            </div>
+            <div class="card" style="padding:14px">
+              <label for="stWinEnd" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'买家工作时间终点（默认 17:30）' if zh else 'Buyer Workday End (Default 17:30)'}</label>
+              <input id="stWinEnd" class="qec-input" type="time" value="17:30" />
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'超出此时间后自动顺延至下一个工作日 08:30' if zh else 'Sends past this cutoff defer to next weekday 08:30'}</p>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px;margin-bottom:18px;background:var(--bg)">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+              <span style="font-size:13px;font-weight:700">{'选择目标买家市场（可多选，支持一键组合预设）：' if zh else 'Select target buyer regions (multi-select or quick preset):'}</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <button type="button" class="ecc-preset-btn" data-st-preset="all">{'全部 10 大市场' if zh else 'All 10 Markets'}</button>
+                <button type="button" class="ecc-preset-btn" data-st-preset="eu_us">{'欧美核心 (US/UK/DE/FR)' if zh else 'EU + UK + US Core'}</button>
+                <button type="button" class="ecc-preset-btn" data-st-preset="americas">{'美洲市场 (US/MX/BR)' if zh else 'Americas (US/MX/BR)'}</button>
+                <button type="button" class="ecc-preset-btn" data-st-preset="apac_gulf">{'亚太与中东 (JP/AU/UAE)' if zh else 'APAC &amp; Gulf'}</button>
+              </div>
+            </div>
+            <div id="stRegionGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:8px">
+              <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer"><input type="checkbox" class="st-region-cb" value="us_east" checked /> <span>{'美国东部 (UTC-5)' if zh else 'US East (UTC-5)'}</span></label>
+              <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer"><input type="checkbox" class="st-region-cb" value="us_west" checked /> <span>{'美国西部 (UTC-8)' if zh else 'US West (UTC-8)'}</span></label>
+              <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer"><input type="checkbox" class="st-region-cb" value="uk" checked /> <span>{'英国 UK (UTC+0)' if zh else 'UK (UTC+0)'}</span></label>
+              <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer"><input type="checkbox" class="st-region-cb" value="dach" checked /> <span>{'德语区 DACH (UTC+1)' if zh else 'DACH / DE (UTC+1)'}</span></label>
+              <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer"><input type="checkbox" class="st-region-cb" value="france" checked /> <span>{'法国 France (UTC+1)' if zh else 'France (UTC+1)'}</span></label>
+              <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer"><input type="checkbox" class="st-region-cb" value="uae_saudi" checked /> <span>{'阿联酋/沙特 (UTC+4)' if zh else 'UAE / Saudi (UTC+4)'}</span></label>
+              <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer"><input type="checkbox" class="st-region-cb" value="jp_kr" checked /> <span>{'日本 / 韩国 (UTC+9)' if zh else 'Japan / Korea (UTC+9)'}</span></label>
+              <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer"><input type="checkbox" class="st-region-cb" value="brazil" checked /> <span>{'巴西 Brazil (UTC-3)' if zh else 'Brazil (UTC-3)'}</span></label>
+              <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer"><input type="checkbox" class="st-region-cb" value="mexico" checked /> <span>{'墨西哥 Mexico (UTC-6)' if zh else 'Mexico (UTC-6)'}</span></label>
+              <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px;cursor:pointer"><input type="checkbox" class="st-region-cb" value="australia" checked /> <span>{'澳大利亚 AU (UTC+10)' if zh else 'Australia (UTC+10)'}</span></label>
+            </div>
+          </div>
+
+          <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin-bottom:16px" aria-live="polite">
+            <div class="card" style="padding:14px;background:var(--bg)">
+              <div style="font-size:12px;color:var(--muted)">{'已选目标市场 & 买家窗口' if zh else 'Selected Markets &amp; Window'}</div>
+              <div id="stKpiCount" style="font-size:22px;font-weight:800;margin-top:4px">{'10 个市场' if zh else '10 Markets'}</div>
+              <div id="stKpiWindow" style="font-size:12.5px;color:var(--muted);margin-top:4px">{'买家当地 08:30-17:30' if zh else 'Buyer local 08:30-17:30'}</div>
+            </div>
+            <div class="card" style="padding:14px;background:#f0fdf4;border-color:#bbf7d0">
+              <div style="font-size:12px;color:#166534;font-weight:700">{'周二至周四晨间黄金重叠' if zh else 'Tue-Thu Prime Morning Overlap'}</div>
+              <div id="stKpiPrime" style="font-size:16px;font-weight:800;margin-top:4px;color:#15803d;line-height:1.35">{'欧英 15:30-18:30 · 美东 21:30-23:30' if zh else 'EU/UK 15:30-18:30 · US-E 21:30-23:30'}</div>
+              <div id="stKpiPrimeSub" style="font-size:12px;color:#166534;margin-top:4px">{'对应买家当地 08:30-10:30 首屏时段' if zh else 'Lands 08:30-10:30 buyer local time'}</div>
+            </div>
+            <div class="card" style="padding:14px;background:var(--bg);border-color:rgba(37,99,235,0.32)">
+              <div style="font-size:12px;color:#1d4ed8;font-weight:700">{'白天同班 vs 夜间顺延队列' if zh else 'Daytime Overlap vs Evening Queue'}</div>
+              <div id="stKpiSplit" style="font-size:20px;font-weight:800;margin-top:4px;color:#1d4ed8">{'6 个同日 / 4 个夜间' if zh else '6 Same-Day / 4 Evening'}</div>
+              <div id="stKpiSplitSub" style="font-size:12px;color:var(--muted);margin-top:4px">{'按发件方 08:30-18:30 办公时间统计' if zh else 'Measured vs 08:30-18:30 exporter desk hours'}</div>
+            </div>
+            <div class="card" style="padding:14px;background:#fffbeb;border-color:#fde68a">
+              <div style="font-size:12px;color:#92400e;font-weight:700">{'周末与周五下午发信红线' if zh else 'Weekend &amp; Friday PM Guardrail'}</div>
+              <div id="stKpiGuard" style="font-size:15px;font-weight:800;margin-top:4px;color:#b45309;line-height:1.35">{'周五 14:00 后暂停首封批量' if zh else 'Pause Cold Batches Fri 14:00+'}</div>
+              <div style="font-size:12px;color:#92400e;margin-top:4px">{'顺延至下个工作日 + 0-50 分钟抖动' if zh else 'Defer to next weekday + 0-50m jitter'}</div>
+            </div>
+          </div>
+
+          <div id="stWarningBox" class="card" style="padding:12px 16px;margin-bottom:18px;background:#fffbeb;border:1px solid #f59e0b;color:#78350f;font-size:13.5px;line-height:1.58">
+            <strong>{'⚠️ 周五下午与周末发信预警：' if zh else '⚠️ Weekend &amp; Friday-Afternoon Warning: '}</strong><span id="stWarningText">{'避免在买家当地周五 14:00 以后或周六/周日发出首封批量开发信，否则邮件会在周一早高峰被淹没。特别提醒：沙特（UTC+3）工作周为周日至周四，阿联酋（UTC+4）为周一至周五但周五午间多为半天办公；建议跨洲队列统一优先排在周二至周四买家当地 08:30-10:30。' if zh else 'Avoid sending cold first-touch batches after 14:00 Friday or on weekends in the buyer local timezone, when messages get buried by Monday morning clutter. Gulf note: Saudi Arabia (UTC+3) runs Sunday-Thursday and UAE (UTC+4) runs Monday-Friday with shorter Friday hours. Prioritize Tuesday-Thursday 08:30-10:30 buyer local time.'}</span>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+            <h3 style="margin:0;font-size:19px">{'全球目标市场本地发送时间排期明细表' if zh else 'Live Exporter Send-Time Schedule by Target Market'}</h3>
+            <button type="button" class="btn btn-primary btn-sm" id="stCopyBtn">📋 {'一键复制发信排期表' if zh else 'Copy Send Schedule'}</button>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'目标买家市场' if zh else 'Target Buyer Market'}</th>
+                  <th>{'买家当地窗口' if zh else 'Buyer Local Window'}</th>
+                  <th id="stColExporter">{'发件方本地窗口 (中国 UTC+8)' if zh else 'Exporter Local Window (China UTC+8)'}</th>
+                  <th>{'周二至周四晨间黄金段 (08:30-10:30)' if zh else 'Prime Tue-Thu Morning (08:30-10:30)'}</th>
+                  <th>{'执行节奏与周末提醒' if zh else 'Execution &amp; Weekend Note'}</th>
+                </tr>
+              </thead>
+              <tbody id="stScheduleBody">
+                <tr><td><strong>{'美国东部 (US East)' if zh else 'US East (New York)'}</strong><br><span style="font-size:12px;color:var(--muted)">UTC-5 (DST: UTC-4)</span></td><td>08:30 - 17:30</td><td><strong>21:30 - 06:30 (+1d)</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px">21:30 - 23:30</span></td><td>{'晚间窗口；避开当地周五 14:00 后（北京周六 03:00+）' if zh else 'Evening send; stop after Fri 14:00 EST (Sat 03:00+ CST)'}</td></tr>
+                <tr><td><strong>{'美国西部 (US West)' if zh else 'US West (Los Angeles)'}</strong><br><span style="font-size:12px;color:var(--muted)">UTC-8 (DST: UTC-7)</span></td><td>08:30 - 17:30</td><td><strong>00:30 (+1d) - 09:30 (+1d)</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px">00:30 - 02:30 (+1d)</span></td><td>{'深夜顺延队列；或北京时间次日 08:30 赶上美西下午收尾' if zh else 'Overnight queue; or 08:30 CST hits late-afternoon PST'}</td></tr>
+                <tr><td><strong>{'英国 (UK)' if zh else 'UK (London)'}</strong><br><span style="font-size:12px;color:var(--muted)">UTC+0 (DST: UTC+1)</span></td><td>08:30 - 17:30</td><td><strong>16:30 - 01:30 (+1d)</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px">16:30 - 18:30</span></td><td>{'黄金同日下班前窗口；周五北京 22:00 后暂停' if zh else 'Prime late-afternoon overlap; pause Fri 22:00+ CST'}</td></tr>
+                <tr><td><strong>{'德语区 DACH (德国/奥/瑞)' if zh else 'DACH / Germany (Berlin)'}</strong><br><span style="font-size:12px;color:var(--muted)">UTC+1 (DST: UTC+2)</span></td><td>08:30 - 17:30</td><td><strong>15:30 - 00:30 (+1d)</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px">15:30 - 17:30</span></td><td>{'极佳下午重叠；德国采购重视准时，避开周五 14:00 CET 后' if zh else 'Ideal afternoon overlap; avoid Fri 14:00+ CET'}</td></tr>
+                <tr><td><strong>{'法国 (France)' if zh else 'France (Paris)'}</strong><br><span style="font-size:12px;color:var(--muted)">UTC+1 (DST: UTC+2)</span></td><td>08:30 - 17:30</td><td><strong>15:30 - 00:30 (+1d)</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px">15:30 - 17:30</span></td><td>{'与 DACH 同窗口；避开当地 12:30-14:00 午休与周五下午' if zh else 'Matches DACH slot; avoid 12:30-14:00 lunch &amp; Fri PM'}</td></tr>
+                <tr><td><strong>{'阿联酋 / 沙特 (UAE / Saudi)' if zh else 'UAE / Saudi (Dubai / Riyadh)'}</strong><br><span style="font-size:12px;color:var(--muted)">UTC+4 (Saudi: UTC+3)</span></td><td>08:30 - 17:30</td><td><strong>12:30 - 21:30</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px">12:30 - 14:30</span></td><td>{'白天全重叠；沙特为周日至周四工作周，周五勿发' if zh else 'Full daytime overlap; Saudi runs Sun-Thu, skip Fridays'}</td></tr>
+                <tr><td><strong>{'日本 / 韩国 (Japan / Korea)' if zh else 'Japan / Korea (Tokyo / Seoul)'}</strong><br><span style="font-size:12px;color:var(--muted)">UTC+9 (No DST)</span></td><td>08:30 - 17:30</td><td><strong>07:30 - 16:30</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px">07:30 - 09:30</span></td><td>{'早间同班窗口；无夏令时，周二至周四早 08:30 北京极佳' if zh else 'Morning overlap; no DST, 08:30 CST lands 09:30 JST/KST'}</td></tr>
+                <tr><td><strong>{'巴西 (Brazil)' if zh else 'Brazil (Sao Paulo)'}</strong><br><span style="font-size:12px;color:var(--muted)">UTC-3 (No DST)</span></td><td>08:30 - 17:30</td><td><strong>19:30 - 04:30 (+1d)</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px">19:30 - 21:30</span></td><td>{'傍晚黄金窗；拉美买家常看 WhatsApp + 邮件双触达' if zh else 'Early evening slot; pair email with WhatsApp follow-up'}</td></tr>
+                <tr><td><strong>{'墨西哥 (Mexico)' if zh else 'Mexico (Mexico City)'}</strong><br><span style="font-size:12px;color:var(--muted)">UTC-6 (No DST)</span></td><td>08:30 - 17:30</td><td><strong>22:30 - 07:30 (+1d)</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px">22:30 - 00:30 (+1d)</span></td><td>{'夜间窗口；建议开启本地工作时间窗口自动释放' if zh else 'Late evening slot; ideal for local business-hours queue'}</td></tr>
+                <tr><td><strong>{'澳大利亚 (Australia)' if zh else 'Australia (Sydney)'}</strong><br><span style="font-size:12px;color:var(--muted)">UTC+10 (AEDT: UTC+11)</span></td><td>08:30 - 17:30</td><td><strong>06:30 - 15:30</strong></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px">06:30 - 08:30</span></td><td>{'早班全重叠；北京 08:30 上班即直达悉尼 10:30 上午' if zh else 'Morning overlap; 08:30 CST reaches Sydney at 10:30 AEST'}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">{'说明：表内采用各地区标准偏移（Standard Time）。如遇欧美夏令时（DST，约 3 月至 11 月），美国东部/西部、英国、DACH 与法国的对应北京时间窗口整体提前 1 小时；澳大利亚南半球夏令时（约 10 月至 4 月）为 UTC+11，对应北京时间提前 1 小时。' if zh else 'Note: Calculations use standard UTC offsets. During Northern Hemisphere DST (approx. Mar-Nov), US East/West, UK, DACH, and France shift 1 hour earlier relative to UTC+8. During Australian DST (approx. Oct-Apr), Sydney shifts to UTC+11 (1 hour earlier relative to UTC+8).'}</p>
+          <noscript><p style="margin:10px 0 0;font-size:13px;color:var(--muted)">{'当前未启用 JavaScript，上方表格已完整展示默认算例（发件方中国 UTC+8、买家工作时间 08:30-17:30、全球 10 大市场）的精确本地发送时段。' if zh else 'JavaScript is disabled. The table above shows the pre-rendered default schedule for China (UTC+8) sending into 08:30-17:30 local business hours across all 10 global markets.'}</p></noscript>
+        </div>
+
+        <script>
+        (function() {{
+          var root = document.getElementById('bnSendPlanner');
+          if (!root) return;
+          var zh = root.getAttribute('data-zh') === '1';
+          var selExporter = document.getElementById('stExporterTz');
+          var inpStart = document.getElementById('stWinStart');
+          var inpEnd = document.getElementById('stWinEnd');
+          var tbody = document.getElementById('stScheduleBody');
+          var colExporter = document.getElementById('stColExporter');
+          var kpiCount = document.getElementById('stKpiCount');
+          var kpiWindow = document.getElementById('stKpiWindow');
+          var kpiPrime = document.getElementById('stKpiPrime');
+          var kpiSplit = document.getElementById('stKpiSplit');
+          var warnText = document.getElementById('stWarningText');
+          var copyBtn = document.getElementById('stCopyBtn');
+          var cbs = root.querySelectorAll('.st-region-cb');
+          var lastScheduleText = '';
+
+          var REGIONS = [
+            {{ id: 'us_east', offset: -300, labelEn: 'US East (New York)', labelZh: '美国东部 (US East)', tzNote: 'UTC-5 (DST: UTC-4)', shortEn: 'US-E', shortZh: '美东', noteEn: 'Evening from Asia; pause after Fri 14:00 buyer time', noteZh: '欧美晚间窗口；避开当地周五 14:00 后发首封' }},
+            {{ id: 'us_west', offset: -480, labelEn: 'US West (Los Angeles)', labelZh: '美国西部 (US West)', tzNote: 'UTC-8 (DST: UTC-7)', shortEn: 'US-W', shortZh: '美西', noteEn: 'Overnight from Asia; defer to next weekday 08:30 + jitter', noteZh: '亚洲深夜窗口；建议用本地队列顺延至次日 08:30' }},
+            {{ id: 'uk', offset: 0, labelEn: 'UK (London)', labelZh: '英国 (UK)', tzNote: 'UTC+0 (DST: UTC+1)', shortEn: 'UK', shortZh: '英国', noteEn: 'Strong afternoon overlap from Asia; skip Fri 14:00+ GMT', noteZh: '下午黄金重叠；避开英国周五 14:00 后' }},
+            {{ id: 'dach', offset: 60, labelEn: 'DACH / Germany (Berlin)', labelZh: '德语区 DACH (德国/奥/瑞)', tzNote: 'UTC+1 (DST: UTC+2)', shortEn: 'DACH', shortZh: '德语区', noteEn: 'Prime afternoon overlap from Asia; avoid Fri 14:00+ CET', noteZh: '极佳下午重叠；德国采购重视准时，避开周五下午' }},
+            {{ id: 'france', offset: 60, labelEn: 'France (Paris)', labelZh: '法国 (France)', tzNote: 'UTC+1 (DST: UTC+2)', shortEn: 'FR', shortZh: '法国', noteEn: 'Same zone as DACH; avoid 12:30-14:00 lunch & Fri PM', noteZh: '与 DACH 同窗口；避开 12:30-14:00 午休与周五下午' }},
+            {{ id: 'uae_saudi', offset: 240, labelEn: 'UAE / Saudi (Dubai / Riyadh)', labelZh: '阿联酋 / 沙特 (UAE / Saudi)', tzNote: 'UTC+4 (Saudi: UTC+3)', shortEn: 'Gulf', shortZh: '中东', noteEn: 'Daytime overlap; Saudi runs Sun-Thu, skip Fridays', noteZh: '白天全重叠；沙特为周日至周四工作周，周五勿发' }},
+            {{ id: 'jp_kr', offset: 540, labelEn: 'Japan / Korea (Tokyo / Seoul)', labelZh: '日本 / 韩国 (Japan / Korea)', tzNote: 'UTC+9 (No DST)', shortEn: 'JP/KR', shortZh: '日韩', noteEn: 'Morning overlap; no DST year-round', noteZh: '早间同班窗口；全年无夏令时' }},
+            {{ id: 'brazil', offset: -180, labelEn: 'Brazil (Sao Paulo)', labelZh: '巴西 (Brazil)', tzNote: 'UTC-3 (No DST)', shortEn: 'BR', shortZh: '巴西', noteEn: 'Early evening from Asia; pair with WhatsApp follow-up', noteZh: '傍晚黄金窗；建议邮件 + WhatsApp 双渠道跟进' }},
+            {{ id: 'mexico', offset: -360, labelEn: 'Mexico (Mexico City)', labelZh: '墨西哥 (Mexico)', tzNote: 'UTC-6 (No DST)', shortEn: 'MX', shortZh: '墨西哥', noteEn: 'Late evening from Asia; ideal for local business-hours queue', noteZh: '夜间窗口；适合开启本地工作时间窗口自动释放' }},
+            {{ id: 'australia', offset: 600, labelEn: 'Australia (Sydney)', labelZh: '澳大利亚 (Australia)', tzNote: 'UTC+10 (AEDT: UTC+11)', shortEn: 'AU', shortZh: '澳洲', noteEn: 'Early morning overlap; 08:30 CST hits 10:30 AEST', noteZh: '早班全重叠；北京 08:30 即达悉尼 10:30 上午' }}
+          ];
+
+          var PRESETS = {{
+            all: ['us_east', 'us_west', 'uk', 'dach', 'france', 'uae_saudi', 'jp_kr', 'brazil', 'mexico', 'australia'],
+            eu_us: ['us_east', 'us_west', 'uk', 'dach', 'france'],
+            americas: ['us_east', 'us_west', 'brazil', 'mexico'],
+            apac_gulf: ['uae_saudi', 'jp_kr', 'australia']
+          }};
+
+          function parseTimeMin(val, fallback) {{
+            if (!val || val.indexOf(':') === -1) return fallback;
+            var parts = val.split(':');
+            var h = parseInt(parts[0], 10);
+            var m = parseInt(parts[1], 10);
+            if (!isFinite(h) || !isFinite(m)) return fallback;
+            return Math.min(1439, Math.max(0, h * 60 + m));
+          }}
+
+          function fmtClock(totalMin) {{
+            var dayShift = Math.floor(totalMin / 1440);
+            var mod = ((totalMin % 1440) + 1440) % 1440;
+            var hh = Math.floor(mod / 60);
+            var mm = mod % 60;
+            var s = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+            if (dayShift > 0) s += ' (+' + dayShift + 'd)';
+            else if (dayShift < 0) s += ' (' + dayShift + 'd)';
+            return s;
+          }}
+
+          function fmtPlainClock(totalMin) {{
+            var mod = ((totalMin % 1440) + 1440) % 1440;
+            var hh = Math.floor(mod / 60);
+            var mm = mod % 60;
+            return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+          }}
+
+          function isSameDayOffice(expStartMin) {{
+            var mod = ((expStartMin % 1440) + 1440) % 1440;
+            return mod >= 390 && mod <= 1110;
+          }}
+
+          function recalc() {{
+            var expOffset = parseInt(selExporter.value, 10);
+            if (!isFinite(expOffset)) expOffset = 480;
+            var expLabel = selExporter.options[selExporter.selectedIndex].text;
+            var startMin = parseTimeMin(inpStart.value, 510);
+            var endMin = parseTimeMin(inpEnd.value, 1050);
+            if (endMin <= startMin) endMin = Math.min(1430, startMin + 120);
+            var primeEndMin = Math.min(endMin, startMin + 120);
+
+            var selectedIds = [];
+            for (var i = 0; i < cbs.length; i++) {{
+              if (cbs[i].checked) selectedIds.push(cbs[i].value);
+            }}
+            if (selectedIds.length === 0) {{
+              cbs[0].checked = true;
+              selectedIds.push(cbs[0].value);
+            }}
+
+            var activeRegions = [];
+            for (var r = 0; r < REGIONS.length; r++) {{
+              if (selectedIds.indexOf(REGIONS[r].id) !== -1) activeRegions.push(REGIONS[r]);
+            }}
+
+            colExporter.textContent = (zh ? '发件方本地窗口 (' : 'Exporter Local Window (') + expLabel + ')';
+            kpiCount.textContent = activeRegions.length + (zh ? ' 个市场' : (activeRegions.length === 1 ? ' Market' : ' Markets'));
+            var winStr = fmtPlainClock(startMin) + '-' + fmtPlainClock(endMin);
+            kpiWindow.textContent = (zh ? '买家当地 ' : 'Buyer local ') + winStr;
+
+            var sameDayCount = 0;
+            var eveningCount = 0;
+            var hasGulf = false;
+            var primeSnippets = [];
+            var html = '';
+            var lines = [];
+
+            lines.push(zh ? ('外贸开发信跨时区发送排期表 | 发件方：' + expLabel + ' | 买家窗口：' + winStr) : ('B2B Cold Email Send-Time Schedule | Exporter: ' + expLabel + ' | Buyer Window: ' + winStr));
+            lines.push('------------------------------------------------------------------------');
+
+            for (var k = 0; k < activeRegions.length; k++) {{
+              var reg = activeRegions[k];
+              if (reg.id === 'uae_saudi') hasGulf = true;
+              var diff = expOffset - reg.offset;
+              var expWinStart = startMin + diff;
+              var expWinEnd = endMin + diff;
+              var expPrimeStart = startMin + diff;
+              var expPrimeEnd = primeEndMin + diff;
+
+              if (isSameDayOffice(expWinStart)) sameDayCount++;
+              else eveningCount++;
+
+              var winOut = fmtClock(expWinStart) + ' - ' + fmtClock(expWinEnd);
+              var primeOut = fmtClock(expPrimeStart) + ' - ' + fmtClock(expPrimeEnd);
+              if (primeSnippets.length < 2) {{
+                primeSnippets.push((zh ? reg.shortZh : reg.shortEn) + ' ' + primeOut);
+              }}
+
+              var mName = zh ? reg.labelZh : reg.labelEn;
+              var mNote = zh ? reg.noteZh : reg.noteEn;
+              html += '<tr><td><strong>' + mName + '</strong><br><span style="font-size:12px;color:var(--muted)">' + reg.tzNote + '</span></td>'
+                + '<td>' + fmtPlainClock(startMin) + ' - ' + fmtPlainClock(endMin) + '</td>'
+                + '<td><strong>' + winOut + '</strong></td>'
+                + '<td><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px">' + primeOut + '</span></td>'
+                + '<td>' + mNote + '</td></tr>';
+
+              lines.push(mName + ' [' + reg.tzNote + '] -> ' + (zh ? '本地窗口 ' : 'Send ') + winOut + ' | ' + (zh ? '周二至周四晨间黄金段 ' : 'Prime Tue-Thu ') + primeOut);
+            }}
+
+            tbody.innerHTML = html;
+            kpiPrime.textContent = primeSnippets.join(' · ');
+            kpiSplit.textContent = sameDayCount + (zh ? ' 个同日 / ' : ' Same-Day / ') + eveningCount + (zh ? ' 个夜间' : ' Evening');
+
+            if (hasGulf) {{
+              warnText.textContent = zh
+                ? '避免在买家当地周五 14:00 以后或周六/周日发出首封批量开发信，否则邮件会在周一早高峰被淹没。特别提醒：已选市场包含中东（沙特 UTC+3 为周日至周四工作周，阿联酋 UTC+4 为周一至周五但周五午间多为半天办公），周五请勿向海湾客户批量发送首封开发信。'
+                : 'Avoid sending cold first-touch batches after 14:00 Friday or on weekends in the buyer local timezone, when messages get buried by Monday morning clutter. Gulf alert: Saudi Arabia (UTC+3) runs Sunday-Thursday and UAE (UTC+4) runs Monday-Friday with shorter Friday hours. Skip Friday cold batches for Gulf lists.';
+            }} else {{
+              warnText.textContent = zh
+                ? '避免在买家当地周五 14:00 以后或周六/周日发出首封批量开发信，否则邮件会在周一早高峰被淹没。建议将欧美/拉美跨时区首封集中排在周二至周四买家当地 08:30-10:30，并在 BuyerNova 桌面端开启工作时间窗口自动顺延（+ 0-50 分钟随机抖动）。'
+                : 'Avoid sending cold first-touch batches after 14:00 Friday or on weekends in the buyer local timezone, when messages get buried by Monday morning clutter. Prioritize Tuesday-Thursday 08:30-10:30 buyer local time and let BuyerNova desktop defer out-of-window sends automatically with 0-50 min random jitter.';
+            }}
+
+            lines.push('------------------------------------------------------------------------');
+            lines.push(zh ? '提醒：避开买家当地周五 14:00 后与周末首封批量发送；优先周二至周四 08:30-10:30。' : 'Guardrail: Pause cold batches after Fri 14:00 buyer local time & weekends; prioritize Tue-Thu 08:30-10:30.');
+            lines.push(zh ? '由 BuyerNova 跨时区发信排期计算器生成：https://buyernova.com/zh/tools/send-time-window-planner' : 'Generated with BuyerNova Global Send-Time Planner: https://buyernova.com/tools/send-time-window-planner');
+            lastScheduleText = lines.join('\\n');
+          }}
+
+          selExporter.addEventListener('change', recalc);
+          inpStart.addEventListener('input', recalc);
+          inpStart.addEventListener('change', recalc);
+          inpEnd.addEventListener('input', recalc);
+          inpEnd.addEventListener('change', recalc);
+          for (var c = 0; c < cbs.length; c++) {{
+            cbs[c].addEventListener('change', recalc);
+          }}
+
+          var presetBtns = root.querySelectorAll('[data-st-preset]');
+          for (var p = 0; p < presetBtns.length; p++) {{
+            presetBtns[p].addEventListener('click', function() {{
+              var ids = PRESETS[this.getAttribute('data-st-preset')];
+              if (!ids) return;
+              for (var i = 0; i < cbs.length; i++) {{
+                cbs[i].checked = ids.indexOf(cbs[i].value) !== -1;
+              }}
+              recalc();
+            }});
+          }}
+
+          copyBtn.addEventListener('click', function() {{
+            if (!lastScheduleText) recalc();
+            var doneLabel = zh ? '✅ 已复制发信排期表' : '✅ Send Schedule Copied';
+            var origLabel = zh ? '📋 一键复制发信排期表' : '📋 Copy Send Schedule';
+            function showDone() {{
+              copyBtn.textContent = doneLabel;
+              setTimeout(function() {{ copyBtn.textContent = origLabel; }}, 2200);
+            }}
+            if (navigator.clipboard && navigator.clipboard.writeText) {{
+              navigator.clipboard.writeText(lastScheduleText).then(showDone, function() {{
+                var ta = document.createElement('textarea');
+                ta.value = lastScheduleText;
+                document.body.appendChild(ta);
+                ta.select();
+                try {{ document.execCommand('copy'); }} catch (e) {{}}
+                document.body.removeChild(ta);
+                showDone();
+              }});
+            }} else {{
+              var ta = document.createElement('textarea');
+              ta.value = lastScheduleText;
+              document.body.appendChild(ta);
+              ta.select();
+              try {{ document.execCommand('copy'); }} catch (e) {{}}
+              document.body.removeChild(ta);
+              showDone();
+            }}
+          }});
+
+          recalc();
+        }})();
+        </script>
+
+        <div class="card" style="margin-top:26px">
+          <span class="card-badge">🌐 {'全球 10 大外贸市场时区与夏令时速查表' if zh else 'GLOBAL B2B TIMEZONE &amp; DST REFERENCE TABLE'}</span>
+          <h2 style="margin:10px 0 12px;font-size:22px">{'中国出口团队（UTC+8）面向全球 10 大市场的发信节奏速查' if zh else 'China Exporter (UTC+8) Global Cold Email Timing Reference'}</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{'目标市场' if zh else 'Target Region'}</th>
+                  <th>{'标准 / 夏令时偏移' if zh else 'Standard / DST Offset'}</th>
+                  <th>{'买家 08:30-10:30 对应北京时间' if zh else 'Buyer 08:30-10:30 in Beijing (UTC+8)'}</th>
+                  <th>{'商务工作周' if zh else 'Business Workweek'}</th>
+                  <th>{'实操建议' if zh else 'Practical Outreach Note'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>{'澳大利亚 (Sydney)' if zh else 'Australia (Sydney)'}</strong></td><td>UTC+10 / AEDT UTC+11</td><td>06:30 - 08:30</td><td>{'周一至周五' if zh else 'Mon-Fri'}</td><td>{'早班直发，无需熬夜' if zh else 'Same-day morning send from China'}</td></tr>
+                <tr><td><strong>{'日本 / 韩国' if zh else 'Japan / Korea'}</strong></td><td>UTC+9 ({'无夏令时' if zh else 'No DST'})</td><td>07:30 - 09:30</td><td>{'周一至周五' if zh else 'Mon-Fri'}</td><td>{'全年固定 1 小时时差，早 08:30 北京直达 09:30' if zh else 'Fixed 1h gap year-round; 08:30 CST hits 09:30'}</td></tr>
+                <tr><td><strong>{'阿联酋 / 沙特' if zh else 'UAE / Saudi'}</strong></td><td>UTC+4 / Saudi UTC+3</td><td>12:30 - 14:30</td><td>{'UAE 周一-五 / 沙特 周日-四' if zh else 'UAE Mon-Fri / Saudi Sun-Thu'}</td><td>{'午后黄金窗；周五避开海湾首封' if zh else 'Midday overlap; skip Friday cold batches'}</td></tr>
+                <tr><td><strong>{'德语区 DACH & 法国' if zh else 'DACH &amp; France'}</strong></td><td>UTC+1 / CEST UTC+2</td><td>15:30 - 17:30</td><td>{'周一至周五' if zh else 'Mon-Fri'}</td><td>{'中国下午最黄金的欧美同班发信时段' if zh else 'Best afternoon overlap for China export teams'}</td></tr>
+                <tr><td><strong>{'英国 (London)' if zh else 'UK (London)'}</strong></td><td>UTC+0 / BST UTC+1</td><td>16:30 - 18:30</td><td>{'周一至周五' if zh else 'Mon-Fri'}</td><td>{'下班前发送直达伦敦上午首屏' if zh else 'Late afternoon CST hits London morning inbox'}</td></tr>
+                <tr><td><strong>{'巴西 (Sao Paulo)' if zh else 'Brazil (Sao Paulo)'}</strong></td><td>UTC-3 ({'无夏令时' if zh else 'No DST'})</td><td>19:30 - 21:30</td><td>{'周一至周五' if zh else 'Mon-Fri'}</td><td>{'傍晚发送，适合葡语首封 + WhatsApp 跟进' if zh else 'Early evening CST; pair Portuguese email + WhatsApp'}</td></tr>
+                <tr><td><strong>{'美国东部 (New York)' if zh else 'US East (New York)'}</strong></td><td>UTC-5 / EDT UTC-4</td><td>21:30 - 23:30</td><td>{'周一至周五' if zh else 'Mon-Fri'}</td><td>{'夜间窗口，适合桌面端定时队列释放' if zh else 'Night CST; ideal for scheduled local queue'}</td></tr>
+                <tr><td><strong>{'墨西哥 (Mexico City)' if zh else 'Mexico (Mexico City)'}</strong></td><td>UTC-6 ({'无夏令时' if zh else 'No DST'})</td><td>22:30 - 00:30 (+1d)</td><td>{'周一至周五' if zh else 'Mon-Fri'}</td><td>{'西语本土化开发信 + 顺延窗口防深夜送达' if zh else 'Spanish outreach with business-hours deferral'}</td></tr>
+                <tr><td><strong>{'美国西部 (Los Angeles)' if zh else 'US West (Los Angeles)'}</strong></td><td>UTC-8 / PDT UTC-7</td><td>00:30 - 02:30 (+1d)</td><td>{'周一至周五' if zh else 'Mon-Fri'}</td><td>{'次日 08:30 北京对应美西 16:30，或用自动队列' if zh else '08:30 CST hits 16:30 PST, or use local morning queue'}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.3);background:linear-gradient(135deg,rgba(16,185,129,0.05),rgba(15,23,42,0.02))">
+          <span class="card-badge">🚀 {'下一步：让桌面端自动按 66 国时区 08:30-17:30 释放开发信' if zh else 'NEXT STEP · AUTOMATE 08:30-17:30 BUYER-HOUR SCHEDULING LOCALLY'}</span>
+          <h2 style="margin:10px 0 8px;font-size:21px">{'算好全球时区窗口后，用 BuyerNova 自动识别 66 国买家时区并叠加 0-50 分钟随机抖动' if zh else 'Ready to automate buyer business hours? BuyerNova maps 66 country keys locally.'}</h2>
+          <p style="margin:0 0 16px;font-size:14.5px;line-height:1.65;color:var(--ink-2)">{'开启 BuyerNova 桌面端的「仅在买家工作时间发送」开关后，系统会根据买家国家或邮箱后缀（ccTLD）覆盖 66 个国家键自动推算时区，只在买家当地工作日 08:30-17:30 释放批量首封与第 3/7/14 天跟进，并对顺延邮件自动叠加 0-50 分钟随机抖动<!-- kb:BN-F-0065 BN-F-0066 BN-F-0067 -->。全部数据 100% 存于本机 SQLite，新机免注册试搜 3 次，24 小时体验卡仅 ¥39（$9，48 小时内升年卡全额抵扣）<!-- kb:BN-F-0014 BN-F-0019 -->。' if zh else 'Turn on the recipient business-hours switch in BuyerNova Desktop and the app infers each buyer timezone across 66 country keys from country tags or email ccTLDs. Batch sends and day 3/7/14 follow-ups release strictly during 08:30-17:30 buyer weekdays with 0-50 min random jitter on deferred sends<!-- kb:BN-F-0065 BN-F-0066 BN-F-0067 -->. 100% local SQLite privacy on Mac or Windows: start with 3 free sandbox searches or a $9 24-Hour Sprint Pass credited in full within 48h<!-- kb:BN-F-0014 BN-F-0019 -->.'}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载 BuyerNova（试搜 3 次）→' if zh else 'Download BuyerNova Free (3 Searches) →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看 ¥39 体验卡与年卡方案 →' if zh else 'View $9 Trial &amp; $199/yr Pro Pricing →'}</a>
+          </div>
+          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与实战指南：' if zh else 'Related tools &amp; playbooks: '}<a href="{pfx}/docs/b2b-cold-email-time-zone-send-window">{'外贸开发信跨时区 08:30-17:30 发送窗口指南' if zh else 'Cold Email Time Zone 08:30-17:30 Window Guide'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East UAE &amp; Saudi Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></p>
+        </div>
+
+        <div style="margin-top:38px;max-width:860px">
+          <h2 style="margin:0 0 16px;font-size:24px">{'常见问题（FAQ）' if zh else 'Frequently Asked Questions'}</h2>
+          <div class="faq-list">{st_faq_html}</div>
+        </div>
+      </div>
+    </section>"""
+
+        write_page(
+            "/tools/send-time-window-planner",
+            zh,
+            (
+                f"免费外贸开发信跨时区发送时间排期计算器 | {bname}"
+                if zh
+                else f"Free B2B Cold Email Send-Time & Timezone Planner | {bname}"
+            ),
+            (
+                "零注册纯前端外贸开发信跨时区发送时间计算器：把欧美、中东、日韩、拉美与澳洲 08:30-17:30 买家工作时间实时换算为北京时间发送窗口，含周二至周四黄金时段与一键复制排期表。"
+                if zh
+                else "Free client-side B2B cold email timezone planner: convert 08:30-17:30 buyer hours across 10 global markets into your local send window with 1-click copy."
+            ),
+            st_body,
+            st_schemas,
             active_nav="tools",
         )
 
@@ -9793,6 +10317,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- [免费 B2B 开发信安全养号排期计算器 (ZH)]({site_url}/zh/tools/ramp-up-calculator): 中文版纯前端 6 周外贸开发信安全爬坡排期计算器（1-10 邮箱、30/天起步、每周 +10、<=3% 恢复 / <=5% 硬退信熔断）。",
         f"- [Free FOB / CIF / EXW Export Quote & Landed Margin Calculator (EN)]({site_url}/tools/export-quote-fob-cif-calculator): Zero-login client-side Incoterms 2020 export quote calculator computing EXW, FOB, and CIF unit/total prices, 110% CIF marine insurance, USD/CNY FX conversion, and gross margin with 1-click quote copy.",
         f"- [免费外贸 FOB / CIF / EXW 出口报价与毛利计算器 (ZH)]({site_url}/zh/tools/export-quote-fob-cif-calculator): 中文版纯前端 Incoterms 2020 外贸报价计算器，实时核算 EXW/FOB/CIF 单价与总价、110% 投保加成海运险、USD/CNY 汇率换算与毛利，支持一键复制报价单明细。",
+        f"- [Free Global B2B Cold Email Send-Time & Timezone Window Planner (EN)]({site_url}/tools/send-time-window-planner): Zero-login client-side timezone calculator converting 08:30-17:30 buyer business hours across 10 global regions (US East/West, UK, DACH, France, UAE/Saudi, Japan/Korea, Brazil, Mexico, Australia) into exporter local send windows with Tue-Thu morning highlights, weekend warnings, and 1-click schedule copy.",
+        f"- [免费外贸开发信跨时区发送时间排期计算器 (ZH)]({site_url}/zh/tools/send-time-window-planner): 中文版纯前端外贸开发信跨时区发信排期计算器，将全球 10 大市场买家当地 08:30-17:30 工作时间实时换算为北京时间/发件方本地发信窗口，高亮周二至周四晨间黄金时段并支持一键复制排期表。",
         "",
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],

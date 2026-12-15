@@ -108,8 +108,8 @@
     "lastmod": "2026-12-15"
   },
   "/solutions/dach-b2b-distributor-outreach": {
-    "fp": "2528e38b01649e50",
-    "lastmod": "2026-12-13"
+    "fp": "313c4c382c8a06b8",
+    "lastmod": "2026-12-15"
   },
   "/solutions/europe-b2b-importer-discovery": {
     "fp": "590a241c7272a087",
@@ -124,12 +124,12 @@
     "lastmod": "2026-12-14"
   },
   "/solutions/latin-america-spanish-portuguese-buyer-discovery": {
-    "fp": "c5e71b8832c0a7f7",
+    "fp": "29966cbe213cfac4",
     "lastmod": "2026-12-15"
   },
   "/solutions/middle-east-uae-saudi-b2b-buyer-discovery": {
-    "fp": "cea71d95ec9a6f7f",
-    "lastmod": "2026-12-14"
+    "fp": "edb08b619a9161ea",
+    "lastmod": "2026-12-15"
   },
   "/solutions/uk-us-wholesale-buyer-discovery": {
     "fp": "9c14bbec9f13305f",
@@ -140,27 +140,31 @@
     "lastmod": "2026-12-09"
   },
   "/tools": {
-    "fp": "68368b86426836f2",
+    "fp": "53b35980a6a784ce",
     "lastmod": "2026-12-15"
   },
   "/tools/cold-email-deliverability-checker": {
-    "fp": "34e0f4ee462b0c83",
+    "fp": "edb1dcb5d37d02b0",
     "lastmod": "2026-12-15"
   },
   "/tools/domain-health-checker": {
-    "fp": "8916486b77b38801",
+    "fp": "1103910fff2ed48c",
     "lastmod": "2026-12-15"
   },
   "/tools/export-quote-fob-cif-calculator": {
-    "fp": "45e86d87745320b5",
+    "fp": "9529e7816e253f43",
     "lastmod": "2026-12-15"
   },
   "/tools/ramp-up-calculator": {
-    "fp": "91346ac7e439e931",
+    "fp": "0ed75a3b5790284a",
+    "lastmod": "2026-12-15"
+  },
+  "/tools/send-time-window-planner": {
+    "fp": "e6a82b2319e05fc1",
     "lastmod": "2026-12-15"
   },
   "/tools/spf-dmarc-record-generator": {
-    "fp": "b48a4353b883bf98",
+    "fp": "e8fb0c123ae8dcbc",
     "lastmod": "2026-12-15"
   },
   "/zh": {
@@ -272,8 +276,8 @@
     "lastmod": "2026-12-15"
   },
   "/zh/solutions/dach-b2b-distributor-outreach": {
-    "fp": "11f18106a432e34e",
-    "lastmod": "2026-12-13"
+    "fp": "5e481a3922d66ca7",
+    "lastmod": "2026-12-15"
   },
   "/zh/solutions/europe-b2b-importer-discovery": {
     "fp": "36d16b452b2b1891",
@@ -288,12 +292,12 @@
     "lastmod": "2026-12-14"
   },
   "/zh/solutions/latin-america-spanish-portuguese-buyer-discovery": {
-    "fp": "d1aa270c1db08b68",
+    "fp": "a9848941b09aa457",
     "lastmod": "2026-12-15"
   },
   "/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery": {
-    "fp": "0e60585b534b70d0",
-    "lastmod": "2026-12-14"
+    "fp": "da1a043167165e6e",
+    "lastmod": "2026-12-15"
   },
   "/zh/solutions/uk-us-wholesale-buyer-discovery": {
     "fp": "29af321bb2467b89",
@@ -304,27 +308,31 @@
     "lastmod": "2026-12-09"
   },
   "/zh/tools": {
-    "fp": "f5eb6828aa41f6d7",
+    "fp": "8c50cc1367858196",
     "lastmod": "2026-12-15"
   },
   "/zh/tools/cold-email-deliverability-checker": {
-    "fp": "790f8d6d481a4df5",
+    "fp": "ccaa71326cb76d17",
     "lastmod": "2026-12-15"
   },
   "/zh/tools/domain-health-checker": {
-    "fp": "fa09ba5ac90aa3e2",
+    "fp": "577e5b06c6cb4461",
     "lastmod": "2026-12-15"
   },
   "/zh/tools/export-quote-fob-cif-calculator": {
-    "fp": "3c67cceb3adfb96f",
+    "fp": "3d61f96006b01346",
     "lastmod": "2026-12-15"
   },
   "/zh/tools/ramp-up-calculator": {
-    "fp": "a0fbce6a91e2745d",
+    "fp": "c3e9cd1538226f4c",
+    "lastmod": "2026-12-15"
+  },
+  "/zh/tools/send-time-window-planner": {
+    "fp": "c1316d820a3c1fd4",
     "lastmod": "2026-12-15"
   },
   "/zh/tools/spf-dmarc-record-generator": {
-    "fp": "1db57a9b8c608857",
+    "fp": "24159f1fc3ae3bfe",
     "lastmod": "2026-12-15"
   }
 }

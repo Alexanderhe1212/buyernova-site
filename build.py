@@ -112,6 +112,16 @@ def build_site() -> None:
     if brand.get("supportEmail"):
         org_schema["email"] = brand["supportEmail"]
 
+    website_schema = {
+        "@type": "WebSite",
+        "@id": f"{site_url}/#website",
+        "name": bname,
+        "url": site_url,
+        "inLanguage": ["en", "zh-CN"],
+        "publisher": {"@id": f"{site_url}/#organization"},
+        "dateModified": LASTMOD_TOKEN,
+    }
+
     def pair_paths(en_path: str) -> tuple[str, str]:
         clean = "/" + en_path.strip("/") if en_path.strip("/") else "/"
         zh = "/zh" if clean == "/" else f"/zh{clean}"
@@ -202,8 +212,9 @@ def build_site() -> None:
 
         schema_doc = {
             "@context": "https://schema.org",
-            "@graph": [org_schema, *extra_graph],
+            "@graph": [org_schema, website_schema, *extra_graph],
         }
+        schema_json = json.dumps(schema_doc, ensure_ascii=False).replace(LASTMOD_TOKEN, lastmod)
 
         support_contact_html = (
             f'✉️ <a href="mailto:{esc(brand["supportEmail"])}">{esc(brand["supportEmail"])}</a>'
@@ -353,7 +364,7 @@ def build_site() -> None:
   <link rel="alternate" type="application/rss+xml" title="{esc(bname)} Playbooks RSS" href="{esc(site_url)}/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="{css_href}">
-  <script type="application/ld+json">{json.dumps(schema_doc, ensure_ascii=False)}</script>
+  <script type="application/ld+json">{schema_json}</script>
 </head>
 <body>
   <div class="scroll-bar" id="bnScrollBar" aria-hidden="true"></div>
@@ -786,6 +797,7 @@ def build_site() -> None:
                 "offerCount": "3",
             },
             "publisher": {"@id": f"{site_url}/#organization"},
+            "dateModified": LASTMOD_TOKEN,
         }
 
         prod_cards = "".join(
@@ -1474,6 +1486,7 @@ def build_site() -> None:
             "duration": "PT48S",
             "inLanguage": "zh-CN" if zh else "en",
             "publisher": {"@id": f"{site_url}/#organization"},
+            "dateModified": LASTMOD_TOKEN,
         }
 
         write_page(
@@ -1594,6 +1607,25 @@ def build_site() -> None:
             <li><strong>{'第 3 步：人工审核与 30/day (+10/week) 匀速直发' if zh else 'Step 3: Human Review &amp; 30/day (+10/week) Direct SMTP'}</strong>{'：审核 12 语种草稿后通过自有企业邮以 18-30 秒自然间隔发出，7 天硬退信达 5% 自动熔断暂停。' if zh else ': Review 12-language drafts, send directly from your corporate mailbox at 18-30s intervals under the 30/day (+10/week) cap, and auto-pause at 5% hard bounces.'}</li>
             <li><strong>{'第 4 步：本机 SQLite 10 步 CRM 归档与回信停发' if zh else 'Step 4: Local SQLite 10-Stage CRM &amp; Reply Auto-Stop'}</strong>{'：邮件、报价单与 WhatsApp 聊天记录 100% 归档至本机 SQLite，IMAP 检出买家回信立即停止自动跟进，随时导出 CSV/Excel。' if zh else ': Store emails, quotes, and WhatsApp logs 100% in local SQLite, auto-stop follow-ups on IMAP reply, and export CSV/Excel anytime.'}</li>
           </ol>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">
+            <div>
+              <h3 style="margin:0 0 8px;font-size:15.5px">{'本机存储与加密清单' if zh else 'Local Storage &amp; Security Specs'}</h3>
+              <ul class="check-list" style="margin:0;font-size:14px">
+                <li>{'客户档案、报价与附件库 100% 存本机 SQLite（WAL 模式）' if zh else 'Buyer records, quotes, and vaults stay 100% in local SQLite (WAL mode)'}</li>
+                <li>{'企业邮 OAuth 与授权码通过 macOS Keychain / Windows DPAPI 本机加密' if zh else 'Mailbox credentials encrypted locally via macOS Keychain or Windows DPAPI'}</li>
+                <li>{'离线 NIST P-256 ECDSA 机器码验签，无云端客户名单锁定' if zh else 'Offline NIST P-256 ECDSA machine licensing with zero cloud lock-in'}</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="margin:0 0 8px;font-size:15.5px">{'默认发件护域参数' if zh else 'Default Deliverability Guardrails'}</h3>
+              <ul class="check-list" style="margin:0;font-size:14px">
+                <li>{'默认 30 封/天起步（每周 +10，上限 150 封/天），18-30 秒自然间隔' if zh else 'Default 30/day (+10/week, 150/day cap) ramp with 18-30s random spacing'}</li>
+                <li>{'发信前本机执行语法、34 个一次性域、空 MX 与 SMTP RCPT 预检' if zh else 'Pre-send local syntax, 34 disposable domains, Null MX, and SMTP RCPT checks'}</li>
+                <li>{'7 天硬退信率达 5% 自动熔断暂停，IMAP 检出回复立即停发跟进' if zh else 'Automatic pause at 5% 7-day hard-bounce rate and instant IMAP reply stop'}</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2158,6 +2190,18 @@ def build_site() -> None:
           </div>
         </div>
 
+        <div class="card" style="margin-top:24px" id="security-verification-workflow">
+          <span class="card-badge">{'🛡️ 4 步本地安全核验流程' if zh else '🛡️ 4-STEP LOCAL SECURITY VERIFICATION'}</span>
+          <h2 style="margin:10px 0 8px;font-size:22px">{'如何亲自验证 BuyerNova 的零云端数据边界' if zh else '4-Step Local-First Data Security &amp; Zero-Cloud Verification Workflow'}</h2>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px">{'无需轻信宣传口径，安装前后的 4 个具体步骤均可由您自己的 IT 或外贸负责人独立核验。' if zh else 'Verify every local-first privacy claim directly on your own Mac or Windows machine in four concrete steps.'}</p>
+          <ol style="margin:0;padding-left:20px;display:grid;gap:10px;font-size:14.5px;line-height:1.65;color:var(--ink-2)">
+            <li><strong>{'第 1 步：核对安装包 SHA-256 校验值' if zh else 'Step 1: Verify Installer SHA-256 Checksum Before Launch'}</strong>{'：从 GitHub Releases 下载 macOS (.dmg) 或 Windows (.zip) 安装包后，对照官方 <code>SHA256SUMS.txt</code> 在终端核验摘要，确认二进制文件未被篡改。' if zh else ': Download the macOS (.dmg) or Windows (.zip) package from GitHub Releases and match its SHA-256 digest against <code>SHA256SUMS.txt</code> locally.'}</li>
+            <li><strong>{'第 2 步：确认 127.0.0.1 回环监听与本地 SQLite 落盘' if zh else 'Step 2: Confirm 127.0.0.1 Loopback Binding and Local SQLite Storage'}</strong>{'：启动桌面端后核查本地工作台仅监听 <code>127.0.0.1</code> 且附带随机 URL 会话令牌，所有客户记录与报价附件均写入本机硬盘 <code>crm.sqlite</code>（WAL 模式），零云端同步。' if zh else ': Confirm the local workbench binds strictly to <code>127.0.0.1</code> with a per-session random URL token, keeping <code>crm.sqlite</code> (WAL mode) and SHA-256 file vaults exclusively on your local disk.'}</li>
+            <li><strong>{'第 3 步：检查操作系统级邮箱凭证加密（Keychain / DPAPI）' if zh else 'Step 3: Audit OS-Native Credential Encryption (Keychain / DPAPI)'}</strong>{'：绑定企业邮 SMTP/IMAP 授权码或 OAuth 令牌后，确认凭证由 macOS Keychain 或 Windows DPAPI 按当前用户加密保存，绝不明文落盘或经过第三方云中转。' if zh else ': Bind your corporate SMTP/IMAP mailbox and confirm OAuth tokens or app passwords are stored via macOS Keychain or Windows DPAPI rather than plaintext configs or cloud relays.'}</li>
+            <li><strong>{'第 4 步：核验离线 ECDSA 授权与 30/天发件护栏' if zh else 'Step 4: Validate Offline ECDSA Licensing and 5% Bounce Guardrails'}</strong>{'：确认 <code>BRK1</code> 机器码授权通过本地 NIST P-256 ECDSA 公钥离线校验，发信策略默认执行 <code>30/day (+10/week)</code> 匀速升温、18-30 秒随机间隔与 <code>5%</code> 硬退信自动熔断暂停。' if zh else ': Confirm offline NIST P-256 ECDSA (<code>BRK1</code>) license verification without runtime phone-home, and verify outbound defaults enforce <code>30/day (+10/week)</code> pacing, 18-30s spacing, and a <code>5%</code> hard-bounce auto-pause.'}</li>
+          </ol>
+        </div>
+
         <div class="section-head" style="margin-top:32px">
           <h2>{'本地数据与安全常见问题 (FAQ)' if zh else 'Local-First Security FAQ'}</h2>
         </div>
@@ -2184,6 +2228,7 @@ def build_site() -> None:
             "name": "本地优先数据与安全架构" if zh else "Local-First Data & Security Architecture",
             "url": f"{site_url}{pfx}/security",
             "about": {"@id": f"{site_url}/#organization"},
+            "dateModified": LASTMOD_TOKEN,
         }
         security_faq_schema = {
             "@type": "FAQPage",
@@ -2735,6 +2780,30 @@ def build_site() -> None:
                     ("/zh/alternatives/snov", "Snov.io 替代方案：本地 SQLite vs 云端滴灌"),
                     ("/zh/solutions/europe-b2b-importer-discovery", "欧洲小语种 B2B 进口商开发方案"),
                     ("/zh/tools/ramp-up-calculator", "免费 B2B 开发信安全养号排期计算器"),
+                ],
+                "migration_title_en": "4-Step Migration From Apollo.io Cloud Credits to Local-First Buyer Research",
+                "migration_title_zh": "从 Apollo.io 云端积分库迁移到 BuyerNova 本地优先研究（4 步流程）",
+                "migration_steps_en": [
+                    ("Step 1: Export Active Contacts and Suppression Lists From Apollo.io", "Before downgrading or canceling per-seat billing, export your active buyer records, deal notes, and opted-out domains to CSV, then import them into your local BuyerNova <code>crm.sqlite</code> workspace so zero history is lost."),
+                    ("Step 2: Run 24-Language Public Website and EU Impressum Research", "Replace static English-heavy database lookups with live 24-language queries across European wholesaler sites and statutory legal pages (Impressum, Mentions legales, Aviso Legal), automatically skipping 12-language retail support desks."),
+                    ("Step 3: Bind Corporate Mailboxes and Run 5-Gate Local Pre-Checks", "Connect your own corporate mailbox (Google Workspace, Microsoft 365, Zoho, or Tencent/Alibaba Exmail) with credentials stored in macOS Keychain or Windows DPAPI, then run local syntax, disposable-domain, Null MX, and non-DATA SMTP RCPT verification."),
+                    ("Step 4: Pace Direct Outreach at 30/day (+10/week) With 5% Auto-Pause", "Review 12-language drafts locally, send directly from your corporate mailbox at 18-30s intervals under the 30/day (+10/week, 150/day cap) ramp, rely on the 5% 7-day hard-bounce auto-pause, and let IMAP reply detection halt follow-ups automatically."),
+                ],
+                "migration_steps_zh": [
+                    ("第 1 步：从 Apollo.io 导出在跟客户与退订抑制名单", "在降级或停用按席位云端套餐前，先将有效买家名单、跟进备注与退订域名导出为 CSV，再导入 BuyerNova 本机 <code>crm.sqlite</code> 工作区，确保历史数据零断层。"),
+                    ("第 2 步：启动 24 国母语官网与欧盟 Impressum 实时检索", "用 24 种母语关键词替代偏重英文的静态积分库，直接核验欧洲批发商官网与法定披露页（Impressum / Mentions legales / Aviso Legal），并自动跳过 12 语种零售售后客服信箱。"),
+                    ("第 3 步：绑定自有企业邮并执行本机 5 道门禁预检", "接入 Google Workspace、Microsoft 365、Zoho 或腾讯/阿里企业邮，授权码通过 macOS Keychain 或 Windows DPAPI 本机加密保存，发信前在本地完成语法、一次性域、空 MX 与不发 DATA 的 SMTP RCPT 探活。"),
+                    ("第 4 步：按 30 封/天（每周 +10）保守直发与 5% 硬退信熔断", "人工审核 12 语种草稿后以 18-30 秒自然间隔通过自有企业邮发出，默认 30/day (+10/week) 升温且 7 天硬退信达 5% 自动暂停，IMAP 检出买家回信立即停发后续跟进。"),
+                ],
+                "migration_checks_en": [
+                    "Run a free SPF, DKIM, and DMARC check on your sending domain before importing any sequence.",
+                    "Test your exact product keywords using the 3 free sandbox searches on macOS or Windows before buying a license.",
+                    "Keep opted-out domains in your local suppression table so migrated contacts are never re-emailed.",
+                ],
+                "migration_checks_zh": [
+                    "迁移发信前，先用免费域名体检工具核对发件域名的 SPF、DKIM 与 DMARC 记录。",
+                    "先在 macOS 或 Windows 本机使用 3 次免激活码实时试搜，验证目标品类的欧洲本土买家匹配度。",
+                    "把历史退订与拒收域名同步写入本地抑制表，避免重复触达已退订联系人。",
                 ],
             },
             {
@@ -3636,6 +3705,26 @@ def build_site() -> None:
           <p style="margin:16px 0 0;font-size:14.5px;color:var(--muted);line-height:1.68">{ap['eu_note_zh'] if zh else ap['eu_note_en']}</p>
         </div>
 
+        {(
+            f'''<div id="migration-workflow" class="card" style="margin-bottom:28px">
+          <span class="card-badge">{'⚙️ 4 步本地迁移工作流' if zh else '⚙️ 4-STEP MIGRATION WORKFLOW'}</span>
+          <h2 style="margin:10px 0 10px;font-size:23px">{ap['migration_title_zh'] if zh else ap['migration_title_en']}</h2>
+          <h3 style="margin:12px 0 8px;font-size:16.5px">{'分步迁移执行顺序' if zh else 'Step-by-Step Transition Process'}</h3>
+          <ol style="margin:0;padding-left:20px;display:grid;gap:10px;font-size:14.5px;line-height:1.65;color:var(--ink-2)">'''
+            + "".join(
+                f"<li><strong>{title}</strong>{'：' if zh else ': '}{desc}</li>"
+                for title, desc in (ap["migration_steps_zh"] if zh else ap["migration_steps_en"])
+            )
+            + f'''</ol>
+          <h3 style="margin:18px 0 8px;font-size:16.5px">{'切换前核对清单' if zh else 'Pre-Migration Verification Checklist'}</h3>
+          <ul class="check-list" style="margin:0;font-size:14.5px;line-height:1.65">'''
+            + "".join(
+                f"<li>{item}</li>"
+                for item in (ap["migration_checks_zh"] if zh else ap["migration_checks_en"])
+            )
+            + "</ul></div>"
+        ) if ap.get("migration_steps_en") else ""}
+
         <div id="how-we-compared" class="card" style="margin-bottom:28px;border-left:4px solid var(--accent)">
           <span class="card-badge">{'🔍 对比方法与透明披露' if zh else '🔍 HOW WE COMPARED &amp; DISCLOSURE'}</span>
           <h2 style="margin:10px 0 10px;font-size:21px">{'我们如何核验 ' + ap['comp_name'] + ' 与 BuyerNova 的差异' if zh else 'How We Compared ' + ap['comp_name'] + ' and BuyerNova'}</h2>
@@ -3665,7 +3754,7 @@ def build_site() -> None:
                     "author": {"@type": "Person", "name": "Hugo He", "url": f"{site_url}{pfx}/about"},
                     "publisher": {"@id": f"{site_url}/#organization"},
                     "datePublished": f"{ap_vdate}T00:00:00Z",
-                    "dateModified": f"{ap_vdate}T00:00:00Z",
+                    "dateModified": f"{LASTMOD_TOKEN}T00:00:00Z",
                     "image": f"{site_url}/assets/og-cover.png",
                     "mainEntityOfPage": ap_url,
                 },
@@ -4887,28 +4976,28 @@ def build_site() -> None:
           <h2>{'从母语找官网到本机 CRM 成交跟进，4 步闭环' if zh else 'Four Steps From Native Search to Local Export CRM'}</h2>
           <p>{'专为需要兼顾开发效率与域名安全的外贸工厂、工贸一体和独立 SOHO 设计，每一步都在您自己的电脑上透明可控。' if zh else 'Built for export factories, trading companies, and small B2B teams that want full visibility and domain safety on their own desktop.'}</p>
         </div>
-        <div class="step-grid">
-          <div class="step-card">
-            <div class="step-num">01</div>
+        <ol class="step-grid" style="list-style:none;padding-left:0;margin:0">
+          <li class="step-card">
+            <div class="step-num">{'第 1 步 · 01' if zh else 'Step 1 · 01'}</div>
             <h3>{'24 国母语双轨检索' if zh else '24-Language Native Discovery'}</h3>
             <p>{'输入您的中文或英文出口产品词（内置包装、五金、护肤、香薰、照明、宠物等 13 类常用词库并支持自定义品类），系统自动组合目标国母语批发商/进口商后缀，并过滤掉 B2B 目录站、展会门户与媒体榜单水文。<!-- kb:BN-F-0123 --><!-- kb:BN-F-0126 --><!-- kb:BN-F-0086 -->' if zh else 'Enter your product keyword (13 built-in glossaries including packaging, hardware, skincare, candles, and lighting, plus custom niches). BuyerNova runs dual-track English and native queries across 24 languages while filtering out directories, job boards, and media listicles.<!-- kb:BN-F-0123 --><!-- kb:BN-F-0126 --><!-- kb:BN-F-0086 -->'}</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">02</div>
-            <h3>{'欧盟法定页与 B2B 联系人识别' if zh else 'Statutory Legal Page & B2B Contact Review'}</h3>
-            <p>{'深度查看目标官网的 <code>/about</code>、<code>/wholesale</code>、<code>/impressum</code>、<code>/mentions-legales</code>、<code>/aviso-legal</code> 与 <code>/note-legali</code> 页面，识别公司地址、B2B 批发信号与公开商务邮箱。找不到合适商务联系人时宁可留空，绝不盲目猜测。<!-- kb:BN-F-0133 --><!-- kb:BN-F-0135 --><!-- kb:BN-F-0137 -->' if zh else 'Inspect company sub-pages including <code>/about</code>, <code>/wholesale</code>, <code>/impressum</code>, <code>/mentions-legales</code>, <code>/aviso-legal</code>, and <code>/note-legali</code>. BuyerNova records B2B signals and published business emails, leaving the field blank when no suitable contact is published.<!-- kb:BN-F-0133 --><!-- kb:BN-F-0135 --><!-- kb:BN-F-0137 -->'}</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">03</div>
-            <h3>{'MX + SMTP 预检与 30 封/天保守养号' if zh else 'MX + SMTP Pre-Check & 30/Day Safe Ramp'}</h3>
-            <p>{'每封开发信发出前经过 5 道门禁：语法与 34 个一次性域拦截、DNS MX 核验、SMTP RCPT 探针与全收域识别（不发送 DATA）。确认后按 30 封/天起步（每周 +10，上限 150 封/天）、18-30 秒随机间隔发送，7 天硬退信率超 5% 自动熔断，并可选按欧洲买家当地 08:30-17:30 工作时段投递。<!-- kb:BN-F-0070 --><!-- kb:BN-F-0072 --><!-- kb:BN-F-0073 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0197 -->' if zh else 'Every address passes syntax checks, disposable-domain filtering, DNS MX lookup, and an SMTP RCPT probe with catch-all detection (no DATA sent). Approved outreach ramps from 30 emails/day (+10/week, capped at 150/day) with 18-30 second gaps, auto-pauses above a 5% 7-day hard-bounce rate, and supports optional 08:30-17:30 local business-hour delivery.<!-- kb:BN-F-0070 --><!-- kb:BN-F-0072 --><!-- kb:BN-F-0073 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0197 -->'}</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">04</div>
-            <h3>{'本机 SQLite 外贸 CRM 与回复自动停发' if zh else 'Local SQLite Export CRM & Auto-Stop'}</h3>
+          </li>
+          <li class="step-card">
+            <div class="step-num">{'第 2 步 · 02' if zh else 'Step 2 · 02'}</div>
+            <h3>{'欧盟法定页与 GDPR / CNIL 合规核验' if zh else 'Statutory Legal Pages &amp; GDPR / CNIL B2B Review'}</h3>
+            <p>{'深度查看目标官网的 <code>/about</code>、<code>/wholesale</code>、<code>/impressum</code>、<code>/mentions-legales</code>、<code>/aviso-legal</code> 与 <code>/note-legali</code> 页面，识别公司地址、B2B 批发信号与公开商务邮箱，同时拦截 <code>datenschutz@</code>、<code>rgpd@</code>、<code>dsgvo@</code> 等隐私法务信箱，遵循欧盟 GDPR 与法国 CNIL 企业联络语境。找不到合适商务联系人时宁可留空，绝不盲目猜测。<!-- kb:BN-F-0133 --><!-- kb:BN-F-0135 --><!-- kb:BN-F-0137 -->' if zh else 'Inspect company sub-pages including <code>/about</code>, <code>/wholesale</code>, <code>/impressum</code>, <code>/mentions-legales</code>, <code>/aviso-legal</code>, and <code>/note-legali</code> under EU GDPR and French CNIL B2B legitimate-interest rules. BuyerNova blocks privacy/legal prefixes (<code>datenschutz@</code>, <code>rgpd@</code>, <code>dsgvo@</code>) and leaves the field blank when no suitable business contact is published.<!-- kb:BN-F-0133 --><!-- kb:BN-F-0135 --><!-- kb:BN-F-0137 -->'}</p>
+          </li>
+          <li class="step-card">
+            <div class="step-num">{'第 3 步 · 03' if zh else 'Step 3 · 03'}</div>
+            <h3>{'MX + SMTP 预检与 30/day (+10/week) 保守养号' if zh else 'MX + SMTP Pre-Check &amp; 30/day (+10/week) Safe Ramp'}</h3>
+            <p>{'每封开发信发出前经过 5 道门禁：语法与 34 个一次性域拦截、DNS MX 核验、SMTP RCPT 探针与全收域识别（不发送 DATA）。确认后按 30/day (+10/week) 起步（上限 150 封/天）、18-30 秒随机间隔发送，7 天硬退信率超 5% 自动熔断，并可选按欧洲买家当地 08:30-17:30 工作时段投递。<!-- kb:BN-F-0070 --><!-- kb:BN-F-0072 --><!-- kb:BN-F-0073 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0197 -->' if zh else 'Every address passes syntax checks, disposable-domain filtering, DNS MX lookup, and an SMTP RCPT probe with catch-all detection (no DATA sent). Approved outreach ramps from 30/day (+10/week, capped at 150/day) with 18-30 second gaps, auto-pauses above a 5% 7-day hard-bounce rate, and supports optional 08:30-17:30 local business-hour delivery.<!-- kb:BN-F-0070 --><!-- kb:BN-F-0072 --><!-- kb:BN-F-0073 --><!-- kb:BN-F-0028 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0197 -->'}</p>
+          </li>
+          <li class="step-card">
+            <div class="step-num">{'第 4 步 · 04' if zh else 'Step 4 · 04'}</div>
+            <h3>{'本机 SQLite 外贸 CRM 与回复自动停发' if zh else 'Local SQLite Export CRM &amp; Auto-Stop'}</h3>
             <p>{'所有欧洲客户档案、报价单版本、PI 与 WhatsApp 导出聊天记录都存在本机 <code>crm.sqlite</code> 数据库，邮箱授权码使用 macOS 钥匙串（Keychain）或 Windows DPAPI 加密。绑定 IMAP 后，买家一旦回信立即自动停止后续跟进并转入人工阶段，每天自动保留本地与 iCloud 快照备份。<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0058 --><!-- kb:BN-F-0140 --><!-- kb:BN-F-0143 -->' if zh else 'Buyer records, locked quotation versions, PIs, and exported WhatsApp chats live in local <code>crm.sqlite</code>, with mailbox credentials encrypted via macOS Keychain or Windows DPAPI. IMAP monitoring stops follow-ups the moment a buyer replies, and daily backups keep 30 daily and 12 monthly snapshots.<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0058 --><!-- kb:BN-F-0140 --><!-- kb:BN-F-0143 -->'}</p>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -5197,28 +5286,28 @@ def build_site() -> None:
           <h2>{'专为外贸工厂与 OEM / ODM 团队设计的 4 步本地闭环' if zh else 'Four Practical Pillars Built for Manufacturing & Factory Sales Teams'}</h2>
           <p>{'从多产线物理隔离、本机加密存证到每天稳定的新客开发配额，让外贸团队在自己的电脑上建立可交接、可审计的长期客户资产。' if zh else 'Built for OEM/ODM factories and trading teams that need clean internal handover, predictable annual licensing, and protected domain reputation on company hardware.'}</p>
         </div>
-        <div class="step-grid">
-          <div class="step-card">
-            <div class="step-num">01</div>
-            <h3>{'OEM / ODM 多工作区物理隔离' if zh else 'Isolated Multi-Workspace Daemon'}</h3>
+        <ol class="step-grid" style="list-style:none;padding-left:0;margin:0">
+          <li class="step-card">
+            <div class="step-num">{'第 1 步 · 01' if zh else 'Step 1 · 01'}</div>
+            <h3>{'OEM / ODM 多工作区物理隔离' if zh else 'Isolated Multi-Workspace Rollout'}</h3>
             <p>{'在同一台电脑上按产线、子品牌或目标大区建立独立工作区，后台守护进程并行运行各自的公开买家研究、发信队列与 IMAP 同步。不同产线的客户库、报价模板与发件箱物理隔离，绝不串客。' if zh else 'Create physically separated workspaces for each OEM/ODM product line, sub-brand, or export region. The background daemon runs each workspace independently with its own SQLite database, templates, and mailbox queue so product lines never mix.'}</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">02</div>
-            <h3>{'本机 SQLite + Keychain / DPAPI 防飞单' if zh else 'Local SQLite & Keychain/DPAPI Ownership'}</h3>
-            <p>{'客户公司档案、联系人、报价单版本、PI 与 WhatsApp 导出聊天记录全部落地本机 <code>crm.sqlite</code>，企业邮密码经 macOS Keychain 或 Windows DPAPI 加密，系统每日自动生成本地快照（保留 30 份日备份与 12 份月备份），人员交接零断层。<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0140 --><!-- kb:BN-F-0143 -->' if zh else 'Buyer profiles, locked quote versions, PIs, and exported WhatsApp threads stay inside local <code>crm.sqlite</code> on company hardware. Credentials stay encrypted in macOS Keychain or Windows DPAPI, backed by 30 daily and 12 monthly local snapshots for clean handover.<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0140 --><!-- kb:BN-F-0143 -->'}</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">03</div>
-            <h3>{'50% 新客配额保护 + 30 封/天保守养号' if zh else '50% New-Buyer Quota Guard & 30/Day Ramp'}</h3>
-            <p>{'老客跟进序列最多占用每日与每小时发信额度的 50%，保证团队每天稳定触达全新海外买家。发信前本地完成 MX、SMTP RCPT 与全收域预检，按 30 封/天（每周 +10，上限 150 封/天）与 18-30 秒自然间隔发送，7 天硬退信率超过 5% 自动熔断，买家回信后 IMAP 立即停发后续跟进。<!-- kb:BN-F-0028 --><!-- kb:BN-F-0032 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0058 -->' if zh else 'Follow-up sequences are capped at 50% of daily and hourly capacity so fresh buyer prospecting never stalls. Local MX, SMTP RCPT, and catch-all checks run before every send, followed by a 30/day (+10/week, 150/day cap) ramp, 18-30 second gaps, automatic 5% 7-day hard-bounce pause, and instant IMAP reply auto-stop.<!-- kb:BN-F-0028 --><!-- kb:BN-F-0032 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0058 -->'}</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">04</div>
-            <h3>{'8 语种实时界面切换与 5 席透明年付' if zh else '8-Language Real-Time UI & 5-Seat Team Licensing'}</h3>
+          </li>
+          <li class="step-card">
+            <div class="step-num">{'第 2 步 · 02' if zh else 'Step 2 · 02'}</div>
+            <h3>{'本机 SQLite + 邮件与 WhatsApp 统一归档' if zh else 'Local SQLite &amp; Unified Email + WhatsApp Archiving'}</h3>
+            <p>{'客户公司档案、联系人、报价单版本、PI 与 WhatsApp 导出聊天记录全部落地本机 <code>crm.sqlite</code>（详见 <a href="/zh/docs/email-whatsapp-unified-b2b-export-crm-guide">邮件与 WhatsApp 统一归档本地外贸 CRM 实战指南</a>），企业邮密码经 macOS Keychain 或 Windows DPAPI 加密，系统每日自动生成本地快照（保留 30 份日备份与 12 份月备份），人员交接零断层。<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0140 --><!-- kb:BN-F-0143 -->' if zh else 'Buyer profiles, locked quote versions, PIs, and exported WhatsApp threads stay inside local <code>crm.sqlite</code> on company hardware (see our <a href="/docs/email-whatsapp-unified-b2b-export-crm-guide">Unified Email &amp; WhatsApp Local Export CRM Guide</a>). Credentials stay encrypted in macOS Keychain or Windows DPAPI, backed by 30 daily and 12 monthly local snapshots for clean handover.<!-- kb:BN-F-0138 --><!-- kb:BN-F-0040 --><!-- kb:BN-F-0140 --><!-- kb:BN-F-0143 -->'}</p>
+          </li>
+          <li class="step-card">
+            <div class="step-num">{'第 3 步 · 03' if zh else 'Step 3 · 03'}</div>
+            <h3>{'50% 新客配额保护 + 30/day (+10/week) 保守养号' if zh else '50% New-Buyer Quota Guard &amp; 30/day (+10/week) Ramp'}</h3>
+            <p>{'老客跟进序列最多占用每日与每小时发信额度的 50%，保证团队每天稳定触达全新海外买家。发信前本地完成 MX、SMTP RCPT 与全收域预检，按 30/day (+10/week) 起步（上限 150 封/天）与 18-30 秒自然间隔发送，7 天硬退信率超过 5% 自动熔断，买家回信后 IMAP 立即停发后续跟进。<!-- kb:BN-F-0028 --><!-- kb:BN-F-0032 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0058 -->' if zh else 'Follow-up sequences are capped at 50% of daily and hourly capacity so fresh buyer prospecting never stalls. Local MX, SMTP RCPT, and catch-all checks run before every send, followed by a 30/day (+10/week, 150/day cap) ramp, 18-30 second gaps, automatic 5% 7-day hard-bounce pause, and instant IMAP reply auto-stop.<!-- kb:BN-F-0028 --><!-- kb:BN-F-0032 --><!-- kb:BN-F-0048 --><!-- kb:BN-F-0058 -->'}</p>
+          </li>
+          <li class="step-card">
+            <div class="step-num">{'第 4 步 · 04' if zh else 'Step 4 · 04'}</div>
+            <h3>{'8 语种实时界面切换与 5 席透明年付' if zh else '8-Language Real-Time UI &amp; 5-Seat Team Licensing'}</h3>
             <p>{'v4.13.0 在工作台、CRM 与欢迎页内置 8 语种实时界面切换器，无需重启即可适配国内外贸业务员与海外驻点同事。5 席团队版仅 ¥2,980（$499/年），专业单机年卡 ¥1,280（$199/年，含每年 2 次免费换机），一次性年付无隐性续费。<!-- kb:BN-F-0019 --><!-- kb:BN-F-0020 --><!-- kb:BN-F-0021 -->' if zh else 'BuyerNova v4.13.0 adds an instant 8-language UI switcher across the Workbench, CRM, and Welcome screens with zero restart required for international sales desks. Deploy 5 factory seats for $499/yr (¥2,980/yr) or single-seat Pro for $199/yr (¥1,280/yr, including 2 free PC transfers/yr).<!-- kb:BN-F-0019 --><!-- kb:BN-F-0020 --><!-- kb:BN-F-0021 -->'}</p>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -5266,7 +5355,7 @@ def build_site() -> None:
             <a class="btn btn-secondary" href="{pfx}/pricing">{'查看完整价格与 5 席团队版 →' if zh else 'Compare Pro & 5-Seat Team Pricing →'}</a>
             <a class="btn btn-secondary" href="{pfx}/tools">{'🧰 免费外贸邮箱合规工具箱' if zh else '🧰 Free Email Compliance Toolbox'}</a>
           </div>
-          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸方案、实战指南与免费工具：' if zh else 'Related solutions, guides &amp; free tools: '}<a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery Playbook'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 选择题跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/null-mx-catch-all-smtp-email-verification-guide">{'空 MX 与全收域 SMTP 核验指南' if zh else 'Null MX &amp; Catch-All SMTP Verification Guide'}</a> · <a href="{pfx}/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">{'自有企业邮 vs 云端批量发信工具对比' if zh else 'Corporate Mailbox vs. Cloud Blaster Guide'}</a> · <a href="{pfx}/tools/export-quote-fob-cif-calculator">{'免费外贸 FOB/CIF/EXW 报价与毛利计算器' if zh else 'Free FOB/CIF/EXW Export Quote Calculator'}</a> · <a href="{pfx}/tools/container-cbm-load-calculator">{'免费集装箱 CBM 与 LCL/FCL 测算器' if zh else 'Free Container CBM &amp; LCL vs FCL Calculator'}</a> · <a href="{pfx}/tools/domain-health-checker">{'免费企业邮 SPF/DKIM/DMARC 体检' if zh else 'Free Domain SPF/DKIM/DMARC Health Checker'}</a></p>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸方案、实战指南与免费工具：' if zh else 'Related solutions, guides &amp; free tools: '}<a href="{pfx}/docs/email-whatsapp-unified-b2b-export-crm-guide">{'邮件与 WhatsApp 统一归档本地外贸 CRM 指南' if zh else 'Unified Email &amp; WhatsApp Local Export CRM Guide'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商开发方案' if zh else 'Europe B2B Importer Discovery Playbook'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 选择题跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/null-mx-catch-all-smtp-email-verification-guide">{'空 MX 与全收域 SMTP 核验指南' if zh else 'Null MX &amp; Catch-All SMTP Verification Guide'}</a> · <a href="{pfx}/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide">{'自有企业邮 vs 云端批量发信工具对比' if zh else 'Corporate Mailbox vs. Cloud Blaster Guide'}</a> · <a href="{pfx}/tools/export-quote-fob-cif-calculator">{'免费外贸 FOB/CIF/EXW 报价与毛利计算器' if zh else 'Free FOB/CIF/EXW Export Quote Calculator'}</a> · <a href="{pfx}/tools/container-cbm-load-calculator">{'免费集装箱 CBM 与 LCL/FCL 测算器' if zh else 'Free Container CBM &amp; LCL vs FCL Calculator'}</a> · <a href="{pfx}/tools/domain-health-checker">{'免费企业邮 SPF/DKIM/DMARC 体检' if zh else 'Free Domain SPF/DKIM/DMARC Health Checker'}</a></p>
         </div>
       </div>
     </section>

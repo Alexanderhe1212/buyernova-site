@@ -3552,6 +3552,16 @@ def build_site() -> None:
           <p style="margin:16px 0 0;font-size:14.5px;color:var(--muted);line-height:1.68">{ap['eu_note_zh'] if zh else ap['eu_note_en']}</p>
         </div>
 
+        <div id="how-we-compared" class="card" style="margin-bottom:28px;border-left:4px solid var(--accent)">
+          <span class="card-badge">{'🔍 对比方法与透明披露' if zh else '🔍 HOW WE COMPARED &amp; DISCLOSURE'}</span>
+          <h2 style="margin:10px 0 10px;font-size:21px">{'我们如何核验 ' + ap['comp_name'] + ' 与 BuyerNova 的差异' if zh else 'How We Compared ' + ap['comp_name'] + ' and BuyerNova'}</h2>
+          <ul style="margin:0;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.72">
+            <li>{'<strong>评估维度（4 项硬指标）：</strong>1 至 5 席位 3 年总拥有成本（TCO）、客户数据归属（本机 SQLite vs 云端共享库）、企业邮箱送达护栏（30/天 +10/周渐进升温与 5% 硬退信自动熔断）及多语种 B2B 买家检索流程。' if zh else '<strong>Evaluation criteria (4 concrete axes):</strong> 3-year total cost for 1 to 5 seats, contact data ownership (local SQLite vs. shared cloud storage), mailbox deliverability guardrails (30/day +10/week ramp-up and 5% hard-bounce auto-pause), and multi-language B2B buyer research workflow.'}</li>
+            <li>{'<strong>一手来源与核验日期：</strong>价格与套餐上限均于 <strong>' + ap_vdate + '</strong> 直接核验自 <a href="' + ap['comp_url'] + '" target="_blank" rel="noopener">' + ap['comp_name'] + ' 官方定价页 ↗</a> 及 BuyerNova 实际源码/本地实测，不引用第三方二手估算。' if zh else '<strong>Primary sources &amp; verification date:</strong> Pricing and plan limits were verified directly on <strong>' + ap_vdate + '</strong> against <a href="' + ap['comp_url'] + '" target="_blank" rel="noopener">' + ap['comp_name'] + ' official pricing ↗</a> and BuyerNova production code, without third-party estimate averages.'}</li>
+            <li>{'<strong>透明利益披露（无联盟佣金）：</strong>本页由 BuyerNova 团队编写，不含任何联盟返佣链接。我们在需要云端共享库或托管多邮箱编排时明确推荐 ' + ap['comp_name'] + '，仅在团队需要本机 SQLite 数据主权与固定年费时推荐 BuyerNova。' if zh else '<strong>Transparent disclosure (zero affiliate links):</strong> BuyerNova authored this comparison and carries no affiliate links. We explicitly recommend ' + ap['comp_name'] + ' when you need a hosted cloud contact database or multi-inbox cloud seats, and BuyerNova when you want local SQLite data ownership and flat annual pricing.'}</li>
+          </ul>
+        </div>
+
         <div style="margin-top:34px;max-width:880px">
           <h2 style="margin:0 0 16px;font-size:24px">{'常见问题（FAQ）' if zh else 'Frequently Asked Questions'}</h2>
           <div class="faq-list">{ap_faq_html}</div>

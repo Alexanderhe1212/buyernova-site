@@ -11703,6 +11703,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
     (DIST / "_redirects").write_text(
         "/docs/best-apollo-io-alternatives /docs/best-apollo-io-alternatives-for-export-factories-local-crm 301\n"
         "/zh/docs/best-apollo-io-alternatives /zh/docs/best-apollo-io-alternatives-for-export-factories-local-crm 301\n"
+        "/docs/spf-dkim-dmarc-b2b-email-deliverability-guide /docs/b2b-cold-email-domain-authentication-benchmark-2026 301\n"
+        "/zh/docs/spf-dkim-dmarc-b2b-email-deliverability-guide /zh/docs/b2b-cold-email-domain-authentication-benchmark-2026 301\n"
         "/blog /docs 301\n"
         "/blog/* /docs 301\n"
         "/zh/blog /zh/docs 301\n"

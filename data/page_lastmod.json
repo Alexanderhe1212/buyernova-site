@@ -92,8 +92,8 @@
     "lastmod": "2026-12-13"
   },
   "/products/buyer-radar": {
-    "fp": "5a0ec91d17b49e35",
-    "lastmod": "2026-12-15"
+    "fp": "af8c8489e4892929",
+    "lastmod": "2026-12-16"
   },
   "/refund": {
     "fp": "f24f3877ae1e4240",
@@ -104,8 +104,8 @@
     "lastmod": "2026-12-15"
   },
   "/solutions": {
-    "fp": "57bdab993b07480a",
-    "lastmod": "2026-12-15"
+    "fp": "765db2bddd9a348c",
+    "lastmod": "2026-12-16"
   },
   "/solutions/dach-b2b-distributor-outreach": {
     "fp": "313c4c382c8a06b8",
@@ -134,6 +134,10 @@
   "/solutions/latin-america-spanish-portuguese-buyer-discovery": {
     "fp": "29966cbe213cfac4",
     "lastmod": "2026-12-15"
+  },
+  "/solutions/medical-device-distributor-research": {
+    "fp": "5baaf1664a70addd",
+    "lastmod": "2026-12-16"
   },
   "/solutions/middle-east-uae-saudi-b2b-buyer-discovery": {
     "fp": "edb08b619a9161ea",
@@ -172,8 +176,8 @@
     "lastmod": "2026-12-15"
   },
   "/tools/send-time-window-planner": {
-    "fp": "584f19d45a24d067",
-    "lastmod": "2026-12-15"
+    "fp": "f8ce9439fc72ff5b",
+    "lastmod": "2026-12-16"
   },
   "/tools/spf-dmarc-record-generator": {
     "fp": "d713dd8bcec23211",
@@ -272,8 +276,8 @@
     "lastmod": "2026-12-13"
   },
   "/zh/products/buyer-radar": {
-    "fp": "082a03338bfbd87b",
-    "lastmod": "2026-12-15"
+    "fp": "4a135cf6acb5c663",
+    "lastmod": "2026-12-16"
   },
   "/zh/refund": {
     "fp": "086f08800d549c9e",
@@ -284,8 +288,8 @@
     "lastmod": "2026-12-15"
   },
   "/zh/solutions": {
-    "fp": "c2a272cb7ff9f27a",
-    "lastmod": "2026-12-15"
+    "fp": "adf8792ac77a54fe",
+    "lastmod": "2026-12-16"
   },
   "/zh/solutions/dach-b2b-distributor-outreach": {
     "fp": "5e481a3922d66ca7",
@@ -314,6 +318,10 @@
   "/zh/solutions/latin-america-spanish-portuguese-buyer-discovery": {
     "fp": "a9848941b09aa457",
     "lastmod": "2026-12-15"
+  },
+  "/zh/solutions/medical-device-distributor-research": {
+    "fp": "be5080a51394d499",
+    "lastmod": "2026-12-16"
   },
   "/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery": {
     "fp": "da1a043167165e6e",
@@ -352,8 +360,8 @@
     "lastmod": "2026-12-15"
   },
   "/zh/tools/send-time-window-planner": {
-    "fp": "0c25f69b911e1f96",
-    "lastmod": "2026-12-15"
+    "fp": "0b0ca084e83ddd7e",
+    "lastmod": "2026-12-16"
   },
   "/zh/tools/spf-dmarc-record-generator": {
     "fp": "e49e0366d2c7ff1b",

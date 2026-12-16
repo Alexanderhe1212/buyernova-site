@@ -264,6 +264,7 @@ def build_site() -> None:
             <li><a href="{'/zh/solutions/latin-america-spanish-portuguese-buyer-discovery' if zh else '/solutions/latin-america-spanish-portuguese-buyer-discovery'}">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a></li>
             <li><a href="{'/zh/solutions/france-benelux-b2b-distributor-research' if zh else '/solutions/france-benelux-b2b-distributor-research'}">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a></li>
             <li><a href="{'/zh/solutions/industrial-machinery-oem-buyer-discovery' if zh else '/solutions/industrial-machinery-oem-buyer-discovery'}">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a></li>
+            <li><a href="{'/zh/solutions/medical-device-distributor-research' if zh else '/solutions/medical-device-distributor-research'}">{'医疗器械与实验室经销商开发方案' if zh else 'Medical Device Distributor Research'}</a></li>
             <li><a href="{'/zh/solutions/export-factory-local-crm' if zh else '/solutions/export-factory-local-crm'}">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a></li>
             <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
@@ -1728,7 +1729,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a> · <a href="{pfx}/solutions/medical-device-distributor-research">{'医疗器械与实验室经销商开发方案' if zh else 'Medical Device Distributor Research'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
@@ -3866,6 +3867,12 @@ def build_site() -> None:
             <p>{'面向 CNC 机加工、液压气动、包装机械与工业设备出口工厂：24 语种母语检索海外 OEM 采购商与区域设备代理，本机 MX/SMTP 预检与 30 封/天安全升温，内置锁版报价（Q-001→R1）与 CBM 计费重算柜。' if zh else 'Built for CNC machining, hydraulic, packaging machinery, and OEM export factories: 24-language native distributor research, local MX/SMTP pre-checks, 30/day (+10/week) ramp, and locked-quote SQLite CRM with CBM costing.'}</p>
             <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'进入工业机械 OEM 方案 →' if zh else 'Open Industrial Machinery Playbook →'}</a></p>
           </div>
+          <div class="card" style="border:1.5px solid var(--accent)">
+            <span class="card-badge">SOLUTION 10 · MEDICAL DEVICES &amp; LAB EQUIPMENT</span>
+            <h3><a href="{pfx}/solutions/medical-device-distributor-research">{'医疗器械与实验室设备经销商开发及本地 CRM 方案' if zh else 'Medical Device &amp; Lab Equipment Distributor Research'}</a></h3>
+            <p>{'面向医疗器械、IVD 体外诊断与实验室仪器出口商：24 语种母语检索合规授权经销商，本机 SQLite 留存注册档案与锁版报价，杜绝高敏渠道名单上传第三方云端 SaaS。' if zh else 'Built for medical device, IVD, and lab equipment exporters: 24-language distributor research, local MX/SMTP verification, 30/day corporate SMTP ramp, and zero-cloud SQLite CRM for compliance-sensitive dossiers.'}</p>
+            <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/medical-device-distributor-research">{'进入医疗器械经销商方案 →' if zh else 'Open Medical Device Playbook →'}</a></p>
+          </div>
         </div>
 
         <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
@@ -3946,6 +3953,11 @@ def build_site() -> None:
                 <td><strong>{'工业机械与 CNC / OEM 设备工厂' if zh else 'Industrial Machinery &amp; CNC / OEM Factories'}</strong></td>
                 <td>{'长周期工程审图、多版本报价易混乱、英文检索漏掉欧陆本土设备代理商' if zh else 'Long engineering RFQ cycles, revision drift on quotes/PIs, and missed local machinery distributors'}</td>
                 <td><a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 工厂买家开发及本地出口 CRM 方案' if zh else 'Industrial Machinery OEM Buyer Discovery for Factories'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'医疗器械与实验室设备出口商' if zh else 'Medical Device &amp; Lab Equipment Exporters'}</strong></td>
+                <td>{'EU MDR/FDA 渠道合规敏感、经销商名单不可上传第三方云端、小语种医院代理难检索' if zh else 'EU MDR/FDA channel privacy, strict zero-cloud dossier rules, and non-English clinical distributors'}</td>
+                <td><a href="{pfx}/solutions/medical-device-distributor-research">{'医疗器械与实验室设备经销商开发及本地 CRM 方案' if zh else 'Medical Device &amp; Lab Equipment Distributor Research'}</a></td>
               </tr>
               <tr>
                 <td><strong>{'OEM / ODM 制造工厂' if zh else 'OEM / ODM Export Factories'}</strong></td>
@@ -7074,6 +7086,213 @@ def build_site() -> None:
             ),
             mach_sol_body,
             mach_sol_graph,
+            active_nav="solutions",
+        )
+
+        # 3K. HIGH-INTENT SOLUTION PAGE: /solutions/medical-device-distributor-research
+        med_sol_url = f"{site_url}{pfx}/solutions/medical-device-distributor-research"
+        med_matrix_rows = (
+            [
+                ("诊断成像与监护设备", "de: Medizintechnik Händler · fr: matériel médical distributeur", "regulatory@, purchasing@, einkauf@", "EU MDR 授权书与技术文档跟进", "本机 SQLite 档案库，零第三方云端上传"),
+                ("IVD 体外诊断试剂与耗材", "es: diagnóstico in vitro distribuidor · it: diagnostica distributore", "compras@, qualità@, procurement@", "冷链箱规/空运计费重核算与批次交期锁定", "24 语种母语检索 + 本机 MX/SMTP 预检"),
+                ("实验室分析仪器与洁净耗材", "nl: laboratoriumapparatuur leverancier · de: Labortechnik Großhandel", "inkoop@, labor@, sourcing@", "多型号阶梯报价 Q-001→R1 锁版归档", "30 封/天 (+10/周) 温和升温，保护医院白名单"),
+                ("牙科、骨科与微创手术器械", "fr: équipement dentaire distributeur · pt: produtos médicos distribuidor", "achats@, vendas@, import@", "样品验证、注册周期与代理区域排他追踪", "10 阶段 CRM 管道 + 3 天/7 天自动提醒"),
+                ("康复理疗与家用医疗器械", "en: medical supply wholesaler · de: Sanitätshaus Großhandel", "buying@, wholesale@, einkauf@", "EXW/CIF/DDP 阶梯价与合规证书打包直发", "7 天硬退信超 5% 自动暂停，守住企业主域"),
+            ]
+            if zh
+            else [
+                ("Diagnostic Imaging & Patient Monitors", "de: Medizintechnik Händler / fr: matériel médical distributeur", "regulatory@, purchasing@, einkauf@", "EU MDR technical dossier & authorized rep tracking", "Local SQLite WAL vault; zero third-party cloud uploads"),
+                ("IVD Reagents & Clinical Consumables", "es: diagnóstico in vitro distribuidor / it: diagnostica distributore", "compras@, quality@, procurement@", "Cold-chain carton CBM, air weight & lot lead-time quotes", "24-language native search + local MX/SMTP gate"),
+                ("Lab Analytical Instruments & Labware", "nl: laboratoriumapparatuur leverancier / de: Labortechnik Großhandel", "inkoop@, lab@, sourcing@", "Locked multi-SKU quotes (Q-001 to R1) & spec history", "30/day (+10/week) safe ramp protects hospital allowlists"),
+                ("Dental, Orthopedic & Surgical Instruments", "fr: équipement dentaire distributeur / pt: produtos médicos distribuidor", "achats@, vendas@, import@", "Sample evaluation, registration milestones & territory notes", "10-stage CRM pipeline with 3-day and 7-day reminders"),
+                ("Rehab, Mobility & Home Healthcare", "en: medical supply wholesaler / de: Sanitätshaus Großhandel", "buying@, wholesale@, einkauf@", "EXW/CIF/DDP tier pricing & compliance certificate bundles", "Auto-pause above 5% 7-day hard bounce rate"),
+            ]
+        )
+        med_table_html = "".join(
+            f"<tr><td><strong>{esc(r[0])}</strong></td><td><code>{esc(r[1])}</code></td><td><code>{esc(r[2])}</code></td><td>{esc(r[3])}</td><td>{esc(r[4])}</td></tr>"
+            for r in med_matrix_rows
+        )
+        med_faqs = (
+            [
+                (
+                    "医疗器械与实验室设备出口商为什么更需要本地优先 SQLite CRM，而不是云端 SaaS？",
+                    "医疗与 IVD 渠道开发涉及 EU MDR 技术文档、ISO 13485 质量协议、区域代理授权边界以及阶梯底价。将医院代理名单与报价单存入多租户云端 SaaS，既增加合规审计面，也带来续费锁死风险。BuyerNova 将全部经销商档案、邮件往来与锁版报价存于本机 SQLite WAL 数据库，支持 30 份每日快照与 12 份月度快照，数据始终留在贵司自有硬盘。",
+                ),
+                (
+                    "如何用 24 种母语精准找到欧洲、拉美和亚太的合规医疗器械经销商？",
+                    "海外有资质的医疗器械进口商与实验室设备代理通常以本国法规术语建站，而非纯英文目录。BuyerNova 支持 24 种检索语种，可直接按德语（Medizintechnik Händler）、法语（matériel médical distributeur）、荷兰语（laboratoriumapparatuur）、西语与葡语检索，从公开商事官网与欧洲 Impressum 识别真实采购、质量与法规对接邮箱。",
+                ),
+                (
+                    "向医疗代理商和实验室采购部发开发信，怎样避免触发医院及企业网关拦截？",
+                    "医疗与科研机构邮箱网关对 SPF（RFC 7208）、DKIM（RFC 6376）和 DMARC（RFC 7489）要求极高。BuyerNova 发信前先在本机完成 RFC 7505 空 MX 拦截与不发 DATA 的 SMTP RCPT 预检（1,263 家海外买家实测将硬退信率从 6.20% 降至 1.02%），再按 30 封/天（每周 +10）保守节奏在买家当地 08:30-17:30 窗口直发，7 天硬退信超 5% 自动暂停。",
+                ),
+                (
+                    "长周期的样品评估、产品注册与多轮报价如何在 BuyerNova 里闭环管理？",
+                    "医疗器械从初次技术沟通到完成当地注册和首单出货常历时数月。BuyerNova 提供 10 阶段外贸 CRM 管道、每 10 分钟自动 IMAP 邮件同步、内置 CBM/空运计费重核算与锁版报价（Q-001→R1）。已发报价沉默 3 天自动提醒，满 7 天升级紧急跟进，帮助外贸与法规团队高效协同。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why do medical device and lab equipment exporters prefer a local-first SQLite CRM over cloud SaaS?",
+                    "Medical and IVD distribution involves EU MDR technical files, ISO 13485 quality agreements, territory exclusivity, and confidential distributor pricing. Keeping channel lists and quotes in multi-tenant cloud SaaS expands audit scope and vendor lock-in. BuyerNova stores all distributor dossiers, email threads, and locked quotes on your own drive in SQLite WAL with 30 daily and 12 monthly local snapshots.",
+                ),
+                (
+                    "How does native-language search uncover licensed medical and lab distributors outside English directories?",
+                    "Licensed regional medical distributors and lab suppliers publish product catalogs and regulatory credentials in their own languages. BuyerNova searches in 24 languages (such as German Medizintechnik Händler, French matériel médical distributeur, Dutch laboratoriumapparatuur, Spanish, and Portuguese) to identify real purchasing, quality, and regulatory contacts from public company websites.",
+                ),
+                (
+                    "How does BuyerNova protect corporate sender reputation when reaching clinical and lab procurement gateways?",
+                    "Healthcare and laboratory mail gateways enforce strict SPF (RFC 7208), DKIM (RFC 6376), and DMARC (RFC 7489) policies. BuyerNova runs local RFC 7505 Null MX filtering and non-DATA SMTP RCPT verification first (cutting hard bounces from 6.20% to 1.02% across 1,263 audited domains), paces corporate SMTP at 30/day (+10/week) inside 08:30-17:30 buyer local hours, and pauses automatically above 5% 7-day hard bounces.",
+                ),
+                (
+                    "How does BuyerNova track multi-month sample validation, registration milestones, and quote revisions?",
+                    "Medical distributor onboarding spans sample testing, local regulatory registration, and tiered pricing revisions. BuyerNova combines a 10-stage export CRM pipeline, 10-minute IMAP inbox sync, built-in carton CBM and air chargeable weight math, and version-locked quotes (Q-001 to R1) with 3-day silent reminders and 7-day urgent follow-ups.",
+                ),
+            ]
+        )
+        med_faq_html = "".join(
+            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            for q, a in med_faqs
+        )
+        med_sol_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0014 BN-F-0019 BN-F-0021 BN-F-0028 BN-F-0030 BN-F-0040 BN-F-0048 BN-F-0055 BN-F-0065 BN-F-0072 BN-F-0138 BN-F-0140 BN-F-0146 BN-F-0148 BN-F-0150 BN-F-0153 BN-F-0154 BN-F-0159 BN-F-0179 BN-F-0203 BN-F-0204 BN-F-0205 BN-F-0206 -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">🩺 {'医疗器械与实验室设备出口方案 · 更新于 ' + LASTMOD_TOKEN + ' · 作者：Hugo He' if zh else 'MEDICAL DEVICE &amp; LAB EQUIPMENT PLAYBOOK · Updated ' + LASTMOD_TOKEN + ' · By Hugo He'}</div>
+        <h1>{'医疗器械与实验室设备经销商开发及本地 CRM 方案' if zh else 'Medical Device &amp; Lab Equipment Distributor Research'}</h1>
+        <p class="hero-sub">{'面向医疗器械、IVD 体外诊断与实验室仪器制造商的高合规、强隐私渠道开发方案。BuyerNova 作为本地优先外贸买家研究与出口 CRM，支持 24 种母语检索海外授权经销商，结合 <a href="https://eur-lex.europa.eu/eli/reg/2017/745/oj" target="_blank" rel="noopener">EU MDR (EU 2017/745)</a>、<a href="https://www.iso.org/standard/59752.html" target="_blank" rel="noopener">ISO 13485</a> 与 <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820" target="_blank" rel="noopener">FDA 21 CFR Part 820</a> 渠道合规协作场景，先做本机 MX/SMTP 核验，再按 30 封/天（每周 +10）保守升温直发，所有经销商档案与锁版报价 100% 留存在本机 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> 数据库。' if zh else 'Medical device and lab equipment distributor research demands native-language regulatory precision, strict corporate domain protection, and zero-cloud data residency. BuyerNova is a Local-First B2B Buyer Research &amp; Export CRM built for Mac and Windows. Built for exporters operating under <a href="https://eur-lex.europa.eu/eli/reg/2017/745/oj" target="_blank" rel="noopener">EU MDR (EU 2017/745)</a>, <a href="https://www.iso.org/standard/59752.html" target="_blank" rel="noopener">ISO 13485</a>, and <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820" target="_blank" rel="noopener">FDA 21 CFR Part 820</a> workflows, it combines 24-language distributor search, local MX/SMTP verification, 30/day (+10/week) corporate SMTP ramp, 5% hard-bounce auto-pause, and locked-quote local <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> storage.'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="{pfx}/download">{'⬇️ 免费下载桌面端（免码试搜 3 次）' if zh else '⬇️ Free Download (3 Sandbox Searches)'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/tools/domain-health-checker">{'🛡️ 免费企业邮箱 SPF/DKIM/DMARC 体检' if zh else '🛡️ Free Domain SPF/DKIM/DMARC Check'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/pricing">{'💳 查看单机年卡与 5 席团队版' if zh else '💳 View Pro &amp; 5-Seat Team Pricing'}</a>
+        </div>
+      </div>
+    </section>
+
+    {trust_strip_html(zh)}
+
+    <section class="section" id="medical-distributor-matrix">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🔬 {'高合规医疗与实验室细分赛道开发矩阵' if zh else 'MEDICAL &amp; LAB VERTICAL DISCOVERY MATRIX'}</div>
+          <h2>{'五大医疗器械与实验室设备出口赛道的母语检索、合规跟进与本地 CRM 配置' if zh else 'Five Medical Device &amp; Lab Verticals: Native Search, Compliance &amp; CRM'}</h2>
+          <p>{'遵循 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> 邮件认证与核验标准，把海外授权代理研究、安全投递与多月注册周期跟进收敛在本机安全工作台。' if zh else 'Grounded in <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> email verification standards for clinical and laboratory distributor outreach.'}</p>
+        </div>
+        <figure id="medical-workflow-diagram" style="margin:0 0 24px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 840 175" width="840" height="175" style="display:block;width:100%;height:auto" role="img" aria-label="{'医疗器械与实验室设备经销商开发四步流程图：24 语种母语检索、本机 MX/SMTP 核验、30 封/天企业邮直发与零云端 SQLite 合规 CRM' if zh else 'Four-stage medical device distributor research pipeline: 24-language native search, local MX/SMTP verification, 30/day corporate SMTP ramp, and zero-cloud SQLite CRM'}">
+            <rect x="10" y="18" width="190" height="138" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="105" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'1. 母语合规代理检索' if zh else '1. Native Distributor Search'}</text>
+            <text x="105" y="72" text-anchor="middle" font-size="11" fill="#334155">{'覆盖医疗/IVD/实验室' if zh else 'Medical, IVD &amp; lab gear'}</text>
+            <text x="105" y="94" text-anchor="middle" font-size="11" fill="#334155">{'24 语种本土词库映射' if zh else '24 native search languages'}</text>
+            <text x="105" y="116" text-anchor="middle" font-size="11" fill="#1d4ed8">{'识别采购/法规/质量箱' if zh else 'Procurement &amp; QA roles'}</text>
+            <line x1="200" y1="87" x2="220" y2="87" stroke="#2563eb" stroke-width="2"/>
+            <polygon points="220,82 230,87 220,92" fill="#2563eb"/>
+            <rect x="230" y="18" width="190" height="138" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+            <text x="325" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'2. 本机 MX/SMTP 门禁' if zh else '2. Local MX/SMTP Gate'}</text>
+            <text x="325" y="72" text-anchor="middle" font-size="11" fill="#334155">{'RFC 7505 空 MX 过滤' if zh else 'RFC 7505 Null MX filter'}</text>
+            <text x="325" y="94" text-anchor="middle" font-size="11" fill="#334155">{'不发 DATA 的 RCPT 预检' if zh else 'Non-DATA RCPT probe'}</text>
+            <text x="325" y="116" text-anchor="middle" font-size="11" fill="#15803d">{'1,263 家实测退信 1.02%' if zh else '1.02% audited bounce rate'}</text>
+            <line x1="420" y1="87" x2="440" y2="87" stroke="#16a34a" stroke-width="2"/>
+            <polygon points="440,82 450,87 440,92" fill="#16a34a"/>
+            <rect x="450" y="18" width="180" height="138" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+            <text x="540" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'3. 企业邮安全窗口直发' if zh else '3. Safe Corporate SMTP'}</text>
+            <text x="540" y="72" text-anchor="middle" font-size="11" fill="#334155">{'30 封/天 (+10/周) 升温' if zh else '30/day (+10/week) ramp'}</text>
+            <text x="540" y="94" text-anchor="middle" font-size="11" fill="#334155">{'买家当地 08:30-17:30' if zh else '08:30-17:30 local window'}</text>
+            <text x="540" y="116" text-anchor="middle" font-size="11" fill="#b45309">{'7 天硬退信超 5% 暂停' if zh else '5% hard-bounce pause'}</text>
+            <line x1="630" y1="87" x2="650" y2="87" stroke="#d97706" stroke-width="2"/>
+            <polygon points="650,82 660,87 650,92" fill="#d97706"/>
+            <rect x="660" y="18" width="170" height="138" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4"/>
+            <text x="745" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'4. 零云端 SQLite 档案' if zh else '4. Zero-Cloud SQLite'}</text>
+            <text x="745" y="72" text-anchor="middle" font-size="11" fill="#334155">{'锁版报价 + 注册里程碑' if zh else 'Locked quotes &amp; milestones'}</text>
+            <text x="745" y="94" text-anchor="middle" font-size="11" fill="#334155">{'30 日/12 月本地快照' if zh else '30d / 12m local snapshots'}</text>
+            <text x="745" y="116" text-anchor="middle" font-size="11" fill="#6d28d9">{'渠道名单绝不上传云端' if zh else 'Zero cloud data exposure'}</text>
+          </svg>
+          <figcaption>{'医疗器械与实验室设备出口商本地优先经销商开发与零云端合规 CRM 四步架构图。' if zh else 'Four-stage local-first distributor research, safe corporate SMTP outreach, and zero-cloud SQLite CRM pipeline for medical device and lab equipment exporters.'}</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{'医疗与实验室细分赛道' if zh else 'Medical &amp; Lab Vertical'}</th>
+                <th>{'推荐母语检索词示例' if zh else 'Native Search Terms'}</th>
+                <th>{'高频采购与法规邮箱' if zh else 'Target Buyer Mailboxes'}</th>
+                <th>{'合规、报价与注册跟进' if zh else 'Compliance &amp; Quoting Workflow'}</th>
+                <th>{'本地隐私与送达护栏' if zh else 'Local Privacy &amp; Deliverability Guard'}</th>
+              </tr>
+            </thead>
+            <tbody>{med_table_html}</tbody>
+          </table>
+        </div>
+        <div class="card" style="margin-top:24px;padding:22px">
+          <h3 style="margin:0 0 12px">{'医疗器械出口团队 4 步落地清单' if zh else 'Four-Step Rollout for Medical &amp; Lab Export Teams'}</h3>
+          <ol style="margin:0;padding-left:20px;line-height:1.75">
+            <li>{'先用免费 ' if zh else 'Verify your corporate sending domain with our free '}<a href="{pfx}/tools/domain-health-checker">{'SPF/DKIM/DMARC 域名体检工具' if zh else 'SPF/DKIM/DMARC Domain Health Checker'}</a>{' 确认主域记录无误，避免医院与科研网关拒信。' if zh else ' before contacting clinical or laboratory gateways.'}</li>
+            <li>{'按目标国母语建立独立产品线工作区（如欧盟 MDR 诊断设备、北美 FDA 实验室耗材），把渠道名单与技术文档隔离在本机 SQLite 中。' if zh else 'Create isolated local workspaces per regulatory market (for example EU MDR diagnostics vs US FDA labware) so distributor lists and pricing stay strictly on-device.'}</li>
+            <li>{'运行本机 RFC 7505 空 MX 与 SMTP RCPT 预检，剔除失效及只收不回地址，再以 30 封/天（每周 +10）在买家当地 08:30-17:30 窗口发出首封技术简介。' if zh else 'Run local RFC 7505 Null MX and SMTP RCPT checks, then send concise technical introductions at 30/day (+10/week) inside 08:30-17:30 buyer local business hours.'}</li>
+            <li>{'收到样品与注册问询后，直接在本地 CRM 生成锁版报价（Q-001→R1）与 10 阶段跟进任务，借助 3 天提醒、7 天紧急升级与 30 日/12 月本地快照保障长期项目不断档。' if zh else 'Convert distributor replies into version-locked quotes (Q-001 to R1) inside the 10-stage local CRM pipeline, backed by 3-day/7-day reminders and 30-day/12-month SQLite snapshots.'}</li>
+          </ol>
+        </div>
+        <div class="card" style="margin-top:20px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸方案、安全架构与实战指南：' if zh else 'Related hubs, security &amp; playbooks: '}<a href="{pfx}/solutions">{'外贸解决方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/security">{'本地优先 SQLite 数据隐私架构' if zh else 'Local-First SQLite Privacy &amp; Security'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/docs/local-sqlite-crm-backup-migration-team-sync-guide">{'本地 SQLite 备份与团队协同指南' if zh else 'Local SQLite Backup &amp; Team Sync Guide'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a> · <a href="{pfx}/pricing">{'查看年卡价格 ($199/年)' if zh else 'Flat Annual Pricing ($199/yr)'}</a> · <a href="{pfx}/download">{'下载桌面端' if zh else 'Download Desktop'}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="medical-faq">
+      <div class="container prose" style="max-width:900px">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">❓ {'医疗器械与实验室经销商开发常见问题' if zh else 'MEDICAL DEVICE DISTRIBUTOR FAQ'}</div>
+          <h2>{'关于零云端隐私、24 语种母语检索、医院网关送达与长周期注册跟进的 4 个问题' if zh else 'Four Practical Questions on Medical Device &amp; Lab Distributor Research'}</h2>
+        </div>
+        {med_faq_html}
+      </div>
+    </section>"""
+
+        med_sol_graph = [
+            software_schema,
+            {
+                "@type": "Article",
+                "headline": "医疗器械与实验室设备经销商开发及本地 CRM 方案" if zh else "Medical Device and Lab Equipment Distributor Research",
+                "author": {"@type": "Person", "name": brand["founderName"], "url": f"{site_url}{pfx}/about"},
+                "publisher": {"@id": f"{site_url}/#organization"},
+                "datePublished": "2026-12-16T00:00:00+08:00",
+                "dateModified": f"{LASTMOD_TOKEN}T00:00:00+08:00",
+                "image": f"{site_url}/assets/og-cover.png",
+                "mainEntityOfPage": med_sol_url,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "解决方案" if zh else "Solutions", "item": f"{site_url}{pfx}/solutions"},
+                    {"@type": "ListItem", "position": 3, "name": "医疗器械经销商开发" if zh else "Medical Device Distributor Research", "item": med_sol_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in med_faqs
+                ],
+            },
+        ]
+
+        write_page(
+            "/solutions/medical-device-distributor-research",
+            zh,
+            (
+                f"医疗器械与实验室设备经销商开发及本地 CRM 方案 | {bname}"
+                if zh
+                else f"Medical Device Distributor Research & Local CRM | {bname}"
+            ),
+            (
+                "面向医疗器械、IVD 与实验室设备出口商的 24 语种母语经销商调研、本机 MX/SMTP 预检、30 封/天安全直发与零云端泄露本地 SQLite CRM 方案。"
+                if zh
+                else "Medical device and lab equipment distributor research in 24 languages with local MX/SMTP checks, 30/day corporate SMTP ramp, and zero-cloud SQLite CRM."
+            ),
+            med_sol_body,
+            med_sol_graph,
             active_nav="solutions",
         )
 
@@ -10425,7 +10644,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载 BuyerNova（试搜 3 次）→' if zh else 'Download BuyerNova Free (3 Searches) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看 ¥39 体验卡与年卡方案 →' if zh else 'View $9 Trial &amp; $199/yr Pro Pricing →'}</a>
           </div>
-          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与实战指南：' if zh else 'Related tools &amp; playbooks: '}<a href="{pfx}/docs/b2b-cold-email-time-zone-send-window">{'外贸开发信跨时区 08:30-17:30 发送窗口指南' if zh else 'Cold Email Time Zone 08:30-17:30 Window Guide'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East UAE &amp; Saudi Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></p>
+          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与实战指南：' if zh else 'Related tools &amp; playbooks: '}<a href="{pfx}/docs/b2b-cold-email-time-zone-send-window">{'外贸开发信跨时区 08:30-17:30 发送窗口指南' if zh else 'Cold Email Time Zone 08:30-17:30 Window Guide'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East UAE &amp; Saudi Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a> · <a href="{pfx}/solutions/medical-device-distributor-research">{'医疗器械与实验室经销商开发方案' if zh else 'Medical Device Distributor Research'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></p>
         </div>
 
         <div style="margin-top:38px;max-width:860px">

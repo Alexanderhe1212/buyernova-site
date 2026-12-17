@@ -265,6 +265,7 @@ def build_site() -> None:
             <li><a href="{'/zh/solutions/france-benelux-b2b-distributor-research' if zh else '/solutions/france-benelux-b2b-distributor-research'}">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a></li>
             <li><a href="{'/zh/solutions/industrial-machinery-oem-buyer-discovery' if zh else '/solutions/industrial-machinery-oem-buyer-discovery'}">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a></li>
             <li><a href="{'/zh/solutions/medical-device-distributor-research' if zh else '/solutions/medical-device-distributor-research'}">{'医疗器械与实验室经销商开发方案' if zh else 'Medical Device Distributor Research'}</a></li>
+            <li><a href="{'/zh/solutions/factory-direct-seo-geo-workflow' if zh else '/solutions/factory-direct-seo-geo-workflow'}">{'外贸独立站 SEO 与 GEO 审计工作流' if zh else 'Export Website SEO &amp; GEO Workflow'}</a></li>
             <li><a href="{'/zh/solutions/export-factory-local-crm' if zh else '/solutions/export-factory-local-crm'}">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a></li>
             <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
@@ -1729,7 +1730,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'3 合 1 免费邮箱合规工具箱 →' if zh else '3-in-1 Free Email Compliance Toolbox →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>
-          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a> · <a href="{pfx}/solutions/medical-device-distributor-research">{'医疗器械与实验室经销商开发方案' if zh else 'Medical Device Distributor Research'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
+          <p style="margin:0 0 8px;font-size:13.5px">{'场景方案与实战指南：' if zh else 'Flagship use cases &amp; guides: '}<a href="{pfx}/solutions">{'外贸行业与市场方案总览' if zh else 'Export Solutions Hub'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/uk-us-wholesale-buyer-discovery">{'英美批发商与进口商开发方案' if zh else 'UK &amp; US Wholesale Buyer Discovery'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East (UAE &amp; Saudi) Importer Research'}</a> · <a href="{pfx}/solutions/japan-korea-b2b-importer-research">{'日韩贸易商与进口商开发方案' if zh else 'Japan &amp; Korea B2B Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a> · <a href="{pfx}/solutions/medical-device-distributor-research">{'医疗器械与实验室经销商开发方案' if zh else 'Medical Device Distributor Research'}</a> · <a href="{pfx}/solutions/factory-direct-seo-geo-workflow">{'外贸独立站 SEO 与 GEO 审计工作流' if zh else 'Export Website SEO &amp; GEO Workflow'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 MCP 集成中心' if zh else 'Mailbox &amp; MCP Integrations'}</a> · <a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/alternatives">{'竞品对比枢纽' if zh else 'Alternatives Hub'}</a>（<a href="{pfx}/alternatives/apollo">Apollo</a> / <a href="{pfx}/alternatives/hunter">Hunter</a> / <a href="{pfx}/alternatives/snov">Snov</a> / <a href="{pfx}/alternatives/lusha">Lusha</a> / <a href="{pfx}/alternatives/zoominfo">ZoomInfo</a> / <a href="{pfx}/alternatives/instantly">Instantly</a> / <a href="{pfx}/alternatives/smartlead">Smartlead</a> / <a href="{pfx}/alternatives/lemlist">Lemlist</a>）· <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 开发信送达率与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a> · <a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'外贸 CRM 3 年总成本对比（本地 vs 云端）' if zh else 'Export CRM 3-Year TCO (Local vs Cloud)'}</a> · <a href="{pfx}/solutions/europe-b2b-importer-discovery">{'欧洲 6 国小语种进口商与批发商开发指南' if zh else 'Europe B2B Importer Discovery'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂与工贸一体本地化 CRM 与多工作区方案' if zh else 'Local-First Export Factory CRM & Multi-Workspace Solution'}</a> · <a href="{pfx}/about">{'关于 BuyerNova' if zh else 'About BuyerNova'}</a></p>
           <p style="margin:0;font-size:13px;color:var(--muted)">{'免费插件与合规核验：' if zh else 'Free extension &amp; trust links: '}<a href="{pfx}/download">{'官方下载与系统安装指南 (macOS / Windows)' if zh else 'Official Download &amp; Install Guide'}</a> · <a href="{pfx}/security">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO 一键体检 Chrome 插件 ↗' if zh else 'Free SEO &amp; GEO Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店插件 ↗' if zh else 'Edge Add-ons ↗'}</a> · <a href="{pfx}/open-source">{'GitHub 官方安装包与 SHA-256 校验' if zh else 'GitHub Installer Hub &amp; SHA-256'}</a> · <a href="{pfx}/changelog">{'v' + esc(dl['latestVersion']) + ' 更新日志' if zh else 'Changelog (v' + esc(dl['latestVersion']) + ')'}</a> · <a href="{pfx}/privacy">{'本地 SQLite 隐私政策' if zh else 'Local-First Privacy Policy'}</a></p>
         </div>
       </div>
@@ -3873,6 +3874,12 @@ def build_site() -> None:
             <p>{'面向医疗器械、IVD 体外诊断与实验室仪器出口商：24 语种母语检索合规授权经销商，本机 SQLite 留存注册档案与锁版报价，杜绝高敏渠道名单上传第三方云端 SaaS。' if zh else 'Built for medical device, IVD, and lab equipment exporters: 24-language distributor research, local MX/SMTP verification, 30/day corporate SMTP ramp, and zero-cloud SQLite CRM for compliance-sensitive dossiers.'}</p>
             <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/medical-device-distributor-research">{'进入医疗器械经销商方案 →' if zh else 'Open Medical Device Playbook →'}</a></p>
           </div>
+          <div class="card" style="border:1.5px solid var(--accent)">
+            <span class="card-badge">SOLUTION 11 · FACTORY-DIRECT SEO &amp; GEO WORKFLOW</span>
+            <h3><a href="{pfx}/solutions/factory-direct-seo-geo-workflow">{'外贸工厂独立站 SEO 与 GEO 审计及本地 CRM 获客工作流' if zh else 'B2B Export Website SEO and GEO Audit Workflow'}</a></h3>
+            <p>{'串联免费 SEO &amp; GEO Auditor 浏览器插件、MIT 开源 open-backlink-kit CLI/MCP 与 BuyerNova 本地优先外贸 CRM，把独立站技术体检、AI 搜索引用与 24 语种主动开发收口到同一套本地闭环。' if zh else 'Connect BuyerNova free SEO &amp; GEO Auditor extension, MIT open-backlink-kit CLI/MCP, and Local-First Export CRM into one verifiable inbound audit and 24-language outbound workflow.'}</p>
+            <p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="{pfx}/solutions/factory-direct-seo-geo-workflow">{'进入 SEO 与 GEO 获客工作流 →' if zh else 'Open SEO &amp; GEO Workflow →'}</a></p>
+          </div>
         </div>
 
         <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
@@ -3958,6 +3965,11 @@ def build_site() -> None:
                 <td><strong>{'医疗器械与实验室设备出口商' if zh else 'Medical Device &amp; Lab Equipment Exporters'}</strong></td>
                 <td>{'EU MDR/FDA 渠道合规敏感、经销商名单不可上传第三方云端、小语种医院代理难检索' if zh else 'EU MDR/FDA channel privacy, strict zero-cloud dossier rules, and non-English clinical distributors'}</td>
                 <td><a href="{pfx}/solutions/medical-device-distributor-research">{'医疗器械与实验室设备经销商开发及本地 CRM 方案' if zh else 'Medical Device &amp; Lab Equipment Distributor Research'}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{'工厂独立站 SEO / GEO 与主动获客联动' if zh else 'Factory-Direct Website SEO / GEO + Outbound'}</strong></td>
+                <td>{'独立站难被 Google 与 AI 搜索引用、自然询盘与主动邮件开发各自为战' if zh else 'Export site invisible to Google and AI answers; inbound SEO disconnected from outbound CRM'}</td>
+                <td><a href="{pfx}/solutions/factory-direct-seo-geo-workflow">{'外贸工厂独立站 SEO 与 GEO 审计及本地 CRM 获客工作流' if zh else 'B2B Export Website SEO and GEO Audit Workflow'}</a></td>
               </tr>
               <tr>
                 <td><strong>{'OEM / ODM 制造工厂' if zh else 'OEM / ODM Export Factories'}</strong></td>
@@ -7293,6 +7305,236 @@ def build_site() -> None:
             ),
             med_sol_body,
             med_sol_graph,
+            active_nav="solutions",
+        )
+
+        # 3L. HIGH-INTENT SOLUTION PAGE: /solutions/factory-direct-seo-geo-workflow
+        seogeo_sol_url = f"{site_url}{pfx}/solutions/factory-direct-seo-geo-workflow"
+        seogeo_matrix_rows = (
+            [
+                ("技术抓取与规范化", "重复 HTTP/HTTPS 镜像、缺失 canonical、JS 渲染空白页", "SEO & GEO Auditor 插件 + Google Search Essentials", "单页 1 个 H1、canonical 与 hreflang 成对闭合、无 JS 可读", "修复着陆页后再在开发信中附官网链接，提升买家信任"),
+                ("AI 搜索实体与引用 (GEO)", "缺 Organization/Product JSON-LD、无 /llms.txt、实体表述不一致", "open-backlink-kit v3.3.0 CLI 与 7 工具 MCP", "JSON-LD 校验通过、/llms.txt 与 robots.txt 放行检索机器人", "自然流量与 AI 答案带来的询盘直接归档进本机 SQLite CRM"),
+                ("发件域与邮箱底层认证", "官网有流量但企业邮缺 SPF/DKIM/DMARC，外发报价进垃圾箱", "免费域名健康体检 + RFC 7208 / 6376 / 7489", "SPF 唯一记录、DKIM 有效签名、DMARC 至少 p=quarantine", "确保独立站询盘回复与主动开发信双线高送达"),
+                ("主动买家研究与预检", "仅靠被动等待独立站询盘，冷启动阶段订单周期过长", "BuyerNova 24 语种检索 + RFC 7505 空 MX 过滤", "本机 MX/SMTP 预检（1,263 家实测硬退信 1.02%）", "按 30 封/天 (+10/周) 窗口直发，7 天硬退信超 5% 暂停"),
+                ("线索沉淀与长期资产化", "SEO 询盘与外贸开发信分散在 Excel 和个人邮箱，离职即流失", "BuyerNova 本地优先 SQLite WAL 档案库", "30 份每日快照 + 12 份月度快照 + 10 阶段管道", "锁版报价（Q-001→R1）与 3 天/7 天提醒统一留存自有硬盘"),
+            ]
+            if zh
+            else [
+                ("Technical Crawl & Canonicalization", "Duplicate HTTP/HTTPS URLs, missing canonicals, JS-only empty HTML", "SEO & GEO Auditor extension + Google Search Essentials", "1 H1 per URL, paired canonical + hreflang, raw-HTML readable", "Fix landing pages before linking them inside outbound buyer emails"),
+                ("AI Entity & Citation Readiness (GEO)", "Missing Organization/Product JSON-LD, no /llms.txt, drifting brand facts", "open-backlink-kit v3.3.0 CLI & 7-tool MCP server", "Valid Schema.org JSON-LD, /llms.txt live, AI bots allowed in robots.txt", "Route inbound AI-cited RFQ inquiries straight into local SQLite CRM"),
+                ("Corporate Mail Authentication", "Website ranks well, but factory quotes land in spam without DNS auth", "Free Domain Health Checker + RFC 7208 / 6376 / 7489", "Single SPF record, valid DKIM key, DMARC policy enforced", "Protect both inbound RFQ replies and outbound introductions"),
+                ("Active Buyer Research & Pre-Check", "Relying on SEO alone takes months before new export sites win RFQs", "BuyerNova 24-language search + RFC 7505 Null MX gate", "Local MX/SMTP gate (1.02% hard bounce across 1,263 domains)", "Pace corporate SMTP at 30/day (+10/week) with 5% bounce pause"),
+                ("Pipeline Ownership & Backup", "Inbound site leads and outbound replies split across ad-hoc spreadsheets", "BuyerNova Local-First SQLite WAL CRM", "30 daily + 12 monthly local snapshots & 10-stage pipeline", "Locked quotes (Q-001 to R1) and 3-day/7-day reminders on-device"),
+            ]
+        )
+        seogeo_table_html = "".join(
+            f"<tr><td><strong>{esc(r[0])}</strong></td><td>{esc(r[1])}</td><td><code>{esc(r[2])}</code></td><td>{esc(r[3])}</td><td>{esc(r[4])}</td></tr>"
+            for r in seogeo_matrix_rows
+        )
+        seogeo_faqs = (
+            [
+                (
+                    "外贸工厂为什么需要把独立站 SEO/GEO 审计和本地出口 CRM 放进同一套工作流？",
+                    "独立站被动获客与主动邮件开发共享同一套信任底座。海外买家收到开发信后，通常会先搜索公司官网或在 AI 工具中核验工厂资质。先用免费 SEO & GEO Auditor 扩展和 MIT 开源 open-backlink-kit 理顺技术规范、Schema.org 实体与 /llms.txt。这样既能承接 Google、Bing 与 AI 答案的自然询盘，也能抬高主动开发信的核验通过率。全部线索统一沉淀在本机 SQLite CRM 中。",
+                ),
+                (
+                    "SEO & GEO Auditor 浏览器插件与 open-backlink-kit 会上传我们的独立站源码或客户名单吗？",
+                    "不会。Chrome Web Store 与 Microsoft Edge Add-ons 上架的 SEO & GEO Auditor 扩展均在本机运行。GitHub 与 npm 发布的 MIT 开源 open-backlink-kit（含 CLI 与 7 工具 MCP 服务端）同样在本地直接执行。两者均无需注册第三方云账号，也不会将页面数据或 BuyerNova 本地 SQLite 客户名单上传至外部服务器。",
+                ),
+                (
+                    "新上线的外贸独立站自然流量起量慢，这套工作流如何保证首月就有可跟进的买家？",
+                    "采用双轨并行策略。每周用 SEO & GEO Auditor 与 open-backlink-kit 推进站点技术修复、多语种内链与 AI 引用基础。与此同时，外贸团队使用 BuyerNova 桌面端在 24 种母语市场开展主动买家研究。发信前先经本机 RFC 7505 空 MX 与 SMTP RCPT 预检（1,263 家海外买家实测硬退信率 1.02%）。随后按 30 封/天（每周 +10）保守节奏，在买家当地 08:30-17:30 窗口直发企业邮箱。",
+                ),
+                (
+                    "这套本地优先 SEO/GEO 与 CRM 工作流适合所有外贸企业吗？有哪些明确不适用边界？",
+                    "它最适合 1 至 15 人的工厂直营外贸部、工贸一体团队以及重视数据自主权的独立站运营者。若贵司需要跨国多地 50 人以上同时在线编辑同一个云端 CRM，传统云端企业级 SaaS 套装会更匹配。重度依赖付费广告投放归因或第三方付费外链订阅的团队也是如此。BuyerNova 专注于本地优先客户数据主权、零云端锁死与可复验的技术流获客。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Why should an export factory connect website SEO and GEO audits with a local-first export CRM?",
+                    "Inbound search and outbound buyer outreach share one trust foundation. Overseas buyers who receive your introduction email routinely inspect your website or query AI search engines before replying. Fixing crawlability, Schema.org entities, and /llms.txt with SEO & GEO Auditor and open-backlink-kit improves both organic Google/AI discovery and buyer verification confidence, while every inbound and outbound lead lands inside one local SQLite CRM.",
+                ),
+                (
+                    "Do SEO & GEO Auditor or open-backlink-kit upload our website code or buyer lists to a cloud server?",
+                    "No. Both the official Chrome Web Store and Microsoft Edge Add-ons SEO & GEO Auditor extensions and the MIT-licensed open-backlink-kit CLI and 7-tool MCP server execute locally on your workstation without requiring a cloud account. BuyerNova Desktop keeps all buyer dossiers, IMAP threads, and quotes inside your local SQLite WAL database.",
+                ),
+                (
+                    "Organic SEO takes months on a new export site. How does this workflow generate pipeline in month one?",
+                    "Run inbound and outbound in parallel. While you fix technical SEO and AI citation readiness each week, your sales desk uses BuyerNova Desktop to research distributors across 24 languages, filter invalid addresses locally via RFC 7505 Null MX and SMTP RCPT checks (1.02% hard bounce across 1,263 audited domains), and send from your own corporate mailbox at 30/day (+10/week) inside 08:30-17:30 buyer local hours.",
+                ),
+                (
+                    "When is this local-first SEO/GEO and CRM workflow not the right fit?",
+                    "This setup fits 1 to 15 person export factories, trading desks, and technical founders who want flat annual licensing and on-device data sovereignty. If your organization requires 50+ distributed reps editing one live browser CRM simultaneously or relies on paid ad attribution and metered third-party backlink databases, a cloud enterprise SaaS suite is a better fit.",
+                ),
+            ]
+        )
+        seogeo_faq_html = "".join(
+            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            for q, a in seogeo_faqs
+        )
+        seogeo_sol_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0014 BN-F-0019 BN-F-0021 BN-F-0028 BN-F-0030 BN-F-0040 BN-F-0048 BN-F-0055 BN-F-0065 BN-F-0072 BN-F-0138 BN-F-0140 BN-F-0146 BN-F-0148 BN-F-0150 BN-F-0153 BN-F-0154 BN-F-0159 BN-F-0167 BN-F-0179 BN-F-0205 BN-F-0206 -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">🧭 {'外贸独立站 SEO &amp; GEO 工作流 · 更新于 ' + LASTMOD_TOKEN + ' · 作者：Hugo He' if zh else 'FACTORY-DIRECT SEO &amp; GEO WORKFLOW · Updated ' + LASTMOD_TOKEN + ' · By Hugo He'}</div>
+        <h1>{'外贸网站 SEO 与 GEO 审计及本地 CRM 获客工作流' if zh else 'B2B Export Website SEO and GEO Audit Workflow'}</h1>
+        <p class="hero-sub">{'外贸网站 SEO 与 GEO 审计工作流把独立站被动获客与主动买家研究收口到同一套本地闭环。先用免费 <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">SEO &amp; GEO Auditor</a> 与 MIT 开源 <a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">open-backlink-kit</a>（v3.3.0）按 <a href="https://developers.google.com/search/docs/essentials" target="_blank" rel="noopener">Google Search Essentials</a> 与 <a href="https://schema.org/" target="_blank" rel="noopener">Schema.org</a> 体检站点。再用 BuyerNova 本地优先外贸买家研究与出口 CRM 推进 24 语种检索、本机 MX/SMTP 预检、30 封/天升温与 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> 归档，将双轨商机转化为订单。' if zh else 'A B2B export website SEO and GEO audit workflow unites technical site readiness with active outbound buyer research inside one local-first stack. Audit crawlability, <a href="https://schema.org/" target="_blank" rel="noopener">Schema.org</a> entities, and AI search citation signals with the free <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">SEO &amp; GEO Auditor</a> extension and MIT <a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">open-backlink-kit</a> CLI/MCP (v3.3.0), then route every verified buyer and inbound RFQ into BuyerNova, a Local-First B2B Buyer Research &amp; Export CRM backed by on-device <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener">SQLite WAL</a> storage.'}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="{pfx}/download">{'⬇️ 免费下载 BuyerNova 桌面端（免码试搜 3 次）' if zh else '⬇️ Download BuyerNova Free (3 Searches)'}</a>
+          <a class="btn btn-secondary btn-lg" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'🧩 免费安装 SEO &amp; GEO Auditor 扩展 ↗' if zh else '🧩 Install Free SEO &amp; GEO Auditor ↗'}</a>
+          <a class="btn btn-secondary btn-lg" href="{pfx}/pricing">{'💳 查看单机年卡与 5 席团队版' if zh else '💳 View Pro &amp; 5-Seat Team Pricing'}</a>
+        </div>
+      </div>
+    </section>
+
+    {trust_strip_html(zh)}
+
+    <section class="section" id="seo-geo-workflow-matrix">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">⚙️ {'双轨获客工程矩阵 · SEO / GEO + 本地 CRM' if zh else 'DUAL-TRACK ENGINEERING MATRIX · SEO / GEO + LOCAL CRM'}</div>
+          <h2>{'五个关键工程层：把独立站技术审计、AI 可见度与主动买家开发打通' if zh else 'Five Engineering Layers Connecting Site Audits, AI Citations &amp; Export CRM'}</h2>
+          <p>{'遵循 <a href="https://developers.google.com/search/docs/essentials" target="_blank" rel="noopener">Google Search Essentials</a>、<a href="https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a" target="_blank" rel="noopener">Bing Webmaster Guidelines</a>、<a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a> 与 <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> 标准，所有检查项均可在本地复验，不依赖黑箱云端评分。' if zh else 'Grounded in <a href="https://developers.google.com/search/docs/essentials" target="_blank" rel="noopener">Google Search Essentials</a>, <a href="https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a" target="_blank" rel="noopener">Bing Webmaster Guidelines</a>, <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a>, and <a href="https://datatracker.ietf.org/doc/html/rfc7208" target="_blank" rel="noopener">RFC 7208</a> / <a href="https://datatracker.ietf.org/doc/html/rfc6376" target="_blank" rel="noopener">RFC 6376</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7489" target="_blank" rel="noopener">RFC 7489</a> / <a href="https://datatracker.ietf.org/doc/html/rfc7505" target="_blank" rel="noopener">RFC 7505</a> email standards.'}</p>
+        </div>
+        <figure id="seogeo-workflow-diagram" style="margin:0 0 24px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
+          <svg viewBox="0 0 840 175" width="840" height="175" style="display:block;width:100%;height:auto" role="img" aria-label="{'外贸工厂独立站 SEO 与 GEO 审计及本地 CRM 获客四步架构图：本地浏览器与 CLI 体检、结构化实体与 AI 检索就绪、24 语种主动研究与 MX 门禁、本地 SQLite WAL CRM 闭环' if zh else 'Four-stage B2B export website SEO and GEO audit workflow diagram: local browser and CLI audit, Schema and AI crawler readiness, 24-language buyer research with MX/SMTP gate, and local SQLite WAL CRM'}">
+            <rect x="10" y="18" width="190" height="138" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="105" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'1. 本机扩展与 CLI 体检' if zh else '1. Local Audit &amp; MCP'}</text>
+            <text x="105" y="72" text-anchor="middle" font-size="11" fill="#334155">{'Chrome / Edge 免费插件' if zh else 'Chrome &amp; Edge extension'}</text>
+            <text x="105" y="94" text-anchor="middle" font-size="11" fill="#334155">{'open-backlink-kit v3.3.0' if zh else 'open-backlink-kit v3.3.0'}</text>
+            <text x="105" y="116" text-anchor="middle" font-size="11" fill="#1d4ed8">{'7 工具 stdio MCP 本地运行' if zh else '7-tool local stdio MCP'}</text>
+            <line x1="200" y1="87" x2="220" y2="87" stroke="#2563eb" stroke-width="2"/>
+            <polygon points="220,82 230,87 220,92" fill="#2563eb"/>
+            <rect x="230" y="18" width="190" height="138" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+            <text x="325" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'2. 实体与 AI 检索就绪' if zh else '2. Entity &amp; GEO Gate'}</text>
+            <text x="325" y="72" text-anchor="middle" font-size="11" fill="#334155">{'Schema.org JSON-LD 校验' if zh else 'Schema.org JSON-LD check'}</text>
+            <text x="325" y="94" text-anchor="middle" font-size="11" fill="#334155">{'robots.txt 与 /llms.txt' if zh else 'robots.txt &amp; /llms.txt'}</text>
+            <text x="325" y="116" text-anchor="middle" font-size="11" fill="#15803d">{'无 JS 原始 HTML 可引用' if zh else 'Raw-HTML AI citability'}</text>
+            <line x1="420" y1="87" x2="440" y2="87" stroke="#16a34a" stroke-width="2"/>
+            <polygon points="440,82 450,87 440,92" fill="#16a34a"/>
+            <rect x="450" y="18" width="180" height="138" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+            <text x="540" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'3. 主动研究与发信门禁' if zh else '3. Active Buyer Gate'}</text>
+            <text x="540" y="72" text-anchor="middle" font-size="11" fill="#334155">{'24 语种母语买家检索' if zh else '24-language native search'}</text>
+            <text x="540" y="94" text-anchor="middle" font-size="11" fill="#334155">{'1,263 家实测退信 1.02%' if zh else '1.02% audited bounce rate'}</text>
+            <text x="540" y="116" text-anchor="middle" font-size="11" fill="#b45309">{'30 封/天 (+10/周) 升温' if zh else '30/day (+10/week) ramp'}</text>
+            <line x1="630" y1="87" x2="650" y2="87" stroke="#d97706" stroke-width="2"/>
+            <polygon points="650,82 660,87 650,92" fill="#d97706"/>
+            <rect x="660" y="18" width="170" height="138" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4"/>
+            <text x="745" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{'4. 本地 SQLite 归档' if zh else '4. Local SQLite CRM'}</text>
+            <text x="745" y="72" text-anchor="middle" font-size="11" fill="#334155">{'官网询盘 + 邮件统一归档' if zh else 'Inbound + outbound threads'}</text>
+            <text x="745" y="94" text-anchor="middle" font-size="11" fill="#334155">{'锁版报价 + 10 阶段管道' if zh else 'Locked quotes &amp; 10 stages'}</text>
+            <text x="745" y="116" text-anchor="middle" font-size="11" fill="#6d28d9">{'30 日/12 月本地快照' if zh else '30d / 12m local snapshots'}</text>
+          </svg>
+          <figcaption>{'外贸工厂独立站 SEO/GEO 本地审计、企业邮箱 DNS 认证与本地优先 SQLite CRM 四步工程闭环图。' if zh else 'Figure 1: Four-stage factory-direct SEO/GEO audit, corporate email verification, and local-first SQLite CRM workflow.'}</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{'工程层' if zh else 'Engineering Layer'}</th>
+                <th>{'外贸独立站常见断层' if zh else 'Common Export Site Failure'}</th>
+                <th>{'免费工具与公开标准' if zh else 'Free Tool &amp; Open Standard'}</th>
+                <th>{'可复验通过门禁' if zh else 'Verifiable Pass Gate'}</th>
+                <th>{'与本地 CRM 的衔接点' if zh else 'Bridge to Local Export CRM'}</th>
+              </tr>
+            </thead>
+            <tbody>{seogeo_table_html}</tbody>
+          </table>
+          <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">{'数据与标准来源：' if zh else 'Sources: '}<a href="https://zenodo.org/records/25276021" target="_blank" rel="noopener">Zenodo 1,263-Domain Deliverability Dataset (DOI: 10.5281/zenodo.25276021)</a> · <a href="https://www.npmjs.com/package/open-backlink-kit" target="_blank" rel="noopener">npm open-backlink-kit</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">Microsoft Edge Add-ons</a>.</p>
+        </div>
+
+        <div class="bento-grid" style="margin-top:24px">
+          <div class="card">
+            <span class="card-badge">{'适用边界 · BEST FIT' if zh else 'ENGINEERING FIT · BEST MATCH'}</span>
+            <h3 style="margin-top:8px">{'哪些团队最适合这套本地双轨工作流？' if zh else 'Who Gets the Most Value From This Workflow'}</h3>
+            <ul class="check-list">
+              <li>{'1 至 15 人外贸工厂与工贸一体团队，既运营多语种独立站，又持续做主动海外买家开发。' if zh else 'Export factories and trading teams of 1 to 15 reps running both a product website and outbound buyer discovery.'}</li>
+              <li>{'需要零云端锁死、把客户档案与报价单留在公司自有硬盘，同时用开源工具零订阅费完成站点体检的团队。' if zh else 'Teams requiring on-device SQLite data ownership alongside zero-subscription MIT website auditing tools.'}</li>
+              <li>{'希望在 Claude Code、Cursor 或 Antigravity 中接入 7 工具 MCP 服务端，把页面修复纳入日常发版流的技术运营。' if zh else 'Technical operators who connect the 7-tool MCP server to Claude Code, Cursor, or Antigravity for repeatable pre-release checks.'}</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-badge">{'诚实边界 · NON-FIT' if zh else 'HONEST BOUNDARIES · NON-FIT'}</span>
+            <h3 style="margin-top:8px">{'哪些场景不建议硬套本方案？' if zh else 'When Another Stack Is the Better Choice'}</h3>
+            <ul class="check-list">
+              <li>{'50 人以上跨国分布销售团队，强依赖多人同时在浏览器实时编辑同一条云端客户记录。' if zh else 'Distributed organizations with 50+ reps requiring simultaneous real-time browser editing on a cloud CRM.'}</li>
+              <li>{'以付费广告投放、社媒信息流买量或第三方大规模付费外链数据库为核心获客来源的团队。' if zh else 'Paid-media teams whose primary need is ad-spend attribution or metered third-party backlink index subscriptions.'}</li>
+              <li>{'希望通过单次高并发大批量发信换取短期曝光的账号。BuyerNova 强制 30 封/天（每周 +10）保守升温与 5% 硬退信暂停。' if zh else 'High-volume senders seeking uncapped daily blasts; BuyerNova enforces a 30/day (+10/week) ramp and a 5% hard-bounce pause.'}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:24px;padding:22px">
+          <h3 style="margin:0 0 12px">{'外贸独立站 SEO/GEO 与本地 CRM 4 步落地清单' if zh else 'Four-Step Rollout: From Site Audit to Local CRM Pipeline'}</h3>
+          <ol style="margin:0;padding-left:20px;line-height:1.75">
+            <li>{'安装免费 ' if zh else 'Install the free '}<a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO &amp; GEO Auditor 浏览器扩展' if zh else 'SEO &amp; GEO Auditor extension'}</a>{'（或运行 ' if zh else ' (or run '}<a href="https://www.npmjs.com/package/open-backlink-kit" target="_blank" rel="noopener"><code>open-backlink-kit</code></a>{' CLI/MCP），逐页核查首页、核心产品页与询盘页的 canonical、hreflang、Schema.org JSON-LD 及 ' if zh else ' CLI/MCP) to audit canonicals, hreflang pairs, Schema.org JSON-LD, and '}<code>/llms.txt</code>{'。' if zh else ' across your homepage, product hubs, and contact pages.'}</li>
+            <li>{'在发任何主动开发信之前，先用免费 ' if zh else 'Before sending outbound introductions, run your corporate sending domain through the free '}<a href="{pfx}/tools/domain-health-checker">{'SPF/DKIM/DMARC 域名健康体检工具' if zh else 'SPF/DKIM/DMARC Domain Health Checker'}</a>{' 核验企业邮箱解析，确保官网询盘回复与外发开发信同享高送达基线。' if zh else ' so inbound RFQ replies and outbound buyer emails share clean DNS authentication.'}</li>
+            <li>{'在 BuyerNova 桌面端按目标市场母语（支持 24 种语种）检索真实海外采购商与经销商。先经本机 RFC 7505 空 MX 与 SMTP RCPT 门禁过滤无效邮箱。再按 30 封/天（每周 +10）节奏，在买家当地 08:30-17:30 窗口发出简明介绍并附已体检通过的产品页链接。' if zh else 'Use BuyerNova Desktop to research distributors in 24 native languages, run local RFC 7505 Null MX and SMTP RCPT verification, and send concise introductions at 30/day (+10/week) inside 08:30-17:30 buyer local hours linking to your audited product pages.'}</li>
+            <li>{'将独立站自然表单询盘与主动邮件回复统一收口至本机 SQLite WAL CRM。按 10 阶段管道推进样品与锁版报价（Q-001→R1）。同时开启 3 天沉默提醒、7 天紧急升级与 30 日/12 月自动本地快照。技术支持联系 ' if zh else 'Consolidate inbound website RFQs and outbound replies inside BuyerNova local SQLite WAL CRM, advance accounts through the 10-stage pipeline with version-locked quotes (Q-001 to R1), and rely on 3-day/7-day reminders plus 30-day/12-month local snapshots. Support: '}<a href="mailto:support@buyernova.com">support@buyernova.com</a>{'。' if zh else '.'}</li>
+          </ol>
+        </div>
+        <div class="card" style="margin-top:20px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">{'延伸工具、开源组件与实战指南：' if zh else 'Related tools, open-source kits &amp; playbooks: '}<a href="{pfx}/docs/seo-geo-auditor-chrome-edge-extension-audit-guide">{'SEO &amp; GEO Auditor 插件双轨体检指南' if zh else 'SEO &amp; GEO Auditor Dual-Track Guide'}</a> · <a href="{pfx}/open-source">{'开源工具与安装包校验中心' if zh else 'Open-Source &amp; Installer Hub'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 7 工具 MCP 集成中心' if zh else 'Mailbox &amp; 7-Tool MCP Integrations'}</a> · <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'2026 送达率实测基准 (1,263 家)' if zh else '2026 Deliverability Benchmark (1,263 Domains)'}</a> · <a href="{pfx}/security">{'本地优先 SQLite 安全架构' if zh else 'Local-First SQLite Security'}</a> · <a href="{pfx}/pricing">{'查看年卡价格 ($199/年)' if zh else 'Flat Annual Pricing ($199/yr)'}</a> · <a href="{pfx}/download">{'下载桌面端' if zh else 'Download Desktop'}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="seogeo-faq">
+      <div class="container prose" style="max-width:900px">
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">❓ {'外贸独立站 SEO 与 GEO 审计工作流常见问题' if zh else 'EXPORT SEO &amp; GEO WORKFLOW FAQ'}</div>
+          <h2>{'关于双轨获客、零云端本地审计、冷启动排期与适用边界的 4 个问题' if zh else 'Four Practical Questions on Export Website SEO, GEO &amp; Local CRM'}</h2>
+        </div>
+        {seogeo_faq_html}
+      </div>
+    </section>"""
+
+        seogeo_sol_graph = [
+            software_schema,
+            {
+                "@type": "Article",
+                "headline": "外贸工厂独立站 SEO 与 GEO 审计及本地 CRM 获客工作流" if zh else "B2B Export Website SEO and GEO Audit Workflow",
+                "author": {"@type": "Person", "name": brand["founderName"], "url": f"{site_url}{pfx}/about"},
+                "publisher": {"@id": f"{site_url}/#organization"},
+                "datePublished": "2026-12-17T00:00:00+08:00",
+                "dateModified": f"{LASTMOD_TOKEN}T00:00:00+08:00",
+                "image": f"{site_url}/assets/og-cover.png",
+                "mainEntityOfPage": seogeo_sol_url,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
+                    {"@type": "ListItem", "position": 2, "name": "解决方案" if zh else "Solutions", "item": f"{site_url}{pfx}/solutions"},
+                    {"@type": "ListItem", "position": 3, "name": "外贸独立站 SEO 与 GEO 工作流" if zh else "B2B Export Website SEO and GEO Audit Workflow", "item": seogeo_sol_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in seogeo_faqs
+                ],
+            },
+        ]
+
+        write_page(
+            "/solutions/factory-direct-seo-geo-workflow",
+            zh,
+            (
+                f"外贸网站 SEO 与 GEO 审计及本地 CRM 获客工作流 | {bname}"
+                if zh
+                else f"B2B Export Website SEO and GEO Audit Workflow | {bname}"
+            ),
+            (
+                "串联 BuyerNova 免费 SEO & GEO Auditor 浏览器扩展、MIT 开源 open-backlink-kit 与本地优先外贸 CRM，打通独立站技术审计、AI 引用与买家研究闭环。"
+                if zh
+                else "Connect BuyerNova free SEO & GEO Auditor extension, MIT open-backlink-kit MCP, and Local-First Export CRM into one verifiable inbound and outbound workflow."
+            ),
+            seogeo_sol_body,
+            seogeo_sol_graph,
             active_nav="solutions",
         )
 
@@ -10644,7 +10886,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载 BuyerNova（试搜 3 次）→' if zh else 'Download BuyerNova Free (3 Searches) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看 ¥39 体验卡与年卡方案 →' if zh else 'View $9 Trial &amp; $199/yr Pro Pricing →'}</a>
           </div>
-          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与实战指南：' if zh else 'Related tools &amp; playbooks: '}<a href="{pfx}/docs/b2b-cold-email-time-zone-send-window">{'外贸开发信跨时区 08:30-17:30 发送窗口指南' if zh else 'Cold Email Time Zone 08:30-17:30 Window Guide'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East UAE &amp; Saudi Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a> · <a href="{pfx}/solutions/medical-device-distributor-research">{'医疗器械与实验室经销商开发方案' if zh else 'Medical Device Distributor Research'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></p>
+          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与实战指南：' if zh else 'Related tools &amp; playbooks: '}<a href="{pfx}/docs/b2b-cold-email-time-zone-send-window">{'外贸开发信跨时区 08:30-17:30 发送窗口指南' if zh else 'Cold Email Time Zone 08:30-17:30 Window Guide'}</a> · <a href="{pfx}/solutions/dach-b2b-distributor-outreach">{'德语区 DACH 经销商开发方案' if zh else 'DACH B2B Distributor Outreach'}</a> · <a href="{pfx}/solutions/middle-east-uae-saudi-b2b-buyer-discovery">{'中东阿联酋与沙特进口商开发方案' if zh else 'Middle East UAE &amp; Saudi Importer Research'}</a> · <a href="{pfx}/solutions/latin-america-spanish-portuguese-buyer-discovery">{'拉美西语与葡语买家开发方案' if zh else 'Latin America Spanish &amp; Portuguese Buyers'}</a> · <a href="{pfx}/solutions/france-benelux-b2b-distributor-research">{'法国与比荷卢经销商开发方案' if zh else 'France &amp; Benelux B2B Distributors'}</a> · <a href="{pfx}/solutions/industrial-machinery-oem-buyer-discovery">{'工业机械与 OEM 买家开发方案' if zh else 'Industrial Machinery OEM Buyers'}</a> · <a href="{pfx}/solutions/medical-device-distributor-research">{'医疗器械与实验室经销商开发方案' if zh else 'Medical Device Distributor Research'}</a> · <a href="{pfx}/solutions/factory-direct-seo-geo-workflow">{'外贸独立站 SEO 与 GEO 审计工作流' if zh else 'Export Website SEO &amp; GEO Workflow'}</a> · <a href="{pfx}/docs/gdpr-compliant-b2b-buyer-research-europe-guide">{'欧洲外贸 GDPR 合规开发指南' if zh else 'GDPR Compliant EU Buyer Research Guide'}</a> · <a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></p>
         </div>
 
         <div style="margin-top:38px;max-width:860px">

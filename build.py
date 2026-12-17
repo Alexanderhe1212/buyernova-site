@@ -2220,6 +2220,7 @@ def build_site() -> None:
             <a class="btn btn-primary btn-sm" href="{pfx}/download">{'⬇️ 前往下载页与安装校验指南 →' if zh else '⬇️ Download &amp; SHA-256 Verification →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/products/buyer-radar">{'🧩 BuyerNova 完整功能介绍 →' if zh else '🧩 BuyerNova Desktop Features →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/pricing">{'💳 透明一次性授权方案 →' if zh else '💳 Transparent One-Time Pricing →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/docs/verify-buyernova-local-first-privacy-network-audit">{'🔍 60 秒独立网络审计验证指南 →' if zh else '🔍 60-Second Local Privacy Network Audit →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/docs/safe-cold-email-warmup-5-gate-verification">{'🛡️ 5 道发信门禁与养号指南 →' if zh else '🛡️ 5-Gate Sender Reputation Guide →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/privacy">{'📄 网站与软件隐私政策 →' if zh else '📄 Privacy Policy →'}</a>
           </div>
@@ -11641,6 +11642,21 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                                     ),
                                 },
                             },
+                        ],
+                    }
+                )
+            faq_items = a.get("faqZh" if zh else "faqEn") or []
+            if faq_items:
+                art_schema.append(
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": item["q"],
+                                "acceptedAnswer": {"@type": "Answer", "text": item["a"]},
+                            }
+                            for item in faq_items
                         ],
                     }
                 )

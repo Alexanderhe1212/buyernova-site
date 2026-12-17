@@ -619,10 +619,14 @@
         packetBox.style.display = 'block';
       }
 
-      const waNum = orderForm.getAttribute('data-wa') || '8617207110964';
+      const waNum = (orderForm.getAttribute('data-wa') || '').trim();
       const supMail = (orderForm.getAttribute('data-email') || '').trim();
       if (waBtn) {
-        waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(summary)}`;
+        if (waNum) {
+          waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(summary)}`;
+        } else {
+          waBtn.style.display = 'none';
+        }
       }
       if (mailBtn) {
         if (supMail) {

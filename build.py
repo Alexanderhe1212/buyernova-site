@@ -79,8 +79,7 @@ def build_site() -> None:
 
     contact_pt = {
         "@type": "ContactPoint",
-        "contactType": "sales and license support",
-        "telephone": brand["whatsappDisplay"],
+        "contactType": "customer support",
         "url": f"{site_url}/contact",
         "availableLanguage": ["English", "Chinese"],
     }
@@ -102,6 +101,10 @@ def build_site() -> None:
             brand["githubOrgUrl"],
             brand["buyerRadarRepoUrl"],
             "https://github.com/Alexanderhe1212/open-backlink-kit",
+            "https://www.npmjs.com/package/open-backlink-kit",
+            "https://glama.ai/mcp/servers/Alexanderhe1212/open-backlink-kit",
+            "https://zenodo.org/records/25276021",
+            "https://dev.to/hugo_he_0c888c1cee716bc47",
             "https://www.saashub.com/buyernova",
             "https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo",
             "https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn",
@@ -228,7 +231,7 @@ def build_site() -> None:
         <div class="footer-col">
           <a class="brand-link" href="{'/zh' if zh else '/'}"><span class="brand-mark">B</span><span>{esc(bname)}</span></a>
           <p style="margin-top:10px">{esc(brand['brandTaglineZh'] if zh else brand['brandTaglineEn'])}</p>
-          <p>{support_contact_html} · 💬 WhatsApp <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">{esc(brand['whatsappDisplay'])}</a></p>
+          <p>{support_contact_html}{f' · 💬 微信 <code>{esc(brand["wechatId"])}</code>' if zh and brand.get('wechatId') else ''}</p>
         </div>
         <div class="footer-col">
           <p class="footer-h">{'软件' if zh else 'Software'}</p>
@@ -389,7 +392,7 @@ def build_site() -> None:
 {footer_html}
   <div class="float-dock" id="bnFloatDock" aria-label="{'快捷操作栏' if zh else 'Quick Actions'}">
     <button type="button" class="dock-btn" onclick="window.scrollTo({{top:0,behavior:'smooth'}})">↑ {'顶部' if zh else 'Top'}</button>
-    <a class="dock-btn" href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="dock-btn" href="{'/zh/contact' if zh else '/contact'}">{'联系支持' if zh else 'Support'}</a>
     <a class="dock-btn primary" href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">{'免费下载 →' if zh else 'Free Download →'}</a>
   </div>
   <div id="bnCookieBanner" role="dialog" aria-label="{'Cookie 同意设置' if zh else 'Cookie consent'}" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;max-width:390px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:14px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,0.35);font-size:13px;line-height:1.5">
@@ -1412,7 +1415,7 @@ def build_site() -> None:
               <div class="founder-avatar">BN</div>
               <div>
                 <strong style="display:block;font-size:14px;color:var(--ink)">{'Hugo He · BuyerNova 创始人' if zh else 'Hugo He · Founder of BuyerNova'}</strong>
-                <span style="font-size:12.5px;color:var(--muted)">{'1 个工作日内回复 · ' if zh else 'Human reply within 1 business day · '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a> · <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">WhatsApp</a></span>
+                <span style="font-size:12.5px;color:var(--muted)">{'1 个工作日内回复 · ' if zh else 'Human reply within 1 business day · '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a></span>
               </div>
             </div>
           </div>
@@ -2397,7 +2400,7 @@ def build_site() -> None:
         <div class="card" style="margin-top:24px">
           <span class="card-badge">{'📬 联系与透明验证' if zh else '📬 DIRECT CONTACT &amp; VERIFICATION'}</span>
           <h2 style="margin:8px 0 10px;font-size:22px">{'直接联系维护者或核验公开仓库' if zh else 'Reach the Maintainer or Inspect Public Releases'}</h2>
-          <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px">{'电子邮箱：' if zh else 'Support Email: '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a> · WhatsApp: <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">{esc(brand['whatsappDisplay'])}</a> · GitHub: <a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">Alexanderhe1212/buyer-radar-releases</a></p>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px">{'电子邮箱：' if zh else 'Support Email: '}<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a>{f' · 微信：<code>{esc(brand["wechatId"])}</code>' if zh and brand.get('wechatId') else ''} · GitHub: <a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">Alexanderhe1212/buyer-radar-releases</a></p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-primary btn-sm" href="{pfx}/solutions">{'🧭 浏览外贸行业解决方案 →' if zh else '🧭 Explore Export Solutions →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/alternatives">{'⚖️ 对比 Apollo / Hunter / Snov →' if zh else '⚖️ Compare Cloud Alternatives →'}</a>
@@ -5372,7 +5375,7 @@ def build_site() -> None:
         <div class="card" style="padding:32px;border:1px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04)">
           <div class="eyebrow" style="margin-bottom:10px">🚀 {'先在真实产线词上实测，再决定采购' if zh else 'TEST WITH YOUR OWN FACTORY PRODUCT KEYWORDS'}</div>
           <h2 style="margin:0 0 12px">{'5 分钟在本机搭好您的工厂私有外贸客户库' if zh else 'Launch Your Local-First Export Factory CRM in Minutes'}</h2>
-          <p style="margin:0 0 18px;font-size:15.5px;line-height:1.68">{'下载 macOS 或 Windows 安装包（内置完整运行环境，无需额外配置），新电脑无需绑卡即可免码试搜 3 次。满意后可先用 ¥39（$9）开通 24 小时实战体验卡（48 小时内升年卡联系客服全额抵扣），正式部署支持专业年卡 ¥1,280（$199/年）与 5 席团队版 ¥2,980（$499/年）。团队部署咨询请联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。<!-- kb:BN-F-0194 --><!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0018 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->' if zh else 'Download the standalone macOS or Windows installer (bundled runtime, no Python setup) and run 3 free live sandbox searches with no card required. When ready, test full workflows with the $9 (¥39) 24-Hour Pass (100% credited when upgrading within 48 hours), or deploy $199/yr Pro and $499/yr 5-Seat Team licenses. For onboarding questions, contact support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.<!-- kb:BN-F-0194 --><!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0018 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->'}</p>
+          <p style="margin:0 0 18px;font-size:15.5px;line-height:1.68">{'下载 macOS 或 Windows 安装包（内置完整运行环境，无需额外配置），新电脑无需绑卡即可免码试搜 3 次。满意后可先用 ¥39（$9）开通 24 小时实战体验卡（48 小时内升年卡联系客服全额抵扣），正式部署支持专业年卡 ¥1,280（$199/年）与 5 席团队版 ¥2,980（$499/年）。团队部署咨询请联系 support@buyernova.com<!-- kb:BN-F-0003 -->。<!-- kb:BN-F-0194 --><!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0018 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->' if zh else 'Download the standalone macOS or Windows installer (bundled runtime, no Python setup) and run 3 free live sandbox searches with no card required. When ready, test full workflows with the $9 (¥39) 24-Hour Pass (100% credited when upgrading within 48 hours), or deploy $199/yr Pro and $499/yr 5-Seat Team licenses. For onboarding questions, contact support@buyernova.com<!-- kb:BN-F-0003 -->.<!-- kb:BN-F-0194 --><!-- kb:BN-F-0014 --><!-- kb:BN-F-0017 --><!-- kb:BN-F-0018 --><!-- kb:BN-F-0019 --><!-- kb:BN-F-0021 -->'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">{'⬇️ 免费下载桌面版' if zh else '⬇️ Download Free Desktop App'}</a>
             <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">{'⚡ 开通 24h 体验卡（¥39）' if zh else '⚡ Get 24-Hour Pass ($9)'}</a>
@@ -7810,7 +7813,7 @@ def build_site() -> None:
         <div class="checkout-grid">
           <div class="card">
             <h2>{'第一步：选择授权套餐并一键结账' if zh else 'Step 1: Choose Your Plan & Pay Online'}</h2>
-            <form id="licenseOrderForm" data-wa="{esc(brand['whatsappNumber'])}" data-email="{esc(brand['supportEmail'])}" data-formspree="{esc(ck['formspreeEndpoint'])}">
+            <form id="licenseOrderForm" data-email="{esc(brand['supportEmail'])}" data-formspree="{esc(ck['formspreeEndpoint'])}">
               <div class="form-field">
                 <label for="orderPlan">{'选择授权套餐档位 *' if zh else 'Select License Plan *'}</label>
                 <select id="orderPlan" name="plan" required>
@@ -8892,7 +8895,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         <div class="dhc-cta-box">
           <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
           <h2 style="margin:10px 0 8px;font-size:24px">{'配置好 DNS 与开发信后，在 BuyerNova 桌面端统一完成买家研究、本地邮箱校验与保守跟进。' if zh else 'Once your DNS and copy are ready, run buyer research, local email verification, and safe 30/day (+10/week) outreach inside BuyerNova Desktop.'}</h2>
-          <p style="margin:0 0 18px;color:var(--ink-2);max-width:820px">{'BuyerNova 桌面端运行在您自己的 Mac 或 Windows 电脑上，支持 24 国小语种公开买家研究、发信前本地 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户档案本地 SQLite 私有保存。支持联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Research public buyers across 24 languages, verify recipient mailboxes locally before every send, and follow a conservative 30/day (+10/week) ramp-up with 5% hard-bounce auto-pause. Support: support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.'}</p>
+          <p style="margin:0 0 18px;color:var(--ink-2);max-width:820px">{'BuyerNova 桌面端运行在您自己的 Mac 或 Windows 电脑上，支持 24 国小语种公开买家研究、发信前本地 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户档案本地 SQLite 私有保存。支持联系 support@buyernova.com<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Research public buyers across 24 languages, verify recipient mailboxes locally before every send, and follow a conservative 30/day (+10/week) ramp-up with 5% hard-bounce auto-pause. Support: support@buyernova.com<!-- kb:BN-F-0003 -->.'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova（免码试搜 3 次）→' if zh else 'Free Download BuyerNova (3 Sandbox Searches) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡（48h 抵扣）→' if zh else 'Try 24-Hour Pass ($9 · 48h Credit) →'}</a>
@@ -9321,7 +9324,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         <div class="dhc-cta-box">
           <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
           <h2 style="margin:10px 0 8px;font-size:24px">{'干净文案 + 合规 DNS + 已校验收件人。在 BuyerNova 桌面端运行本地 MX + SMTP RCPT + Catch-All 校验与 30 封/天（每周 +10）保守跟进。' if zh else 'Clean copy + clean DNS + verified recipients. Run local MX + SMTP RCPT + Catch-All verification and safe 30/day (+10/week) follow-up in BuyerNova Desktop.'}</h2>
-          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前多级邮箱校验、30 封/天（每周 +10）保守阶梯养号以及 5% 硬退信自动熔断，全部客户档案保存在您的本地 SQLite 数据库。如需人工协助，请联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova runs locally on your Mac or Windows computer with 24-language public buyer research, local pre-send MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and automated 5% hard-bounce pause protection. Need help? Contact support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.'}</p>
+          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前多级邮箱校验、30 封/天（每周 +10）保守阶梯养号以及 5% 硬退信自动熔断，全部客户档案保存在您的本地 SQLite 数据库。如需人工协助，请联系 support@buyernova.com<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova runs locally on your Mac or Windows computer with 24-language public buyer research, local pre-send MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and automated 5% hard-bounce pause protection. Need help? Contact support@buyernova.com<!-- kb:BN-F-0003 -->.'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
             <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡 →' if zh else 'Try 24-Hour Pass ($9) →'}</a>
@@ -9659,7 +9662,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         <div class="dhc-cta-box">
           <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
           <h2 style="margin:10px 0 8px;font-size:24px">{'配好 SPF & DMARC 后，用 BuyerNova 桌面端本地校验收件邮箱并按 30 封/天（每周 +10）保守养号。' if zh else 'After publishing SPF & DMARC, verify recipient addresses locally and ramp up safely at 30/day (+10/week) in BuyerNova Desktop.'}</h2>
-          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户数据本地 SQLite 私有保存。支持联系 support@buyernova.com 或 +1 720-711-0964<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Run 24-language public buyer discovery, local MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and 5% hard-bounce auto-pause. Support: support@buyernova.com or +1 720-711-0964<!-- kb:BN-F-0003 -->.'}</p>
+          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，集成本地 24 国小语种买家研究、发信前 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户数据本地 SQLite 私有保存。支持联系 support@buyernova.com<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Run 24-language public buyer discovery, local MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and 5% hard-bounce auto-pause. Support: support@buyernova.com<!-- kb:BN-F-0003 -->.'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
             <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡 →' if zh else 'Try 24-Hour Pass ($9) →'}</a>
@@ -11459,14 +11462,13 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
               <button class="btn btn-primary" type="submit">{'立即发送咨询 →' if zh else 'Send Inquiry →'}</button>
               <p id="bnContactMsg" style="font-size:13px;color:var(--accent);font-weight:600;margin:0"></p>
             </form>
-            <script>(function(){{try{{var el=document.getElementById('bnAttrField');if(el)el.value=localStorage.getItem('bn_first_touch')||'';var f=document.getElementById('bnContactForm');if(f)f.addEventListener('submit',async function(e){{e.preventDefault();var msg=document.getElementById('bnContactMsg');var fd=new FormData(f);var obj={{}};fd.forEach(function(v,k){{obj[k]=v;}});msg.textContent='{'正在提交…' if zh else 'Sending…'}';var fallbackWa='https://wa.me/{esc(brand['whatsappNumber'])}?text='+encodeURIComponent('[BuyerNova Inquiry] '+(obj.name||'')+' | '+(obj.email||'')+' | '+(obj.plan||'')+' | '+(obj.message||''));try{{var r=await fetch(f.action,{{method:'POST',body:JSON.stringify(obj),headers:{{'Content-Type':'application/json','Accept':'application/json'}}}});var j=await r.json().catch(function(){{return {{}};}});if(r.ok&&j.ok){{msg.innerHTML='{'✓ 已收到您的工单（编号 ' if zh else '✓ Ticket received (ID '}'+ (j.id||'OK') + '{'）！顾问将尽快联系您，也可点击 ' if zh else ')! For instant response, click '}<a href="'+(j.wa_url||fallbackWa)+'" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline">WhatsApp {'秒速直连 ↗' if zh else 'Fast-Track ↗'}</a>';f.reset();}}else{{msg.innerHTML='{'请点击通过 ' if zh else 'Click here via '}<a href="'+fallbackWa+'" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline">WhatsApp {'一键直达顾问 ↗' if zh else 'Direct Support ↗'}</a>{' 或添加官方微信：' + esc(brand['wechatId']) if zh else ' or WeChat: ' + esc(brand['wechatId'])}';}}}}catch(err){{msg.innerHTML='{'请点击通过 ' if zh else 'Click here via '}<a href="'+fallbackWa+'" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline">WhatsApp {'一键直达顾问 ↗' if zh else 'Direct Support ↗'}</a>{' 或添加官方微信：' + esc(brand['wechatId']) if zh else ' or WeChat: ' + esc(brand['wechatId'])}';}}}});}}catch(e){{}}}})();</script>
+            <script>(function(){{try{{var el=document.getElementById('bnAttrField');if(el)el.value=localStorage.getItem('bn_first_touch')||'';var f=document.getElementById('bnContactForm');if(f)f.addEventListener('submit',async function(e){{e.preventDefault();var msg=document.getElementById('bnContactMsg');var fd=new FormData(f);var obj={{}};fd.forEach(function(v,k){{obj[k]=v;}});msg.textContent='{'正在提交…' if zh else 'Sending…'}';var fallbackMail='mailto:{esc(brand['supportEmail'])}?subject='+encodeURIComponent('[BuyerNova Inquiry] '+(obj.plan||''))+'&body='+encodeURIComponent((obj.name||'')+' | '+(obj.email||'')+' | '+(obj.message||''));try{{var r=await fetch(f.action,{{method:'POST',body:JSON.stringify(obj),headers:{{'Content-Type':'application/json','Accept':'application/json'}}}});var j=await r.json().catch(function(){{return {{}};}});if(r.ok&&j.ok){{msg.innerHTML='{'✓ 已收到您的工单（编号 ' if zh else '✓ Ticket received (ID '}'+ (j.id||'OK') + '{'）！我们将在 1 个工作日内通过邮箱回复您，也可直接发送邮件至 ' if zh else ')! We will reply within 1 business day, or email '}<a href="'+(j.mailto_url||fallbackMail)+'" style="color:#34d399;text-decoration:underline">{esc(brand['supportEmail'])}</a>';f.reset();}}else{{msg.innerHTML='{'请直接发送邮件至 ' if zh else 'Please email '}<a href="'+fallbackMail+'" style="color:#34d399;text-decoration:underline">{esc(brand['supportEmail'])}</a>{' 或添加官方微信：' + esc(brand['wechatId']) if zh else ''}';}}}}catch(err){{msg.innerHTML='{'请直接发送邮件至 ' if zh else 'Please email '}<a href="'+fallbackMail+'" style="color:#34d399;text-decoration:underline">{esc(brand['supportEmail'])}</a>{' 或添加官方微信：' + esc(brand['wechatId']) if zh else ''}';}}}});}}catch(e){{}}}})();</script>
           </div>
           <div class="card">
             <h2>{'最快人工直连通道 & 免费试搜' if zh else 'Direct Channels & Free Sandbox'}</h2>
             <ul class="check-list" style="margin:12px 0 16px">
               <li><strong>{'官方邮箱' if zh else 'Support Email'}</strong>: <a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a></li>
-              <li><strong>{'官方微信' if zh else 'WeChat'}</strong>: <code>{esc(brand['wechatId'])}</code></li>
-              <li><strong>WhatsApp</strong>: <a href="https://wa.me/{esc(brand['whatsappNumber'])}" target="_blank" rel="noopener">{esc(brand['whatsappDisplay'])}</a></li>
+              {f'<li><strong>官方微信</strong>: <code>{esc(brand["wechatId"])}</code></li>' if zh and brand.get('wechatId') else ''}
               <li><strong>GitHub Issues</strong>: <a href="{esc(brand['buyerRadarRepoUrl'])}/issues" target="_blank" rel="noopener">{'提交技术支持工单 ↗' if zh else 'Technical Support & Feedback ↗'}</a></li>
               <li><strong>GitHub Releases</strong>: <a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">Alexanderhe1212/buyer-radar-releases ↗</a></li>
             </ul>
@@ -11492,23 +11494,17 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             </thead>
             <tbody>
               <tr>
-                <td><strong>WhatsApp ({esc(brand['whatsappDisplay'])})</strong></td>
-                <td>{'海外买家咨询、Creem 订单查询、5 席团队演示与远程激活协助' if zh else 'Global sales inquiries, Creem order lookup, 5-seat team demos, and live activation help'}</td>
-                <td>{'工作时段 15–60 分钟' if zh else '15–60 min during business hours'}</td>
-                <td>09:00–21:00 (Mon–Sat)</td>
-              </tr>
-              <tr>
-                <td><strong>{'微信' if zh else 'WeChat'} (<code>{esc(brand['wechatId'])}</code>)</strong></td>
-                <td>{'国内工厂/外贸公司选型演示、微信/支付宝对公采购与企业邮远程排障' if zh else 'China export factory demos, WeChat Pay / Alipay invoicing, and live mailbox setup help'}</td>
-                <td>{'工作时段 15–60 分钟' if zh else '15–60 min during business hours'}</td>
-                <td>09:00–21:00 (Mon–Sat)</td>
-              </tr>
-              <tr>
-                <td><strong>{'官方邮箱' if zh else 'Email'} (<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a>)</strong></td>
-                <td>{'发送脱敏诊断 JSON、7 天退款申请、开票资料及正式采购合同' if zh else 'Redacted diagnostic JSON logs, 7-day refund requests, formal invoices, and team procurement'}</td>
+                <td><strong>{'官方邮箱' if zh else 'Support Email'} (<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a>)</strong></td>
+                <td>{'Creem 订单查询、5 席团队演示、脱敏诊断 JSON、7 天退款申请及正式采购咨询' if zh else 'Creem order lookup, 5-seat team demos, redacted diagnostic JSON logs, 7-day refund requests, and team procurement'}</td>
                 <td>{'1 个工作日内（通常 4 小时内）' if zh else 'Within 1 business day (typically under 4h)'}</td>
-                <td>{'全年受理' if zh else 'Mon–Sat'}</td>
+                <td>{'周一至周六' if zh else 'Mon-Sat'}</td>
               </tr>
+              {f'''<tr>
+                <td><strong>官方微信 (<code>{esc(brand['wechatId'])}</code>)</strong></td>
+                <td>国内工厂/外贸公司选型演示、微信/支付宝人工开通与企业邮远程排障</td>
+                <td>工作时段 15-60 分钟</td>
+                <td>09:00-21:00 (Mon-Sat)</td>
+              </tr>''' if zh and brand.get('wechatId') else ''}
               <tr>
                 <td><strong>GitHub Issues</strong></td>
                 <td>{'桌面端功能建议、安装包 SHA-256 核验与开源插件问题反馈' if zh else 'Desktop feature requests, installer SHA-256 verification, and open-source extension feedback'}</td>
@@ -12028,7 +12024,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         f"- Endpoint: `{site_url}/.well-known/search?q={{query}}` (supports `GET` and HTTP `QUERY` with `text/plain` or `application/json`; returns ranked Markdown passages).",
         "",
         "## Contact & Support",
-        f"- Founder: {brand['founderName']} · Email: {brand['supportEmail']} · WhatsApp: {brand['whatsappDisplay']} · Public Releases: {brand['buyerRadarRepoUrl']}",
+        f"- Founder: {brand['founderName']} · Email: {brand['supportEmail']} · Public Releases: {brand['buyerRadarRepoUrl']}",
     ]
     (DIST / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
     (DIST / "search-index.json").write_text(

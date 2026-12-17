@@ -134,9 +134,9 @@ export async function onRequestPost(context) {
     .filter(Boolean)
     .join("\n");
 
-  const waUrl = `https://wa.me/8617207110964?text=${encodeURIComponent(summaryText)}`;
+  const mailtoUrl = `mailto:support@buyernova.com?subject=${encodeURIComponent(`[BuyerNova Ticket ${ticketId}]`)}&body=${encodeURIComponent(summaryText)}`;
 
-  return new Response(JSON.stringify({ ok: true, id: ticketId, wa_url: waUrl }), {
+  return new Response(JSON.stringify({ ok: true, id: ticketId, mailto_url: mailtoUrl }), {
     status: 200,
     headers: { "Content-Type": "application/json", ...corsHeaders() },
   });

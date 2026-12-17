@@ -1,15 +1,15 @@
 {
   "/": {
-    "fp": "fe63d003d7314cf0",
-    "lastmod": "2026-12-17"
+    "fp": "38d8e4a57a4f0c8e",
+    "lastmod": "2026-12-18"
   },
   "/about": {
-    "fp": "6a28b8bf896c29e0",
-    "lastmod": "2026-12-14"
+    "fp": "f63d9874a06013e9",
+    "lastmod": "2026-12-18"
   },
   "/activate": {
-    "fp": "f8840e5629c4889e",
-    "lastmod": "2026-12-09"
+    "fp": "d3acb937d97f39c8",
+    "lastmod": "2026-12-18"
   },
   "/activate/success": {
     "fp": "72e9864764c74b2a",
@@ -56,8 +56,8 @@
     "lastmod": "2026-12-11"
   },
   "/contact": {
-    "fp": "763a77f18b20ebea",
-    "lastmod": "2026-12-09"
+    "fp": "dc501ff768931014",
+    "lastmod": "2026-12-18"
   },
   "/docs": {
     "fp": "3677ab312fa2b3a5",
@@ -116,8 +116,8 @@
     "lastmod": "2026-12-15"
   },
   "/solutions/export-factory-local-crm": {
-    "fp": "39e13d5b0f66ecac",
-    "lastmod": "2026-12-15"
+    "fp": "7d529499e3a129df",
+    "lastmod": "2026-12-18"
   },
   "/solutions/factory-direct-seo-geo-workflow": {
     "fp": "21f691a77f879637",
@@ -156,12 +156,12 @@
     "lastmod": "2026-12-09"
   },
   "/tools": {
-    "fp": "9faeadbacb0bbc4f",
-    "lastmod": "2026-12-15"
+    "fp": "7857094fa3617483",
+    "lastmod": "2026-12-18"
   },
   "/tools/cold-email-deliverability-checker": {
-    "fp": "daf9e59fd32ff265",
-    "lastmod": "2026-12-15"
+    "fp": "4780ec909dba44bc",
+    "lastmod": "2026-12-18"
   },
   "/tools/container-cbm-load-calculator": {
     "fp": "93258ed07989c6a6",
@@ -184,20 +184,20 @@
     "lastmod": "2026-12-17"
   },
   "/tools/spf-dmarc-record-generator": {
-    "fp": "d713dd8bcec23211",
-    "lastmod": "2026-12-15"
+    "fp": "99433a1c0c949384",
+    "lastmod": "2026-12-18"
   },
   "/zh": {
-    "fp": "77081ab8c861e578",
-    "lastmod": "2026-12-17"
+    "fp": "5414fd77eaa11884",
+    "lastmod": "2026-12-18"
   },
   "/zh/about": {
-    "fp": "e30ea17a0e31c296",
-    "lastmod": "2026-12-14"
+    "fp": "bfebd5cdda45a46e",
+    "lastmod": "2026-12-18"
   },
   "/zh/activate": {
-    "fp": "4b857e816ca1b5aa",
-    "lastmod": "2026-12-09"
+    "fp": "3ea483140de332c8",
+    "lastmod": "2026-12-18"
   },
   "/zh/activate/success": {
     "fp": "13e187ce6485c119",
@@ -244,8 +244,8 @@
     "lastmod": "2026-12-11"
   },
   "/zh/contact": {
-    "fp": "57d6f513ed8bfc0c",
-    "lastmod": "2026-12-09"
+    "fp": "888fdfeddf604e68",
+    "lastmod": "2026-12-18"
   },
   "/zh/docs": {
     "fp": "d12117ec145f11de",
@@ -304,8 +304,8 @@
     "lastmod": "2026-12-15"
   },
   "/zh/solutions/export-factory-local-crm": {
-    "fp": "ef72d2079f690698",
-    "lastmod": "2026-12-15"
+    "fp": "b196e136b780b29f",
+    "lastmod": "2026-12-18"
   },
   "/zh/solutions/factory-direct-seo-geo-workflow": {
     "fp": "fec9eff3c675295a",
@@ -344,12 +344,12 @@
     "lastmod": "2026-12-09"
   },
   "/zh/tools": {
-    "fp": "f1d8eb5987e14385",
-    "lastmod": "2026-12-15"
+    "fp": "9f0b6b120bd41d68",
+    "lastmod": "2026-12-18"
   },
   "/zh/tools/cold-email-deliverability-checker": {
-    "fp": "d8877ac282861a0b",
-    "lastmod": "2026-12-15"
+    "fp": "e9e0bbe348199cdc",
+    "lastmod": "2026-12-18"
   },
   "/zh/tools/container-cbm-load-calculator": {
     "fp": "de31868db2422de2",
@@ -372,7 +372,7 @@
     "lastmod": "2026-12-17"
   },
   "/zh/tools/spf-dmarc-record-generator": {
-    "fp": "e49e0366d2c7ff1b",
-    "lastmod": "2026-12-15"
+    "fp": "4bba73af4ccb15c4",
+    "lastmod": "2026-12-18"
   }
 }

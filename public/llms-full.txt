@@ -14,7 +14,6 @@
 - **Official Website**: https://buyernova.com (English) | https://buyernova.com/zh (Simplified Chinese)
 - **Founder**: Hugo He
 - **Support Email**: support@buyernova.com
-- **WhatsApp Support**: +86 172 0711 0964
 - **Supported Platforms**: macOS (Apple Silicon & Intel `.dmg`) and Windows (x64 `.zip`)
 - **Latest Desktop Release**: v5.0.0 (SHA-256 checksums published at https://github.com/Alexanderhe1212/buyer-radar-releases/releases/latest/download/SHA256SUMS.txt)
 - **Public Releases Repository**: https://github.com/Alexanderhe1212/buyer-radar-releases

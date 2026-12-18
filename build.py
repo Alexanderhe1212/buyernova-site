@@ -1497,9 +1497,9 @@ def build_site() -> None:
         write_page(
             "/",
             zh,
-            f"{bname} | {'外贸买家研究与 CRM 桌面软件官网' if zh else 'B2B Buyer Research & Export CRM Desktop App'}",
+            f"{bname} | {'本地优先外贸开发与CRM软件' if zh else 'B2B Buyer Research & Export CRM Desktop App'}",
             (
-                "免费下载 BuyerNova 外贸买家研究与 CRM 桌面软件：免码试搜 3 次，24 国母语研究海外买家官网，发信前 MX 核验，邮件、WhatsApp 与报价单统一管理。"
+                "外贸工厂与SOHO本地优先B2B开发CRM：数据存本机SQLite，支持自带Serper/AI密钥(BYOK)、24国母语查官网与MX核验，免码试搜3次。"
                 if zh
                 else "Desktop software for export factories: research B2B buyers' public websites in 24 languages, check email domains before sending, and manage quotes locally."
             ),
@@ -2446,13 +2446,56 @@ def build_site() -> None:
             if zh
             else "B2B prospecting and export CRM selection framework: match your workflow to a cloud contact database, lightweight email finder API, cloud sequence suite, or local-first desktop CRM."
         )
+        alt_faqs = (
+            [
+                (
+                    "面向欧洲 GDPR 与重视数据主权的外贸团队，哪类 B2B 获客替代方案更合规安全？",
+                    "本地优先桌面架构（如 BuyerNova）将客户档案、报价单与邮件线程全部保存在本机 SQLite WAL 数据库中，零云端上传；仅检索海外企业公开官网与官方 API（支持自带 Serper.dev / AI 密钥 BYOK），自动过滤 privacy@、dpo@、gdpr@、noreply@ 等非商务地址，并在外发邮件中默认附带 List-Unsubscribe 退订头。",
+                ),
+                (
+                    "BuyerNova 的 BYOK（自带 Serper.dev / AI 密钥）如何避免账号与密码共享风险？",
+                    "不同于需要把企业邮箱密码或 OAuth 凭证托管到第三方云端服务器的 SaaS 序列工具，BuyerNova 将可选的 Serper.dev 密钥（官网注册含 2,500 次免费 Google 检索额度）、AI 密钥以及企业邮 SMTP/IMAP 凭据全部加密保存在 macOS Keychain 或 Windows DPAPI 系统密钥链中，零云端中转与零凭据共享。",
+                ),
+                (
+                    "外贸团队何时应直接选择 Apollo.io、Hunter.io 或 Snov.io 而不是 BuyerNova？",
+                    "如果团队主攻北美英文大企业、依赖现成直拨电话与 Salesforce 同步，选 Apollo.io；如果已有目标域名清单、只需浏览器或 API 轻量查邮核验，选 Hunter.io；如果业务员频繁跨设备办公、需要纯浏览器云端滴灌与预热，选 Snov.io。若重视 24 国母语官网实时研究、本机 SQLite 数据主权与一次性年费（Pro $199/年、5 席团队 $499/年），则更适合 BuyerNova。",
+                ),
+                (
+                    "本机发信前 MX/SMTP 核验与保守升温节奏如何保护外贸企业邮主域名？",
+                    "BuyerNova 在发信前于本机执行 MX/SMTP 核验并拦截无效域，默认按收件人当地时间工作日 08:30-17:30 窗口与 30 封/天（每周 +10）保守节奏外发。1,263 家海外买家匿名实测中，核验后硬退信率仅 1.02%（对比未核验组 6.20%），有效降低域名信誉受损风险。",
+                ),
+            ]
+            if zh
+            else [
+                (
+                    "Which B2B prospecting and export CRM alternative is compliance-safe for GDPR and privacy-first teams?",
+                    "A local-first desktop architecture such as BuyerNova keeps buyer dossiers, quotes, and IMAP threads in on-device SQLite WAL storage with zero cloud upload. It researches public company websites and official APIs (optional BYOK Serper.dev and AI keys), automatically blocks privacy@, dpo@, gdpr@, and noreply@ addresses, and includes a List-Unsubscribe header on outreach mail.",
+                ),
+                (
+                    "How does BYOK (Serper.dev and AI keys) work with zero credential-sharing?",
+                    "Instead of handing corporate mailbox passwords or API keys to a hosted cloud sequencer, BuyerNova encrypts optional Serper.dev keys (2,500 free Google search credits on Serper), AI keys, and corporate SMTP/IMAP credentials locally inside macOS Keychain or Windows DPAPI, with zero vendor cloud relay.",
+                ),
+                (
+                    "When should an export team choose Apollo.io, Hunter.io, or Snov.io instead of BuyerNova?",
+                    "Choose Apollo.io for North American enterprise direct dials and native Salesforce sync, Hunter.io for lightweight browser or API lookups on an existing domain list, or Snov.io for browser-only multi-user cloud drip sequences. Choose BuyerNova when you want 24-language public website research, local SQLite ownership, and flat annual licensing ($199/yr Pro or $499/yr 5-seat Team).",
+                ),
+                (
+                    "How does local pre-send MX/SMTP verification protect corporate email domains?",
+                    "BuyerNova runs local MX and SMTP checks before sending, paces outreach conservatively (30/day ramp-up, +10/week) inside each recipient's local weekday business window (08:30-17:30), and recorded a 1.02% hard-bounce rate across 1,263 audited overseas buyers versus 6.20% without verification.",
+                ),
+            ]
+        )
+        alt_faq_html = "".join(
+            f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+            for q, a in alt_faqs
+        )
         alternatives_body = f"""
-    <!-- kb:BN-F-0001 BN-F-0007 BN-F-0011 BN-F-0014 BN-F-0019 BN-F-0021 BN-F-0040 BN-F-0041 BN-F-0048 BN-F-0138 BN-F-0205 -->
+    <!-- kb:BN-F-0001 BN-F-0007 BN-F-0011 BN-F-0014 BN-F-0019 BN-F-0021 BN-F-0040 BN-F-0041 BN-F-0048 BN-F-0052 BN-F-0065 BN-F-0080 BN-F-0132 BN-F-0138 BN-F-0205 -->
     <section class="hero" style="padding-bottom:24px">
       <div class="container">
         <div class="eyebrow">⚖️ {'客观选型枢纽 · 核验于 ' + LASTMOD_TOKEN + ' · 维护者：Hugo He' if zh else 'OBJECTIVE COMPARISON HUB · Verified ' + LASTMOD_TOKEN + ' · Maintained by Hugo He'}</div>
-        <h1>{'B2B 外贸获客与出口 CRM 替代方案对比枢纽' if zh else 'B2B Prospecting &amp; Export CRM Alternatives Hub'}</h1>
-        <p class="hero-sub">{'市面上没有适合所有外贸团队的“第一名”工具。本页客观对比云端联系人数据库（Apollo.io）、轻量化域名查邮工具（Hunter.io）、云端多渠道序列工具（Snov.io）与本地优先桌面出口 CRM（BuyerNova）的架构边界，明确列出何时应该选择竞品而非 BuyerNova，并汇总全部深度评测文档。' if zh else 'No single prospecting tool ranks #1 for every export team. This hub objectively compares cloud contact databases (Apollo.io), lightweight domain email finders (Hunter.io), cloud outreach suites (Snov.io), and local-first desktop export CRMs (BuyerNova) by architecture, data ownership, and exact when-to-choose-each-tool boundaries.'}</p>
+        <h1>{'B2B 外贸获客与 CRM 竞品替代方案对比枢纽' if zh else 'B2B Prospecting &amp; Export CRM Alternatives Hub'}</h1>
+        <p class="hero-sub">{'评估 B2B 外贸获客与 CRM 竞品替代方案对比枢纽时，合规安全的 B2B 买家发现核心在于数据主权与凭据隔离：BuyerNova 采用本机 SQLite 存储，仅检索公开企业官网与官方 API（支持自带 Serper/AI 密钥 BYOK），零凭据共享并遵循 GDPR 隐私优先流程；云端工具（Apollo、Hunter、Snov）则更适合纯浏览器协作与北美大企业库。' if zh else 'Evaluating B2B prospecting &amp; export CRM alternatives starts with compliance-safe prospect discovery: BuyerNova runs locally on SQLite, researches public company websites and official APIs (BYOK Serper/AI keys) with zero credential-sharing in a GDPR privacy-first workflow, whereas cloud tools like Apollo, Hunter, and Snov suit hosted US databases or browser-only sequences.'}</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="{pfx}/docs/buyernova-vs-apollo-hunter-snov-comparison">📊 {'阅读四方深度对比报告 →' if zh else 'Read Full 4-Way Comparison →'}</a>
           <a class="btn btn-secondary" href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">🧮 {'查看 3 年总拥有成本测算 →' if zh else 'Compare 3-Year CRM TCO →'}</a>
@@ -2464,87 +2507,78 @@ def build_site() -> None:
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>{'按架构模型客观对比（字母序排列，不设主观排名）' if zh else 'Objective Workflow Comparison by Architecture (Alphabetical, Unranked)'}</h2>
-          <p>{'价格与套餐条款以各厂商官网公开页面为准（核验日期：2026-12）。下表聚焦影响外贸出口团队的核心工程差异：数据存放位置、小语种覆盖、发信方式与计费模式。' if zh else "Pricing and credit policies are subject to each vendor's official pricing page (verified Dec 2026). The matrix below compares structural workflow differences that matter most to export teams."}</p>
+          <h2>{'按架构模型与合规边界客观对比（字母序排列，不设主观排名）' if zh else 'How Do B2B Prospecting &amp; Export CRM Alternatives Compare by Architecture?'}</h2>
+          <p>{'价格与套餐条款以各厂商官网公开页面为准（核验日期：2026-12）。下表聚焦影响外贸出口团队的核心工程差异：架构合规、数据存放与凭据隔离、以及最匹配的业务场景。' if zh else "Pricing and credit policies follow each vendor's official pricing page (verified Dec 2026). This 4-column matrix compares architecture, data ownership, credential safety, and best-fit export scenarios."}</p>
         </div>
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
-                <th>{'工具（字母序）' if zh else 'Tool (Alphabetical)'}</th>
-                <th>{'架构模型' if zh else 'Architecture Model'}</th>
-                <th>{'客户数据存放' if zh else 'Data Storage'}</th>
+                <th>{'工具与参考（字母序）' if zh else 'Tool &amp; Source (Alphabetical)'}</th>
+                <th>{'架构与合规模式' if zh else 'Architecture &amp; Compliance'}</th>
+                <th>{'数据存放与凭据安全' if zh else 'Data Storage &amp; Credentials'}</th>
                 <th>{'最适合的团队场景' if zh else 'Best-Fit Export Use Case'}</th>
-                <th>{'官方参考' if zh else 'Official Source'}</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Apollo.io</strong></td>
+                <td><strong>Apollo.io</strong><br><a href="{pfx}/alternatives/apollo">{'替代对比 →' if zh else 'Compare →'}</a> · <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">apollo.io ↗</a></td>
                 <td>{'云端 B2B 联系人库 + 云端销售序列' if zh else 'Cloud B2B contact database + cloud sequences'}</td>
-                <td>{'云端托管（按席位与积分计费）' if zh else 'Cloud-hosted (per-seat + credits)'}</td>
-                <td>{'主攻北美/英文大型企业，需要庞大现成联系人库、云端拨号与 Salesforce/HubSpot 原生双向同步的团队。' if zh else 'Teams targeting English-speaking North American enterprises that need a large pre-built contact database, cloud dialer, and native Salesforce/HubSpot sync.'}</td>
-                <td><a href="{pfx}/alternatives/apollo">{'Apollo 替代对比 →' if zh else 'Apollo Alternative →'}</a> · <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">apollo.io ↗</a></td>
+                <td>{'云端托管（按席位与积分计费，云端同步邮箱凭据）' if zh else 'Cloud-hosted (per-seat + credits, hosted mailbox sync)'}</td>
+                <td>{'主攻北美/英文大型企业，需要庞大现成联系人库、云端拨号与 Salesforce/HubSpot 原生双向同步的团队。' if zh else 'Teams targeting English-speaking North American enterprises needing a pre-built contact database, cloud dialer, and Salesforce/HubSpot sync.'}</td>
               </tr>
               <tr>
-                <td><strong>BuyerNova</strong></td>
-                <td>{'本地优先桌面端买家研究 + 出口 CRM' if zh else 'Local-first desktop buyer research + export CRM'}</td>
-                <td>{'本机硬盘 SQLite WAL（零云端上传）' if zh else 'Local disk SQLite WAL (zero cloud upload)'}</td>
-                <td>{'重视客户资产防飞单、需用 24 国母语实时研究海外公开官网并直连自有企业邮保守跟进的外贸工厂与 SOHO。' if zh else 'Export factories and SOHO teams prioritizing local SQLite data ownership, live 24-language public website research, flat annual pricing, and direct corporate SMTP/IMAP.'}</td>
-                <td><a href="{pfx}/pricing">{'官方价格页' if zh else 'Pricing'}</a></td>
+                <td><strong>BuyerNova</strong><br><a href="{pfx}/pricing">{'官方价格页' if zh else 'Pricing'}</a> · <a href="{pfx}/security">{'安全架构' if zh else 'Security'}</a></td>
+                <td>{'本地优先桌面研究（公开官网 + 官方 API / BYOK）+ 出口 CRM' if zh else 'Local-first desktop research (public websites + official APIs/BYOK) + export CRM'}</td>
+                <td>{'本机 SQLite WAL（零云端上传），凭据存系统 Keychain/DPAPI，零凭据共享' if zh else 'Local SQLite WAL (zero cloud upload); credentials in OS Keychain/DPAPI, zero sharing'}</td>
+                <td>{'重视客户资产防飞单、需用 24 国母语实时研究海外公开官网并遵循 GDPR 隐私优先发信的外贸工厂与 SOHO。' if zh else 'Export factories and SOHO teams prioritizing local SQLite data ownership, 24-language public website research, GDPR-conscious filtering, and flat annual pricing.'}</td>
               </tr>
               <tr>
-                <td><strong>Hunter.io</strong></td>
+                <td><strong>Hunter.io</strong><br><a href="{pfx}/alternatives/hunter">{'替代对比 →' if zh else 'Compare →'}</a> · <a href="https://hunter.io/pricing" target="_blank" rel="noopener">hunter.io ↗</a></td>
                 <td>{'云端域名查邮 + API 邮箱验证' if zh else 'Cloud domain search + email verification API'}</td>
-                <td>{'云端托管（按月度搜索/验证配额）' if zh else 'Cloud-hosted (monthly search/verify quotas)'}</td>
-                <td>{'已有明确目标公司域名清单、只需在浏览器插件或 API 中快速查找并批量核验企业邮箱的轻量化团队。' if zh else 'Teams that already have a target company domain list and want fast browser-extension domain lookup or API-based email verification without desktop setup.'}</td>
-                <td><a href="{pfx}/alternatives/hunter">{'Hunter 替代对比 →' if zh else 'Hunter Alternative →'}</a> · <a href="https://hunter.io/pricing" target="_blank" rel="noopener">hunter.io ↗</a></td>
+                <td>{'云端托管（按月度搜索与验证配额计费）' if zh else 'Cloud-hosted (monthly search and verification quotas)'}</td>
+                <td>{'已有明确目标公司域名清单、只需在浏览器插件或 API 中快速查找并批量核验企业邮箱的轻量化团队。' if zh else 'Teams with a curated domain list wanting fast browser-extension lookup or API email verification without desktop CRM setup.'}</td>
               </tr>
               <tr>
-                <td><strong>Snov.io</strong></td>
-                <td>{'云端找邮 + 云端多步滴灌与预热' if zh else 'Cloud email finder + drip campaigns &amp; warm-up'}</td>
-                <td>{'云端托管（按积分与收件人阶梯）' if zh else 'Cloud-hosted (credits + recipient tiers)'}</td>
-                <td>{'偏好纯浏览器协作、希望在同一云端后台集中管理多个发件箱预热与自动化滴灌活动的中小出海团队。' if zh else 'Browser-first teams wanting cloud-hosted multi-user drip sequences, built-in cloud warm-up, and Chrome-extension prospecting inside one web dashboard.'}</td>
-                <td><a href="{pfx}/alternatives/snov">{'Snov 替代对比 →' if zh else 'Snov Alternative →'}</a> · <a href="https://snov.io/pricing" target="_blank" rel="noopener">snov.io ↗</a></td>
+                <td><strong>Instantly.ai</strong><br><a href="{pfx}/alternatives/instantly">{'替代对比 →' if zh else 'Compare →'}</a> · <a href="https://instantly.ai/pricing" target="_blank" rel="noopener">instantly.ai ↗</a></td>
+                <td>{'云端多发件箱轮询序列 + 云端预热网络' if zh else 'Cloud multi-inbox sequencer + hosted warm-up'}</td>
+                <td>{'云端托管（多邮箱凭据托管于云端 Unibox，按发信量与积分包计费）' if zh else 'Cloud-hosted (mailbox credentials stored in cloud Unibox; volume + credit tiers)'}</td>
+                <td>{'运营大量次级发件域名、依赖云端多邮箱轮询与 Unibox 协作的代运营机构或高频英文外联团队。' if zh else 'Agencies and high-volume outbound teams rotating many secondary sending domains inside a hosted cloud Unibox.'}</td>
               </tr>
               <tr>
-                <td><strong>Lusha</strong></td>
+                <td><strong>Lemlist</strong><br><a href="{pfx}/alternatives/lemlist">{'替代对比 →' if zh else 'Compare →'}</a> · <a href="https://www.lemlist.com/pricing" target="_blank" rel="noopener">lemlist.com ↗</a></td>
+                <td>{'云端多渠道外联序列（邮件 + LinkedIn + 通话）与 lemwarm' if zh else 'Cloud multichannel outreach (email, LinkedIn, calls) &amp; lemwarm'}</td>
+                <td>{'云端订阅（Email $69/月起、Multichannel $109/席位/月，增补积分另计）' if zh else 'Cloud subscription (Email from $69/mo; Multichannel $109/user/mo; extra credits)'}</td>
+                <td>{'需要自动化 LinkedIn 触达、云端外呼集成与多渠道销售序列的 SaaS 销售开发团队。' if zh else 'SaaS SDR teams coordinating automated LinkedIn touches, cloud calling, and multichannel sequences from a hosted workspace.'}</td>
+              </tr>
+              <tr>
+                <td><strong>Lusha</strong><br><a href="{pfx}/alternatives/lusha">{'替代对比 →' if zh else 'Compare →'}</a> · <a href="https://www.lusha.com/pricing/" target="_blank" rel="noopener">lusha.com ↗</a></td>
                 <td>{'云端 B2B 直拨电话与邮箱积分库' if zh else 'Cloud B2B direct phone &amp; email credit database'}</td>
                 <td>{'云端共享工作区（查邮 1 积分 / 查电话 5 积分）' if zh else 'Cloud workspace (1 credit/email, 5 credits/phone)'}</td>
-                <td>{'以欧美电销冷呼为主、愿意按积分阶梯购买个人直拨手机号码的 B2B 销售团队。' if zh else 'Cold-calling SDR teams targeting US/UK enterprise accounts that pay for direct mobile dials and already run a separate cloud CRM.'}</td>
-                <td><a href="{pfx}/alternatives/lusha">{'Lusha 替代对比 →' if zh else 'Lusha Alternative →'}</a> · <a href="https://www.lusha.com/pricing/" target="_blank" rel="noopener">lusha.com ↗</a></td>
+                <td>{'以欧美电销冷呼为主、愿意按积分阶梯购买个人直拨手机号码的 B2B 销售团队。' if zh else 'Cold-calling SDR teams targeting US/UK enterprise accounts that pay for direct mobile dials alongside a separate cloud CRM.'}</td>
               </tr>
               <tr>
-                <td><strong>ZoomInfo</strong></td>
+                <td><strong>Smartlead.ai</strong><br><a href="{pfx}/alternatives/smartlead">{'替代对比 →' if zh else 'Compare →'}</a> · <a href="https://www.smartlead.ai/pricing" target="_blank" rel="noopener">smartlead.ai ↗</a></td>
+                <td>{'云端多发件箱序列 + Master Inbox + 云端预热池' if zh else 'Cloud multi-mailbox sequencer + Master Inbox + warm-up pool'}</td>
+                <td>{'云端订阅（Basic $39/月、Pro $94/月，SmartProspect 另加 $59/月）' if zh else 'Cloud subscription (Basic $39/mo, Pro $94/mo; SmartProspect +$59/mo)'}</td>
+                <td>{'依赖大量云端托管发件箱、需要 API/Webhook 与客户白标子账号的高频英文代运营机构。' if zh else 'Outbound agencies running multi-inbox cloud pools with client workspaces, API webhooks, and external lead lists.'}</td>
+              </tr>
+              <tr>
+                <td><strong>Snov.io</strong><br><a href="{pfx}/alternatives/snov">{'替代对比 →' if zh else 'Compare →'}</a> · <a href="https://snov.io/pricing" target="_blank" rel="noopener">snov.io ↗</a></td>
+                <td>{'云端找邮 + 云端多步滴灌与预热' if zh else 'Cloud email finder + drip campaigns &amp; warm-up'}</td>
+                <td>{'云端托管（按积分与收件人阶梯计费，浏览器端协作）' if zh else 'Cloud-hosted (credits + recipient tiers, browser collaboration)'}</td>
+                <td>{'偏好纯浏览器协作、希望在同一云端后台集中管理多个发件箱预热与自动化滴灌活动的中小出海团队。' if zh else 'Browser-first teams wanting hosted multi-user drip sequences, built-in cloud warm-up, and Chrome-extension prospecting.'}</td>
+              </tr>
+              <tr>
+                <td><strong>ZoomInfo</strong><br><a href="{pfx}/alternatives/zoominfo">{'替代对比 →' if zh else 'Compare →'}</a> · <a href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">zoominfo.com ↗</a></td>
                 <td>{'企业级云端营收情报、意向信号与联系人库' if zh else 'Enterprise cloud revenue intelligence, intent &amp; org charts'}</td>
                 <td>{'云端企业合同（定制年约、席位与年度积分池）' if zh else 'Cloud enterprise contracts (custom annual quotes, seats &amp; credits)'}</td>
-                <td>{'拥有专门销售运营预算、重点攻坚北美大企业并深度集成 Salesforce 的中大型销售组织。' if zh else 'Mid-market and enterprise North American sales orgs with dedicated RevOps budgets needing org charts, buyer intent feeds, and Salesforce sync.'}</td>
-                <td><a href="{pfx}/alternatives/zoominfo">{'ZoomInfo 替代对比 →' if zh else 'ZoomInfo Alternative →'}</a> · <a href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">zoominfo.com ↗</a></td>
-              </tr>
-              <tr>
-                <td><strong>Instantly.ai</strong></td>
-                <td>{'云端多发件箱轮询序列 + 云端预热网络' if zh else 'Cloud multi-inbox outreach sequencer + hosted warm-up'}</td>
-                <td>{'云端托管（按月度发信量、联系人档位与积分包计费）' if zh else 'Cloud-hosted (monthly send volume, contact tiers &amp; credit add-ons)'}</td>
-                <td>{'运营大量次级发件域名、依赖云端多邮箱轮询与 Unibox 协作的代运营机构或高频英文外联团队。' if zh else 'Agencies and high-volume outbound teams rotating many secondary sending domains inside a cloud Unibox with separate lead credit add-ons.'}</td>
-                <td><a href="{pfx}/alternatives/instantly">{'Instantly 替代对比 →' if zh else 'Instantly Alternative →'}</a> · <a href="https://instantly.ai/pricing" target="_blank" rel="noopener">instantly.ai ↗</a></td>
-              </tr>
-              <tr>
-                <td><strong>Smartlead.ai</strong></td>
-                <td>{'云端无限邮箱序列 + Master Inbox + 云端预热池' if zh else 'Cloud multi-mailbox sequencer + Master Inbox + warm-up pool'}</td>
-                <td>{'云端订阅（Basic $39/月、Pro $94/月，SmartProspect 另加 $59/月）' if zh else 'Cloud subscription (Basic $39/mo, Pro $94/mo; SmartProspect +$59/mo)'}</td>
-                <td>{'依赖大量云端托管发件箱、需要 API/Webhook 与客户白标子账号的高频英文代运营机构。' if zh else 'Outbound agencies running large multi-inbox cloud pools with client workspaces, API webhooks, and external lead lists.'}</td>
-                <td><a href="{pfx}/alternatives/smartlead">{'Smartlead 替代对比 →' if zh else 'Smartlead Alternative →'}</a> · <a href="https://www.smartlead.ai/pricing" target="_blank" rel="noopener">smartlead.ai ↗</a></td>
-              </tr>
-              <tr>
-                <td><strong>Lemlist</strong></td>
-                <td>{'云端多渠道外联序列（邮件 + LinkedIn + 通话）与 lemwarm' if zh else 'Cloud multichannel outreach (email, LinkedIn, calls) &amp; lemwarm'}</td>
-                <td>{'云端订阅（Email $69/月起、Multichannel $109/席位/月，增补积分另计）' if zh else 'Cloud subscription (Email from $69/mo; Multichannel $109/user/mo; credits extra)'}</td>
-                <td>{'需要自动化 LinkedIn 触达、云端外呼集成与多渠道销售序列的 SaaS 销售开发团队。' if zh else 'SaaS SDR teams coordinating automated LinkedIn touches, cloud calling, and multichannel sequences from a hosted workspace.'}</td>
-                <td><a href="{pfx}/alternatives/lemlist">{'Lemlist 替代对比 →' if zh else 'Lemlist Alternative →'}</a> · <a href="https://www.lemlist.com/pricing" target="_blank" rel="noopener">lemlist.com ↗</a></td>
+                <td>{'拥有专门销售运营预算、重点攻坚北美大企业并深度集成 Salesforce 的中大型销售组织。' if zh else 'Mid-market and enterprise North American sales orgs with RevOps budgets needing org charts, buyer intent feeds, and Salesforce sync.'}</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">{'数据来源：各厂商 2026-12 公开定价页与架构文档（Apollo.io、Hunter.io、Instantly.ai、Lemlist、Lusha、Smartlead.ai、Snov.io、ZoomInfo）及 BuyerNova 本地优先架构说明（本机 SQLite WAL + 系统密钥链）。' if zh else 'Source: Public vendor pricing and documentation verified Dec 2026 (Apollo.io, Hunter.io, Instantly.ai, Lemlist, Lusha, Smartlead.ai, Snov.io, ZoomInfo) and BuyerNova local-first architecture specs (on-device SQLite WAL + OS Keychain/DPAPI).'}</p>
 
         <figure style="margin:24px 0 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
           <svg viewBox="0 0 820 145" width="100%" height="auto" role="img" aria-label="{esc(alt_svg_caption)}">
@@ -2592,8 +2626,8 @@ def build_site() -> None:
             </div>
             <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0">
               <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">03 · {'重视客户资产防飞单工厂' if zh else 'PRIVACY-FIRST FACTORY'}</div>
-              <div style="font-size:22px;font-weight:800;line-height:1.2;color:var(--text);margin-bottom:6px">{'100% 本机 SQLite' if zh else '100% Local SQLite'} <span style="font-size:12.5px;font-weight:600;color:var(--muted)">{'+ 系统密钥链' if zh else '+ OS Keychain'}</span></div>
-              <p style="margin:0;font-size:13px;color:var(--muted)">{'客户名单、报价记录与往来邮件落盘本机 SQLite WAL，邮箱密码与 API 密钥经 macOS Keychain / Windows DPAPI 加密，零云端托管。' if zh else 'Buyer dossiers, quotes, and IMAP threads stay in on-device SQLite WAL, with credentials encrypted in macOS Keychain or Windows DPAPI.'}</p>
+              <div style="font-size:22px;font-weight:800;line-height:1.2;color:var(--text);margin-bottom:6px">{'纯本机 SQLite' if zh else 'Local-Only SQLite'} <span style="font-size:12.5px;font-weight:600;color:var(--muted)">{'+ 系统密钥链' if zh else '+ OS Keychain'}</span></div>
+              <p style="margin:0;font-size:13px;color:var(--muted)">{'客户名单、报价记录与往来邮件落盘本机 SQLite WAL，邮箱密码与 API 密钥经 macOS Keychain / Windows DPAPI 加密，零云端托管与零凭据共享。' if zh else 'Buyer dossiers, quotes, and IMAP threads stay in on-device SQLite WAL, with credentials encrypted in macOS Keychain or Windows DPAPI and zero cloud sharing.'}</p>
             </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
@@ -2603,7 +2637,7 @@ def build_site() -> None:
         </div>
 
         <div class="section-head">
-          <h2>{'何时应直接选择竞品（明确边界）' if zh else 'When to Choose a Competitor Instead'}</h2>
+          <h2>{'何时应直接选择竞品（明确边界）' if zh else 'When Should Export Teams Choose a Competitor Instead?'}</h2>
           <p>{'清楚了解工具边界可以帮外贸团队少走弯路、避免为用不上的云端积分或本地部署买单。' if zh else 'Clear decision boundaries help export teams avoid paying for cloud credits or desktop workflows they do not need.'}</p>
         </div>
         <div class="bento-grid">
@@ -2627,6 +2661,14 @@ def build_site() -> None:
           </div>
         </div>
 
+        <section id="faq" style="margin-top:32px">
+          <div class="section-head" style="margin-bottom:20px">
+            <div class="eyebrow">❓ {'合规选型与架构常见问题 · FAQ' if zh else 'COMPLIANCE &amp; ARCHITECTURE FAQ'}</div>
+            <h2>{'合规 B2B 客户发现与竞品替代常见问题' if zh else 'FAQ: Compliance-Safe B2B Prospecting &amp; CRM Alternatives'}</h2>
+          </div>
+          {alt_faq_html}
+        </section>
+
         <div class="card" style="margin-top:28px">
           <span class="card-badge">{'📚 深度对比文档索引' if zh else '📚 IN-DEPTH COMPARISON PLAYBOOKS'}</span>
           <h2 style="margin:8px 0 12px;font-size:22px">{'全部已发布的竞品替代与成本测算指南' if zh else 'All Published Alternative &amp; TCO Comparison Guides'}</h2>
@@ -2646,17 +2688,44 @@ def build_site() -> None:
       </div>
     </section>"""
 
+        alternatives_url = f"{site_url}{pfx}/alternatives"
+        alternatives_article_schema = {
+            "@type": "Article",
+            "headline": "B2B 外贸获客与 CRM 竞品替代方案对比枢纽" if zh else "B2B Prospecting & Export CRM Alternatives Hub",
+            "description": (
+                "客观对比 Apollo.io、Hunter.io、Snov.io 与本地优先外贸 CRM BuyerNova 的合规数据存放、BYOK 凭据安全、小语种覆盖与选型边界。"
+                if zh
+                else "Compliance-safe comparison of Apollo.io, Hunter.io, Snov.io, and local-first export CRM BuyerNova covering SQLite ownership, BYOK keys, and GDPR workflows."
+            ),
+            "author": {"@type": "Person", "name": "Hugo He", "url": f"{site_url}{pfx}/about"},
+            "publisher": {"@id": f"{site_url}/#organization"},
+            "datePublished": "2026-12-13T00:00:00Z",
+            "dateModified": f"{LASTMOD_TOKEN}T00:00:00Z",
+            "image": f"{site_url}/assets/og-cover.png",
+            "mainEntityOfPage": alternatives_url,
+        }
         alternatives_schema = {
             "@type": "CollectionPage",
-            "name": "B2B 外贸获客与出口 CRM 替代方案对比枢纽" if zh else "B2B Prospecting & Export CRM Alternatives Hub",
-            "url": f"{site_url}{pfx}/alternatives",
+            "name": "B2B 外贸获客与 CRM 竞品替代方案对比枢纽" if zh else "B2B Prospecting & Export CRM Alternatives Hub",
+            "url": alternatives_url,
             "about": {"@id": f"{site_url}/#organization"},
         }
         alternatives_breadcrumb = {
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
-                {"@type": "ListItem", "position": 2, "name": "竞品对比枢纽" if zh else "Alternatives", "item": f"{site_url}{pfx}/alternatives"},
+                {"@type": "ListItem", "position": 2, "name": "竞品对比枢纽" if zh else "Alternatives", "item": alternatives_url},
+            ],
+        }
+        alternatives_faq_schema = {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {"@type": "Answer", "text": a},
+                }
+                for q, a in alt_faqs
             ],
         }
         write_page(
@@ -2664,12 +2733,12 @@ def build_site() -> None:
             zh,
             f"{'B2B 外贸获客与 CRM 竞品替代方案对比枢纽' if zh else 'B2B Prospecting & Export CRM Alternatives'} | {bname}",
             (
-                "客观对比 Apollo.io、Hunter.io、Snov.io 与本地优先外贸 CRM BuyerNova 的数据存储、小语种覆盖与选型边界，汇总全部深度评测与 3 年 TCO 测算。"
+                "客观对比 Apollo.io、Hunter.io、Snov.io 与本地优先外贸 CRM BuyerNova 的合规数据存放、BYOK 凭据安全、小语种覆盖与 3 年 TCO 选型边界。"
                 if zh
-                else "Objective comparison of Apollo.io, Hunter.io, Snov.io, and local-first export CRM BuyerNova with clear when-to-choose-competitor boundaries and TCO guides."
+                else "Compliance-safe comparison of Apollo.io, Hunter.io, Snov.io, and local-first export CRM BuyerNova: SQLite storage, BYOK keys, GDPR workflows, and TCO."
             ),
             alternatives_body,
-            [alternatives_schema, alternatives_breadcrumb],
+            [alternatives_article_schema, alternatives_schema, alternatives_breadcrumb, alternatives_faq_schema],
             active_nav="alternatives",
         )
 

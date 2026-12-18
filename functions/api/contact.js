@@ -16,6 +16,20 @@ export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: corsHeaders() });
 }
 
+const LEADS_INDEX_KEY = "leads:index";
+
+async function readLeadsIndex(kv) {
+  const raw = await kv.get(LEADS_INDEX_KEY, "json");
+  if (Array.isArray(raw)) {
+    return raw.filter((k) => typeof k === "string" && k.startsWith("lead:"));
+  }
+  // One-time migration from legacy prefix scan -> indexed reads (cuts KV.list() by ~99.9%)
+  const listed = await kv.list({ prefix: "lead:", limit: 100 });
+  const keys = (listed.keys || []).map((k) => k.name).filter((k) => k.startsWith("lead:"));
+  await kv.put(LEADS_INDEX_KEY, JSON.stringify(keys));
+  return keys;
+}
+
 export async function onRequestGet(context) {
   const { request, env } = context;
   const expected = (env?.SYNC_TOKEN || "").trim();
@@ -35,21 +49,38 @@ export async function onRequestGet(context) {
   const url = new URL(request.url);
   const ackRaw = url.searchParams.get("ack") || "";
   if (ackRaw) {
-    for (const k of ackRaw.split(",").map((s) => s.trim()).filter((s) => s.startsWith("lead:"))) {
+    const ackKeys = ackRaw.split(",").map((s) => s.trim()).filter((s) => s.startsWith("lead:"));
+    const ackSet = new Set(ackKeys);
+    for (const k of ackKeys) {
       await env.BUYERNOVA_LEADS.delete(k);
+    }
+    if (ackKeys.length > 0) {
+      const current = await readLeadsIndex(env.BUYERNOVA_LEADS);
+      const next = current.filter((k) => !ackSet.has(k));
+      if (next.length !== current.length) {
+        await env.BUYERNOVA_LEADS.put(LEADS_INDEX_KEY, JSON.stringify(next));
+      }
     }
     return new Response(JSON.stringify({ ok: true, acked: true }), {
       status: 200,
       headers: { "Content-Type": "application/json" },
     });
   }
-  const listed = await env.BUYERNOVA_LEADS.list({ prefix: "lead:", limit: 50 });
+  const keyNames = (await readLeadsIndex(env.BUYERNOVA_LEADS)).slice(0, 50);
   const items = [];
-  for (const keyObj of listed.keys || []) {
-    const val = await env.BUYERNOVA_LEADS.get(keyObj.name, "json");
+  const stale = [];
+  for (const keyName of keyNames) {
+    const val = await env.BUYERNOVA_LEADS.get(keyName, "json");
     if (val) {
-      items.push({ kv_key: keyObj.name, ...val });
+      items.push({ kv_key: keyName, ...val });
+    } else {
+      stale.push(keyName);
     }
+  }
+  if (stale.length > 0) {
+    const staleSet = new Set(stale);
+    const cleaned = keyNames.filter((k) => !staleSet.has(k));
+    await env.BUYERNOVA_LEADS.put(LEADS_INDEX_KEY, JSON.stringify(cleaned));
   }
   return new Response(JSON.stringify({ ok: true, kv_bound: true, items }), {
     status: 200,
@@ -110,6 +141,11 @@ export async function onRequestPost(context) {
   if (env?.BUYERNOVA_LEADS) {
     const kvKey = `lead:${now.toISOString()}:${ticketId}`;
     await env.BUYERNOVA_LEADS.put(kvKey, JSON.stringify(record), { expirationTtl: 60 * 60 * 24 * 90 });
+    const current = await readLeadsIndex(env.BUYERNOVA_LEADS);
+    if (!current.includes(kvKey)) {
+      current.push(kvKey);
+      await env.BUYERNOVA_LEADS.put(LEADS_INDEX_KEY, JSON.stringify(current.slice(-200)));
+    }
   }
 
   const relayUrl = env?.INQUIRY_WEBHOOK_URL || env?.FORMSPREE_URL || "";

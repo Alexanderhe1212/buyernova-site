@@ -1086,7 +1086,7 @@ def build_site() -> None:
       <div class="container">
         <div class="k-badge"><span class="pulse-ring"></span>BuyerNova {esc(dl['latestVersion'])} · {'本地优先 B2B 买家研究与外贸 CRM · macOS & Windows' if zh else 'Local-First B2B Buyer Research & Export CRM · macOS & Windows'}</div>
         <h1>
-          {('外贸买家研究与 CRM，' if zh else 'Export intelligence,')}<br>
+          {('本地优先外贸开发信与买家 CRM 软件，' if zh else 'Local-First B2B Buyer Research &amp; Export CRM,')}<br>
           <span class="slot-window">
             <span class="slot-roller">
               <span>{'纯粹归你所有。' if zh else 'purely yours.'}</span>
@@ -1096,7 +1096,7 @@ def build_site() -> None:
             </span>
           </span>
         </h1>
-        <p class="hero-sub">{('本地优先 B2B 买家研究与外贸 CRM（macOS / Windows 桌面端）。用 24 国母语研究海外买家公开官网，本机完成 MX/SMTP 核验，按 30 封/天（每周 +10）保守阶梯与 5% 硬退信自动熔断安全跟进。' if zh else 'Local-First B2B Buyer Research & Export CRM for Mac and Windows. Search overseas buyers in 24 languages, verify DNS MX and SMTP locally, and run safe 30/day (+10/week) follow-ups with 5% hard-bounce auto-pause.')}</p>
+        <p class="hero-sub">{('专为外贸工厂与 SOHO 打造的本地优先外贸开发信软件与海外买家开发工具（macOS / Windows）。24 国母语查买家官网，本机完成 MX/SMTP 校验防企业邮进垃圾箱，按 30 封/天（每周 +10）保守阶梯与 5% 硬退信自动熔断安全跟进，客户数据 100% 留在本机 SQLite。' if zh else 'Local-First B2B Buyer Research & Export CRM for Mac and Windows. Search overseas buyers in 24 languages, verify DNS MX and SMTP locally, and run safe 30/day (+10/week) follow-ups with 5% hard-bounce auto-pause.')}</p>
         <div class="hero-ctas" id="bn-hero-ctas">
           <div class="shimmer-wrap magnetic" id="bn-cta-primary-wrap">
             <a class="btn btn-primary btn-lg" href="{pfx}/download">⬇️ {'免费下载体验（免激活码试搜 3 次）→' if zh else 'Download Free (3 Sandbox Searches - No Code Needed) →'}</a>
@@ -1918,6 +1918,20 @@ def build_site() -> None:
           </svg>
           <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{esc(dl_svg_caption)}</figcaption>
         </figure>
+
+        <div class="card" style="margin-top:22px;border:1px solid rgba(10,123,104,0.35);background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(15,23,42,0.02))">
+          <span class="card-badge">🛡️ {'独立第三方验真与开源生态背书' if zh else '🛡️ INDEPENDENT PRIVACY VERIFICATION &amp; OFFICIAL ECOSYSTEM'}</span>
+          <h3 style="margin:10px 0 8px;font-size:19px">{'60 秒自行抓包验真「零云端上传」，再核对官方应用商店与学术归档' if zh else 'Verify Zero Cloud Upload in 60 Seconds, Plus Official Store &amp; DOI Proof'}</h3>
+          <p style="margin:0 0 12px;font-size:14px;color:var(--ink-2)">{'担心桌面端未做 Apple 公证？你可以用本机网络抓包工具按步复现 60 秒隐私自验，并核查 BuyerNova 团队在 Chrome / Edge 官方商店、npm、Glama MCP 与 CERN Zenodo 的公开可验证记录。' if zh else 'Want proof before clicking Open Anyway? Follow our reproducible 60-second local network audit to confirm zero CRM uploads, and inspect our verified listings across Chrome Web Store, Microsoft Edge Add-ons, npm, Glama MCP, and CERN Zenodo.'}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13.5px">
+            <a class="btn btn-primary btn-sm" href="{pfx}/docs/verify-buyernova-local-first-privacy-network-audit">🔍 {'阅读 60 秒本地隐私与抓包自验指南 →' if zh else 'Read 60-Second Privacy &amp; Network Audit →'}</a>
+            <a class="btn btn-secondary btn-sm" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">🌐 Chrome Web Store ↗</a>
+            <a class="btn btn-secondary btn-sm" href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">🌐 Edge Add-ons ↗</a>
+            <a class="btn btn-secondary btn-sm" href="https://www.npmjs.com/package/open-backlink-kit" target="_blank" rel="noopener">📦 npm Registry ↗</a>
+            <a class="btn btn-secondary btn-sm" href="https://glama.ai/mcp/servers/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">🔌 Glama MCP ↗</a>
+            <a class="btn btn-secondary btn-sm" href="https://zenodo.org/records/25276021" target="_blank" rel="noopener">📄 CERN Zenodo DOI ↗</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -12080,6 +12094,9 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  X-Frame-Options: SAMEORIGIN\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
+        "  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400\n"
+        "/api/*\n"
+        "  Cache-Control: no-store\n"
         "/assets/*\n"
         "  Cache-Control: public, max-age=604800, immutable\n",
         encoding="utf-8",

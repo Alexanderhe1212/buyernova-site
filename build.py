@@ -9266,6 +9266,10 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                     "检测完开发信文案后，完整的外贸发信防护流程是什么？",
                     "完整流程包含 3 步：第 1 步用域名体检工具核对发件域名 MX/SPF/DKIM/DMARC；第 2 步用本工具打磨开发信文案与低门槛 CTA；第 3 步在 BuyerNova 桌面端本地运行 MX + SMTP RCPT + Catch-All 校验，并按 30 封/天（每周 +10）保守养号节奏发送。",
                 ),
+                (
+                    "什么是 SPF 10 次 DNS 查询上限（PermError）与 RFC 8058 一键退订头？",
+                    "根据 RFC 7208，SPF 记录中的 include、a、mx、ptr、exists、redirect 机制总查询次数超过 10 次会直接触发 PermError，导致收件方判定域名未认证；同时 Gmail 与 Yahoo 对批量发件人要求配置 RFC 8058 List-Unsubscribe-Post 一键退订头并在正文提供明确退订选项。",
+                ),
             ]
             if zh
             else [
@@ -9284,6 +9288,10 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                 (
                     "What should I do after cleaning my email copy?",
                     "Combine clean copy with clean DNS records (using our Domain Email Health Checker) and verified recipient addresses. BuyerNova Desktop runs local MX, SMTP RCPT, and Catch-All verification on your own Mac or Windows computer and enforces a conservative 30/day (+10/week) outreach ramp-up.",
+                ),
+                (
+                    "What are the SPF 10-DNS-lookup limit (PermError) and RFC 8058 one-click unsubscribe?",
+                    "Under RFC 7208, an SPF record that triggers more than 10 DNS lookups across include, a, mx, ptr, exists, and redirect mechanisms fails with PermError and is treated as unauthenticated. Paired with RFC 8058 List-Unsubscribe-Post headers and a plain-text opt-out line, keeping SPF within 10 lookups protects inbox placement on Google Workspace and Microsoft 365.",
                 ),
             ]
         )
@@ -9408,11 +9416,22 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
               <h3 class="dhc-check-title">✅ {'实时优化清单（Pass / Warn / Fix）' if zh else 'Live Pass / Warn / Fix Checklist'}</h3>
               <ul id="eccChecklist" class="ecc-check-items"></ul>
             </div>
+
+            <div class="ecc-checklist" style="margin-top:14px">
+              <h3 class="dhc-check-title">🛡️ {'SPF 10 次查询上限（RFC 7208）与 RFC 8058 一键退订快速核验' if zh else 'SPF 10-Lookup Limit (RFC 7208) & RFC 8058 One-Click Unsubscribe Quick Check'}</h3>
+              <p style="margin:6px 0 10px;font-size:13px;color:var(--muted)">{'可选：粘贴您的 SPF TXT 记录，即时统计 include/a/mx/redirect 查询次数（超过 10 次将触发 PermError），并确认已配置 RFC 8058 List-Unsubscribe-Post 退订头。' if zh else 'Optional: Paste your SPF TXT record to count DNS lookup mechanisms (exceeding 10 triggers RFC 7208 PermError) and verify RFC 8058 List-Unsubscribe-Post readiness.'}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                <input id="eccSpfInput" class="ecc-input" type="text" autocomplete="off" style="flex:1 1 280px;font-family:monospace;font-size:13px" placeholder="v=spf1 include:_spf.google.com include:spf.mail.qq.com ~all">
+                <button type="button" id="eccSpfCheckBtn" class="btn btn-secondary btn-sm">{'检测 SPF 次数' if zh else 'Count SPF Lookups'}</button>
+              </div>
+              <p id="eccSpfResult" style="margin:8px 0 0;font-size:13px;color:var(--ink-2)" aria-live="polite"></p>
+              <script>(function(){{var inp=document.getElementById('eccSpfInput'),btn=document.getElementById('eccSpfCheckBtn'),out=document.getElementById('eccSpfResult');var isZh={'true' if zh else 'false'};if(!inp||!btn||!out)return;function checkSpf(){{var raw=(inp.value||'').trim();if(!raw){{out.textContent='';return;}}var toks=raw.split(/\s+/);var lookups=0;var hasV=/^v=spf1$/i.test(toks[0]||'');for(var i=0;i<toks.length;i++){{var t=toks[i].toLowerCase().replace(/^[+\-~?]/,'');if(t.indexOf('include:')===0||t==='a'||t.indexOf('a:')===0||t.indexOf('a/')===0||t==='mx'||t.indexOf('mx:')===0||t.indexOf('mx/')===0||t==='ptr'||t.indexOf('ptr:')===0||t.indexOf('exists:')===0||t.indexOf('redirect=')===0){{lookups++;}}}}if(!hasV){{out.textContent=isZh?'⚠️ 缺少标准前缀 v=spf1，请核对 DNS TXT 记录。':'⚠️ Missing standard v=spf1 prefix. Check your DNS TXT record.';return;}}if(lookups>10){{out.textContent=isZh?'❌ 检测到 '+lookups+' 次 DNS 查询（超过 RFC 7208 上限 10 次，将触发 PermError 判未认证）。请合并冗余 include，并确保邮件头含 RFC 8058 List-Unsubscribe-Post。':'❌ '+lookups+' DNS lookups detected (exceeds RFC 7208 limit of 10 and triggers PermError). Flatten redundant includes and confirm RFC 8058 List-Unsubscribe-Post headers.';}}else{{out.textContent=isZh?'✅ 检测到 '+lookups+'/10 次直接 DNS 查询（符合 RFC 7208 安全预算，另请留意嵌套 include 展开与 RFC 8058 一键退订头配置）。':'✅ '+lookups+'/10 direct DNS lookups detected (within RFC 7208 budget; also verify nested include depth and RFC 8058 List-Unsubscribe-Post header).';}}}}btn.addEventListener('click',checkSpf);inp.addEventListener('input',checkSpf);}})();</script>
+            </div>
           </div>
           <div class="tool-inline-cta">
             <span>{'打磨完开发信后，在本地桌面端完成收件人 MX/SMTP 校验，并按 30/day (+10/week) 安全节奏跟进海外买家。' if zh else 'Ready to send your cleaned draft? Run local MX/SMTP mailbox checks and follow a 30/day (+10/week) schedule with 5% hard-bounce auto-pause.'}</span>
             <span style="display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center">
-              <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
+              <a class="tool-inline-cta-link" href="{pfx}/download">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
               <a class="tool-inline-cta-link" style="color:var(--ink-2)" href="{pfx}/activate?plan=trial">{'¥39 试用 24h 体验卡 →' if zh else 'Try 24h Pass ($9) →'}</a>
             </span>
           </div>

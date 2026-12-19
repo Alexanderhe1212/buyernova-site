@@ -2804,7 +2804,7 @@ def build_site() -> None:
                 "title_en": f"Apollo.io Alternative for Europe & Export CRM | {bname}",
                 "title_zh": f"Apollo.io 替代方案：欧洲外贸与本地优先 CRM 对比 | {bname}",
                 "desc_en": "Objective Apollo.io alternative comparison for European B2B prospecting (Verified 2026-12-13): cloud credit database vs local-first desktop export CRM.",
-                "desc_zh": "2026-12-13 核验：客观对比 Apollo.io 云端按席位积分库与 BuyerNova 本地优先桌面外贸 CRM，涵盖欧洲小语种开发与明确选型边界。",
+                "desc_zh": "2026-12-13 核验：客观对比 Apollo.io 云端积分库与 BuyerNova 本地优先桌面外贸 CRM，详解免费档限制、欧洲 24 语种开发成本与团队选型边界。",
                 "crumb_en": "Apollo.io Alternative",
                 "crumb_zh": "Apollo.io 替代方案",
                 "h1_en": "Apollo.io Alternative for European B2B Prospecting &amp; Local Export CRM",
@@ -2816,8 +2816,8 @@ def build_site() -> None:
                     "and conservative 30/day (+10/week) corporate mailbox pacing. Neither tool ranks #1 for every team."
                 ),
                 "quick_zh": (
-                    "在欧洲市场评估 Apollo.io 替代方案时，核心分水岭在于云端积分库与本地桌面架构的取舍。Apollo.io 按席位与月度积分计费，适合主攻北美英文中大企业、需要云端拨号与 Salesforce 同步的团队；"
-                    "BuyerNova 是运行在 macOS 与 Windows 的本地优先 B2B 买家研究与出口 CRM，数据存于本地 SQLite，支持 24 国母语检索欧洲 Impressum 法定页，年费 US$199（¥1,280）并按 30 封/天（每周 +10）保守升温。两者各有边界，不设统一第一名。"
+                    "在欧洲市场评估 Apollo.io 替代方案时，核心在于云端积分库与本地桌面架构的取舍。Apollo.io 按席位与月度积分计费，适合需要云端拨号与 Salesforce 同步的北美英文团队。"
+                    "BuyerNova 是运行在 macOS 与 Windows 的本地优先外贸 CRM，数据存于本机 SQLite。它支持 24 国母语检索欧洲 Impressum 法定页，年费 US$199（¥1,280），默认按 30 封/天（每周 +10）保守升温。两者各有边界，不设统一第一名。"
                 ),
                 "pricing_intro_en": (
                     "Verified 2026-12-13 against <a href=\"https://www.apollo.io/pricing\" target=\"_blank\" rel=\"noopener\">Apollo.io official pricing</a> "
@@ -2879,23 +2879,25 @@ def build_site() -> None:
                     "<a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google Email Sender Guidelines</a>."
                 ),
                 "eu_note_zh": (
-                    "面向欧洲 B2B 出口时，德国 <em>Impressum</em>、法国 <em>Mentions legales</em>、西班牙 <em>Aviso Legal</em> 与意大利 <em>Note Legali</em> 等法定企业披露页往往包含最新采购联系渠道，而偏重北美样本的静态云端库容易滞后。"
-                    "开展欧洲 B2B 外联时，请务必遵守 <a href=\"https://eur-lex.europa.eu/eli/reg/2016/679/oj\" target=\"_blank\" rel=\"noopener\">欧盟 GDPR（Regulation 2016/679）</a> 合规原则，配齐 "
-                    "<a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">RFC 7208 (SPF)</a> 与 "
+                    "面向欧洲出口时，德国 <em>Impressum</em>、法国 <em>Mentions legales</em> 与西班牙 <em>Aviso Legal</em> 等法定页包含最新采购联系渠道。偏重北美样本的静态云端库往往滞后。"
+                    "开展欧盟 B2B 外联需遵守 <a href=\"https://eur-lex.europa.eu/eli/reg/2016/679/oj\" target=\"_blank\" rel=\"noopener\">欧盟 GDPR（Regulation 2016/679）</a> 合规原则。"
+                    "发信前请配齐 <a href=\"https://datatracker.ietf.org/doc/html/rfc7208\" target=\"_blank\" rel=\"noopener\">RFC 7208 (SPF)</a> 与 "
                     "<a href=\"https://datatracker.ietf.org/doc/html/rfc7489\" target=\"_blank\" rel=\"noopener\">RFC 7489 (DMARC)</a>，并遵循 "
                     "<a href=\"https://support.google.com/a/answer/81126\" target=\"_blank\" rel=\"noopener\">Google 官方发件人指南</a>。"
                 ),
                 "faqs_en": [
                     ("Is BuyerNova ranked #1 over Apollo.io for every sales team?", "No. Apollo.io is stronger for English-speaking North American enterprise sales teams that need a pre-built contact database, cloud dialer, and Salesforce sync. BuyerNova fits export factories and small teams targeting European or multilingual importers with local SQLite ownership."),
                     ("Why do European exporters look for an Apollo.io alternative?", "Small regional distributors and wholesalers in Germany, France, Italy, and Spain are often underrepresented in US-centric static databases. Researching live public websites in 24 native languages and inspecting EU statutory disclosure pages surfaces active local importers directly."),
+                    ("What free or low-cost Apollo.io alternative options do B2B teams compare on Reddit?", "Teams evaluating a free Apollo.io alternative often note that Apollo's Free plan caps monthly credits (~75/mo) and connects Gmail only. Before buying any seat, you can audit SPF 10-lookup budgets and DMARC alignment at zero cost in our browser Cold Email Deliverability Checker (backed by our open 1,263-domain CERN Zenodo dataset, <a href=\"https://doi.org/10.5281/zenodo.25276021\" target=\"_blank\" rel=\"noopener\">DOI 10.5281/zenodo.25276021</a>) and run 3 free live sandbox searches on macOS or Windows."),
                     ("How does pricing compare for a 5-person export team (Verified 2026-12-13)?", "Per <a href=\"https://www.apollo.io/pricing\" target=\"_blank\" rel=\"noopener\">Apollo.io official pricing</a> (Verified 2026-12-13), Basic at $49/user/month billed annually totals $2,940/year for 5 seats with 2,500 credits per user per month. BuyerNova 5-Seat Enterprise Team Suite is $499/year total across 5 machines with local SQLite storage and no credit metering."),
                     ("Can I test BuyerNova before replacing my current workflow?", "Yes. Every new Mac or Windows machine includes 3 free sandbox searches without a license key, and a one-time $9 (¥39) 24-Hour Live Sprint Pass is available to verify live workflow fit."),
                 ],
                 "faqs_zh": [
-                    ("BuyerNova 在所有外贸场景下都比 Apollo.io 更好吗？", "不是。如果您主攻北美英文科技企业、需要现成海量联系人库、云端电话拨号与 Salesforce 深度集成，Apollo.io 更高效；如果您需要欧洲 24 国小语种公开官网研究、本机 SQLite 防飞单与固定年费授权，BuyerNova 更契合。"),
-                    ("为什么很多做欧洲市场的外贸工厂会寻找 Apollo.io 替代方案？", "欧洲德国、法国、意大利、西班牙的本土中小进口商与区域批发商在偏重北美的静态云端库中覆盖率较低，而按当地母语实时检索企业官网与 Impressum 等法定披露页往往能更快核实真实采购通道。"),
-                    ("按 5 人外贸团队核算，两者年费差距有多大（2026-12-13 核验）？", "按 <a href=\"https://www.apollo.io/pricing\" target=\"_blank\" rel=\"noopener\">Apollo.io 官方定价页</a>（2026-12-13 核验），Basic 年付为 $49/人/月，5 个席位合计 $2,940/年（每人每月 2,500 积分）；BuyerNova 5 席位企业团队版为 $499/年（¥2,980/年）封顶，无查询积分扣费。"),
-                    ("替换现有工具前，可以先低成本实测吗？", "可以。每台新 Mac/Windows 电脑均可直接运行 3 次免激活码实时搜索，也支持每台机器购买 1 次 ¥39（$9）24 小时实战体验卡验证完整流程。"),
+                    ("BuyerNova 在所有外贸场景下都比 Apollo.io 更好吗？", "不是。主攻北美英文企业、需要现成联系人库与 Salesforce 集成的团队选 Apollo.io 更高效。需要欧洲 24 国小语种官网研究与本机 SQLite 防飞单的团队选 BuyerNova 更契合。"),
+                    ("为什么很多做欧洲市场的外贸工厂会寻找 Apollo.io 替代方案？", "德国、法国、意大利与西班牙的中小进口商在偏北美的静态库中覆盖率较低。按当地母语实时检索企业官网与 Impressum 法定页能更快核实采购渠道。"),
+                    ("评估免费或低成本 Apollo.io 替代方案时要注意哪些限制？", "Apollo 免费档每月约 75 积分且仅支持绑定 Gmail。采购前可先用我们的免费在线开发信送达率检测器核验域名（基于 CERN Zenodo 1,263 域公开数据集 <a href=\"https://doi.org/10.5281/zenodo.25276021\" target=\"_blank\" rel=\"noopener\">DOI 10.5281/zenodo.25276021</a>），并在本机免费试搜 3 次。"),
+                    ("按 5 人外贸团队核算，两者年费差距有多大（2026-12-13 核验）？", "按 <a href=\"https://www.apollo.io/pricing\" target=\"_blank\" rel=\"noopener\">Apollo.io 官方定价页</a>（2026-12-13 核验），Basic 年付为 $49/人/月，5 席合计 $2,940/年。BuyerNova 5 席位团队版为 $499/年（¥2,980/年）封顶，无查询积分扣费。"),
+                    ("替换现有工具前，可以先低成本实测吗？", "可以。每台新 Mac/Windows 电脑自带 3 次免激活码实时搜索，也支持购买 ¥39（$9）24 小时体验卡验证完整流程。"),
                 ],
                 "related_en": [
                     ("/alternatives/hunter", "Hunter.io Alternative: Local CRM vs Domain Search"),
@@ -2918,10 +2920,10 @@ def build_site() -> None:
                     ("Step 4: Pace Direct Outreach at 30/day (+10/week) With 5% Auto-Pause", "Review 12-language drafts locally, send directly from your corporate mailbox at 18-30s intervals under the 30/day (+10/week, 150/day cap) ramp, rely on the 5% 7-day hard-bounce auto-pause, and let IMAP reply detection halt follow-ups automatically."),
                 ],
                 "migration_steps_zh": [
-                    ("第 1 步：从 Apollo.io 导出在跟客户与退订抑制名单", "在降级或停用按席位云端套餐前，先将有效买家名单、跟进备注与退订域名导出为 CSV，再导入 BuyerNova 本机 <code>crm.sqlite</code> 工作区，确保历史数据零断层。"),
-                    ("第 2 步：启动 24 国母语官网与欧盟 Impressum 实时检索", "用 24 种母语关键词替代偏重英文的静态积分库，直接核验欧洲批发商官网与法定披露页（Impressum / Mentions legales / Aviso Legal），并自动跳过 12 语种零售售后客服信箱。"),
-                    ("第 3 步：绑定自有企业邮并执行本机 5 道门禁预检", "接入 Google Workspace、Microsoft 365、Zoho 或腾讯/阿里企业邮，授权码通过 macOS Keychain 或 Windows DPAPI 本机加密保存，发信前在本地完成语法、一次性域、空 MX 与不发 DATA 的 SMTP RCPT 探活。"),
-                    ("第 4 步：按 30 封/天（每周 +10）保守直发与 5% 硬退信熔断", "人工审核 12 语种草稿后以 18-30 秒自然间隔通过自有企业邮发出，默认 30/day (+10/week) 升温且 7 天硬退信达 5% 自动暂停，IMAP 检出买家回信立即停发后续跟进。"),
+                    ("第 1 步：从 Apollo.io 导出在跟客户与退订抑制名单", "停用云端套餐前，先将有效买家名单、备注与退订域名导出为 CSV。随后导入 BuyerNova 本机 <code>crm.sqlite</code> 工作区，确保历史跟进零断层。"),
+                    ("第 2 步：启动 24 国母语官网与欧盟 Impressum 实时检索", "用 24 种母语关键词替代偏重英文的静态积分库。直接核验欧洲批发商官网与法定披露页，并自动跳过 12 语种零售售后客服箱。"),
+                    ("第 3 步：绑定自有企业邮并执行本机 5 道门禁预检", "接入 Google Workspace、Microsoft 365 或腾讯/阿里企业邮，凭据由系统密钥链本机加密。发信前在本地完成语法、空 MX 与 SMTP RCPT 探活。"),
+                    ("第 4 步：按 30 封/天（每周 +10）保守直发与 5% 硬退信熔断", "人工审核草稿后以 18-30 秒间隔由自有企业邮发出。默认 30/day (+10/week) 升温且硬退信达 5% 自动暂停，检出买家回信立即停发后续跟进。"),
                 ],
                 "migration_checks_en": [
                     "Run a free SPF, DKIM, and DMARC check on your sending domain before importing any sequence.",

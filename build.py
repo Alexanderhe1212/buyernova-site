@@ -2221,6 +2221,45 @@ def build_site() -> None:
           </ol>
         </div>
 
+        <div class="card" style="margin-top:24px" id="cloud-crm-vs-local-first-2027">
+          <span class="card-badge">{'🔐 2027 外贸数据安全对比' if zh else '🔐 2027 EXPORT DATA RISK COMPARISON'}</span>
+          <h2 style="margin:10px 0 8px;font-size:22px">{'为什么越来越多外贸团队在 2027 年从云端 CRM 切回本地优先？' if zh else 'Why Export Teams Are Moving From Cloud CRMs to Local-First Storage'}</h2>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px">{'云端多租户 SaaS 集中存放数万家外贸工厂的采购名单与报价单，一旦发生撞库、接口泄露或账号停服，客户资产会瞬间暴露。本地优先架构将风险面收缩回您自己的电脑硬盘。' if zh else 'Multi-tenant cloud CRMs concentrate buyer lists, quotes, and mailbox tokens on shared servers. Local-first architecture shrinks the blast radius back to your own workstation.'}</p>
+          <div style="overflow-x:auto">
+            <table class="comparison-table" style="width:100%;border-collapse:collapse;font-size:14px">
+              <thead>
+                <tr>
+                  <th>{'风险维度' if zh else 'Risk Surface'}</th>
+                  <th>{'传统云端 SaaS CRM' if zh else 'Multi-Tenant Cloud CRM'}</th>
+                  <th>{'BuyerNova 本地优先架构' if zh else 'BuyerNova Local-First Architecture'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>{'买家名单与报价存储' if zh else 'Buyer Lists &amp; Quotes'}</strong></td>
+                  <td>{'上传至第三方云服务器，受平台泄露或封号影响' if zh else 'Uploaded to vendor cloud servers; exposed to third-party breaches or lockouts'}</td>
+                  <td>{'仅写入本机 SQLite (WAL)，零云端上传，离线随时可导出 CSV/Excel' if zh else 'Stored locally in SQLite (WAL) on your own disk; zero cloud upload, always exportable'}</td>
+                </tr>
+                <tr>
+                  <td><strong>{'企业邮箱授权凭证' if zh else 'Mailbox Credentials'}</strong></td>
+                  <td>{'OAuth / SMTP 密钥托管在云端服务器' if zh else 'OAuth or SMTP tokens hosted on remote vendor infrastructure'}</td>
+                  <td>{'由 macOS Keychain 或 Windows DPAPI 按本机用户加密保管' if zh else 'Encrypted locally via macOS Keychain or Windows DPAPI tied to your OS user'}</td>
+                </tr>
+                <tr>
+                  <td><strong>{'发信池与域名声誉' if zh else 'Sending Pool &amp; Domain Reputation'}</strong></td>
+                  <td>{'共享发信节点或激进群发易连累主域名进垃圾箱' if zh else 'Shared relays or high-volume bursts risk domain reputation damage'}</td>
+                  <td>{'自有企业邮直发 + 默认 30/天 (+10/周) 阶梯 + 5% 硬退信自动熔断' if zh else 'Direct corporate mailbox sending + 30/day (+10/wk) ramp + 5% hard-bounce auto-pause'}</td>
+                </tr>
+                <tr>
+                  <td><strong>{'隐私合规独立核验' if zh else 'Independent Privacy Audit'}</strong></td>
+                  <td>{'黑盒云端架构，只能口头信任供应商' if zh else 'Opaque cloud backend requiring blind vendor trust'}</td>
+                  <td>{'60 秒本机抓包 / SHA-256 摘要自验，公开透明可复核' if zh else '60-second local network capture &amp; SHA-256 checksum self-audit'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="section-head" style="margin-top:32px">
           <h2>{'本地数据与安全常见问题 (FAQ)' if zh else 'Local-First Security FAQ'}</h2>
         </div>

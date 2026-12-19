@@ -21,10 +21,10 @@
     "macosDmgUrl": "https://github.com/Alexanderhe1212/buyer-radar-releases/releases/latest/download/Buyer-Radar-macOS.dmg",
     "windowsZipUrl": "https://github.com/Alexanderhe1212/buyer-radar-releases/releases/latest/download/Buyer-Radar-Windows-x64.zip",
     "checksumsUrl": "https://github.com/Alexanderhe1212/buyer-radar-releases/releases/latest/download/SHA256SUMS.txt",
-    "latestVersion": "5.0.0",
-    "releaseDate": "2026-12-11",
-    "macosSha256": "493c821c387e3e21a3e999da763891041a14bda1ebb8e67e8871897ef5498bab",
-    "windowsSha256": "9b370f83fcd65bd1edbee8fb25442e925aad6365b084dd348e1e6c9739bccea9"
+    "latestVersion": "5.1.0",
+    "releaseDate": "2026-12-19",
+    "macosSha256": "e0d986c233b00d61f4a475a50b8f70818d1c8522443d17060c0c04b56ec9cac1",
+    "windowsSha256": "e6f273e3c90319aeab04821228b04bc5765dce11353f27a496264ebdc77d57c2"
   },
   "checkout": {
     "mode": "zero_cost_hybrid",

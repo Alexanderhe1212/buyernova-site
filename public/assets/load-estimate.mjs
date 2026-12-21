@@ -2,7 +2,7 @@
 export const equipment = [
   { name: '20GP', inside: [5900, 2352, 2395], door: [2340, 2292], kg: 28130, rate: 'gp', ref: '20-standard' },
   { name: '40GP', inside: [12032, 2352, 2395], door: [2340, 2292], kg: 28750, rate: 'std', ref: '40-standard' },
-  { name: '40HQ', inside: [12032, 2352, 2700], door: [2340, 2597], kg: 28600, rate: 'hq', ref: '40-standard-high-cube' },
+  { name: '40HQ', inside: [12032, 2350, 2700], door: [2340, 2597], kg: 28600, rate: 'hq', ref: '40-standard-high-cube' },
 ];
 
 const presets = {

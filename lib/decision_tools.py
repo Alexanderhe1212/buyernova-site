@@ -1,5 +1,7 @@
 """Static content and accessible input markup for the two bilingual decision tools."""
+import hashlib
 from html import escape
+from pathlib import Path
 
 
 def faq_block(pairs, zh):
@@ -70,12 +72,13 @@ def cbm_content(zh, pfx, lastmod):
             ("Weight", t("总毛重", "Gross weight")), ("Wm", t("拼箱计费吨", "LCL units"))])
     sources = 'https://www.hapag-lloyd.com/en/services-information/cargo-fleet/container/'
     freight = 'https://www.freightos.com/freight-resources/what-is-lcl-shipping-the-complete-guide/'
+    load_version = hashlib.sha256((Path(__file__).resolve().parents[1] / 'public/assets/load-estimate.mjs').read_bytes()).hexdigest()[:10]
     fleet = ''.join(
         f'<tr><th scope="row"><a href="{sources}{url}.html">{name}</a></th><td>{inner}</td><td>{door}</td><td>{kg}</td></tr>'
         for url,name,inner,door,kg in [
             ('20-standard','20GP','5,900 × 2,352 × 2,395','2,340 × 2,292','28,130'),
             ('40-standard','40GP','12,032 × 2,352 × 2,395','2,340 × 2,292','28,750'),
-            ('40-standard-high-cube','40HQ','12,032 × 2,352 × 2,700','2,340 × 2,597','28,600')])
+            ('40-standard-high-cube','40HQ','12,032 × 2,350 × 2,700','2,340 × 2,597','28,600')])
     body = f"""
         <div class="dt-head">
           <h1>{title}</h1>
@@ -110,7 +113,7 @@ def cbm_content(zh, pfx, lastmod):
             <noscript>{t('启用 JavaScript 即可计算，下方有可手算的示例。','Enable JavaScript for calculations or follow the example below.')}</noscript>
           </div>
         </div>
-        <script type="module" src="/assets/load-estimate.mjs"></script>
+        <script type="module" src="/assets/load-estimate.mjs?v={load_version}"></script>
         <section class="dt-guide dt-split">
           <div>
             <h2>{t('怎样复算计费吨和运费临界点？','How do I check the W/M charge?')}</h2>

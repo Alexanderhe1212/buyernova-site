@@ -2455,6 +2455,7 @@ Reply "no" if this is not relevant and I will not follow up.`,
           : (res.words >= 35 && res.words <= 150 ? 'warn' : 'fail');
       setMetric(
         mWords,
+        wordStatus,
         qecZh ? res.words + ' 词' : res.words + ' words',
         wordStatus === 'pass'
           ? (qecZh ? '命中 50-110 词黄金区间' : 'Inside 50-110 word sweet spot')
@@ -2469,6 +2470,7 @@ Reply "no" if this is not relevant and I will not follow up.`,
           : (res.hasShortener || res.linkCount >= 3 ? 'fail' : 'warn');
       setMetric(
         mLinks,
+        linkStatus,
         qecZh
           ? res.linkCount + ' 链接 · ' + (res.hasCta ? '有轻 CTA' : '缺提问')
           : res.linkCount + (res.linkCount === 1 ? ' link' : ' links') + ' · ' + (res.hasCta ? 'Soft CTA' : 'No CTA'),

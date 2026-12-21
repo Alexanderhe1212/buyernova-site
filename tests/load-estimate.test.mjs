@@ -51,3 +51,33 @@ test('decimal boundaries, orientation, freight sheets and raw values remain cons
   assert.match(csv,/USD/);
   assert.match(csv,/hapag-lloyd/);
 });
+
+test('40HQ uses its own width and rechecks whole-carton boundaries', () => {
+  assert.deepEqual(equipment.map(e=>e.inside[1]), [2352,2352,2350]);
+  const run=w=>estimate({...demo,l:120,w,h:110,n:61,kg:5,upright:true}).containers[2];
+  const exact=run(58.75), tight=run(58.76), typical=run(58.8);
+  assert.deepEqual([exact.grid,exact.capacity,exact.count],[[10,4,2],80,1]);
+  for(const item of [tight,typical]){
+    assert.deepEqual(item.grid,[10,3,2]);
+    assert.equal(item.capacity,60);
+    assert.equal(item.count,2);
+  }
+});
+
+test('published dimensions and carrier links match the stated equipment references in both languages',async()=>{
+  const fs=await import('node:fs');
+  const {createHash}=await import('node:crypto');
+  const checksum=createHash('sha256').update(fs.readFileSync(new URL('../public/assets/load-estimate.mjs',import.meta.url))).digest('hex').slice(0,10);
+  for(const prefix of ['','zh/']){
+    const file=new URL('../dist/'+prefix+'tools/container-cbm-load-calculator/index.html',import.meta.url);
+    const rendered=fs.readFileSync(file,'utf8');
+    assert(rendered.includes('/assets/load-estimate.mjs?v='+checksum));
+    const format=n=>n.toLocaleString('en-US');
+    for (const item of equipment){
+      const row=rendered.split('<tr>').find(s=>s.includes('/'+item.ref+'.html'));
+      assert(row,item.name);
+      const cells=row.split('</tr>')[0];
+      for(const v of [item.inside.map(format).join(' × '),item.door.map(format).join(' × '),format(item.kg)])assert(cells.includes('<td>'+v+'</td>'),v);
+    }
+  }
+});

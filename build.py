@@ -18,6 +18,7 @@ import re
 import shutil
 from pathlib import Path
 
+from lib.tools_hub import build_tools
 from lib.decision_tools import activation_guide, cbm_content, dns_content, faq_block, faq_schema as tool_faq_schema, request_form
 
 ROOT = Path(__file__).resolve().parent
@@ -74,7 +75,7 @@ def build_site() -> None:
     import hashlib
     asset_v = {
         name: hashlib.sha256((ROOT / "public/assets" / name).read_bytes()).hexdigest()[:10]
-        for name in ("styles.css", "app.js")
+        for name in ("styles.css", "app.js", "lead-practice.js", "lead-practice.css", "tools-hub.js", "tools-hub.css")
     }
     css_href = f"/assets/styles.css?v={asset_v['styles.css']}"
     js_src = f"/assets/app.js?v={asset_v['app.js']}"
@@ -172,6 +173,9 @@ def build_site() -> None:
         if en_path in ("/tools/container-cbm-load-calculator","/tools/domain-health-checker","/contact","/activate","/download"):
             css_digest = hashlib.sha256((ROOT / 'public/assets/decision-tools.css').read_bytes()).hexdigest()[:10]
             extra_css = f'<link rel="stylesheet" href="/assets/decision-tools.css?v={css_digest}">'
+        if en_path == "/tools":
+            extra_css += "".join(f'<link rel="stylesheet" href="/assets/{name}?v={asset_v[name]}">'
+                                 for name in ("lead-practice.css", "tools-hub.css"))
         canon_url = f"{site_url}{cur_path}"
         en_url = f"{site_url}{p_en}"
         zh_url = f"{site_url}{p_zh}"
@@ -8352,297 +8356,14 @@ def build_site() -> None:
             active_nav="docs",
         )
 
-        # 8B-TOOLS. FREE TOOLS HUB: /tools
-        tools_hub_url = f"{site_url}{pfx}/tools"
-        tools_hub_schemas = [
-            {
-                "@type": "CollectionPage",
-                "@id": f"{tools_hub_url}#page",
-                "name": "免费外贸邮箱送达率工具箱" if zh else "Free B2B Email Deliverability Tools",
-                "url": tools_hub_url,
-                "description": (
-                    "BuyerNova 免费外贸开发信送达率 3 件套：实时域名 MX/SPF/DKIM/DMARC 体检、纯前端开发信垃圾词评分，以及 SPF 与 DMARC DNS 记录生成器。"
-                    if zh
-                    else "Three free B2B export email deliverability tools: live SPF/DKIM/DMARC domain checker, cold email spam-trigger checker, and instant SPF & DMARC DNS generator."
-                ),
-                "isPartOf": {"@id": f"{site_url}#org"},
-            },
-            {
-                "@type": "ItemList",
-                "name": "BuyerNova Free Deliverability Suite" if not zh else "BuyerNova 外贸邮箱送达率免费工具套件",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Domain Email Health & SPF/DKIM/DMARC Checker" if not zh else "外贸域名邮箱健康体检工具",
-                        "url": f"{site_url}{pfx}/tools/domain-health-checker",
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "B2B Cold Email Deliverability & Spam-Trigger Checker" if not zh else "外贸开发信送达率与垃圾词检测工具",
-                        "url": f"{site_url}{pfx}/tools/cold-email-deliverability-checker",
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 3,
-                        "name": "SPF & DMARC DNS Record Generator" if not zh else "SPF & DMARC DNS 记录生成器",
-                        "url": f"{site_url}{pfx}/tools/spf-dmarc-record-generator",
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 4,
-                        "name": "B2B Cold Email Safe Ramp-Up Calculator" if not zh else "B2B 开发信安全养号排期计算器",
-                        "url": f"{site_url}{pfx}/tools/ramp-up-calculator",
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 5,
-                        "name": "FOB, CIF & EXW Export Quote Calculator" if not zh else "外贸 FOB/CIF/EXW 出口报价与毛利计算器",
-                        "url": f"{site_url}{pfx}/tools/export-quote-fob-cif-calculator",
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 6,
-                        "name": "Global B2B Cold Email Send-Time & Timezone Window Planner" if not zh else "外贸开发信跨时区发送时间排期计算器",
-                        "url": f"{site_url}{pfx}/tools/send-time-window-planner",
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 7,
-                        "name": "Export Container CBM & LCL vs FCL Load Calculator" if not zh else "外贸集装箱 CBM 体积与拼箱整柜测算器",
-                        "url": f"{site_url}{pfx}/tools/container-cbm-load-calculator",
-                    },
-                ],
-            },
-            {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
-                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Free Tools", "item": tools_hub_url},
-                ],
-            },
-        ]
-        playbook_filename = (
-            "buyernova-5-day-export-outreach-playbook-zh.md"
-            if zh
-            else "buyernova-5-day-export-outreach-playbook.md"
-        )
-        playbook_md = (
-            """# BuyerNova 免费 5 天 B2B 外贸开发信与送达率实战手册
-
-> 定位：Local-First B2B Buyer Research & Export CRM（本地优先 B2B 买家研究与外贸 CRM）
-> 官网工具箱：https://buyernova.com/zh/tools
-> 技术支持：support@buyernova.com
-
----
-
-## 第 1 天：SPF / DKIM / DMARC 与 Null MX 发前自检
-
-**目标**：确保发件域名通过主流收件方身份认证，并在发信前剔除无 MX / 空 MX（RFC 7505）死地址。
-
-1. 使用 [SPF & DMARC 记录生成器](https://buyernova.com/zh/tools/spf-dmarc-record-generator) 合并腾讯企业邮、阿里企业邮、Google Workspace 或 Microsoft 365，确保 SPF DNS 查询次数 <= 10（RFC 7208）。
-2. 在域名后台开启 DKIM 签名，并发布 DMARC 监控记录：`v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com; pct=100`。
-3. 用 [域名邮箱健康体检](https://buyernova.com/zh/tools/domain-health-checker) 实测目标发件域达到 85+ 分。
-4. 发信前对收件人执行本地 MX + SMTP RCPT + Catch-All 校验，直接过滤 Null MX (`0 .`) 与明确不存在的收件箱。
-
----
-
-## 第 2 天：24 语种原生买家搜索与欧洲 Impressum 公开信息核实
-
-**目标**：避开英文红海关键词，直接定位真实进口商、区域批发商与合规采购联系人。
-
-1. 用目标市场本地语言组合「产品品类名 + 商业角色词」（例如德语 `Großhandel` / `Importeur`、法语 `Grossiste`、西语 `Mayorista`、波兰语 `Hurtownia`）。
-2. 优先查阅欧洲企业官网的 `Impressum`、`Mentions légales`、`Aviso Legal`、`Contact` 页面，核对公司法定名称、业务范围与公开采购/销售邮箱。
-3. 剔除纯零售电商、目录聚合站与无关中介，保留有明确仓储/分销信号的 B2B 目标买家。
-
----
-
-## 第 3 天：80 词无垃圾触发词首触开发信模板
-
-**目标**：用纯文本、低摩擦、具象业务场景的 50-125 词短邮件换取真实回复，不带附件、不用短链、不伪造 `Re:`。
-
-**英文首触示例（约 76 词）**：
-- Subject: `Quick question on [Product Category] supply for [Company Name]`
-- Body:
-  Hi [Name],
-  I noticed [Company Name] distributes [Product Line] in [Region].
-  We manufacture [Specific Product] with [Key Cert / Spec, e.g., CE / RoHS / ISO 9001] and low MOQ trial runs for regional wholesalers.
-  Would it make sense to send our 1-page spec sheet and FOB price range for Q2 comparison, or are you all set with current suppliers?
-  Best regards,
-  [Your Name] | [Company]
-
-写完后先贴入 [开发信垃圾词检测](https://buyernova.com/zh/tools/cold-email-deliverability-checker) 自测，确保无 35+ 垃圾触发词。
-
----
-
-## 第 4 天：30 封/天（每周 +10）保守阶梯养号与 5% 硬退信熔断
-
-**目标**：保护自有企业邮域名信誉，杜绝一次性大批量群发导致的进垃圾箱或封号。
-
-| 阶段 | 每日建议上限 | 发送节奏 | 熔断红线 |
-| --- | --- | --- | --- |
-| 第 1 周 | 30 封/天 | 随机间隔 90-180 秒 | 硬退信率 >= 5% 立即暂停 |
-| 第 2 周 | 40 封/天 (+10/周) | 分时段小批次发送 | 复查退信原因并清洗名单 |
-| 第 3 周 | 50 封/天 (+10/周) | 优先跟进已互动线索 | 保持 DMARC 报告零异常 |
-| 第 4 周 | 60 封/天 (+10/周) | 稳定常态节奏 | 维持投诉率 < 0.1% |
-
----
-
-## 第 5 天：A/B/C 选择题微回复跟进与本地 SQLite CRM 沉淀
-
-**目标**：降低买家回复门槛，并把客户资产 100% 留在团队本地。
-
-**第 3-5 天轻跟进示例（A/B/C 选择题）**：
-> Hi [Name], quick check-in on my note below. Which letter fits best right now?
-> A) Send the 1-page spec sheet and price range
-> B) Reach back out next quarter
-> C) Not a fit for [Company Name]
-> Just reply A, B, or C. Thanks!
-
-**本地 SQLite CRM 复盘清单**：
-1. 记录每家买家的国家、语种、MX/Catch-All 状态、首触日期与 A/B/C 回复状态。
-2. 所有客户名单、跟进日志与模板存储在本地 SQLite 数据库，不上传第三方共享云库，避免客户流失。
-3. 下载 BuyerNova 桌面端（免码试搜 3 次）：https://buyernova.com/zh/products/buyer-radar
-"""
-            if zh
-            else """# BuyerNova Free 5-Day B2B Export Outreach & Deliverability Playbook
-
-> Positioning: Local-First B2B Buyer Research & Export CRM
-> Free Toolkit: https://buyernova.com/tools
-> Support: support@buyernova.com
-
----
-
-## Day 1: SPF, DKIM, DMARC & Null MX Pre-Check
-
-**Goal**: Authenticate your sending domain and filter dead or Null MX (RFC 7505) recipient domains before your first send.
-
-1. Use the [SPF & DMARC Record Generator](https://buyernova.com/tools/spf-dmarc-record-generator) to merge your mail providers (Google Workspace, Microsoft 365, Zoho, Tencent Exmail, or Alibaba Mail) while keeping SPF DNS lookups at or below 10 (RFC 7208).
-2. Enable DKIM signing in your mail admin console and publish a monitoring DMARC record: `v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com; pct=100`.
-3. Run the [Domain Email Health Checker](https://buyernova.com/tools/domain-health-checker) and confirm a score of 85+ before outreach.
-4. Run local MX + SMTP RCPT + Catch-All verification on your recipient list and remove Null MX (`0 .`) or invalid addresses.
-
----
-
-## Day 2: 24-Language Buyer & EU Impressum Discovery
-
-**Goal**: Move beyond crowded English queries and find real regional wholesalers, importers, and distributors directly.
-
-1. Combine local-language product keywords with commercial role terms (for example: German `Großhandel` / `Importeur`, French `Grossiste`, Spanish `Mayorista`, Italian `Grossista`, Polish `Hurtownia`).
-2. Inspect official EU legal pages (`Impressum`, `Mentions légales`, `Aviso Legal`, `Contact`) to verify legal company names, distribution scope, and public business contact emails.
-3. Exclude retail-only shops and directory aggregators; prioritize accounts with clear B2B distribution or warehouse signals.
-
----
-
-## Day 3: 80-Word First-Touch Email Without Spam Triggers
-
-**Goal**: Earn replies with a plain-text, 50-125 word email that avoids attachments, URL shorteners, fake `Re:` prefixes, and promotional hype.
-
-**Example First-Touch Draft (~76 words)**:
-- Subject: `Quick question on [Product Category] supply for [Company Name]`
-- Body:
-  Hi [Name],
-  I noticed [Company Name] distributes [Product Line] in [Region].
-  We manufacture [Specific Product] with [Key Cert / Spec, e.g., CE / RoHS / ISO 9001] and flexible trial MOQs for regional wholesalers.
-  Would it help if I sent our 1-page spec sheet and FOB price range for your next supplier review, or are you all set for this quarter?
-  Best regards,
-  [Your Name] | [Company]
-
-Before sending, paste your draft into the [Cold Email Deliverability Checker](https://buyernova.com/tools/cold-email-deliverability-checker) to clear all 35+ spam-trigger phrases.
-
----
-
-## Day 4: Safe 30/day (+10/week) Ramp & 5% Hard-Bounce Guard
-
-**Goal**: Protect your corporate mailbox reputation with a conservative daily schedule and strict bounce protection.
-
-| Week | Daily Cap | Pacing | Safety Stop |
-| --- | --- | --- | --- |
-| Week 1 | 30/day | Staggered intervals (90-180s) | Auto-pause if hard bounces >= 5% |
-| Week 2 | 40/day (+10/week) | Split into morning/afternoon batches | Audit bounces and clean list |
-| Week 3 | 50/day (+10/week) | Prioritize verified & engaged domains | Review DMARC aggregate reports |
-| Week 4 | 60/day (+10/week) | Steady conservative cadence | Keep complaint rate < 0.1% |
-
----
-
-## Day 5: A/B/C Micro-Reply Follow-Up & Local SQLite CRM Logging
-
-**Goal**: Make replying effortless for busy buyers and keep every customer record private on your own machine.
-
-**Day 4-5 Micro-Reply Follow-Up**:
-> Hi [Name], quick check-in on my note below. Which option fits best right now?
-> A) Send the 1-page spec sheet and FOB range
-> B) Follow up next quarter
-> C) Not a fit for [Company Name]
-> A quick letter reply is plenty. Thanks!
-
-**Local SQLite CRM Routine**:
-1. Log each buyer's country, language, MX/Catch-All status, first-touch date, and A/B/C response tag.
-2. Keep all buyer lists, notes, and outreach history inside a local-first SQLite database on your Mac or Windows machine instead of shared cloud lists.
-3. Download BuyerNova Desktop Free (3 Sandbox Searches): https://buyernova.com/products/buyer-radar
-"""
-        )
-        playbook_md_json = json.dumps(playbook_md, ensure_ascii=False)
-        tools_hub_body = f"""
-    <section class="section">
-      <div class="container">
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / {'免费工具' if zh else 'Free Tools'}</p>
-        <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
-          <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线套件 · 无需注册 · 保护外贸发件域名信誉' if zh else 'FREE INTERACTIVE SUITE · ZERO SIGNUP · PROTECT SENDER REPUTATION'}</div>
-          <h1 style="font-size:clamp(30px,4.6vw,48px);line-height:1.12;margin:0 0 14px">{'免费外贸邮箱工具箱：DNS 体检、开发信检测与 SEO/GEO 插件' if zh else 'Free B2B Email Deliverability Tools (DNS & Copy) & SEO/GEO Extension'}</h1>
-          <p style="margin:0;color:var(--muted);font-size:16px">{'免费外贸邮箱工具箱由 BuyerNova 提供，包含 4 款零注册、本地优先的实用工具：按 RFC 7208 生成合规 SPF 与 DMARC 记录、通过 Cloudflare DoH 实时检测发件域名 MX/SPF/DKIM/DMARC 健康度、纯前端排查开发信垃圾触发词，以及已上架 Chrome 与 Edge 官方商店的免费开源 SEO & GEO Auditor 插件与 CLI。' if zh else 'BuyerNova offers Free B2B Email Deliverability Tools (DNS & Copy) built for export teams and indie founders: generate compliant SPF and DMARC DNS records under the RFC 7208 10-lookup limit, run live Cloudflare DoH domain authentication scans, audit cold email copy locally in your browser, and check any webpage with our published Chrome and Edge SEO & GEO Auditor extension and CLI.'}</p>
-          <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">{'作者：Hugo He · 更新日期：Updated ' + LASTMOD_TOKEN + ' · 延伸阅读：' if zh else 'By Hugo He · Updated ' + LASTMOD_TOKEN + ' · Related: '}<a href="{pfx}/glossary">{'外贸送达率与本地 CRM 术语表' if zh else 'Deliverability &amp; Local CRM Glossary'}</a> · <a href="{pfx}/integrations">{'企业邮箱与 7 工具 MCP 集成中心' if zh else 'Mailbox &amp; 7-Tool MCP Integrations'}</a></p>
-        </div>
-
-        <aside class="ext-install-bar" aria-label="{'Chrome 与 Edge 免费插件快速安装栏' if zh else 'Free Chrome and Edge Extension Install Bar'}">
-          <div class="ext-install-copy">
-            <span class="ext-install-kicker">{'🚀 CHROME &amp; EDGE 双商店已上架 · MIT 开源 v3.2.0 · 免费免注册' if zh else '🚀 LIVE ON CHROME &amp; EDGE STORES · MIT v3.2.0 · FREE &amp; ZERO SIGNUP'}</span>
-            <h2>{'一键安装免费 SEO &amp; GEO Auditor 浏览器插件或运行 CLI / MCP' if zh else 'Install the Free SEO &amp; GEO Auditor Extension or Run via CLI / MCP'}</h2>
-            <p>{'100% 本地运行：按 13 项 Google / Bing 官方标准体检任意网页与整站（10–100 页），生成修复代码与 /llms.txt。' if zh else '100% local execution: audit any page or whole site (10-100 pages) against 13 official Google &amp; Microsoft standards with copy-paste fixes and /llms.txt.'}</p>
-          </div>
-          <div class="ext-install-actions">
-            <div class="ext-install-btns">
-              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'安装 Chrome 插件 (免费) →' if zh else 'Add to Chrome (Free) →'}</a>
-              <a class="btn btn-secondary btn-sm" href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'安装 Microsoft Edge 插件 →' if zh else 'Add to Microsoft Edge →'}</a>
-            </div>
-            <div class="ext-install-cli">
-              <span>{'CLI / MCP：' if zh else 'CLI / MCP:'}</span>
-              <code>npx github:Alexanderhe1212/open-backlink-kit</code>
-              <a href="{pfx}/integrations#mcp-server" style="text-decoration:underline">{'7 工具 MCP 说明 →' if zh else '7-Tool MCP Docs →'}</a>
-            </div>
-          </div>
-        </aside>
-
-        <div class="tools-funnel-bar" aria-label="{'外贸发信全链路步骤' if zh else 'Full-funnel deliverability workflow'}">
-          <a class="tools-funnel-item" href="{pfx}/tools/spf-dmarc-record-generator">
-            <span class="tools-funnel-num">{'第 1 步 · 生成配置' if zh else 'STEP 1 · GENERATE'}</span>
-            <strong>{'SPF & DMARC 记录' if zh else 'Build SPF & DMARC'}</strong>
-            <span>{'一键合并多邮箱服务商 →' if zh else 'Merge providers under 10 lookups →'}</span>
-          </a>
-          <a class="tools-funnel-item" href="{pfx}/tools/domain-health-checker">
-            <span class="tools-funnel-num">{'第 2 步 · 实时体检' if zh else 'STEP 2 · VERIFY DNS'}</span>
-            <strong>{'在线 DNS 健康评分' if zh else 'Live DNS Health Scan'}</strong>
-            <span>{'Cloudflare DoH 0-100 评分 →' if zh else 'Live MX, SPF, DMARC & DKIM →'}</span>
-          </a>
-          <a class="tools-funnel-item" href="{pfx}/tools/cold-email-deliverability-checker">
-            <span class="tools-funnel-num">{'第 3 步 · 打磨文案' if zh else 'STEP 3 · AUDIT COPY'}</span>
-            <strong>{'开发信垃圾词检测' if zh else 'Clean Cold Email Copy'}</strong>
-            <span>{'纯前端高亮风险词与短链 →' if zh else '100% local copy & CTA check →'}</span>
-          </a>
-          <a class="tools-funnel-item" href="{pfx}/products/buyer-radar">
-            <span class="tools-funnel-num">{'第 4 步 · 安全发信' if zh else 'STEP 4 · SAFE SEND'}</span>
-            <strong>{'BuyerNova 桌面端' if zh else 'BuyerNova Desktop'}</strong>
-            <span>{'30/day (+10/wk) 免费下载 →' if zh else '30/day (+10/wk) Free Download →'}</span>
-          </a>
-        </div>
-
+        # 8B-TOOLS. One inventory drives the page and its structured data.
+        copy_checker = f"""
         <section class="qec-section" id="email-copy-checker" data-zh="{'1' if zh else '0'}" aria-labelledby="qecTitle">
           <div class="qec-head">
             <div>
-              <span class="card-badge">{'⚡ 1 秒纯前端检测 · 零后端零上传 · 导出 PNG 体检卡' if zh else '⚡ 1-SECOND CLIENT-SIDE CHECKER · ZERO UPLOAD · PNG SCORECARD'}</span>
-              <h2 id="qecTitle">{'外贸开发信垃圾风险与 AI 腔 1 秒体检器' if zh else 'Cold Email Spam-Risk & AI-Slop 1-Second Checker'}</h2>
-              <p>{'直接粘贴外贸开发信主题与正文，100% 浏览器本地实时输出 0-100 送达与真人语气评分：自动排查促销垃圾词与全大写、高频 AI 套话、50-125 词推荐篇幅与低门槛提问 CTA，并支持一键导出高清 PNG 体检评分卡。' if zh else 'Paste your B2B outreach subject and body for an instant 0-100 Deliverability and Human-Tone Score directly in your browser. Checks spam-trigger phrases, ALL CAPS, AI-slop tells, the 50-125 word sweet spot, links, and low-friction CTAs with 1-click PNG scorecard export.'}</p>
+              <span class="card-badge">{'浏览器内文案检查' if zh else 'In-browser text review'}</span>
+              <h2 id="qecTitle">{'检查邮件措辞和篇幅' if zh else 'Review an email draft'}</h2>
+              <p>{'粘贴脱敏文本，检查重复措辞、篇幅和链接。分数用于编辑参考，无法判断实际送达。' if zh else 'Paste a redacted example to check patterns, length and links. Use the score to edit the draft. It cannot predict delivery.'}</p>
             </div>
           </div>
 
@@ -8654,14 +8375,14 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
               </div>
               <div>
                 <label class="qec-label" for="qecBody">{'开发信正文（Body）' if zh else 'Email Body'}</label>
-                <textarea id="qecBody" class="qec-textarea" placeholder="{'在此粘贴英文或双语开发信正文，或点击下方「一键加载示例开发信」立即体验 1 秒评分...' if zh else 'Paste your B2B outreach email body here, or click Load Sample Email below for an instant demo...'}"></textarea>
+                <textarea id="qecBody" class="qec-textarea" placeholder="{'请粘贴脱敏内容' if zh else 'Paste a redacted example'}"></textarea>
               </div>
               <div class="qec-btn-row">
-                <button type="button" class="btn btn-primary btn-sm" id="qecAnalyzeBtn">🔍 {'1 秒检测评分' if zh else 'Analyze Copy'}</button>
+                <button type="button" class="btn btn-primary btn-sm" id="qecAnalyzeBtn">🔍 {'检查文案' if zh else 'Analyze Copy'}</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="qecSampleBtn">🧪 {'一键加载示例开发信' if zh else 'Load Sample Email'}</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="qecCleanBtn">✨ {'加载高分真人范例' if zh else 'Try Clean B2B Draft'}</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="qecCleanBtn">✨ {'加载简短示例' if zh else 'Try Clean B2B Draft'}</button>
               </div>
-              <noscript><p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)">{'当前浏览器未启用 JavaScript。本工具检测规则：避开促销垃圾词与全大写、删除高频 AI 套话、正文控制在 50-125 词、首触不超过 1 条链接并以低门槛提问结尾。' if zh else 'JavaScript is disabled. Core B2B deliverability rules: avoid spam triggers and ALL CAPS, remove AI-slop filler, target 50-125 words, keep links to 1 or fewer, and end with a low-friction question CTA.'}</p></noscript>
+              <noscript><p>{'此检查需要 JavaScript。' if zh else 'This check needs JavaScript.'}</p></noscript>
             </div>
 
             <div class="qec-score-card" aria-live="polite">
@@ -8697,347 +8418,22 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
               </div>
 
               <div class="qec-flags" id="qecFlags">
-                <span class="qec-flag-chip ok">{'点击「一键加载示例开发信」1 秒体验评分与 PNG 报告导出' if zh else 'Click "Load Sample Email" to preview instant scoring & PNG scorecard export'}</span>
+                <span class="qec-flag-chip ok">{'加载示例后可核对规则并导出 PNG' if zh else 'Click "Load Sample Email" to preview instant scoring & PNG scorecard export'}</span>
               </div>
 
               <div class="qec-btn-row">
                 <button type="button" class="btn btn-primary btn-sm" id="qecExportPngBtn">🖼️ {'一键导出 PNG 体检评分卡' if zh else 'Export PNG Scorecard'}</button>
-                <a class="btn btn-secondary btn-sm" href="{pfx}/tools/cold-email-deliverability-checker">{'完整 35+ 规则深度版 →' if zh else 'Full 35+ Rule Analyzer →'}</a>
+                <a class="btn btn-secondary btn-sm" href="{pfx}/tools/cold-email-deliverability-checker">{'打开独立工具 →' if zh else 'Open detailed copy checks →'}</a>
               </div>
               <p class="qec-status" id="qecStatus"></p>
 
-              <div class="qec-cta-strip">
-                <span>{'文案过关后，用 BuyerNova 桌面端本地核验真实买家邮箱并按 30/day (+10/week) 安全发信。' if zh else 'Copy looks clean? Verify buyer mailboxes locally and send safely at 30/day (+10/week) with BuyerNova.'}</span>
-                <a class="btn btn-secondary btn-sm" href="{pfx}/activate?plan=trial">{'⚡ ¥39 / $9 24h 体验卡 →' if zh else '⚡ $9 / ¥39 24-Hour Pass →'}</a>
-              </div>
             </div>
           </div>
-        </section>
-
-        <div class="tools-hub-grid">
-          <article class="tool-hub-card">
-            <div>
-              <span class="tool-hub-step">🛡️ {'工具 1 · 实时 DNS 检测' if zh else 'TOOL 1 · LIVE DNS CHECK'}</span>
-              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'域名邮箱健康与 SPF/DKIM/DMARC 体检' if zh else 'Domain Email Health & SPF/DKIM/DMARC Checker'}</h2>
-              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'通过 Cloudflare DNS-over-HTTPS 实时查询您的发件域名，3 秒输出 0-100 送达就绪评分、可复制 DNS 修复代码，以及 30 封/天保守养号计算器。' if zh else 'Run a live Cloudflare DNS-over-HTTPS scan on your sending domain for a transparent 0-100 deliverability score, copy-paste DNS fixes, and a 30/day (+10/week) ramp-up calculator.'}</p>
-              <ul class="tool-hub-list">
-                <li>{'并行检测 MX、SPF、DMARC 与 7 个常见 DKIM 选择器' if zh else 'Checks MX, SPF, DMARC & 7 common DKIM selectors'}</li>
-                <li>{'内置 30 封/天（每周 +10）与 5% 硬退信熔断排期表' if zh else 'Built-in 30/day (+10/week) & 5% bounce stop planner'}</li>
-                <li>{'一键复制体检摘要与推荐 DNS 记录' if zh else 'Copy-paste fix snippets & shareable score summary'}</li>
-              </ul>
-            </div>
-            <div>
-              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/domain-health-checker">{'立即体检发件域名 →' if zh else 'Run Live DNS Check →'}</a>
-            </div>
-          </article>
-
-          <article class="tool-hub-card">
-            <div>
-              <span class="tool-hub-step">✍️ {'工具 2 · 纯前端文案体检' if zh else 'TOOL 2 · 100% CLIENT-SIDE'}</span>
-              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'B2B 外贸开发信送达率与垃圾词检测' if zh else 'B2B Cold Email Deliverability & Spam-Trigger Checker'}</h2>
-              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'粘贴开发信主题行与正文，100% 浏览器本地按 5 项透明规则即时打分，自动标红促销垃圾词、伪造 Re:/Fwd:、短链与附件风险。' if zh else 'Paste your subject line and body for an instant 0-100 Deliverability and Reply-Readiness Score across 5 transparent rules with highlighted spam triggers and zero data upload.'}</p>
-              <ul class="tool-hub-list">
-                <li>{'实时标红 35+ 英文高风险垃圾触发词与短链接' if zh else 'Highlights 35+ spam phrases, URL shorteners & ALL CAPS'}</li>
-                <li>{'自动检查 50-125 词黄金篇幅与低门槛回复 CTA' if zh else 'Checks 50-125 word target length & low-friction CTA'}</li>
-                <li>{'内置高风险推销模板 vs 高回复精准外贸模板对比' if zh else 'One-click Risky vs Clean B2B export draft presets'}</li>
-              </ul>
-            </div>
-            <div>
-              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/cold-email-deliverability-checker">{'立即检测开发信文案 →' if zh else 'Audit Email Copy Free →'}</a>
-            </div>
-          </article>
-
-          <article class="tool-hub-card">
-            <div>
-              <span class="tool-hub-step">⚙️ {'工具 3 · DNS 记录生成' if zh else 'TOOL 3 · INSTANT GENERATOR'}</span>
-              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'SPF & DMARC DNS 记录生成器' if zh else 'SPF & DMARC DNS Record Generator'}</h2>
-              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'勾选腾讯企业邮、阿里企业邮、Google Workspace、Microsoft 365、Zoho 或飞书邮箱，即时生成标准 TXT 记录并预警 RFC 7208 10 次查询上限。' if zh else 'Select Tencent Exmail, Alibaba Mail, Google Workspace, Microsoft 365, Zoho, or Feishu to instantly build copy-paste SPF & DMARC TXT records with RFC 7208 lookup warnings.'}</p>
-              <ul class="tool-hub-list">
-                <li>{'支持多邮箱服务商合并 + 自定义 include 与 IPv4' if zh else 'Multi-provider merge + custom include & IPv4/CIDR'}</li>
-                <li>{'实时计算 SPF DNS 查询次数并预警 10 次硬上限' if zh else 'Live RFC 7208 10-lookup meter prevents PermError'}</li>
-                <li>{'附 Cloudflare / 腾讯云 DNSPod / 阿里云配置清单' if zh else 'Includes Cloudflare, DNSPod & Aliyun setup checklist'}</li>
-              </ul>
-            </div>
-            <div>
-              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/spf-dmarc-record-generator">{'立即生成 SPF & DMARC →' if zh else 'Generate SPF & DMARC →'}</a>
-            </div>
-          </article>
-
-          <article class="tool-hub-card">
-            <div>
-              <span class="tool-hub-step">📈 {'工具 4 · 6 周安全养号排期' if zh else 'TOOL 4 · 6-WEEK RAMP PLANNER'}</span>
-              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'B2B 开发信安全养号排期计算器' if zh else 'B2B Cold Email Safe Ramp-Up Calculator'}</h2>
-              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'输入 1-10 个企业邮箱、单箱起步上限（默认 30 封/天）、每周增量（+10 封）与目标上限（100-150 封/天），自动生成 6 周发信排期表与 <=3% 恢复 / <=5% 硬退信熔断红线。' if zh else 'Enter 1 to 10 corporate mailboxes, starting daily cap (default 30/day), weekly increment (+10/week), and ceiling (100-150/day) for a 6-week schedule with <=3% recovery and <=5% bounce pause guardrails.'}</p>
-              <ul class="tool-hub-list">
-                <li>{'实时计算 6 周每周发信上限与累计安全外发总量' if zh else 'Live 6-week daily caps &amp; cumulative safe volume'}</li>
-                <li>{'明确标出 <=3% 恢复线与 <=5% 硬退信暂停熔断封数' if zh else 'Weekly <=3% recovery &amp; <=5% hard-bounce pause caps'}</li>
-                <li>{'一键复制 Markdown 排期表，零登录纯前端本地计算' if zh else '1-click Markdown schedule copy, 100% browser local'}</li>
-              </ul>
-            </div>
-            <div>
-              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/ramp-up-calculator">{'打开安全养号计算器 →' if zh else 'Open Safe Ramp-Up Calculator →'}</a>
-            </div>
-          </article>
-
-          <article class="tool-hub-card">
-            <div>
-              <span class="tool-hub-step">🚢 {'工具 5 · INCOTERMS 2020 报价核算' if zh else 'TOOL 5 · INCOTERMS 2020 QUOTE CALC'}</span>
-              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'外贸 FOB / CIF / EXW 报价与毛利计算器' if zh else 'FOB / CIF / EXW Export Quote &amp; Margin Calculator'}</h2>
-              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'输入工厂 EXW 成本、订单数量、中国港杂拖车费、国际海/空运费、110% 投保加成海运险、USD/CNY 汇率与目标毛利率，实时输出 EXW/FOB/CIF 单价、总价与毛利，一键复制给买家。' if zh else 'Enter unit EXW factory cost, quantity, China local port/trucking fees, ocean/air freight, marine insurance (110% CIF rule), USD/CNY rate, and target gross margin for instant EXW/FOB/CIF unit &amp; total quotes.'}</p>
-              <ul class="tool-hub-list">
-                <li>{'按国际惯例 110% CIF 投保加成自动反算海运保险与到岸价' if zh else 'Applies standard 110% CIF marine insurance rule automatically'}</li>
-                <li>{'同步换算 USD/CNY 毛利润与 FOB/CIF 净毛利率对比' if zh else 'Instant USD/CNY gross profit plus FOB vs CIF margin view'}</li>
-                <li>{'100% 浏览器本地计算，支持一键复制完整报价单明细' if zh else '100% client-side with 1-click copy quote breakdown'}</li>
-              </ul>
-            </div>
-            <div>
-              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/export-quote-fob-cif-calculator">{'打开 FOB/CIF 报价计算器 →' if zh else 'Open FOB/CIF Quote Calculator →'}</a>
-            </div>
-          </article>
-
-          <article class="tool-hub-card">
-            <div>
-              <span class="tool-hub-step">🌍 {'工具 6 · 跨时区发信排期' if zh else 'TOOL 6 · GLOBAL SEND-TIME PLANNER'}</span>
-              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'外贸开发信跨时区发送时间排期计算器' if zh else 'Global B2B Cold Email Send-Time &amp; Timezone Planner'}</h2>
-              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'选择发件方时区（默认中国 UTC+8）与全球 10 大买家市场，将买家当地 08:30-17:30 工作日窗口实时换算为您的本地发送时段，标出周二至周四上午黄金重叠与周五下午/周末预警。' if zh else 'Pick your exporter timezone (default China UTC+8) and up to 10 target buyer regions to convert 08:30-17:30 buyer business hours into exact local send slots with Tue-Thu morning highlights and weekend guardrails.'}</p>
-              <ul class="tool-hub-list">
-                <li>{'覆盖欧美、DACH、法国、UAE/沙特、日韩、巴西、墨西哥与澳洲' if zh else 'Covers US East/West, UK, DACH, France, UAE/Saudi, JP/KR, BR, MX &amp; AU'}</li>
-                <li>{'高亮周二至周四 08:30-10:30 买家晨间黄金到达窗口与周末避坑提示' if zh else 'Highlights Tue-Thu 08:30-10:30 morning arrival &amp; Friday PM warnings'}</li>
-                <li>{'100% 浏览器本地计算，支持一键复制完整跨时区发信排期表' if zh else '100% client-side with 1-click Copy Send Schedule button'}</li>
-              </ul>
-            </div>
-            <div>
-              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/send-time-window-planner">{'打开跨时区发信排期工具 →' if zh else 'Open Send-Time Planner →'}</a>
-            </div>
-          </article>
-
-          <article class="tool-hub-card">
-            <div>
-              <span class="tool-hub-step">📦 {'工具 7 · 集装箱 CBM 与拼箱整柜' if zh else 'TOOL 7 · CONTAINER CBM &amp; LCL/FCL'}</span>
-              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'外贸集装箱 CBM 体积与 LCL vs FCL 装柜测算器' if zh else 'Export Container CBM &amp; LCL vs FCL Load Calculator'}</h2>
-              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'输入出口外箱长宽高（cm）、单箱毛重（kg）、总箱数与 LCL/20GP/40HQ 运价，实时核算单箱与总体积 CBM、20GP/40GP/40HQ 装柜率及 LCL 拼箱与 FCL 整柜盈亏平衡点。' if zh else 'Enter export carton L x W x H (cm), gross weight per carton (kg), carton quantity, and LCL/20GP/40HQ freight quotes to compute total CBM, container fill rates, and LCL vs FCL break-even savings.'}</p>
-              <ul class="tool-hub-list">
-                <li>{'覆盖 20GP（28 CBM）、40GP（58 CBM）与 40HQ（68 CBM）ISO 668 实装标准' if zh else 'Maps usable volume &amp; payload across 20GP (28 CBM), 40GP (58 CBM) &amp; 40HQ (68 CBM)'}</li>
-                <li>{'自动输出 LCL 拼箱 vs FCL 整柜成本盈亏结论与具体节省美元数' if zh else 'Live LCL vs FCL Cost Break-Even Verdict with exact dollar savings'}</li>
-                <li>{'100% 浏览器本地计算，支持 4 套外贸货类预设与一键复制装箱摘要' if zh else '100% client-side with 4 cargo presets &amp; 1-click Copy Packing Summary'}</li>
-              </ul>
-            </div>
-            <div>
-              <a class="btn btn-primary" style="width:100%;justify-content:center" href="{pfx}/tools/container-cbm-load-calculator">{'打开集装箱 CBM 测算器 →' if zh else 'Open Container CBM Calculator →'}</a>
-            </div>
-          </article>
-
-          <article class="tool-hub-card">
-            <div>
-              <span class="tool-hub-step">🚀 {'开源插件 8 · Chrome & Edge 双商店已上架' if zh else 'OPEN SOURCE 8 · LIVE ON CHROME & EDGE STORES'}</span>
-              <h2 style="margin:12px 0 8px;font-size:21px;line-height:1.28">{'SEO & GEO 一键体检与整站 AI 增长插件 (v3.3)' if zh else 'SEO & GEO Auditor & Whole-Site AI Growth Kit (v3.3)'}</h2>
-              <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">{'MIT 开源零依赖工具包：支持 Chrome / Edge 官方商店插件（EN/中文双语）、SKILL.md、npx 命令行与 MCP Server。按 Google/Bing 官方 13 项标准体检单页或整站（10-100 页），直接展开修复代码并导出 30 天 AI 增长方案。' if zh else 'Zero-dependency MIT toolkit spanning the official Chrome Web Store & Microsoft Edge Add-ons extension (EN/ZH), SKILL.md, npx CLI, and stdio MCP Server. Audits single pages or whole sites (10-100 pages) against 13 official Google & Microsoft standards with copy-paste fixes and a 30-day AI growth plan.'}</p>
-              <ul class="tool-hub-list">
-                <li>{'13 项 Google/微软官方 SEO & GEO 体检 + 每项标红直接展开修复代码' if zh else '13-point official Google & Microsoft SEO/GEO audit with inline Fix Code drawer'}</li>
-                <li>{'一键整站 5 维扫描（支持自选 10/25/50/100 页）+ /llms.txt 自动生成' if zh else '1-click whole-site 5-dimension scan (10/25/50/100 pages) + /llms.txt generator'}</li>
-                <li>{'100% 本地运行零上传，含整改前后分数对比与 30 天 AI 增长方案' if zh else '100% local execution, zero telemetry, Before/After tracking & 30d AI plan'}</li>
-              </ul>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:8px">
-              <a class="btn btn-primary" style="width:100%;justify-content:center" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'免费安装 Chrome 官方插件 →' if zh else 'Add to Chrome (Free) →'}</a>
-              <div style="display:flex;justify-content:center;gap:14px;font-size:13px">
-                <a style="color:var(--muted);text-decoration:underline" href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店安装 ↗' if zh else 'Edge Add-ons ↗'}</a>
-                <a style="color:var(--muted);text-decoration:underline" href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'GitHub 源码 / CLI / MCP ↗' if zh else 'GitHub / CLI / MCP ↗'}</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <section class="card" id="free-to-pro-ecosystem-bridge" aria-labelledby="ecosystemBridgeTitle" style="margin:24px 0;border:1.5px solid rgba(37,99,235,0.28);background:linear-gradient(135deg,rgba(37,99,235,0.05),rgba(16,185,129,0.05));padding:22px">
-          <span class="card-badge">{'🌉 免费到专业版生态桥接 · OPEN-BACKLINK-KIT → BUYERNOVA PRO' if zh else '🌉 FREE-TO-PRO ECOSYSTEM BRIDGE · OPEN-BACKLINK-KIT TO BUYERNOVA PRO'}</span>
-          <h2 id="ecosystemBridgeTitle" style="margin:10px 0 8px;font-size:22px;line-height:1.28">{'从开源免费体检插件与 AI Agent MCP，无缝升级到 BuyerNova 桌面专业版工作流' if zh else 'From Free Chrome/Edge Extension &amp; AI Agent MCP to BuyerNova Desktop Pro'}</h2>
-          <p style="margin:0 0 16px;color:var(--ink-2);font-size:14.5px;line-height:1.62">{'BuyerNova 免费生态按「开源自检 → AI 编程助手自动修复 → 桌面端 B2B 买家开发与本地 CRM」三段衔接，全程 100% 本地优先、零云端锁定：' if zh else 'The BuyerNova ecosystem connects free open-source site auditing, AI agent automation, and local-first B2B buyer research in three clean steps with 0 cloud lock-in:'}</p>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:16px">
-            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)">
-              <div style="font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px">01 · {'免费浏览器插件 (MIT 开源)' if zh else 'FREE CHROME / EDGE EXTENSION'}</div>
-              <h3 style="margin:0 0 6px;font-size:16px">{'open-backlink-kit v3.3 体检插件' if zh else 'open-backlink-kit v3.3 Extension'}</h3>
-              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.55">{'在 Chrome / Edge 中 1 秒运行 13 项零 JS SEO 与 GEO 体检，对比原始 HTML 与渲染 DOM，直接展开修复代码与 30 天 AI 增长计划。' if zh else 'Run 13-point zero-JS SEO &amp; GEO audits directly in Chrome or Edge, compare raw HTML vs rendered DOM, and copy inline fix snippets.'}</p>
-            </div>
-            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)">
-              <div style="font-size:11.5px;font-weight:700;color:#2563eb;margin-bottom:4px">02 · {'AI AGENT 技能与 MCP 就绪' if zh else 'SKILL.MD &amp; MCP READINESS'}</div>
-              <h3 style="margin:0 0 6px;font-size:16px">{'SKILL.md + 1 行 npx + 7 工具 MCP' if zh else 'SKILL.md + 1-Line npx + 7-Tool MCP'}</h3>
-              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.55">{'内置标准 <code>SKILL.md</code> 与 <code>server.json</code>，一条 <code>npx -y open-backlink-kit</code> 即可接入 Claude Code、Cursor 与 Antigravity 自动审计与白帽外链治理。' if zh else 'Ships with standard <code>SKILL.md</code> and <code>server.json</code> so Claude Code, Cursor, and Antigravity connect via <code>npx -y open-backlink-kit</code> in one line.'}</p>
-            </div>
-            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)">
-              <div style="font-size:11.5px;font-weight:700;color:#047857;margin-bottom:4px">03 · {'BUYERNOVA 桌面端 PRO 工作流' if zh else 'BUYERNOVA DESKTOP PRO WORKFLOW'}</div>
-              <h3 style="margin:0 0 6px;font-size:16px">{'本地优先买家研究与出口 CRM' if zh else 'Local-First Buyer Research &amp; CRM'}</h3>
-              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.55">{'官网与域名体检达标后，直接在 BuyerNova 桌面端开展 24 语种买家研究、本机 MX/SMTP 核验、30/day (+10/week) 升温与 5% 硬退信熔断，100% 本地 SQLite 归档。' if zh else 'Once your site and DNS pass, run 24-language buyer research, local MX/SMTP checks, 30/day (+10/week) corporate SMTP ramp, and 5% hard-bounce auto-pause in local SQLite.'}</p>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-secondary btn-sm" href="https://github.com/Alexanderhe1212/open-backlink-kit/blob/main/SKILL.md" target="_blank" rel="noopener">📄 {'查看 SKILL.md 与 MCP 接入指南 ↗' if zh else 'Read SKILL.md &amp; MCP Quick Start ↗'}</a>
-            <a class="btn btn-secondary btn-sm" href="{pfx}/integrations#mcp-server">🔌 {'查看本地 MCP 集成配置 →' if zh else 'View Local MCP Setup →'}</a>
-            <a class="btn btn-primary btn-sm" href="{pfx}/download">⬇️ {'升级至 BuyerNova 桌面端（免码试搜 3 次）→' if zh else 'Upgrade to BuyerNova Desktop (3 Free Searches) →'}</a>
-          </div>
-        </section>
-
-        <aside class="card" id="next-step-crm-strip" aria-label="{'从免费自检升级到本地外贸 CRM' if zh else 'Next step from free checks to local-first export CRM'}" style="margin:24px 0;border:1px solid rgba(10,123,104,0.32);background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(15,23,42,0.02))">
-          <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
-            <div style="flex:1 1 300px;min-width:0">
-              <span class="card-badge">{'🚀 下一步：把免费自检接上本地外贸 CRM' if zh else '🚀 NEXT STEP · FROM FREE CHECKS TO LOCAL-FIRST CRM'}</span>
-              <h2 style="margin:10px 0 8px;font-size:21px;line-height:1.28">{'域名与文案体检通过后，直接在本机跑通 24 语种买家研究与保守升温外联' if zh else 'Domain and copy clean? Run 24-language buyer research &amp; safe 30/day outreach locally.'}</h2>
-              <p style="margin:0;color:var(--ink-2);font-size:14px;line-height:1.62">{'免费浏览器工具帮您守住 DNS 与文案底线；BuyerNova 桌面端则在同一台 Mac/Windows 电脑上完成买家官网研究、本机 MX/SMTP 核验、30 封/天（每周 +10）升温发信与 5% 硬退信暂停。全部客户档案 100% 存于本机 SQLite 零云端上传，新机免注册试搜 3 次，24h 体验卡仅 ¥39（$9，48h 内升年卡全额抵扣）<!-- kb:BN-F-0014 BN-F-0019 -->。' if zh else 'Free browser checks keep your DNS and copy clean. BuyerNova Desktop brings 24-language buyer discovery, local MX/SMTP verification, and 30/day (+10/week) outreach with 5% hard-bounce auto-pause onto your own Mac or Windows PC. 100% local SQLite privacy, 3 free no-key sandbox searches, or a $9 24-hour Sprint Pass credited in full within 48h<!-- kb:BN-F-0014 BN-F-0019 -->.'}</p>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:0 1 auto">
-              <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载（试搜 3 次）→' if zh else 'Download Free (3 Searches) →'}</a>
-              <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看 ¥39 体验卡与年卡 →' if zh else 'See $9 Trial &amp; $199/yr Pro →'}</a>
-            </div>
-          </div>
-        </aside>
-
-        <div class="card" style="margin:24px 0">
-          <span class="card-badge">{'📊 免费工具能力对照表 · 零注册零数据上传' if zh else '📊 FREE TOOLKIT MATRIX · ZERO SIGNUP & LOCAL-FIRST'}</span>
-          <h2 style="margin:10px 0 12px;font-size:22px">{'8 款免费外贸工具适用场景与核心输出一览' if zh else 'Quick Comparison: Which Free Tool to Run First'}</h2>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>{'免费工具' if zh else 'Free Tool'}</th>
-                  <th>{'解决的核心问题' if zh else 'Primary Problem Solved'}</th>
-                  <th>{'运行方式与隐私' if zh else 'Execution & Privacy'}</th>
-                  <th>{'直接交付输出' if zh else 'Actionable Output'}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><strong><a href="{pfx}/tools/spf-dmarc-record-generator">{'SPF & DMARC 记录生成器' if zh else 'SPF & DMARC Record Generator'}</a></strong></td><td>{'合并多邮箱服务商并防止超过 RFC 7208 的 10 次查询上限' if zh else 'Merge mail providers without breaking the RFC 7208 10-lookup cap'}</td><td>{'100% 浏览器本地计算' if zh else '100% browser local'}</td><td>{'可复制 TXT 记录 + 域名后台配置清单' if zh else 'Copy-paste TXT records + DNS checklist'}</td></tr>
-                <tr><td><strong><a href="{pfx}/tools/domain-health-checker">{'域名邮箱健康体检' if zh else 'Domain Email Health Checker'}</a></strong></td><td>{'核验 MX、SPF、DKIM 与 DMARC 是否就绪，降低进垃圾箱风险' if zh else 'Verify live MX, SPF, DKIM, and DMARC before cold outreach'}</td><td>{'Cloudflare DoH 实时只读查询' if zh else 'Live read-only Cloudflare DoH'}</td><td>{'0-100 评分 + 30/天 (+10/周) 养号表' if zh else '0-100 score + 30/day (+10/wk) ramp plan'}</td></tr>
-                <tr><td><strong><a href="{pfx}/tools/cold-email-deliverability-checker">{'开发信垃圾词检测' if zh else 'Cold Email Copy Checker'}</a></strong></td><td>{'排查 35+ 垃圾触发词、伪造 Re:、短链与过长篇幅' if zh else 'Catch 35+ spam phrases, fake Re:, short links, and bloated drafts'}</td><td>{'100% 浏览器本地，零上传' if zh else '100% client-side, zero upload'}</td><td>{'风险高亮 + 50-125 词精简建议' if zh else 'Inline risk highlights + length guidance'}</td></tr>
-                <tr><td><strong><a href="{pfx}/tools/ramp-up-calculator">{'安全养号排期计算器' if zh else 'Safe Ramp-Up Calculator'}</a></strong></td><td>{'为 1-10 个企业邮箱规划 6 周 30/天 (+10/周) 爬坡节奏与退信止损线' if zh else 'Plan 6-week 30/day (+10/wk) warm-up caps across 1-10 mailboxes'}</td><td>{'100% 浏览器本地，零登录' if zh else '100% client-side, zero login'}</td><td>{'6 周排期表 + 累计量 + <=3%/<=5% 熔断值' if zh else '6-week table + cumulative volume + <=3%/<=5% caps'}</td></tr>
-                <tr><td><strong><a href="{pfx}/tools/export-quote-fob-cif-calculator">{'FOB / CIF / EXW 报价计算器' if zh else 'FOB / CIF / EXW Quote Calculator'}</a></strong></td><td>{'核算外贸工厂 EXW/FOB/CIF 单价、110% 海运险、汇率换算与落地毛利' if zh else 'Calculate EXW, FOB &amp; CIF unit/total prices, 110% marine insurance &amp; margin'}</td><td>{'100% 浏览器本地，零登录' if zh else '100% client-side, zero login'}</td><td>{'EXW/FOB/CIF 报价单 + 一键复制明细' if zh else 'EXW/FOB/CIF breakdown + 1-click quote copy'}</td></tr>
-                <tr><td><strong><a href="{pfx}/tools/send-time-window-planner">{'跨时区发送时间排期计算器' if zh else 'Global Send-Time &amp; Timezone Planner'}</a></strong></td><td>{'将全球 10 大市场 08:30-17:30 买家工作时间换算为发件方本地发送窗口' if zh else 'Convert 08:30-17:30 buyer hours across 10 global regions into local send windows'}</td><td>{'100% 浏览器本地，零登录' if zh else '100% client-side, zero login'}</td><td>{'本地发信窗口表 + 周二至周四晨间黄金段 + 一键复制' if zh else 'Local send windows + Tue-Thu morning slots + 1-click copy'}</td></tr>
-                <tr><td><strong><a href="{pfx}/tools/container-cbm-load-calculator">{'集装箱 CBM 与拼箱整柜测算器' if zh else 'Container CBM &amp; LCL vs FCL Calculator'}</a></strong></td><td>{'计算出口外箱总体积 CBM、毛重、20GP/40GP/40HQ 装柜率与 LCL/FCL 成本盈亏点' if zh else 'Compute carton CBM, gross weight, 20GP/40GP/40HQ fill %, and LCL vs FCL break-even'}</td><td>{'100% 浏览器本地，零登录' if zh else '100% client-side, zero login'}</td><td>{'装柜率 + LCL/FCL 省钱结论 + 一键复制装箱摘要' if zh else 'Container fill % + LCL/FCL verdict + 1-click packing summary'}</td></tr>
-                <tr><td><strong><a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">{'SEO & GEO 一键体检插件' if zh else 'SEO & GEO One-Click Auditor'}</a></strong></td><td>{'排查官网零 JS 可读性、Schema/表格缺失与 AI 抓取机器人拦截' if zh else 'Detect CSR/JS invisibility, missing Schema/tables & blocked AI bots'}</td><td>{'本地 Chrome 扩展 / npx / MCP' if zh else 'Local Chrome Ext / npx / MCP'}</td><td>{'代码补丁 + AI 提示词 + 30 天增长方案' if zh else 'Fix snippets + AI prompt + 30d plan'}</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <figure style="margin:20px 0 0;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">
-            <svg viewBox="0 0 820 118" width="100%" height="auto" role="img" aria-label="{'BuyerNova 免费工具 4 步送达率与 SEO/GEO 闭环流程图' if zh else 'Diagram of the 4-step BuyerNova free deliverability and SEO/GEO workflow'}">
-              <rect x="10" y="14" width="186" height="90" rx="10" fill="#f0fdf4" stroke="#0a7b68" stroke-width="1.5"/>
-              <text x="103" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. SPF &amp; DMARC</text>
-              <text x="103" y="68" text-anchor="middle" font-size="11" fill="#475569">RFC 7208 &lt;=10 lookups</text>
-              <text x="103" y="86" text-anchor="middle" font-size="10.5" fill="#0a7b68">100% browser local</text>
-              <rect x="214" y="14" width="186" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-              <text x="307" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. Live DNS Scan</text>
-              <text x="307" y="68" text-anchor="middle" font-size="11" fill="#475569">Cloudflare DoH 0-100</text>
-              <text x="307" y="86" text-anchor="middle" font-size="10.5" fill="#1d4ed8">MX, SPF, DKIM, DMARC</text>
-              <rect x="418" y="14" width="186" height="90" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-              <text x="511" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. Copy Auditor</text>
-              <text x="511" y="68" text-anchor="middle" font-size="11" fill="#475569">50-125 words &amp; spam check</text>
-              <text x="511" y="86" text-anchor="middle" font-size="10.5" fill="#b45309">1-click PNG scorecard</text>
-              <rect x="622" y="14" width="188" height="90" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
-              <text x="716" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. Chrome/Edge &amp; MCP</text>
-              <text x="716" y="68" text-anchor="middle" font-size="11" fill="#475569">open-backlink-kit v3.3.0</text>
-              <text x="716" y="86" text-anchor="middle" font-size="10.5" fill="#334155">13-point SEO &amp; GEO</text>
-            </svg>
-            <figcaption style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center">{'图示：从 DNS 认证、实时体检、开发信去风险到 Chrome/Edge 插件与 MCP 审计的 4 步免费闭环。' if zh else 'Figure: Four-step local-first workflow from SPF/DMARC setup and live DoH verification to copy auditing and the Chrome/Edge &amp; MCP toolkit.'}</figcaption>
-          </figure>
-        </div>
-
-        <section style="margin:26px 0">
-          <h2>{'免费工具箱常见问题 (FAQ)' if zh else 'Free Tools Frequently Asked Questions'}</h2>
-          <div class="faq-list">
-            <details open>
-              <summary>{'这些免费外贸邮箱与 SEO/GEO 工具需要注册账号或上传客户数据吗？' if zh else 'Do these free deliverability and SEO/GEO tools require an account or upload my data?'}</summary>
-              <p>{'不需要。开发信检测、SPF/DMARC 生成与 Chrome/Edge 插件均在浏览器本地运行；域名健康体检仅通过 Cloudflare 只读 DNS-over-HTTPS 查询公开 DNS 记录，零账号、零名单上传。' if zh else 'No. The copy checker, SPF/DMARC generator, and Chrome/Edge extension execute 100% locally in your browser, and the domain health checker uses read-only Cloudflare DNS-over-HTTPS queries with zero signup or storage.'}</p>
-            </details>
-            <details>
-              <summary>{'Chrome / Edge 插件和 npx MCP 命令行工具功能一样吗？' if zh else 'How do the Chrome/Edge extension and the npx MCP CLI relate?'}</summary>
-              <p>{'两者同源于 MIT 开源仓库 open-backlink-kit v3.3.0：浏览器插件适合 1 秒可视化体检单页或整站（10-100 页），而 <code>npx -y open-backlink-kit</code>、<code>SKILL.md</code> 与 7 工具 MCP Server 适合接入 Claude Code、Cursor 与 Antigravity 自动审计。详见 <a href="/zh/integrations#mcp-server">集成中心</a>。' if zh else 'Both ship from the same MIT repository (open-backlink-kit v3.3.0). The Chrome and Edge extensions run visual 1-click page and whole-site audits, while <code>npx -y open-backlink-kit</code>, <code>SKILL.md</code>, and the 7-tool MCP Server connect Claude Code, Cursor, and Antigravity. See our <a href="/integrations#mcp-server">Integrations Hub</a>.'}</p>
-            </details>
-            <details>
-              <summary>{'SPF、DMARC、Null MX 与 Catch-All 等术语在哪里可以系统查阅？' if zh else 'Where can I look up RFC terms like SPF 10-lookup limit, Null MX, or Catch-All?'}</summary>
-              <p>{'您可以直接查阅 <a href="/zh/glossary">BuyerNova 外贸送达率与本地 CRM 术语表</a>，每条定义均附对应 IETF RFC 标准链接与工程阈值。' if zh else 'Visit the <a href="/glossary">BuyerNova B2B Deliverability &amp; Local CRM Glossary</a> for concise definitions mapped to IETF RFCs and engineering thresholds.'}</p>
-            </details>
-          </div>
-        </section>
-
-        <section class="eec-playbook-card" id="export-outreach-playbook" aria-labelledby="eecPlaybookTitle">
-          <div class="eec-playbook-head">
-            <div style="max-width:820px">
-              <span class="card-badge">{'📘 免费 5 天实战手册 · 一键下载 MARKDOWN · 零注册零后端' if zh else '📘 FREE 5-DAY PLAYBOOK · 1-CLICK MARKDOWN · ZERO SIGNUP'}</span>
-              <h2 id="eecPlaybookTitle" style="margin:10px 0 8px;font-size:24px;line-height:1.25">{'免费 5 天 B2B 外贸开发信与送达率实战手册' if zh else 'Free 5-Day B2B Export Outreach & Deliverability Playbook'}</h2>
-              <p style="margin:0;color:var(--ink-2);font-size:15px;line-height:1.6">{'专为从 Chrome/Edge 插件与免费工具到访的外贸工厂、出口业务员与独立开发者整理。每天 15 分钟，按 5 步跑通企业邮认证、24 语种买家研究、80 词无垃圾词首触、30/day (+10/week) 安全爬坡与本地 SQLite CRM 沉淀。' if zh else 'Built for export teams and founders arriving from our Chrome/Edge extension and free tools. Spend 15 minutes a day across 5 practical lessons covering DNS authentication, 24-language buyer research, 80-word clean copy, safe 30/day (+10/week) ramp-up, and local SQLite CRM logging.'}</p>
-            </div>
-          </div>
-          <div class="eec-day-grid">
-            <article class="eec-day-item">
-              <span class="eec-day-tag">{'DAY 1 · 域名与退信底线' if zh else 'DAY 1 · DNS PRE-CHECK'}</span>
-              <h3>{'SPF / DKIM / DMARC 与 Null MX 自检' if zh else 'SPF/DKIM/DMARC & Null MX Pre-Check'}</h3>
-              <p>{'合并服务商控制在 10 次查询以内，发前剔除空 MX 死域名。' if zh else 'Stay under the RFC 7208 10-lookup cap and filter Null MX dead domains before sending.'}</p>
-            </article>
-            <article class="eec-day-item">
-              <span class="eec-day-tag">{'DAY 2 · 小语种买家研究' if zh else 'DAY 2 · BUYER RESEARCH'}</span>
-              <h3>{'24 语种买家与欧洲 Impressum 挖掘' if zh else '24-Language Buyer & EU Impressum Discovery'}</h3>
-              <p>{'用当地商业角色词定位真实进口商，通过法定 Impressum 核验公开采购邮箱。' if zh else 'Search native-language wholesaler terms and verify public contacts via EU Impressum pages.'}</p>
-            </article>
-            <article class="eec-day-item">
-              <span class="eec-day-tag">{'DAY 3 · 高回复首触文案' if zh else 'DAY 3 · CLEAN COPY'}</span>
-              <h3>{'80 词无垃圾触发词首触开发信' if zh else '80-Word First-Touch Email Without Spam Triggers'}</h3>
-              <p>{'纯文本低摩擦首触模板，避开 35+ 垃圾词、短链与附件，直指规格与试单场景。' if zh else 'Plain-text, low-friction opener free of 35+ spam phrases, URL shorteners, and attachments.'}</p>
-            </article>
-            <article class="eec-day-item">
-              <span class="eec-day-tag">{'DAY 4 · 安全养号节奏' if zh else 'DAY 4 · SAFE RAMP-UP'}</span>
-              <h3>{'30/day (+10/week) 爬坡与 5% 退信熔断' if zh else 'Safe 30/day (+10/week) Ramp & 5% Hard-Bounce Guard'}</h3>
-              <p>{'用自有企业邮稳步阶梯提量，硬退信达 5% 自动暂停，守住发件域名信誉。' if zh else 'Scale gradually from your own corporate mailbox and auto-pause at 5% hard bounces.'}</p>
-            </article>
-            <article class="eec-day-item">
-              <span class="eec-day-tag">{'DAY 5 · 跟进与私有沉淀' if zh else 'DAY 5 · FOLLOW-UP & CRM'}</span>
-              <h3>{'A/B/C 微回复跟进与本地 SQLite CRM' if zh else 'A/B/C Micro-Reply Follow-Up & Local SQLite CRM'}</h3>
-              <p>{'用单字母回复降低买家决策成本，将全部线索与日志私有沉淀在本地 SQLite。' if zh else 'Use single-letter replies to lift response rates and log every account in local SQLite.'}</p>
-            </article>
-          </div>
-          <div class="eec-actions">
-            <button type="button" class="btn btn-primary" id="bnPlaybookDownloadBtn">📥 {'一键下载完整 5 天实战手册 (.md)' if zh else '1-Click Download Full 5-Day Playbook (.md)'}</button>
-            <a class="btn btn-secondary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova（免码试搜 3 次）→' if zh else 'Download BuyerNova Free (3 Sandbox Searches) →'}</a>
-          </div>
-          <form id="bnPlaybookEmailForm" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2,rgba(255,255,255,.03))" novalidate>
-            <label for="bnPlaybookEmail" style="font-size:13.5px;color:var(--ink-2);font-weight:600">{'✉️ 可选：把 5 天模板 + 后续更新发我邮箱' if zh else '✉️ Optional: Email me the 5-day templates & deliverability updates'}</label>
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
-            <input id="bnPlaybookEmail" name="email" type="email" required placeholder="{'输入您的工作邮箱，例如 sales@company.com' if zh else 'Work email, e.g. sales@company.com'}" style="flex:1 1 220px;min-width:200px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);font-size:14px">
-            <button type="submit" class="btn btn-secondary btn-sm" id="bnPlaybookEmailSubmit">{'发送到邮箱 →' if zh else 'Send to Inbox →'}</button>
-          </form>
-          <p class="eec-status" id="bnPlaybookStatus" aria-live="polite"></p>
-        </section>
-        <script>(function(){{var btn=document.getElementById('bnPlaybookDownloadBtn');var st=document.getElementById('bnPlaybookStatus');var form=document.getElementById('bnPlaybookEmailForm');var emailIn=document.getElementById('bnPlaybookEmail');var subBtn=document.getElementById('bnPlaybookEmailSubmit');var md={playbook_md_json};var fn={json.dumps(playbook_filename)};var lang={' "zh" ' if zh else ' "en" '}.trim();if(btn){{btn.addEventListener('click',function(){{try{{var blob=new Blob([md],{{type:'text/markdown;charset=utf-8'}});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){{URL.revokeObjectURL(url);}},1000);if(typeof window.gtag==='function'){{window.gtag('event','playbook_download',{{playbook_id:'5-day-export-outreach-v1',file_name:fn,page_lang:lang}});}}if(st){{st.textContent={' "✓ 已开始下载完整 5 天实战手册（" + fn + "），可直接用任意 Markdown 编辑器或笔记软件打开。" ' if zh else ' "✓ Download started (" + fn + "). Open it in any Markdown reader, Notion, or Obsidian." '};}}}}catch(e){{if(st){{st.textContent={' "下载触发失败，请在上方输入邮箱获取模板。" ' if zh else ' "Could not trigger download. Enter your email above to receive the templates." '};}}}}}});}}if(form&&emailIn){{form.addEventListener('submit',function(ev){{ev.preventDefault();var em=(emailIn.value||'').trim();if(!em||em.indexOf('@')<1){{if(st)st.textContent={' "请输入有效的工作邮箱地址。" ' if zh else ' "Please enter a valid work email address." '};return;}}if(subBtn)subBtn.disabled=true;fetch('/api/contact',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify({{email:em,plan:'free-5day-playbook',page_lang:lang,message:'Requested 5-Day Export Outreach Playbook from /tools',_gotcha:(form.querySelector('[name="_gotcha"]')||{{}}).value||''}})}}).then(function(r){{return r.json();}}).then(function(d){{if(d&&d.ok){{if(typeof window.gtag==='function'){{window.gtag('event','form_submit',{{form_type:'5day_playbook',page_lang:lang}});}}if(st)st.textContent={' "✓ 已登记您的邮箱（单号 " + (d.id||"") + "），我们将把 5 天实战手册与后续送达率更新发送至 " + em + "。" ' if zh else ' "✓ Request logged (" + (d.id||"") + "). We will send the 5-day playbook and updates to " + em + "." '};emailIn.value='';}}else{{throw new Error('fail');}}}}).catch(function(){{if(st)st.textContent={' "提交失败，请直接联系 support@buyernova.com 获取。" ' if zh else ' "Submission failed. Please email support@buyernova.com directly." '};}}).finally(function(){{if(subBtn)subBtn.disabled=false;}});}});}}}})();</script>
-
-        <div class="dhc-cta-box">
-          <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
-          <h2 style="margin:10px 0 8px;font-size:24px">{'配置好 DNS 与开发信后，在 BuyerNova 桌面端统一完成买家研究、本地邮箱校验与保守跟进。' if zh else 'Once your DNS and copy are ready, run buyer research, local email verification, and safe 30/day (+10/week) outreach inside BuyerNova Desktop.'}</h2>
-          <p style="margin:0 0 18px;color:var(--ink-2);max-width:820px">{'BuyerNova 桌面端运行在您自己的 Mac 或 Windows 电脑上，支持 24 国小语种公开买家研究、发信前本地 MX + SMTP RCPT + Catch-All 校验、30 封/天（每周 +10）保守阶梯养号与 5% 硬退信自动熔断，全部客户档案本地 SQLite 私有保存。支持联系 support@buyernova.com<!-- kb:BN-F-0003 -->。' if zh else 'BuyerNova is a Local-First B2B Buyer Research & Export CRM for macOS and Windows. Research public buyers across 24 languages, verify recipient mailboxes locally before every send, and follow a conservative 30/day (+10/week) ramp-up with 5% hard-bounce auto-pause. Support: support@buyernova.com<!-- kb:BN-F-0003 -->.'}</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-            <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova（免码试搜 3 次）→' if zh else 'Free Download BuyerNova (3 Sandbox Searches) →'}</a>
-            <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡（48h 抵扣）→' if zh else 'Try 24-Hour Pass ($9 · 48h Credit) →'}</a>
-            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看年卡与团队版价格 →' if zh else 'View Annual & Team Pricing →'}</a>
-            <a class="btn btn-secondary" href="{pfx}/docs">📚 {'阅读外贸送达率实战教程 →' if zh else 'Read Deliverability Playbooks →'}</a>
-            <a class="btn btn-secondary" href="{pfx}/integrations">🔌 {'查看邮箱与 MCP 集成 →' if zh else 'View Mailbox &amp; MCP Integrations →'}</a>
-            <a class="btn btn-secondary" href="{pfx}/glossary">📖 {'查阅送达率术语表 →' if zh else 'Browse Deliverability Glossary →'}</a>
-          </div>
-        </div>
-      </div>
-    </section>"""
-
-        write_page(
-            "/tools",
-            zh,
-            (
-                f"免费外贸邮箱工具箱：DNS体检与开发信检测 | {bname}"
-                if zh
-                else f"Free B2B Email Deliverability Tools (DNS & Copy) | {bname}"
-            ),
-            (
-                "BuyerNova 免费外贸开发信送达率 3 件套：实时域名 MX/SPF/DKIM/DMARC 体检、纯前端开发信垃圾词评分，以及腾讯/阿里/Google 企业邮 SPF 与 DMARC 记录生成器。"
-                if zh
-                else "Three free B2B export email deliverability tools: live SPF/DKIM/DMARC domain checker, cold email spam-trigger checker, and instant SPF & DMARC DNS generator."
-            ),
-            tools_hub_body,
-            tools_hub_schemas,
-            active_nav="tools",
-        )
+        </section>"""
+        hub_title, hub_description, hub_body, hub_graph = build_tools(
+            zh, site_url, asset_v, LASTMOD_TOKEN, copy_checker)
+        write_page("/tools", zh, f"{hub_title} | {bname}", hub_description,
+                   hub_body, hub_graph, active_nav="tools")
 
         # 8C. FREE INTERACTIVE TOOL: /tools/domain-health-checker
         tool_url = f"{site_url}{pfx}/tools/domain-health-checker"

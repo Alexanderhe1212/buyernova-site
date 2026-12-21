@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="330" viewBox="0 0 660 330">
+<title>Published records and received message headers</title>
+<rect width="660" height="330" rx="22" fill="#eaf2f2"/>
+<g stroke="#bbcfce" fill="white">
+<rect x="32" y="36" width="263" height="258" rx="15"/>
+<rect x="366" y="36" width="262" height="258" rx="15"/>
+</g>
+<g fill="none" stroke="#137769" stroke-width="2.5">
+<circle cx="71" cy="79" r="16"/><ellipse cx="71" cy="79" rx="7" ry="16"/><path d="M55 79h32"/>
+<rect x="393" y="66" width="35" height="26" rx="4"/><path d="m394 68 17 13 16-13"/>
+</g>
+<g fill="#144a43" font-family="system-ui, sans-serif" font-size="19" font-weight="600"><text x="102" y="86">DNS</text><text x="444" y="86">Message</text></g>
+<g fill="#244341" font-size="16" font-family="monospace">
+<text x="58" y="142">MX</text><text x="58" y="179">TXT · SPF</text><text x="58" y="216">s._domainkey</text><text x="58" y="253">_dmarc</text>
+<text x="393" y="142">From</text><text x="393" y="179">Return-Path</text><text x="393" y="216">DKIM-Signature</text><text x="393" y="253">Authentication-</text><text x="393" y="274">Results</text>
+</g>
+<g stroke="#b6cecb"><path d="M58 111h208m126 0h209"/><path stroke-dasharray="4 4" d="M58 156h208m-208 37h208m-208 37h208m126-74h209m-209 37h209m-209 37h209"/></g>
+<circle cx="330" cy="165" r="21" fill="#0a7466"/>
+<path fill="none" stroke="white" stroke-width="2.2" d="M319 160h21l-5-5m6 15h-21l5 5"/>
+</svg>

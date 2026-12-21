@@ -101,3 +101,56 @@ test('evaluateDomainHealth flags missing DMARC, +all SPF, and missing DKIM prope
   assert.ok(res.checks.dmarc.recommendation.value.includes('v=DMARC1'));
   assert.equal(res.checks.dkim.status, 'warn');
 });
+
+import { onRequestGet as domainApi } from '../functions/api/domain-check.js';
+
+async function simulate(t,answer) {
+  t.mock.method(globalThis,'fetch',async url=>{
+    const params=new URL(url).searchParams;
+    const result=answer(params.get('name'),params.get('type'));
+    return Response.json(result??{Status:0,Answer:[]});
+  });
+  const request=new Request('https://buyernova.com/api/domain-check?domain=mail.example');
+  return domainApi({request});
+}
+
+test('incomplete DNS lookup never becomes a missing record or numeric score', async t=>{
+  const res=await simulate(t,(name,type)=>type==='MX'?{Status:2}:name.startsWith('_dmarc.')?{Status:0,TC:true}:undefined);
+  const result=await res.json();
+  assert.equal(result.score,null);
+  assert.equal(result.grade,'incomplete');
+  for(const check of ['mx','dmarc']){
+    assert.equal(result.checks[check].status,'unknown');
+    assert.equal(result.checks[check].recommendation,null);
+  }
+  assert.equal(result.checks.spf.status,'fail');
+});
+
+test('unusable DNS responses keep all status unknown', async t=>{
+  const res=await simulate(t,()=>({Status:2}));
+  assert.equal(res.status,502);
+  assert.equal((await res.json()).ok,false);
+});
+
+test('explicit null MX, revoked DKIM key and conflicting policies never pass',async t=>{
+  const res=await simulate(t,(name,type)=>{
+    if(type==='MX')return {Status:0,Answer:[{type:15,data:'0 .'}]};
+    if(name.startsWith('_dmarc.'))return {Status:0,Answer:['none','reject'].map(x=>({type:16,data:'v=DMARC1; p='+x}))};
+    if(name.includes('._domainkey.'))return {Status:0,Answer:[{type:16,data:'v=DKIM1; p='}]};
+  });
+  const result=await res.json();
+  assert.equal(result.checks.mx.status,'fail');
+  assert.equal(result.checks.mx.qualifier,'null_mx');
+  assert.equal(result.checks.dmarc.status,'fail');
+  assert.equal(result.checks.dmarc.policy,'multiple');
+  assert.notEqual(result.checks.dkim.status,'pass');
+  assert(!Object.values(result.checks).some(c=>c.recommendation?.value?.startsWith('v=')));
+});
+
+test('a missing selector and a failed query are different states',async t=>{
+  const res=await simulate(t,(name)=>name.startsWith('default.')?{Status:5}:{Status:3});
+  const data=await res.json();
+  assert.equal(data.checks.dkim.status,'unknown');
+  assert.equal(data.checks.mx.status,'fail');
+  assert.equal(data.grade,'incomplete');
+});

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 376" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>Carton footprint and container entry</title>
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#b4c6c8"/></pattern>
+<pattern id="ribs" width="11" height="20" patternUnits="userSpaceOnUse"><path d="M4 0V20" stroke="#286963" stroke-width="2"/></pattern>
+<marker id="tip" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="4" refY="3"><path d="M6 3 1 0v6Z" fill="#107968"/></marker>
+</defs>
+<rect width="660" height="376" rx="20" fill="#f0f6f5"/>
+<rect x="14" y="14" width="632" height="348" rx="15" fill="url(#dots)" opacity=".58"/>
+<g stroke="#234445" stroke-width="2">
+<path d="M306 102 474 54 602 111 413 163Z" fill="#c0d9d2"/>
+<path d="M306 102 413 158V321L306 255Z" fill="#387d72"/>
+<path d="M315 119 404 164V302L315 247Z" fill="url(#ribs)"/>
+<path d="M413 158 602 111V265L413 321Z" fill="#8bb4aa"/>
+<path d="M425 168 590 126V255L425 304Z" fill="#193f40"/>
+<path d="M425 247 479 232 590 255 425 304Z" fill="#648380"/>
+<path d="M445 234v-52l54-15v53Z" fill="#c39867"/><path d="M445 182 499 167 537 183 484 199Z" fill="#f0cea0"/>
+<path d="M445 182 484 199 484 251 445 234Z" fill="#b88b59"/><path d="M484 199 537 183V234L484 251Z" fill="#d7b078"/>
+<path d="M69 159 141 128 248 167 174 202Z" fill="#efd3a9"/>
+<path d="M69 159 174 202V295L69 247Z" fill="#dfb987"/>
+<path d="M174 202 248 167V256L174 295Z" fill="#b58c5d"/>
+<path d="M103 144 209 184V214" stroke="#fbefd8" stroke-width="12" stroke-linecap="butt"/>
+<path d="M103 144 209 184V214" stroke="#c6a267" stroke-width="1"/>
+<path d="M88 200l9-8 8 15M97 194v28m15-12 8-8 8 15m-8-13v28m-33-10 43 19"/>
+</g>
+<g stroke="#107968" stroke-width="2" marker-start="url(#tip)" marker-end="url(#tip)">
+<path d="M50 161V244"/><path d="M71 267 168 311"/><path d="M180 312 247 278"/>
+<path d="M615 133V252"/><path d="M431 326 588 278"/>
+</g>
+<path d="M263 192h30v-9l18 15-18 15v-9h-30Z" fill="#087765"/>
+<g font-family="system-ui,sans-serif" font-size="16" font-weight="650" fill="#204c45" text-anchor="middle">
+<text x="31" y="207">H</text><text x="114" y="316">L</text><text x="226" y="319">W</text>
+<text x="636" y="200">H</text><text x="520" y="326">W</text>
+</g>
+</svg>

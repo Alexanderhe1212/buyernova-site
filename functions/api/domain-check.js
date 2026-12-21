@@ -59,7 +59,10 @@ export async function onRequestGet({ request }) {
     ...DKIM_SELECTORS.map((sel) => queryDoH(`${sel}._domainkey.${domain}`, 'TXT')),
   ]);
 
-  if (!mxJson && !rootTxtJson && !dmarcTxtJson) {
+  // A completed negative answer and a failed lookup carry different evidence.
+  const complete = reply => !!reply && !reply.TC && (reply.Status === 0 || reply.Status === 3) &&
+    (reply.Answer == null || Array.isArray(reply.Answer));
+  if (![mxJson, rootTxtJson, dmarcTxtJson].some(complete)) {
     return jsonResponse(
       { ok: false, error: 'DNS lookup service is temporarily unavailable. Please try again in a moment.' },
       502,
@@ -72,8 +75,9 @@ export async function onRequestGet({ request }) {
 
   const dkimHits = [];
   DKIM_SELECTORS.forEach((selector, idx) => {
+    if (!complete(dkimJsons[idx])) return;
     const txts = parseTxtRecords(dkimJsons[idx]);
-    const match = txts.find((t) => /v=DKIM1/i.test(t) || /(?:^|;\s*)p=[A-Za-z0-9+/=]{16,}/i.test(t));
+    const match = txts.find((t) => /(?:^|;)\s*p\s*=\s*[A-Za-z0-9+/]{16,}={0,2}\s*(?:;|$)/i.test(t));
     if (match) {
       dkimHits.push({
         selector,
@@ -91,5 +95,23 @@ export async function onRequestGet({ request }) {
     dkimHits,
   });
 
+  const known = {
+    mx: complete(mxJson), spf: complete(rootTxtJson), dmarc: complete(dmarcTxtJson),
+    dkim: dkimHits.length > 0 || dkimJsons.every(complete),
+  };
+  for (const [key, ok] of Object.entries(known)) {
+    if (!ok) {
+      result.checks[key] = {
+        status: 'unknown', score: null, maxScore: result.checks[key].maxScore,
+        summary: 'The resolver did not return a complete answer. Retry before making changes.',
+        records: [], recommendation: null,
+      };
+      result.score = null;
+      result.grade = 'incomplete';
+    } else {
+      // Public DNS does not identify every authorized sender. No copy-paste replacements.
+      result.checks[key].recommendation = null;
+    }
+  }
   return jsonResponse({ ok: true, ...result }, 200);
 }

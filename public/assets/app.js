@@ -518,11 +518,6 @@
   const midInput = document.getElementById('machineCodeInput');
   const midStatus = document.getElementById('midStatusText');
   const orderForm = document.getElementById('licenseOrderForm');
-  const packetOut = document.getElementById('orderPacketOutput');
-  const packetBox = document.getElementById('orderPacketBox');
-  const waBtn = document.getElementById('btnSendWhatsAppOrder');
-  const mailBtn = document.getElementById('btnSendEmailOrder');
-  const copyBtn = document.getElementById('btnCopyOrderPacket');
   const intlPayBtn = document.getElementById('btnDirectIntlCheckout');
 
   if (planParam && planSel) {
@@ -596,69 +591,71 @@
     checkMid();
   }
 
-  if (orderForm) {
-    orderForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!checkMid()) {
-        midInput.focus();
-        return;
-      }
-      const plan = document.getElementById('orderPlan').value;
-      const email = document.getElementById('orderEmail').value.trim();
-      const company = document.getElementById('orderCompany').value.trim();
-      const payRef = document.getElementById('orderPayRef').value.trim();
-      const mid = midInput.value.trim();
-      const stamp = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
-
-      const summary = isZh
-        ? `【BuyerNova 官方注册码签发申请】\n套餐档位：${plan}\n本机机器码：${mid}\n客户/企业：${company}\n接收邮箱/微信：${email}\n支付渠道与单号后四位：${payRef || '待扫码/国际卡付确认'}\n提交时间：${stamp}`
-        : `[BuyerNova Official License Request]\nPlan: ${plan}\nHardware Machine Code: ${mid}\nCompany / Name: ${company}\nDelivery Contact: ${email}\nPayment Method / Ref: ${payRef || 'Request International Card / PayPal Link'}\nSubmitted: ${stamp}`;
-
-      if (packetOut && packetBox) {
-        packetOut.value = summary;
-        packetBox.style.display = 'block';
-      }
-
-      const waNum = (orderForm.getAttribute('data-wa') || '').trim();
-      const supMail = (orderForm.getAttribute('data-email') || '').trim();
-      if (waBtn) {
-        if (waNum) {
-          waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(summary)}`;
-        } else {
-          waBtn.style.display = 'none';
-        }
-      }
-      if (mailBtn) {
-        if (supMail) {
-          mailBtn.href = `mailto:${supMail}?subject=${encodeURIComponent('BuyerNova License Order - ' + mid)}&body=${encodeURIComponent(summary)}`;
-        } else {
-          mailBtn.style.display = 'none';
-        }
-      }
-
-      const endpoint = orderForm.getAttribute('data-formspree') || '/api/contact';
-      if (endpoint) {
-        try {
-          await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ plan, machine_code: mid, company, email, payment_ref: payRef, submitted_at: stamp })
-          });
-        } catch {}
-      }
-
+  // Optional resources use their existing form event only after a saved ticket.
+  document.querySelectorAll('form[data-resource]').forEach(form => {
+    const code = form.dataset.resource;
+    const offer = {
+      cbm: ['container-packing-template','container_cbm_template','Container packing template'],
+      dhc: ['dns-fix-checklist','dns_checklist','DNS checklist']
+    }[code];
+    if (!offer) return;
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const submit=form.querySelector('button'), status=form.querySelector('[role=status]');
+      if (submit.disabled || !form.reportValidity()) return;
+      submit.disabled=true;
+      const data = Object.fromEntries(new FormData(form));
+      data.plan=offer[0];
+      data.page_lang=isZh?'zh':'en';
+      data.message=offer[2]+' requested from '+location.pathname;
       try {
-        await navigator.clipboard.writeText(summary);
-      } catch {}
+        const response = await fetch(form.action, {method:'POST',
+          headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data)});
+        const receipt = await response.json();
+        if (!response.ok || receipt.saved !== true || !receipt.ok ||
+            !/^BN-\d{8}-[A-Z0-9]{12,32}$/.test(receipt.id)) throw new Error('Missing receipt');
+        status.textContent=(isZh?'申请已登记，请保留工单号 ':'Request saved. Your ticket ID is ')+receipt.id;
+        form.reset();
+        try { if (typeof window.gtag==='function') window.gtag('event','form_submit',{form_type:offer[1],page_lang:data.page_lang}); } catch {}
+      } catch {
+        status.textContent=isZh?'未能确认提交。请先联系支持团队核对。':'Receipt unconfirmed. Please check with support before trying again.';
+      } finally {
+        submit.disabled=false;
+      }
     });
-  }
+  });
 
-  if (copyBtn && packetOut) {
-    copyBtn.addEventListener('click', async () => {
+  // A support request is not a checkout. Keep the visitor's draft on errors.
+  const supportForm = document.getElementById('bnContactForm');
+  if (supportForm) {
+    const status = document.getElementById('bnContactMsg');
+    const submit = supportForm.querySelector('[type=submit]');
+    supportForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submit.disabled || !supportForm.reportValidity()) return;
+      submit.disabled = true;
+      const input = Object.fromEntries(new FormData(supportForm));
+      try { input.first_touch_attribution = window.bnAttribution?.() || ''; } catch {}
+      status.textContent = isZh ? '正在保存工单…' : 'Saving your request…';
       try {
-        await navigator.clipboard.writeText(packetOut.value);
-        copyBtn.textContent = isZh ? '✓ 已复制订单凭证！' : '✓ Copied to Clipboard!';
-      } catch {}
+        const response = await fetch(supportForm.action, {
+          method: 'POST', body: JSON.stringify(input),
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
+        });
+        const receipt = await response.json();
+        if (!response.ok || !receipt.ok || receipt.saved !== true ||
+            !/^BN-\d{8}-[A-Z0-9]{12,32}$/.test(receipt.id)) throw new Error('Missing receipt');
+        status.textContent = isZh
+          ? '工单已保存，编号 ' + receipt.id + '。请保留编号，方便查询。'
+          : 'Request saved. Keep ticket ' + receipt.id + ' for reference.';
+        supportForm.reset();
+      } catch {
+        status.textContent = isZh
+          ? '未能确认保存，表单内容已保留。请通过下方支持邮箱核对，避免重复提交。'
+          : 'We could not confirm receipt. Your text is still here. Check with support below before resubmitting.';
+      } finally {
+        submit.disabled = false;
+      }
     });
   }
 
@@ -716,35 +713,39 @@
 
   const onlineBtn = document.getElementById('btnOnlineCheckout');
   const onlineMsg = document.getElementById('onlineCheckoutMsg');
-  let onlinePlans = ['trial', 'monthly', 'pro', 'team'];
+  let onlinePlans = null;
+  let checkoutBusy = false;
   function syncOnlineBtn() {
     if (!onlineBtn || !planSel) return;
-    onlineBtn.style.display = onlinePlans.includes(planSel.value) ? 'inline-flex' : 'none';
+    const detail = document.getElementById('orderPlanDetail');
+    if (detail) detail.textContent = planSel.selectedOptions[0]?.dataset.detail || '';
+    const enabled = onlinePlans?.includes(planSel.value) === true;
+    onlineBtn.disabled = checkoutBusy || !enabled;
+    if (!onlineMsg || checkoutBusy) return;
+    onlineMsg.className = 'mid-status';
+    if (onlinePlans === null) onlineMsg.textContent=isZh?'正在核对可用套餐…':'Checking available plans…';
+    else if (!enabled) onlineMsg.textContent=isZh?'该套餐的在线结账暂不可用，请联系支持团队。':'Online checkout is unavailable for this plan. Please contact support.';
+    else onlineMsg.textContent='';
   }
-  if (onlineBtn && planSel) {
+  if (onlineBtn && planSel && orderForm) {
     syncOnlineBtn();
-    fetch('/api/checkout', { headers: { Accept: 'application/json' } })
-      .then((r) => (r.ok ? r.json() : { plans: onlinePlans }))
-      .then((d) => {
-        if (Array.isArray(d.plans) && d.plans.length) onlinePlans = d.plans;
-        syncOnlineBtn();
-      })
-      .catch(() => {});
+    fetch('/api/checkout', { headers: { Accept: 'application/json' },cache:'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { onlinePlans = d?.enabled && Array.isArray(d.plans) ? d.plans : []; })
+      .catch(() => { onlinePlans = []; })
+      .finally(syncOnlineBtn);
     planSel.addEventListener('change', syncOnlineBtn);
-    if (orderForm) {
-      orderForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        onlineBtn.click();
-      });
-    }
-    onlineBtn.addEventListener('click', async () => {
+    orderForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (checkoutBusy || !onlinePlans?.includes(planSel.value) || !orderForm.reportValidity()) return;
       if (!checkMid()) {
         const advMid = document.getElementById('advMidDetails');
         if (advMid) advMid.open = true;
         if (midInput) midInput.focus();
         return;
       }
-      onlineBtn.disabled = true;
+      checkoutBusy = true;
+      planSel.disabled = onlineBtn.disabled = true;
       if (onlineMsg) {
         onlineMsg.className = 'mid-status';
         onlineMsg.textContent = isZh ? '正在打开安全支付页面…' : 'Opening secure checkout…';
@@ -758,10 +759,10 @@
             onlineMsg.className = 'mid-status err';
             onlineMsg.textContent = (isZh ? '⚠️ 暂时无法在线支付：' : '⚠️ Online payment unavailable: ') + err.message;
           }
-          onlineBtn.disabled = false;
+
         },
       });
-      if (!ok) onlineBtn.disabled = false;
+      if (!ok) checkoutBusy = planSel.disabled = onlineBtn.disabled = false;
     });
   }
 
@@ -896,63 +897,31 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 
-    const statusLabel = (st) => {
-      if (st === 'pass') return isZh ? '✓ 通过' : '✓ Pass';
-      if (st === 'warn') return isZh ? '⚠ 建议优化' : '⚠ Warning';
-      return isZh ? '✕ 缺失 / 异常' : '✕ Fail';
+    const statusLabel = st => {
+      if (st === 'pass') return isZh ? '已检测' : 'Found';
+      if (st === 'warn') return isZh ? '需复核' : 'Review';
+      if (st === 'unknown') return isZh ? '未知' : 'Unknown';
+      return isZh ? '需检查' : 'Check';
     };
 
-    const gradeText = (grade, domain) => {
-      if (grade === 'ready') {
-        return isZh
-          ? `${domain}：DNS 基础健康，可进入保守养号阶段`
-          : `${domain}: Strong DNS baseline for conservative outreach`;
-      }
-      if (grade === 'needs_attention') {
-        return isZh
-          ? `${domain}：基础可用，但仍有影响进箱率的 DNS 待优化项`
-          : `${domain}: Usable baseline, with DNS gaps that can hurt inbox placement`;
-      }
-      return isZh
-        ? `${domain}：高风险，请先补齐缺失记录再开始外贸开发信`
-        : `${domain}: High risk. Fix missing DNS records before sending outreach`;
+    const actions = {
+      mx: isZh ? '向收件服务商核实收信路由。' : 'Check inbound routing with the receiving provider.',
+      spf: isZh ? '请管理员核实所有实际发件服务。' : 'Verify all authorized sending services with your administrator.',
+      dmarc: isZh ? '查看真实邮件中发件人域名的对齐结果。' : 'Verify alignment with the visible From domain on a real message.',
+      dkim: isZh ? '从一封已签名邮件中核对实际选择器。' : 'Confirm the actual selector on a signed message.',
     };
-
-    const localizedSummary = (key, chk, domain) => {
-      if (!isZh) return chk.summary;
-      if (key === 'mx') {
-        return chk.records && chk.records.length
-          ? `检测到 ${chk.records.length} 条 MX 记录（主记录：${chk.records[0].exchange}），企业收发路由正常。`
-          : '未检测到 MX 记录，收件方服务器无法验证该域名的退信路由。';
-      }
-      if (key === 'spf') {
-        if (chk.qualifier === '-all') return '检测到唯一有效的 SPF 记录，并启用了严格的硬拒策略（-all）。';
-        if (chk.qualifier === '~all') return '检测到唯一有效的 SPF 记录，并启用了推荐的软拒策略（~all）。';
-        if (chk.qualifier === '+all') return 'SPF 使用了不安全的 +all，相当于允许全网任意 IP 冒充您的域名发信。';
-        if (chk.qualifier === 'multiple') return `检测到 ${chk.records.length} 条 SPF 记录，RFC 7208 规定每个域名只能有 1 条，多条会导致 PermError。`;
-        if (chk.qualifier === 'missing') return '未检测到 SPF 记录，海外企业邮箱很容易将您的开发信判为垃圾邮件。';
-        return '检测到 SPF 记录，但缺少严格的 ~all 或 -all 结尾限定符。';
-      }
-      if (key === 'dmarc') {
-        if (chk.policy === 'missing') return `未在 _dmarc.${domain} 检测到 DMARC 记录。主流收件商（Google/Microsoft）要求配置 DMARC 才能稳定进箱。`;
-        if (chk.policy === 'reject' || chk.policy === 'quarantine') {
-          return chk.hasRua
-            ? `已启用强策略（p=${chk.policy}）且已配置 rua 报告邮箱。`
-            : `已启用强策略（p=${chk.policy}），建议补充 rua= 报告邮箱以便监控投递异常。`;
-        }
-        if (chk.policy === 'none') {
-          return chk.hasRua
-            ? '当前处于监控模式（p=none）并已配置 rua 报告邮箱。新域名先观察 2 周无误后，建议升级到 p=quarantine。'
-            : '当前为 p=none 且未配置 rua 报告邮箱，既无拦截也无法收到投递报告。';
-        }
-        return '检测到 DMARC 记录，但缺少有效的 p=none|quarantine|reject 策略标签。';
-      }
-      if (key === 'dkim') {
-        return chk.selectorsFound && chk.selectorsFound.length
-          ? `在常见选择器中检测到 DKIM 公钥：${chk.selectorsFound.join(', ')}。`
-          : `在常见选择器（${(chk.selectorsChecked || []).join(', ')}）未命中 DKIM 公钥。若您使用了自定义选择器，请在企业邮箱后台核对。`;
-      }
-      return chk.summary;
+    const localizedSummary = (key, chk) => {
+      if (chk.status === 'unknown') return isZh ? '本次查询结果不完整，请稍后复查。' : chk.summary;
+      if (chk.qualifier === 'null_mx') return isZh ? '发现空 MX，域名声明不接收邮件。' : chk.summary;
+      if (chk.policy === 'multiple') return isZh ? '检测到多条 DMARC 策略，需要管理员核对。' : chk.summary;
+      if (key === 'dkim') return chk.records.length
+        ? (isZh ? '常见选择器下发现公钥记录，仍需核对实际签名。' : 'A published key was found. Check an actual signature.')
+        : (isZh ? '未命中常见选择器，自定义选择器仍待核实。' : 'No key found on the tested selectors. Custom selectors remain unverified.');
+      if (!chk.records.length) return isZh ? '此次查询未返回匹配的记录。' : 'No matching record in this response.';
+      if (key === 'spf' && chk.qualifier === 'multiple') return isZh ? '检测到多条 SPF 记录。' : 'Multiple SPF records were returned.';
+      if (key === 'dmarc') return (isZh ? '检测到的策略为 ' : 'Observed policy is ') + chk.policy;
+      if (key === 'spf') return (isZh ? '检测到的 SPF 限定符为 ' : 'Observed SPF qualifier is ') + (chk.qualifier || '?');
+      return isZh ? '已检测到邮件路由记录。' : 'Mail routing record found.';
     };
 
     const renderCard = (key, title, chk, domain) => {
@@ -971,37 +940,32 @@
           : (isZh ? '（未找到对应 TXT 记录）' : '(No matching TXT record found)');
       }
 
-      let fixHtml = '';
-      if (chk.recommendation) {
-        const rec = chk.recommendation;
-        const copyVal = rec.value || '';
-        const showCopy = copyVal.startsWith('v=');
-        fixHtml = `
-          <div class="dhc-fix">
-            <div class="dhc-fix-head">
-              <strong>${isZh ? '建议修复配置' : 'Recommended DNS Fix'} · ${escHtml(rec.type)} (${escHtml(rec.host)})</strong>
-              ${showCopy ? `<button type="button" class="dhc-copy-btn" data-copy-dns="${escHtml(copyVal)}">${isZh ? '复制记录' : 'Copy Record'}</button>` : ''}
-            </div>
-            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all">${escHtml(copyVal)}</div>
-            ${rec.note ? `<div style="margin-top:6px;color:var(--muted)">${escHtml(rec.note)}</div>` : ''}
-          </div>`;
-      }
+      if (chk.status === 'unknown') rawText = isZh ? '查询不完整' : 'Incomplete response';
+      const explain = chk.status === 'unknown' ? '' : actions[key];
 
       return `
         <div class="dhc-check-card">
           <div class="dhc-check-head">
             <h3 class="dhc-check-title">${escHtml(title)}</h3>
-            <span class="dhc-pill ${escHtml(chk.status)}">${statusLabel(chk.status)} · ${chk.score}/${chk.maxScore}</span>
+            <span class="dhc-pill ${escHtml(chk.status)}">${statusLabel(chk.status)}</span>
           </div>
           <p style="margin:0;font-size:13.5px;color:var(--ink-2)">${escHtml(localizedSummary(key, chk, domain))}</p>
           <pre class="dhc-raw">${escHtml(rawText)}</pre>
-          ${fixHtml}
+          <p class="dt-small">${escHtml(explain)}</p>
         </div>`;
     };
 
     const runCheck = async (rawVal) => {
-      const val = (rawVal || '').trim();
-      if (!val) return;
+      if (submitBtn.disabled) return;
+      resultsBox.classList.remove('show');
+      lastReportText = '';
+      const raw = (rawVal || '').trim();
+      const val = raw.toLowerCase().replace(/^https?:\/\//,'').split(/[/?#]/)[0].replace(/:\d+$/,'').replace(/\.$/,'');
+      if (!val || raw.includes('@') || !/^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9]{2,59})$/.test(val)) {
+        statusBox.className = 'dhc-status show error';
+        statusBox.textContent = isZh ? '请只填写公开域名，不要输入邮箱或私人链接。' : 'Enter a public domain only. Leave out email addresses and private links.';
+        return;
+      }
       input.value = val;
       statusBox.className = 'dhc-status show loading';
       statusBox.textContent = isZh
@@ -1021,12 +985,14 @@
           return;
         }
         statusBox.className = 'dhc-status';
-        scoreRing.className = `dhc-score-ring ${data.grade}`;
-        scoreRing.textContent = `${data.score}`;
-        scoreTitle.textContent = gradeText(data.grade, data.domain);
-        scoreSub.textContent = isZh
-          ? `总分 ${data.score}/100（MX ${data.checks.mx.score}/25 · SPF ${data.checks.spf.score}/30 · DMARC ${data.checks.dmarc.score}/30 · DKIM ${data.checks.dkim.score}/15）`
-          : `Deliverability Readiness Score: ${data.score}/100 (MX ${data.checks.mx.score}/25 · SPF ${data.checks.spf.score}/30 · DMARC ${data.checks.dmarc.score}/30 · DKIM ${data.checks.dkim.score}/15)`;
+        const partial = data.grade === 'incomplete';
+        scoreRing.className = 'dhc-score-ring ' + (partial ? 'needs_attention' : data.grade);
+        scoreRing.textContent = partial ? '?' : String(data.score);
+        scoreTitle.textContent = data.domain + (partial
+          ? (isZh ? ' · 查询不完整，本次不评分' : ' · Incomplete lookup, score withheld')
+          : (isZh ? ' · 公开记录检查分' : ' · DNS configuration score'));
+        scoreSub.textContent = (isZh ? '检查时间 ' : 'Checked ') + new Date(data.checkedAt).toLocaleString()
+          + (isZh ? '。实际签名与投递仍需核实。' : '. Verify actual signatures and delivery separately.');
 
         cardsGrid.innerHTML = [
           renderCard('mx', isZh ? '1. MX 邮件交换记录' : '1. MX Mail Routing', data.checks.mx, data.domain),
@@ -1035,9 +1001,11 @@
           renderCard('dkim', isZh ? '4. DKIM 常见选择器探测' : '4. DKIM Selector Check', data.checks.dkim, data.domain),
         ].join('');
 
-        lastReportText = `${data.domain} DNS Health: ${data.score}/100 | MX:${data.checks.mx.status.toUpperCase()} SPF:${data.checks.spf.status.toUpperCase()} DMARC:${data.checks.dmarc.status.toUpperCase()} DKIM:${data.checks.dkim.status.toUpperCase()} | Checked via https://buyernova.com/tools/domain-health-checker`;
+        lastReportText = [data.domain, data.checkedAt, scoreTitle.textContent, ...Object.entries(data.checks).map(
+          ([key,value]) => key.toUpperCase() + ' · ' + statusLabel(value.status) + ' · ' + localizedSummary(key,value)
+        )].join('\n');
         resultsBox.classList.add('show');
-        track('domain_health_check', { domain: data.domain, score: data.score, grade: data.grade });
+        track('domain_health_check', { grade:data.grade });
       } catch {
         statusBox.className = 'dhc-status show error';
         statusBox.textContent = isZh ? '网络请求失败，请稍后重试。' : 'Network error while querying DNS. Please try again.';
@@ -1057,15 +1025,6 @@
       if (chip) {
         runCheck(chip.dataset.dhcPreset);
         return;
-      }
-      const copyBtn = e.target && e.target.closest ? e.target.closest('[data-copy-dns]') : null;
-      if (copyBtn) {
-        try {
-          await navigator.clipboard.writeText(copyBtn.dataset.copyDns);
-          const orig = copyBtn.textContent;
-          copyBtn.textContent = isZh ? '✓ 已复制' : '✓ Copied';
-          setTimeout(() => { copyBtn.textContent = orig; }, 1800);
-        } catch {}
       }
     });
 
@@ -1098,7 +1057,7 @@
 
     const recalc = () => {
       const start = Math.max(5, Math.min(100, parseInt(elStart.value, 10) || 30));
-      const step = Math.max(0, Math.min(30, parseInt(elStep.value, 10) || 10));
+      const step = Math.max(0, Math.min(30, elStep.value === '' ? 10 : Number(elStep.value)));
       const boxes = Math.max(1, Math.min(20, parseInt(elBoxes.value, 10) || 1));
       const weeks = Math.max(2, Math.min(8, parseInt(elWeeks.value, 10) || 4));
 
@@ -1109,21 +1068,21 @@
         const totalDay = perBoxDay * boxes;
         const weeklyVol = totalDay * 5; // 5 business days/week
         totalPeriod += weeklyVol;
-        // 5% hard-bounce pause threshold (minimum 20 sends over 7 days)
-        const maxHardBounces = Math.max(1, Math.floor(weeklyVol * 0.05));
+        // Illustrated per-mailbox threshold for a five-day scenario, independent of account policy.
+        const maxHardBounces = Math.max(1, Math.ceil(perBoxDay * 5 / 20));
         rows += `<tr>
           <td><strong>${isZh ? `第 ${w} 周` : `Week ${w}`}</strong></td>
           <td>${perBoxDay} ${isZh ? '封/天' : '/day'}</td>
           <td>${totalDay} ${isZh ? '封/天' : '/day'}</td>
           <td>${weeklyVol} ${isZh ? '封/周（5 工作日）' : '/week (5 biz days)'}</td>
-          <td><span class="dhc-pill warn">${isZh ? `≤ ${maxHardBounces} 封硬退信` : `Stop at > ${maxHardBounces} hard bounces`}</span></td>
+          <td><span class="dhc-pill warn">${isZh ? `第 ${maxHardBounces} 封硬退信` : `Review at ${maxHardBounces} hard bounces`}</span></td>
         </tr>`;
       }
       elBody.innerHTML = rows;
       const finalDaily = Math.min(120, start + (weeks - 1) * step) * boxes;
       elSummary.textContent = isZh
-        ? `按 5 个工作日计算，${weeks} 周稳健养号累计可发送 ${totalPeriod} 封精准 1 对 1 开发信，第 ${weeks} 周日产能达 ${finalDaily} 封。任意 7 天内发满 20 封且硬退信率超过 5%，应立即暂停自动跟进并清洗名单。`
-        : `Across ${weeks} weeks (5 business days/week), this conservative schedule sends ${totalPeriod} targeted 1-to-1 outreach emails, reaching ${finalDaily}/day by Week ${weeks}. If rolling 7-day hard bounces exceed 5% (min 20 sends), pause automated follow-ups immediately and re-verify your list.`;
+        ? `按输入估算，${weeks} 周计划复核 ${totalPeriod} 封，末周每日 ${finalDaily} 封。实际执行还要遵守服务商、团队总额度和账号保护状态。此处不启动发送。`
+        : `Plan for ${totalPeriod} reviews over ${weeks} weeks, with ${finalDaily} per day in the last week. Provider limits, team caps and account holds still apply. This estimate sends nothing.`;
     };
 
     [elStart, elStep, elBoxes, elWeeks].forEach((el) => {

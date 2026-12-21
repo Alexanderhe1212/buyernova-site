@@ -1,0 +1,72 @@
+.dt-head{max-width:865px;margin:0 0 24px}
+.dt-head h1{font-size:clamp(29px,3.6vw,45px);line-height:1.14;margin:0 0 16px;letter-spacing:-.036em}
+.dt-head p,.dt-guide p,.dt-calc p{margin:8px 0 0;color:var(--ink-2);line-height:1.65}
+.dt-head p.dt-by,.dt-by,.dt-small,.dt-guide figcaption,.dt-form small{font-size:13px;color:var(--muted);line-height:1.55}
+.dt-calc,.dt-split{display:grid;gap:32px;grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);align-items:start}
+.dt-calc{gap:0;align-items:stretch;background:white;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-md);overflow:hidden}
+.dt-inputs,.dt-results{padding:clamp(20px,2.4vw,32px);min-width:0}
+.dt-inputs{background:#f1f6f5}
+.dt-calc h2,.dt-guide h2{font-size:clamp(19px,1.85vw,24px);line-height:1.32;letter-spacing:-.02em;margin:0 0 12px}
+.dt-presets,.dt-actions,.dt-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dt-presets{margin:8px 0 22px}
+.dt-presets button{border-radius:8px;background:#fff;color:#125d52;border:1px solid #bdd3d0;padding:9px;font-size:13px;cursor:pointer}
+.dt-presets button:hover,.dt-presets button:focus-visible{background:#def2ed}
+.dt-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.dt-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dt-fields label,.dt-upright,.dt-form label{color:var(--ink-2);font-size:13px;line-height:1.4;font-weight:600}
+.dt-fields input,.dt-form input[type=email]{color:var(--ink);font:inherit;font-size:16px;display:block;box-sizing:border-box;width:100%;min-width:0;padding:11px 9px;background:#fff;border:1px solid #bbc9c7;border-radius:9px;margin:5px 0 0}
+.dt-fields [aria-invalid=true]{border:2px solid #b33219}
+.dt-fields input:focus,.dt-form input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.dt-upright{display:flex;align-items:center;gap:8px;min-height:36px}
+.dt-upright input{width:18px;height:18px;accent-color:var(--accent)}
+.dt-rates{margin-top:15px;border-top:1px solid #d0dedc;padding-top:18px}
+.dt-rates summary{cursor:pointer;font-size:15px;font-weight:600}
+.dt-rates .dt-fields{margin-bottom:0}
+.dt-numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 22px;font-variant-numeric:tabular-nums}
+.dt-numbers div{min-width:0;border-left:2px solid #c0d9d5;padding-left:12px}
+.dt-numbers dt{color:var(--muted);font-size:13px}
+.dt-numbers dd{font-weight:650;font-size:clamp(19px,1.9vw,28px);line-height:1.2;letter-spacing:-.02em;margin:4px 0 0;overflow-wrap:anywhere}
+.dt-numbers div:nth-child(2) dd{color:#076355}
+.dt-guide{margin:32px 0 0}
+.dt-guide a,.dt-head a{text-decoration:underline;text-underline-offset:3px;color:#006a59}
+.dt-guide p{max-width:83ch}
+.dt-guide figure{margin:0;max-width:590px}
+.dt-guide img{width:100%;height:auto;border-radius:14px}
+.dt-guide figcaption{margin-top:7px}
+.dt-split{grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center}
+.dt-next,.dt-example{background:#f0f5f4;padding:clamp(18px,2.2vw,30px);border-radius:16px}
+.dt-next>a{display:inline-block;margin-top:14px;font-weight:600}
+.dt-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+.dt-scroll table{margin:0;width:100%;min-width:520px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.dt-scroll th,.dt-scroll td{font-size:13px;background:white;color:var(--ink-2);text-align:left;padding:11px 12px;line-height:1.4;white-space:normal;border-bottom:1px solid var(--line)}
+.dt-scroll th{color:var(--ink)}
+.dt-scroll thead th{background:#f0f4f5;letter-spacing:0;text-transform:none}
+.dt-scroll tr:last-child td,.dt-scroll tbody tr:last-child th{border-bottom:0}
+.dt-calc h3{font-size:16px;line-height:1.4;margin:18px 0 6px}
+.dt-actions{margin-top:20px}
+.dt-calc #cbmStatus{font-size:13px;min-height:18px}
+.dt-form{margin-top:18px;background:white;padding:16px;border:1px solid var(--line);border-radius:15px}
+.dt-form label{font-size:15px}.dt-form input[type=email]{margin:0;flex:1 1 220px}
+.dt-form small{flex-basis:100%}
+.dt-head,.dt-guide,.dt-calc,.dt-form{overflow-wrap:anywhere}
+@media(max-width:930px){.dt-calc{grid-template-columns:1fr}.dt-fields{gap:12px}.dt-results{padding-bottom:15px}}
+@media(max-width:700px){.dt-split{grid-template-columns:1fr;gap:18px}.dt-fields{gap:8px}.dt-inputs,.dt-results{padding:18px 14px}.dt-form .btn{width:100%}.dt-calc .dt-scroll table{min-width:0}.dt-calc .dt-scroll th,.dt-calc .dt-scroll td{font-size:12px;line-height:1.4;padding:9px 4px;overflow-wrap:break-word}.dt-calc .dt-scroll tr>:nth-child(2){width:31%}.dt-actions .btn{flex:1 0 145px;justify-content:center}.dt-inputs .dt-fields label{font-size:12px}.dt-presets button{padding:8px;min-height:40px}}
+
+.dt-guide ol { margin: 1rem 0; padding-inline-start: 1.4rem; line-height: 1.7; }
+.dt-guide li { padding-inline-start: .3rem; margin-block: .5rem; }
+.dt-guide li::marker { color: var(--accent); font-weight: 700; }
+
+.download-checks > * { min-width: 0; overflow-wrap: anywhere; }
+#bnDownloadHub .btn, .download-checks .btn { white-space: normal; max-width: 100%; }
+#orderPlanDetail { margin: .6rem 0 0; line-height: 1.55; }
+.tool-switcher {
+  display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin;
+  scrollbar-color: #96aaa5 transparent; max-width: 100%; gap: .35rem;
+}
+.tool-switch-tab { flex: 0 0 auto; padding-inline: .625rem; }
+.tool-switch-tab:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+@media(max-width: 650px) {
+  .tool-switcher { margin-bottom: 1rem; }
+  .tool-switch-tab { font-size: .8rem; }
+  #licenseOrderForm input, #orderPlan, .dt-fields input, .dt-form input { font-size: 1rem; }
+}

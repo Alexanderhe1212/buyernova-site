@@ -8,8 +8,8 @@
     "lastmod": "2026-12-18"
   },
   "/activate": {
-    "fp": "d3acb937d97f39c8",
-    "lastmod": "2026-12-18"
+    "fp": "c7071a6fa88527c9",
+    "lastmod": "2026-12-21"
   },
   "/activate/success": {
     "fp": "72e9864764c74b2a",
@@ -56,16 +56,16 @@
     "lastmod": "2026-12-19"
   },
   "/contact": {
-    "fp": "dc501ff768931014",
-    "lastmod": "2026-12-18"
+    "fp": "d4ce5c68e1f58e23",
+    "lastmod": "2026-12-21"
   },
   "/docs": {
     "fp": "e635f9dcf6f6cacf",
     "lastmod": "2026-12-18"
   },
   "/download": {
-    "fp": "5a39ea0f0e2181e8",
-    "lastmod": "2026-12-19"
+    "fp": "dd6fe9543ccdbfee",
+    "lastmod": "2026-12-21"
   },
   "/glossary": {
     "fp": "f8bdb340d36de1da",
@@ -164,12 +164,12 @@
     "lastmod": "2026-12-19"
   },
   "/tools/container-cbm-load-calculator": {
-    "fp": "016cd895639758cd",
-    "lastmod": "2026-12-18"
+    "fp": "1023738e30510211",
+    "lastmod": "2026-12-21"
   },
   "/tools/domain-health-checker": {
-    "fp": "52627d47e8d8c70b",
-    "lastmod": "2026-12-18"
+    "fp": "d42ffc9c8f63d436",
+    "lastmod": "2026-12-21"
   },
   "/tools/export-quote-fob-cif-calculator": {
     "fp": "b2f645b6d748d8cd",
@@ -196,8 +196,8 @@
     "lastmod": "2026-12-18"
   },
   "/zh/activate": {
-    "fp": "3ea483140de332c8",
-    "lastmod": "2026-12-18"
+    "fp": "133150176882deb0",
+    "lastmod": "2026-12-21"
   },
   "/zh/activate/success": {
     "fp": "13e187ce6485c119",
@@ -244,16 +244,16 @@
     "lastmod": "2026-12-19"
   },
   "/zh/contact": {
-    "fp": "888fdfeddf604e68",
-    "lastmod": "2026-12-18"
+    "fp": "c18281b54393f942",
+    "lastmod": "2026-12-21"
   },
   "/zh/docs": {
     "fp": "e3d5ce0da1ba0585",
     "lastmod": "2026-12-18"
   },
   "/zh/download": {
-    "fp": "4f7c727075465f31",
-    "lastmod": "2026-12-19"
+    "fp": "ce365847b2b0ed93",
+    "lastmod": "2026-12-21"
   },
   "/zh/glossary": {
     "fp": "36d69536f96f3fd0",
@@ -352,12 +352,12 @@
     "lastmod": "2026-12-19"
   },
   "/zh/tools/container-cbm-load-calculator": {
-    "fp": "0a85f696d156c73b",
-    "lastmod": "2026-12-18"
+    "fp": "90c515663026d19b",
+    "lastmod": "2026-12-21"
   },
   "/zh/tools/domain-health-checker": {
-    "fp": "05caf702543a8a6d",
-    "lastmod": "2026-12-18"
+    "fp": "114bbb1c802bd218",
+    "lastmod": "2026-12-21"
   },
   "/zh/tools/export-quote-fob-cif-calculator": {
     "fp": "6592749b68ba642c",

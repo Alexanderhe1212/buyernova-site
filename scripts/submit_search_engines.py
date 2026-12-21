@@ -20,7 +20,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_STATE_FILE = ROOT / ".cache/indexing_state.json"
@@ -112,8 +112,42 @@ def select_baidu_batch(
     return combined[:quota], len(new_urls), len(changed_urls)
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Never forward a token-bearing request to a different destination."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError("", code, "No redirects for submission", headers, fp)
+
+
+def restrict_urls(sitemap, urls):
+    if not urls:
+        return sitemap
+    requested = set(urls)
+    if not requested.issubset(sitemap):
+        raise ValueError("A requested URL is missing from the built sitemap.")
+    return {url: date for url, date in sitemap.items() if url in requested}
+
+
+def confirmed_urls(batch, response):
+    """Only infer individual receipts if the server accounts for the entire batch."""
+    if not isinstance(response, dict) or response.get("error"):
+        return []
+    count = response.get("success")
+    if type(count) is not int or count <= 0:
+        return []
+    rejected = set()
+    for key in ("not_same_site", "not_valid"):
+        items = response.get(key, [])
+        if not isinstance(items, list) or any(not isinstance(item, str) or item not in batch for item in items):
+            return []
+        rejected.update(items)
+    remaining = [u for u in batch if u not in rejected]
+    return remaining if count == len(remaining) else []
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Submit new/changed sitemap URLs to IndexNow and Baidu.")
+    parser.add_argument("--url", action="append", help="Only submit this exact canonical sitemap URL. Repeat for a batch.")
+    parser.add_argument("--indexnow-only", action="store_true", help="Skip the optional token-based engine.")
     parser.add_argument("--all", action="store_true", help="Force submit all sitemap URLs (Baidu still capped at 10/day).")
     parser.add_argument("--dry-run", action="store_true", help="Show which URLs would be submitted without making HTTP requests.")
     parser.add_argument(
@@ -129,7 +163,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[SKIP] siteUrl is still placeholder ({site_url}). Update config/brand.json with your real domain first.")
         return 0
 
-    sitemap = load_sitemap(ROOT / "dist/sitemap.xml")
+    try:
+        sitemap = restrict_urls(load_sitemap(ROOT / "dist/sitemap.xml"), args.url)
+    except ValueError as error:
+        parser.error(str(error))
     state_path = Path(args.state_file)
     state = load_state(state_path)
     state_dirty = False
@@ -182,8 +219,10 @@ def main(argv: list[str] | None = None) -> int:
             print("[WARN] IndexNow: no endpoint accepted the submission; state not updated.")
 
     # ── 2. Baidu Push API (10 URLs/day quota: new first, then changed) ──
-    baidu_token = resolve_baidu_token(brand)
-    if not baidu_token:
+    baidu_token = None if args.indexnow_only else resolve_baidu_token(brand)
+    if args.indexnow_only:
+        print("[SKIP] IndexNow only.")
+    elif not baidu_token:
         print("[SKIP] Baidu API: BAIDU_PUSH_TOKEN not set (soft skip).")
     else:
         batch, n_new, n_changed = select_baidu_batch(sitemap, state["baidu"], submit_all=args.all)
@@ -196,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
                 tag = "NEW" if prev is None else f"CHANGED {prev} -> {sitemap[u]}"
                 print(f"  - {u} ({tag})")
         else:
-            baidu_url = f"http://data.zz.baidu.com/urls?site={site_url}&token={baidu_token}"
+            baidu_url = "https://data.zz.baidu.com/urls?" + urlencode({"site": site_url, "token": baidu_token})
             b_req = urllib.request.Request(
                 baidu_url,
                 data="\n".join(batch).encode("utf-8"),
@@ -204,16 +243,14 @@ def main(argv: list[str] | None = None) -> int:
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(b_req, timeout=15) as resp:
+                with urllib.request.build_opener(NoRedirect()).open(b_req, timeout=15) as resp:
                     body = resp.read().decode("utf-8", "ignore")
-                    print(f"[OK] Baidu API -> HTTP {resp.status} ({len(batch)} URLs) {body[:200]}")
                     try:
                         parsed = json.loads(body)
                     except Exception:
                         parsed = {}
-                    success_count = int(parsed.get("success", 0)) if isinstance(parsed, dict) else 0
-                    rejected = set(parsed.get("not_same_site") or []) | set(parsed.get("not_valid") or []) if isinstance(parsed, dict) else set()
-                    accepted = [u for u in batch if u not in rejected][:success_count]
+                    accepted = confirmed_urls(batch, parsed)
+                    print(f"[INFO] Baidu HTTP {resp.status}, attributed receipts {len(accepted)}/{len(batch)}")
                     for u in accepted:
                         state["baidu"][u] = sitemap[u]
                     if accepted:
@@ -222,10 +259,9 @@ def main(argv: list[str] | None = None) -> int:
                     if remaining_queue > 0:
                         print(f"[INFO] Baidu queue: {len(accepted)} accepted today, {remaining_queue} remaining for next run.")
             except urllib.error.HTTPError as exc:
-                err_body = exc.read().decode("utf-8", "ignore")
-                print(f"[WARN] Baidu API -> HTTP {exc.code} {err_body[:200]}")
+                print(f"[WARN] Baidu API -> HTTP {exc.code}")
             except Exception as exc:
-                print(f"[WARN] Baidu API -> {exc}")
+                print(f"[WARN] Baidu API -> {type(exc).__name__}. No unsafe fallback.")
 
     if state_dirty and not args.dry_run:
         save_state(state_path, state)

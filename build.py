@@ -18,6 +18,8 @@ import re
 import shutil
 from pathlib import Path
 
+from lib.decision_tools import activation_guide, cbm_content, dns_content, faq_block, faq_schema as tool_faq_schema, request_form
+
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 
@@ -166,6 +168,10 @@ def build_site() -> None:
             lastmod = prev["lastmod"] if prev.get("fp") == fp and prev.get("lastmod") else today
             lastmod_new[cur_path] = {"fp": fp, "lastmod": lastmod}
         body_html = body_html.replace(LASTMOD_TOKEN, lastmod)
+        extra_css = ""
+        if en_path in ("/tools/container-cbm-load-calculator","/tools/domain-health-checker","/contact","/activate","/download"):
+            css_digest = hashlib.sha256((ROOT / 'public/assets/decision-tools.css').read_bytes()).hexdigest()[:10]
+            extra_css = f'<link rel="stylesheet" href="/assets/decision-tools.css?v={css_digest}">'
         canon_url = f"{site_url}{cur_path}"
         en_url = f"{site_url}{p_en}"
         zh_url = f"{site_url}{p_zh}"
@@ -305,39 +311,11 @@ def build_site() -> None:
         ga4_id = str(brand.get("seo", {}).get("ga4MeasurementId") or "").strip()
         clarity_id = str(brand.get("seo", {}).get("clarityProjectId") or "").strip()
         analytics_tags = ""
-        if ga4_id:
-            analytics_tags += (
-                f'\n  <script>(function(){{'
-                f'var id="{esc(ga4_id)}",k="bn_cookie_consent_v1",loaded=false;'
-                f'window.dataLayer=window.dataLayer||[];'
-                f'window.gtag=function(){{dataLayer.push(arguments);}};'
-                f'window.gtag("consent","default",{{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"}});'
-                f'window["ga-disable-"+id]=true;'
-                f'window.bnLoadAnalytics=function(){{'
-                f'if(loaded||navigator.globalPrivacyControl)return;loaded=true;'
-                f'window["ga-disable-"+id]=false;'
-                f'window.gtag("consent","update",{{analytics_storage:"granted"}});'
-                f'var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;'
-                f'document.head.appendChild(s);'
-                f'window.gtag("js",new Date());window.gtag("config",id,{{anonymize_ip:true}});'
-                f'}};'
-                f'try{{if(localStorage.getItem(k)==="granted"&&!navigator.globalPrivacyControl)window.bnLoadAnalytics();}}catch(e){{}}'
-                f'}})();</script>'
-            )
-        if clarity_id:
-            analytics_tags += (
-                f'\n  <script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};'
-                f't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;'
-                f'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{esc(clarity_id)}");</script>'
-            )
-        analytics_tags += (
-            '\n  <script>(function(){try{if(localStorage.getItem("bn_first_touch"))return;'
-            'var p=new URLSearchParams(location.search),ref=document.referrer||"",src=p.get("utm_source")||"";'
-            'var ai=/chatgpt\\.com|openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com/i;'
-            'var cat=ai.test(src)||ai.test(ref)?"ai_search":(src?"campaign":(ref?"referral":"direct"));'
-            'localStorage.setItem("bn_first_touch",JSON.stringify({cat:cat,utm_source:src,utm_medium:p.get("utm_medium")||"",ref:ref.slice(0,180),entry:location.pathname,ts:new Date().toISOString()}));'
-            '}catch(e){}})();</script>'
-        )
+        if ga4_id or clarity_id:
+            consent = (ROOT / "lib/consent.js").read_text(encoding="utf-8")
+            settings = ", ".join(json.dumps(value).replace("<", r"\u003c")
+                                 for value in (ga4_id, clarity_id, cur_path))
+            analytics_tags = '\n  <script>' + consent.replace("__PUBLIC_ANALYTICS_CONFIG__", settings) + '</script>'
         robots_meta = "index, follow, max-image-preview:large, max-snippet:-1" if indexable else "noindex, follow"
         doc = f"""<!DOCTYPE html>
 <html lang="{lang_attr}">
@@ -369,7 +347,7 @@ def build_site() -> None:
   <meta name="twitter:image" content="{esc(site_url)}/assets/og-cover.png">
   <link rel="alternate" type="application/rss+xml" title="{esc(bname)} Playbooks RSS" href="{esc(site_url)}/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="{css_href}">
+  <link rel="stylesheet" href="{css_href}">{extra_css}
   <script type="application/ld+json">{schema_json}</script>
 </head>
 <body>
@@ -1801,25 +1779,30 @@ def build_site() -> None:
         dl_win_sha = dl.get("windowsSha256", "")
         dl_ver = dl["latestVersion"]
         dl_date = dl.get("releaseDate", "2026-12-11")
+        # A new checksum invalidates the measured size. Never reuse a previous build's size.
+        measured_sizes = {'e0d986c233b00d61f4a475a50b8f70818d1c8522443d17060c0c04b56ec9cac1': 52347061, 'e6f273e3c90319aeab04821228b04bc5765dce11353f27a496264ebdc77d57c2': 25591525}
+        def byte_label(sha):
+            return f", {measured_sizes[sha] / 1_000_000:.1f} MB" if sha in measured_sizes else ""
+        mac_size, win_size = byte_label(dl_mac_sha), byte_label(dl_win_sha)
         dl_release_tag_url = f"https://github.com/Alexanderhe1212/buyer-radar-releases/releases/tag/v{dl_ver}"
         dl_mac_cmd = "shasum -a 256 ~/Downloads/Buyer-Radar-macOS.dmg"
         dl_win_cmd = "Get-FileHash -Algorithm SHA256 \"$env:USERPROFILE\\Downloads\\Buyer-Radar-Windows-x64.zip\""
         dl_svg_caption = (
-            f"BuyerNova v{dl_ver} 本地安装与 SHA-256 校验路径：从 GitHub Releases 下载官方包 → 核对 SHA256SUMS.txt → 本机首次放行并免码试搜 3 次。"
+            f"BuyerNova v{dl_ver} 本地安装与 SHA-256 校验路径：从 GitHub Releases 下载官方包 → 核对 SHA256SUMS.txt → 检查系统提示并免码试搜 3 次。"
             if zh
-            else f"BuyerNova v{dl_ver} verified desktop installation flow: download from GitHub Releases, verify SHA256SUMS.txt, allow first launch, and run 3 free sandbox searches."
+            else f"BuyerNova v{dl_ver} verified desktop installation flow: download from GitHub Releases, verify SHA256SUMS.txt, check system prompts, and run 3 free sandbox searches."
         )
         dl_faqs = (
             [
-                ("为什么 macOS 或 Windows 首次打开会提示未识别开发者？", "当前版本尚未购买 Apple Developer ID 公证与 Windows EV 代码签名，因此 macOS Gatekeeper 与 Windows Defender SmartScreen 会在首次运行时弹出常规提示。您可以先通过 GitHub Releases 官方 SHA256SUMS.txt 核对文件哈希值，再按本页步骤放行。"),
+                ("首次启动遇到系统警告怎么办？", "请先暂停安装，核对下载来源、文件名和 SHA-256。校验值吻合只说明文件与发布版本一致。若提示损坏、恶意软件或无法核实来源，请先联系管理员或支持团队。"),
                 ("下载安装后必须先付费才能测试吗？", "不需要。每台新电脑安装后均可直接免费试搜 3 次，无需注册账号或输入激活码。如需用自己的产品词跑满 24 小时并测试发信，再按需选择 24 小时体验卡或年卡。"),
-                ("下载的安装包会把我的客户数据传到云端吗？", "不会。BuyerNova 桌面端把买家库与 CRM 数据保存在本机 SQLite 数据库中，邮箱凭证通过 macOS Keychain 或 Windows DPAPI 加密保存，不上传至任何云端 CRM 服务器。"),
+                ("买家资料保存在哪里？", "桌面端把买家库与 CRM 记录保存在本机 SQLite。实时搜索需要联网，连接邮箱、使用其他服务或分享导出文件前，请核对要传输的信息。"),
             ]
             if zh
             else [
-                ("Why do macOS Gatekeeper or Windows SmartScreen prompt on first launch?", "Current desktop releases are not yet signed with an Apple Developer ID notarization ticket or Windows EV certificate. Verify the downloaded file against the published GitHub Releases SHA256SUMS.txt digest, then use Open Anyway (macOS) or More info > Run anyway (Windows)."),
+                ("What if I see a security warning at first launch?", "Pause installation. Check the source, filename and SHA-256 digest. A match confirms that the file matches the published build. If the system reports damage or malware, or you cannot verify the source, contact your administrator or support."),
                 ("Can I test BuyerNova after downloading without buying a license?", "Yes. Every new machine includes 3 free live sandbox searches with no account signup or license key required. You can upgrade to a 24-Hour Pass ($9) or annual license only after verifying buyer results on your own keywords."),
-                ("Does the desktop installer upload my CRM contacts to a cloud server?", "No. BuyerNova stores buyer databases and CRM records locally in SQLite on your Mac or Windows drive and encrypts mailbox credentials via macOS Keychain or Windows DPAPI."),
+                ("Where are my buyer records kept?", "BuyerNova keeps buyer records and CRM notes in local SQLite storage. Live searches use the network. Review what you share before connecting a mailbox, using external services or sharing an export."),
             ]
         )
         dl_faq_html = "".join(
@@ -1832,16 +1815,16 @@ def build_site() -> None:
       <div class="container">
         <div class="eyebrow">⬇️ BuyerNova v{esc(dl_ver)} · {'官方安装包 · 更新于 ' + LASTMOD_TOKEN + ' · 维护者：Hugo He' if zh else 'Official Desktop Installers · Updated ' + LASTMOD_TOKEN + ' · Maintained by Hugo He'}</div>
         <h1>{'下载 BuyerNova v' + esc(dl_ver) + '（macOS 与 Windows 官方安装包）' if zh else 'Download BuyerNova v' + esc(dl_ver) + ' for macOS &amp; Windows'}</h1>
-        <p class="hero-sub">{'获取 BuyerNova（本地优先 B2B 外贸买家研究与出口 CRM 桌面软件）最新官方安装包。本页自动识别您的操作系统，提供 GitHub Releases 直连下载、SHA-256 完整性校验值，以及 macOS Gatekeeper 与 Windows SmartScreen 首次放行步骤，新机安装后可免激活码直接免费试搜 3 次。' if zh else 'Get the latest official desktop installer for BuyerNova, a Local-First B2B Buyer Research &amp; Export CRM for macOS and Windows. This page detects your desktop OS automatically, links directly to GitHub Releases with published SHA-256 checksums, and walks through macOS Gatekeeper and Windows SmartScreen first-launch steps before your 3 free sandbox searches.'}</p>
+        <p class="hero-sub">{'获取 BuyerNova（本地优先 B2B 外贸买家研究与出口 CRM 桌面软件）最新官方安装包。本页自动识别您的操作系统，提供 GitHub Releases 直连下载、SHA-256 完整性校验值，以及 macOS 与 Windows 首次启动检查步骤，新机安装后可免激活码直接免费试搜 3 次。' if zh else 'Get the latest official desktop installer for BuyerNova, a Local-First B2B Buyer Research &amp; Export CRM for macOS and Windows. This page detects your desktop OS automatically, links directly to GitHub Releases with published SHA-256 checksums, and walks through macOS Gatekeeper and Windows SmartScreen first-launch steps before your 3 free sandbox searches.'}</p>
         <p id="bnDetectedOs" style="font-size:14px;font-weight:600;color:var(--accent);margin:0 0 14px">{'支持 macOS 12+（Apple Silicon / Intel）与 Windows 10/11 (x64)' if zh else 'Available for macOS 12+ (Apple Silicon &amp; Intel) and Windows 10/11 (x64)'}</p>
         <div class="hero-ctas">
-          <a id="bnDlMacBtn" class="btn btn-primary btn-lg" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 安装包 (.dmg · 53.3 MB)' if zh else 'Download for macOS (.dmg, 53.3 MB)'}</a>
-          <a id="bnDlWinBtn" class="btn btn-secondary btn-lg" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">🪟 {'下载 Windows x64 便携包 (.zip · 25.5 MB)' if zh else 'Download for Windows x64 (.zip, 25.5 MB)'}</a>
+          <a id="bnDlMacBtn" class="btn btn-primary btn-lg" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'下载 macOS 安装包' if zh else 'Download for macOS'} (.dmg{mac_size})</a>
+          <a id="bnDlWinBtn" class="btn btn-secondary btn-lg" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">🪟 {'下载 Windows x64 便携包' if zh else 'Download for Windows x64'} (.zip{win_size})</a>
           <a class="btn btn-secondary btn-lg" href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">🔐 {'SHA256SUMS.txt ↗' if zh else 'SHA256SUMS.txt ↗'}</a>
         </div>
         <div class="hero-meta">
           <span>✓ {'新机免激活码试搜 3 次' if zh else '3 Free Sandbox Searches (No Key)'}</span>
-          <span>✓ {'数据存本机 SQLite，零云端上传' if zh else 'Local SQLite Storage, Zero Cloud Upload'}</span>
+          <span>{'✓ 买家与 CRM 记录存本机 SQLite' if zh else '✓ Local SQLite for buyer and CRM records'}</span>
           <span>✓ <a href="{pfx}/changelog" style="color:inherit;text-decoration:underline">{'查看 v' + esc(dl_ver) + ' 更新日志' if zh else 'Read v' + esc(dl_ver) + ' Changelog'}</a></span>
           <span>✓ <a href="{pfx}/security" style="color:inherit;text-decoration:underline">{'本地优先安全架构' if zh else 'Local-First Security Architecture'}</a></span>
         </div>
@@ -1851,22 +1834,22 @@ def build_site() -> None:
     <section class="section" style="padding:18px 0 10px">
       <div class="container">
         <div class="card" style="border:1.5px solid rgba(10,123,104,0.28);background:rgba(16,185,129,0.04);padding:20px">
-          <span class="card-badge">{'⏱️ 零配置上手清单 · 前 3 分钟' if zh else '⏱️ ZERO-SETUP SANDBOX · FIRST 3 MINUTES'}</span>
-          <h2 style="margin:8px 0 12px;font-size:21px;line-height:1.3">{'安装后前 3 分钟：零配置本地沙盒自检清单' if zh else 'First 3 Minutes After Install: Zero-Setup Sandbox Checklist'}</h2>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px">
-            <div style="padding:14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)">
-              <strong style="display:block;font-size:14.5px;margin-bottom:6px">{'1. 本地启动，免信用卡试搜 3 次' if zh else '1. Launch Offline: 3 Free Sandbox Searches'}</strong>
-              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.6">{'打开本机桌面工作台，无需注册账号或绑定信用卡，直接用自己的产品词运行 3 次实时买家试搜，数据仅保存在本机 SQLite。' if zh else 'Open the desktop workbench on macOS or Windows and run 3 free live sandbox searches with your own product keywords, with no account signup or credit card required.'}</p>
-            </div>
-            <div style="padding:14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)">
-              <strong style="display:block;font-size:14.5px;margin-bottom:6px">{'2. 本地自检发信域名与收件 MX' if zh else '2. Check Domain SPF/DKIM/DMARC &amp; MX Locally'}</strong>
-              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.6">{'发信前在本机核查企业邮的 SPF、DKIM、DMARC 记录与收件人 MX/SMTP 状态，确保按 30 封/天（每周 +10）保守升温起步。' if zh else 'Verify your corporate sending domain SPF, DKIM, and DMARC records plus recipient MX/SMTP status locally before queueing outreach at 30/day (+10/week).'}</p>
-            </div>
-            <div style="padding:14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)">
-              <strong style="display:block;font-size:14.5px;margin-bottom:6px">{'3. 核验买家表或开通 24h 体验卡' if zh else '3. Review Buyer Sheet or Unlock 24h Sprint Pass'}</strong>
-              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.6">{'在本机 SQLite 检视干净买家档案；准备实测企业邮发信时，按需开通 24h 实战体验卡（¥39 / $9，含 25 封实测发信）或升年卡导出完整 CSV/Excel。' if zh else 'Inspect your verified buyer sheet locally in SQLite, then unlock the 24h Sprint Pass ($9 / ¥39, up to 25 live test emails) or Pro Annual ($199/yr) for full CSV/Excel export.'}</p>
-            </div>
-          </div>
+          <span class="card-badge">{'试用指南' if zh else 'FIRST SEARCH'}</span>
+          <h2 style="margin:8px 0 12px;font-size:21px;line-height:1.3">{'装好以后，怎样核对第一家公司？' if zh else 'How do I check my first potential buyer?'}</h2>
+          <ol style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px">
+            <li style="padding:14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)">
+              <strong style="display:block;font-size:14.5px;margin-bottom:6px">{'1. 按产品和市场搜索' if zh else '1. Search one product and market'}</strong>
+              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.6">{'新电脑可先免费试搜 3 次。实时搜索需要联网，使用公开产品词即可。无需提供客户名单或连接发信邮箱。' if zh else 'Use one of the 3 free searches on a new computer. A live search needs internet access. Start with a public product term and a market. You can leave your customer list and mailbox out of the trial.'}</p>
+            </li>
+            <li style="padding:14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)">
+              <strong style="display:block;font-size:14.5px;margin-bottom:6px">{'2. 打开企业官网取证' if zh else '2. Open the company website'}</strong>
+              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.6">{'查看目标产品是否仍在售。记录具体网址和日期。若只找到客服渠道，采购联系人和采购意向都先留空。' if zh else 'Check whether the company still lists the relevant product. Save the source and date. A support address leaves the purchasing contact and any current demand unverified.'}</p>
+            </li>
+            <li style="padding:14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)">
+              <strong style="display:block;font-size:14.5px;margin-bottom:6px">{'3. 保留判断与待查项' if zh else '3. Keep a decision and a next step'}</strong>
+              <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.6">{'例如，官网展示香水礼盒，下一步要查谁负责包装。把依据和待查项写入本机笔记。需要导出时，先确认套餐权限。' if zh else 'For example, a fragrance brand lists gift sets. Note the evidence and identify who handles packaging as your next question. Check your plan before exporting.'}</p>
+            </li>
+          </ol>
           <p style="margin:14px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6">{'想在安装前核验本地加密细节或对比透明年费？查看 ' if zh else 'Want to inspect local encryption details or transparent annual licensing first? Read '}<a href="{pfx}/security">{'本地优先安全架构（SQLite + Keychain/DPAPI）' if zh else 'Local-First Security Architecture (SQLite + Keychain/DPAPI)'}</a> {'与 ' if zh else 'and '}<a href="{pfx}/pricing">{'透明定价与 24h 体验卡方案（$9 / ¥39 起）' if zh else 'Transparent Pricing &amp; 24h Sprint Pass ($9 / ¥39)'}</a>。</p>
         </div>
       </div>
@@ -1889,11 +1872,11 @@ def build_site() -> None:
             </thead>
             <tbody>
               <tr><td><strong>{'当前版本号与发布日' if zh else 'Latest Release'}</strong></td><td><a href="{esc(dl_release_tag_url)}" target="_blank" rel="noopener">v{esc(dl_ver)} ({esc(dl_date)})</a></td><td><a href="{esc(dl_release_tag_url)}" target="_blank" rel="noopener">v{esc(dl_ver)} ({esc(dl_date)})</a></td></tr>
-              <tr><td><strong>{'官方文件名与体积' if zh else 'Package &amp; Size'}</strong></td><td><a href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener"><code>Buyer-Radar-macOS.dmg</code></a> (53.3 MB, <a href="{esc(dl_release_tag_url)}" target="_blank" rel="noopener">GitHub Release</a>)</td><td><a href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener"><code>Buyer-Radar-Windows-x64.zip</code></a> (25.5 MB, <a href="{esc(dl_release_tag_url)}" target="_blank" rel="noopener">GitHub Release</a>)</td></tr>
+              <tr><td><strong>{'官方文件名与体积' if zh else 'Package &amp; Size'}</strong></td><td><a href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener"><code>Buyer-Radar-macOS.dmg</code></a>{mac_size} (<a href="{esc(dl_release_tag_url)}" target="_blank" rel="noopener">GitHub Release</a>)</td><td><a href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener"><code>Buyer-Radar-Windows-x64.zip</code></a>{win_size} (<a href="{esc(dl_release_tag_url)}" target="_blank" rel="noopener">GitHub Release</a>)</td></tr>
               <tr><td><strong>{'最低系统要求' if zh else 'OS Requirement'}</strong></td><td>{'macOS 12 Monterey 或更高版本（Apple Silicon 与 Intel）' if zh else 'macOS 12 Monterey or newer (Apple Silicon &amp; Intel)'}</td><td>{'Windows 10 / Windows 11 (x64)' if zh else 'Windows 10 or Windows 11 (x64)'}</td></tr>
-              <tr><td><strong>{'运行环境与浏览器' if zh else 'Runtime &amp; UI'}</strong></td><td>{'原生 .app 打包，使用系统 /usr/bin/python3，在独立窗口中打开本地工作台' if zh else 'Native .app bundle using system /usr/bin/python3; opens local workbench window'}</td><td>{'内置独立运行环境（无需另装 Python），支持 Edge / Chrome 独立应用窗口' if zh else 'Bundled standalone runtime (no separate Python install needed); Edge/Chrome app window'}</td></tr>
+              <tr><td><strong>{'运行环境' if zh else 'Runtime'}</strong></td><td>{'安装包内含 Python 运行环境，在独立窗口打开本机工作台。' if zh else 'The app bundles Python and opens the local workbench in a separate window.'}</td><td>{'解压后的文件夹含运行环境和启动程序。' if zh else 'The extracted folder contains the runtime and launcher.'}</td></tr>
               <tr><td><strong>{'本机数据目录' if zh else 'Local Data Path'}</strong></td><td><code>~/Library/Application Support/Buyer Radar</code></td><td><code>%LOCALAPPDATA%\\Buyer Radar</code></td></tr>
-              <tr><td><strong>{'首次打开系统提示' if zh else 'First-Launch Prompt'}</strong></td><td>{'尚未做 Apple 公证：按 ' if zh else 'Not yet Apple-notarized: follow '}<a href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac" target="_blank" rel="noopener">{'Apple Gatekeeper 官方指南' if zh else 'Apple Gatekeeper guide'}</a>{' 在「隐私与安全性」点「仍要打开」' if zh else ' via Privacy &amp; Security &gt; Open Anyway'}</td><td>{'未购 EV 签名：按 ' if zh else 'Unsigned build: follow '}<a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/" target="_blank" rel="noopener">{'Microsoft SmartScreen 文档' if zh else 'Microsoft SmartScreen docs'}</a>{' 点「更多信息」→「仍要运行」' if zh else ' via More info &gt; Run anyway'}</td></tr>
+              <tr><td><strong>{'首次打开提示' if zh else 'First launch'}</strong></td><td>{'此版本尚未通过 Apple 公证。请查阅 ' if zh else 'This build has not been notarized by Apple. Review '}<a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">{'Apple 的安全说明' if zh else 'Apple’s guidance'}</a>.</td><td>{'首次启动可能有系统提示。请查阅 ' if zh else 'You may see a prompt. Review '}<a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/" target="_blank" rel="noopener">{'Microsoft SmartScreen 文档' if zh else 'Microsoft SmartScreen guidance'}</a>.</td></tr>
               <tr><td><strong><a href="{esc(dl['checksumsUrl'])}" target="_blank" rel="noopener">SHA-256</a></strong></td><td><code style="word-break:break-all;font-size:12px">{esc(dl_mac_sha)}</code></td><td><code style="word-break:break-all;font-size:12px">{esc(dl_win_sha)}</code></td></tr>
             </tbody>
           </table>
@@ -1939,18 +1922,18 @@ def build_site() -> None:
     <section class="section" style="padding-top:0">
       <div class="container">
         <div class="section-head">
-          <h2>{'分步安装与首次放行指南（macOS 与 Windows）' if zh else 'Step-by-Step Install &amp; First-Launch Guide'}</h2>
-          <p>{'当前版本尚未购买 Apple Developer ID 公证与 Windows EV 代码签名，因此首次打开时系统会显示未识别开发者提示。按下方步骤核对 SHA-256 后即可安全放行。' if zh else 'Current desktop builds are not yet signed with an Apple Developer ID notarization ticket or Windows EV certificate, so your OS displays a standard first-launch check. Verify the SHA-256 checksum and follow the steps below.'}</p>
+          <h2>{'分步安装与首次启动检查' if zh else 'Installation and first launch'}</h2>
+          <p>{'先核对版本、文件名和摘要。若校验不一致或系统提示文件损坏或有害，请停止安装。请遵循单位的设备管理要求。' if zh else 'Check the version, filename and digest first. Stop if the digest differs or the system flags a damaged or harmful file. Follow your organization’s device policy.'}</p>
         </div>
-        <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+        <div class="bento-grid download-checks" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
           <div class="card" id="bnOsCardMac">
             <span class="card-badge">🍎 MACOS 12+ · GATEKEEPER</span>
-            <h3>{'macOS 安装与「仍要打开」放行步骤' if zh else 'macOS Install &amp; Gatekeeper "Open Anyway"'}</h3>
+            <h3>{'macOS 安装前检查' if zh else 'Before opening the macOS app'}</h3>
             <ol style="padding-left:20px;line-height:1.75;font-size:14.5px">
-              <li>{'下载 ' if zh else 'Download '}<code>Buyer-Radar-macOS.dmg</code>{' 并双击挂载镜像，将 Buyer Radar 图标拖入 ' if zh else ', open the disk image, and drag Buyer Radar into '}<code>Applications</code>{' 文件夹。' if zh else '.'}</li>
-              <li>{'首次在「应用程序」中打开时，如果 macOS 提示“无法验证开发者”或“已阻止使用”，请先点击「完成」或「好」。' if zh else 'On first launch, if macOS Gatekeeper reports an unverified developer, close the alert dialog.'}</li>
-              <li>{'打开「系统设置」→「隐私与安全性」，向下滚动到「安全性」区域，找到关于 Buyer Radar 的拦截记录，点击「仍要打开（Open Anyway）」并输入本机开机密码确认。' if zh else 'Open System Settings &gt; Privacy &amp; Security, scroll to Security, locate the blocked Buyer Radar notice, click "Open Anyway", and confirm with your Mac password or Touch ID.'}</li>
-              <li>{'也可在访达中按住 Control 键右键点击应用程序图标 → 选择「打开」→ 再次确认「打开」。此后每次启动无需重复放行。' if zh else 'Alternatively, Control-click the app in Finder, choose Open, and confirm Open. Subsequent launches will not prompt again.'}</li>
+              <li>{'从上面的版本页下载 DMG 和 SHA256SUMS.txt。' if zh else 'Download the DMG and SHA256SUMS.txt from the linked release page.'}</li>
+              <li>{'在终端运行下方命令，逐位比较该文件的校验值。' if zh else 'Run the command below in Terminal. Compare the entire digest with the DMG entry.'}</li>
+              <li>{'确认来源且设备政策允许后，将镜像中的 Buyer Radar 拖入“应用程序”。' if zh else 'Once you trust the source and your policy permits installation, open the disk image and drag Buyer Radar to Applications.'}</li>
+              <li>{'首次打开如出现警告，请查阅上方 Apple 说明，无法确认时请暂停并联系支持。' if zh else 'If you see a warning, read the Apple guidance above. Pause and contact support if unsure.'}</li>
             </ol>
             <p style="font-size:13px;color:var(--muted);margin:12px 0 6px">{'可选：在终端核对 SHA-256 摘要：' if zh else 'Optional: verify the SHA-256 digest in Terminal:'}</p>
             <pre style="margin:0 0 10px;padding:10px;border-radius:8px;background:rgba(15,23,42,0.06);overflow-x:auto;font-size:12px"><code>{esc(dl_mac_cmd)}</code></pre>
@@ -1958,12 +1941,12 @@ def build_site() -> None:
           </div>
           <div class="card" id="bnOsCardWin">
             <span class="card-badge">🪟 WINDOWS 10/11 X64 · SMARTSCREEN</span>
-            <h3>{'Windows 解压与 SmartScreen 放行步骤' if zh else 'Windows Extract &amp; SmartScreen "Run Anyway"'}</h3>
+            <h3>{'Windows 安装前检查' if zh else 'Before opening the Windows app'}</h3>
             <ol style="padding-left:20px;line-height:1.75;font-size:14.5px">
-              <li>{'下载 ' if zh else 'Download '}<code>Buyer-Radar-Windows-x64.zip</code>{'，右键选择「全部解压缩」到一个可写目录（例如 ' if zh else ', right-click and choose Extract All to a writable folder such as '}<code>D:\\BuyerNova</code>{'，不要直接在压缩包预览里双击运行）。' if zh else ' (do not launch directly from inside the zip preview).'}</li>
-              <li>{'进入解压后的文件夹，双击运行主程序启动桌面工作台。' if zh else 'Open the extracted folder and launch the main Buyer Radar executable.'}</li>
-              <li>{'如果弹出蓝色「Windows 已保护你的电脑（Microsoft Defender SmartScreen）」窗口，点击文字链接「更多信息（More info）」。' if zh else 'If Windows Defender SmartScreen displays "Windows protected your PC", click "More info".'}</li>
-              <li>{'点击下方出现的「仍要运行（Run anyway）」按钮即可正常进入软件；之后同版本启动不再拦截。' if zh else 'Click "Run anyway" to start the local workbench. Future launches of the same build will open directly.'}</li>
+              <li>{'下载 Windows x64 压缩包和同版 SHA256SUMS.txt。' if zh else 'Download the Windows x64 ZIP and SHA256SUMS.txt for the same release.'}</li>
+              <li>{'在 PowerShell 中执行下方命令，核对 ZIP 对应的完整哈希。' if zh else 'Run the command below in PowerShell. Compare the full hash with the ZIP entry.'}</li>
+              <li>{'确认来源且设备政策允许后，完整解压到可写目录。' if zh else 'After verifying the source and checking your device policy, extract the entire archive to a writable folder.'}</li>
+              <li>{'从解压目录打开 Buyer Radar.exe。出现系统警告时，先暂停，再按上方 Microsoft 说明复核。' if zh else 'Launch Buyer Radar.exe from the extracted folder. If Windows displays a warning, pause and consult the Microsoft guidance above.'}</li>
             </ol>
             <p style="font-size:13px;color:var(--muted);margin:12px 0 6px">{'可选：在 PowerShell 核对 SHA-256 摘要：' if zh else 'Optional: verify the SHA-256 digest in PowerShell:'}</p>
             <pre style="margin:0 0 10px;padding:10px;border-radius:8px;background:rgba(15,23,42,0.06);overflow-x:auto;font-size:12px"><code>{esc(dl_win_cmd)}</code></pre>
@@ -1988,7 +1971,7 @@ def build_site() -> None:
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">{'🔑 机器码激活与 24h 体验卡 ($9 / ¥39) →' if zh else '🔑 Activate License or 24h Pass ($9) →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/security">{'🔒 本地优先数据与安全架构 →' if zh else '🔒 Local-First Data &amp; Security →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/changelog">{'📋 v' + esc(dl_ver) + ' 完整更新日志 →' if zh else '📋 v' + esc(dl_ver) + ' Release Changelog →'}</a>
-            <a class="btn btn-secondary btn-sm" href="{pfx}/pricing">{'💳 对比授权方案 ($9 / $199 / $499) →' if zh else '💳 Compare Plans ($9 / $199 / $499) →'}</a>
+            <a class="btn btn-secondary btn-sm" href="{pfx}/pricing">{'💳 对比授权方案 ($9 / $29 / $199 / $499) →' if zh else '💳 Compare Plans ($9 / $29 / $199 / $499) →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/products/buyer-radar">{'🧩 查看完整功能介绍 →' if zh else '🧩 Explore Full Feature Overview →'}</a>
           </div>
           <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'作者与维护：Hugo He · 更新日期：' + LASTMOD_TOKEN if zh else 'Author: Hugo He · Updated ' + LASTMOD_TOKEN}</p>
@@ -1996,8 +1979,14 @@ def build_site() -> None:
       </div>
     </section>"""
 
-        download_software_schema = {
+        # Only use the four-plan offer on pages that show all four choices.
+        licensing_schema = {
             **software_schema,
+            "@id": f"{site_url}{pfx}/products/buyer-radar#software",
+            "offers": {**software_schema["offers"], "offerCount": "4", "url": f"{site_url}{pfx}/activate"},
+        }
+        download_software_schema = {
+            **licensing_schema,
             "downloadUrl": dl["macosDmgUrl"],
             "installUrl": f"{site_url}{pfx}/download",
             "releaseNotes": f"{site_url}{pfx}/changelog",
@@ -7927,37 +7916,40 @@ def build_site() -> None:
             if intl_img and "placeholder" not in intl_img
             else ""
         )
+        purchase_guide, purchase_faqs = activation_guide(zh,pfx,LASTMOD_TOKEN)
+        purchase_title = '购买与激活 BuyerNova 桌面版' if zh else 'Buy BuyerNova Desktop & Activate Your License'
         activate_body = f"""
+    <!-- kb:BN-F-0001 BN-F-0013 BN-F-0014 BN-F-0019 -->
     <section class="section">
       <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">⚡ {'免填机器码 · 先一键购买，打开软件直接激活' if zh else 'INSTANT CHECKOUT · BUY FIRST, ACTIVATE IN 1 CLICK'}</div>
-          <h1>{'在线购买 BuyerNova 商业授权' if zh else 'Buy BuyerNova & Activate Instantly'}</h1>
-          <p>{'无需先查电脑机器码：选择套餐直接在线结账（支持支付宝、Apple Pay、Google Pay 与信用卡），付款成功页 3 秒内自动生成专属 BNO 激活口令并提供软件下载，打开软件粘贴口令即可一键激活。' if zh else 'No machine code required before checkout: pick your plan and pay via Alipay, Apple Pay, Google Pay, or card. Your BNO activation pass and download links appear in seconds—paste the pass inside BuyerNova to unlock in 1 click.'}</p>
+        <div class="dt-head">
+          <h1>{esc(purchase_title)}</h1>
+          <p>{'购买与激活 BuyerNova 桌面版时，先为使用者选择套餐并核对收银台金额。设备号可留空。订单确认后，在准备使用的电脑上输入 BNO 激活口令，再查看软件内的授权状态。若已付款但仍显示处理中，请保留收据并联系团队核对。' if zh else 'To buy and activate BuyerNova Desktop, choose a plan and review the total at checkout. You can leave the machine code blank. Once the order is confirmed, enter the BNO pass on the intended computer and check the license status inside the app.'}</p>
+          <p class="dt-by">{'由' if zh else 'By'} <a href="{pfx}/about">BuyerNova</a> · {'更新于' if zh else 'Updated'} <time datetime="{LASTMOD_TOKEN}">{LASTMOD_TOKEN}</time></p>
         </div>
-
         <div class="checkout-grid">
           <div class="card">
-            <h2>{'第一步：选择授权套餐并一键结账' if zh else 'Step 1: Choose Your Plan & Pay Online'}</h2>
-            <form id="licenseOrderForm" data-email="{esc(brand['supportEmail'])}" data-formspree="{esc(ck['formspreeEndpoint'])}">
+            <h2>{'选择套餐' if zh else 'Choose your plan'}</h2>
+            <form id="licenseOrderForm" method="post">
               <div class="form-field">
                 <label for="orderPlan">{'选择授权套餐档位 *' if zh else 'Select License Plan *'}</label>
-                <select id="orderPlan" name="plan" required>
-                  <option value="trial">{'⚡ 24 小时极速实战体验卡 — ¥39 / $9（单机限领1次 · 48h内升年卡全额抵扣）' if zh else '⚡ 24-Hour Live Sprint Pass: $9 / ¥39 (1x per PC · Credited on upgrade)'}</option>
-                  <option value="pro" selected>{'🔥 专业出海商用版（年卡）— ¥1,280 / $199（含导出 + 每年 2 次免费换机）' if zh else '🔥 Pro Commercial Annual: $199 / ¥1,280 (CSV export + 2 free PC transfers/yr)'}</option>
-                  <option value="monthly">{'专业出海版（月卡 30天）— ¥199 / $29（含导出 + 1 次免费换机）' if zh else 'Pro Monthly (30 Days): $29 / ¥199 (CSV export + 1 free transfer)'}</option>
-                  <option value="team">{'🏢 企业外贸团队版（5台电脑年卡）— ¥2,980 / $499（同一口令可激活 5 台电脑）' if zh else '🏢 Enterprise Team Suite (5 Machines Annual): $499 / ¥2,980 (1 pass unlocks 5 PCs)'}</option>
+                <select id="orderPlan" name="plan" required aria-describedby="orderPlanDetail">
+                  <option value="trial" data-detail="{'⚡ 24 小时极速实战体验卡 — ¥39 / $9（单机限领1次 · 48h内升年卡全额抵扣）' if zh else '⚡ 24-Hour Live Sprint Pass: $9 / ¥39 (1x per PC · Credited on upgrade)'}">{'24 小时体验 · ¥39 / $9' if zh else '24 hours · $9 / ¥39'}</option>
+                  <option value="pro" selected data-detail="{'🔥 专业出海商用版（年卡）— ¥1,280 / $199（含导出 + 每年 2 次免费换机）' if zh else '🔥 Pro Commercial Annual: $199 / ¥1,280 (CSV export + 2 free PC transfers/yr)'}">{'专业年卡 · ¥1,280 / $199' if zh else 'Pro annual · $199 / ¥1,280'}</option>
+                  <option value="monthly" data-detail="{'专业出海版（月卡 30天）— ¥199 / $29（含导出 + 1 次免费换机）' if zh else 'Pro Monthly (30 Days): $29 / ¥199 (CSV export + 1 free transfer)'}">{'专业 30 天 · ¥199 / $29' if zh else 'Pro 30 days · $29 / ¥199'}</option>
+                  <option value="team" data-detail="{'🏢 企业外贸团队版（5台电脑年卡）— ¥2,980 / $499（同一口令可激活 5 台电脑）' if zh else '🏢 Enterprise Team Suite (5 Machines Annual): $499 / ¥2,980 (1 pass unlocks 5 PCs)'}">{'5 席年卡 · ¥2,980 / $499' if zh else '5 seats/year · $499 / ¥2,980'}</option>
                 </select>
+                <p id="orderPlanDetail" class="dt-small" aria-live="polite"></p>
               </div>
               <div class="form-field">
                 <label for="orderEmail">{'接收收据与激活口令备份的邮箱（选填，收银台也可填写）' if zh else 'Receipt & Activation Pass Backup Email (Optional)'}</label>
                 <input id="orderEmail" name="email" type="email" placeholder="{'例如：sales@company.com（可留空直接在收银台填写）' if zh else 'you@company.com (optional — can also be entered at checkout)'}">
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
-                <button type="button" id="btnOnlineCheckout" class="btn btn-primary" style="width:100%;justify-content:center;padding:15px 20px;font-size:16px">
-                  💳 {'立即在线支付（支付宝 / Apple Pay / 信用卡 · 买完直接激活）→' if zh else 'Pay Online Now (Card / Alipay / Apple Pay · Instant Pass) →'}
+                <button type="submit" id="btnOnlineCheckout" disabled class="btn btn-primary" style="width:100%;justify-content:center;padding:15px 20px;font-size:16px">
+                  {'前往收银台核对金额' if zh else 'Review total at checkout'}
                 </button>
-                <div id="onlineCheckoutMsg" class="mid-status" style="width:100%"></div>
+                <div id="onlineCheckoutMsg" role="status" aria-live="polite" class="mid-status" style="width:100%"></div>
                 <a id="btnDirectIntlCheckout" class="btn btn-secondary" style="display:none;width:100%" href="#" target="_blank" rel="noopener"
                    data-pay-trial="{esc(pay_trial)}" data-pay-monthly="{esc(pay_monthly)}" data-pay-pro="{esc(pay_pro)}" data-pay-team="{esc(pay_team)}">
                   💳 {'使用支付宝 / 国际信用卡 / Apple Pay 在线支付 ↗' if zh else 'Pay Online via Card / Alipay / Apple Pay ↗'}
@@ -7984,14 +7976,9 @@ def build_site() -> None:
           </div>
 
           <div class="card">
-            <span class="card-badge">⚡ {'极简 2 步开通 · 全程无需查填机器码' if zh else '2-STEP ACTIVATION · ZERO MACHINE-CODE FRICTION'}</span>
-            <h2 style="margin-top:10px">{'第二步：复制口令，打开软件一键激活' if zh else 'Step 2: Paste Your Pass Inside BuyerNova'}</h2>
-            <p style="font-size:14px;color:var(--ink-2)">{'所有套餐均为一次性付款（无自动扣费）。付款完成后无需等待人工，页面立即显示您的专属 <code>BNO-XXXX-XXXX-XXXX</code> 激活口令与软件下载链接：' if zh else 'All plans are one-time payments with zero auto-renewal. Right after payment, your <code>BNO-XXXX-XXXX-XXXX</code> activation pass and app download links appear immediately:'}</p>
-            <ol style="margin:12px 0 18px;padding-left:20px;font-size:13.5px;line-height:1.75;color:var(--ink-2)">
-              <li>{'点击左侧<strong>「立即在线支付」</strong>，用支付宝、Apple Pay 或银行卡完成付款；' if zh else 'Click <strong>Pay Online Now</strong> on the left and pay via Card, Alipay, or Apple Pay;'}</li>
-              <li>{'打开 BuyerNova 桌面软件，粘贴付款成功页显示的 <code>BNO</code> 短口令点击<strong>「立即激活」</strong>，软件后台自动完成硬件绑定（5 席团队版同一口令可直接激活 5 台电脑，年卡支持自助免费换机）。' if zh else 'Open BuyerNova Desktop, paste your short <code>BNO</code> pass, and click <strong>Activate</strong>—hardware binding happens automatically in the background (Team passes unlock up to 5 PCs; Annual plans include free self-service PC transfers).'}</li>
-            </ol>
-
+            <h2>{'已购买的用户怎样激活？' if zh else 'Already purchased?'}</h2>
+            <p>{'请在实际使用的电脑上打开现有安装，或先' if zh else 'Open your existing installation on the intended computer or'} <a href="{pfx}/download">{'下载并校验桌面端' if zh else 'download and verify the desktop app'}</a>{'。订单已确认时，把付款结果页提供的口令粘贴到软件中。' if zh else '. For a confirmed order, paste the pass from the payment result page into the app.'}</p>
+            <p>{'若只有收据，或此前已绑定另一台设备，请先' if zh else 'If you have only a receipt or the license was bound to a different machine,'} <a href="{pfx}/contact">{'联系授权支持' if zh else 'contact license support'}</a>{'核对。' if zh else ' before paying again.'}</p>
             <details style="margin:14px 0 16px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:rgba(15,23,42,0.02)">
               <summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--ink)">
                 💬 {'仅方便使用微信扫码转账？点此展开微信人工开通通道 ▾' if zh else 'Prefer manual WeChat Pay / RMB QR transfer? Click to expand ▾'}
@@ -8016,31 +8003,26 @@ def build_site() -> None:
               </div>
             </details>
 
-            <ul class="check-list" style="margin-top:12px">
-              <li>{'也可以先免费下载软件体验 3 次免码试搜：' if zh else 'Want to try 3 free sandbox searches before paying? Download free:'}<br>
-                <a href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">Windows (.zip)</a> · <a href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">macOS (.dmg)</a>
-              </li>
-              <li>{'24h 体验卡每台电脑限用 1 次（48h 内升年卡全额抵扣）；年卡每年含 2 次免费自助换机。' if zh else 'The 24h Sprint Pass is limited to 1 per machine (credited in full on upgrade within 48h); Pro Annual includes 2 free self-service PC transfers per year.'}</li>
-              <li>{'买完怎么激活、各家邮箱怎么拿专用密码？查看 <a href="/zh/docs/quickstart-installation-and-machine-code-activation"><strong>《3 分钟激活与 7 大外贸企业邮箱绑定完整教程》</strong></a>。' if zh else 'Need step-by-step mailbox setup? Read our <a href="/docs/quickstart-installation-and-machine-code-activation"><strong>1-Click Activation &amp; 7-Provider Business Email Setup Guide</strong></a>.'}</li>
-              <li>{'团队定制或发票咨询可通过 <a href="/zh/contact">联系我们页面</a> 提交；发信前可用 <a href="/zh/tools">免费邮箱合规工具箱</a> 自检企业邮域名。' if zh else 'Need team onboarding? Visit our <a href="/contact">Contact &amp; Support page</a>. Before sending, check your domain with the <a href="/tools">Free Email Compliance Toolbox</a>.'}</li>
-            </ul>
+            <p><a href="{pfx}/pricing">{'比较套餐和适用范围' if zh else 'Compare plans and limits'}</a></p>
           </div>
         </div>
+        {purchase_guide}
+        {faq_block(purchase_faqs,zh)}
       </div>
-    </section>
-    {faq_section_html(zh, faqs)}"""
-
+    </section>"""
         write_page(
-            "/activate",
-            zh,
-            f"{'在线购买与一键激活中心（免机器码极速开通）' if zh else 'Instant Checkout & 1-Click License Activation'} | {bname}",
-            (
-                "在线购买 BuyerNova 授权套餐（支持支付宝、Apple Pay 与信用卡），无需先填机器码，付款后秒发 BNO 激活口令，打开软件一键解锁。"
-                if zh
-                else "Buy BuyerNova online with zero machine-code friction. Receive an instant BNO activation pass after checkout and unlock BuyerNova on Mac or Windows in 1 click."
-            ),
+            "/activate", zh,
+            purchase_title + ("与授权核对" if zh else ""),
+            ("购买与激活 BuyerNova 桌面版，按使用设备和团队需求选择授权方案，核对付款状态与口令，再在本机查看授权是否生效。了解设备号选填、订单处理中和换机前的核对步骤。"
+             if zh else "Buy and activate BuyerNova Desktop. Choose a plan, check the order receipt, enter your activation pass and confirm the license on the intended computer."),
             activate_body,
-            [software_schema, faq_schema],
+            [licensing_schema, {"@type":"WebPage","name":purchase_title,"url":site_url+pfx+"/activate",
+              "mainEntity":{"@id":licensing_schema["@id"]},
+              "author":{"@id":site_url+"/#organization"}},
+             {"@type":"BreadcrumbList","itemListElement":[
+                {"@type":"ListItem","position":1,"name":"首页" if zh else "Home","item":site_url+(pfx or '/')},
+                {"@type":"ListItem","position":2,"name":purchase_title,"item":site_url+pfx+"/activate"}]},
+             tool_faq_schema(purchase_faqs)],
             active_nav="activate",
         )
 
@@ -9059,87 +9041,19 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
 
         # 8C. FREE INTERACTIVE TOOL: /tools/domain-health-checker
         tool_url = f"{site_url}{pfx}/tools/domain-health-checker"
-        tool_faqs = (
-            [
-                (
-                    "为什么外贸开发信前必须先查 MX、SPF、DMARC 和 DKIM？",
-                    "海外企业邮箱网关（Google Workspace、Microsoft 365 等）会先核验发件域名的 DNS 认证记录。如果缺少 SPF 或 DMARC，即使邮件内容完全合规，也极易直接进垃圾箱或被拒收。",
-                ),
-                (
-                    "DKIM 提示「常见选择器未命中」代表一定没配置吗？",
-                    "不一定。本工具会并行探测 7 个常见选择器（default、google、selector1、selector2、qq、k1、s1）。如果您的邮箱服务商使用了自定义选择器，请登录企业邮箱管理后台核对 DKIM 状态。",
-                ),
-                (
-                    "为什么推荐每天 30 封起步、每周 +10 封的保守养号节奏？",
-                    "新配置好 DNS 的企业邮箱需要逐步建立正向发信信誉。从 30 封/天起步并按周递增 +10 封，同时严守 7 天内硬退信率超过 5%（满 20 封）即暂停自动跟进的护栏，能最大程度避免域名信誉受损。",
-                ),
-                (
-                    "查完发件域名 DNS 后，发信前还需要做什么？",
-                    "DNS 配置只是第 1 步。每次发送前还需对收件人名单做本地 MX + SMTP RCPT + Catch-All 校验，提前剔除无效地址和硬退信风险。BuyerNova 桌面端在您的电脑本地完成全部校验，名单绝不上传云端。",
-                ),
-            ]
-            if zh
-            else [
-                (
-                    "Why check MX, SPF, DMARC, and DKIM before B2B outreach?",
-                    "Receiving mail servers such as Google Workspace and Microsoft 365 verify your sending domain DNS records first. Missing SPF or DMARC records frequently route legitimate B2B quotes into junk folders or trigger rejections.",
-                ),
-                (
-                    "Does a DKIM warning mean DKIM is definitely missing?",
-                    "Not necessarily. This live checker probes 7 common selectors (default, google, selector1, selector2, qq, k1, s1) in parallel. If your email host uses a custom selector name, confirm DKIM status inside your mail admin console.",
-                ),
-                (
-                    "Why follow a 30/day (+10/week) ramp-up and 5% hard-bounce guardrail?",
-                    "Gradual 1-to-1 sending builds positive domain reputation without triggering sudden-volume filters. Starting at 30/day (+10/week) and pausing automated follow-ups whenever rolling 7-day hard bounces exceed 5% (min 20 sends) keeps your corporate domain healthy.",
-                ),
-                (
-                    "What is the next step after fixing domain DNS records?",
-                    "DNS authentication is step 1. Before every send, verify recipient addresses locally with MX, SMTP RCPT, and Catch-All checks inside BuyerNova Desktop so invalid contacts never damage your sender reputation.",
-                ),
-            ]
-        )
-        tool_faq_html = "".join(
-            f"""
-            <details class="faq-item" {'open' if i == 0 else ''}>
-              <summary>{esc(q)}</summary>
-              <p>{esc(ans)}</p>
-            </details>"""
-            for i, (q, ans) in enumerate(tool_faqs)
-        )
+        tool_title, tool_desc, tool_faqs, tool_intro, tool_guide = dns_content(zh, pfx, LASTMOD_TOKEN)
         tool_schemas = [
-            {
-                "@type": "WebApplication",
-                "@id": f"{tool_url}#app",
-                "name": "BuyerNova Domain Email Health & SPF/DKIM/DMARC Checker" if not zh else "BuyerNova 外贸域名邮箱健康体检工具",
-                "url": tool_url,
-                "applicationCategory": "BusinessApplication",
-                "operatingSystem": "Web",
-                "isAccessibleForFree": True,
-                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-                "publisher": {"@id": f"{site_url}#org"},
-                "description": (
-                    "免费在线检测外贸企业邮箱域名的 MX、SPF、DMARC 与常见 DKIM 选择器，输出 0-100 评分与 30 封/天保守养号排期。"
-                    if zh
-                    else "Free online DNS-over-HTTPS checker for MX, SPF, DMARC, and common DKIM selectors with a 0-100 deliverability score and 30/day (+10/week) ramp-up calculator."
-                ),
-            },
-            {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
-                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Free Tools", "item": f"{site_url}{pfx}/tools"},
-                    {"@type": "ListItem", "position": 3, "name": "域名邮箱体检" if zh else "Domain Email Health Checker", "item": tool_url},
-                ],
-            },
-            {
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
-                    for q, ans in tool_faqs
-                ],
-            },
+            {"@type": "WebApplication", "@id": tool_url+"#app", "name":tool_title,
+             "url":tool_url, "applicationCategory":"BusinessApplication", "operatingSystem":"Web",
+             "offers":{"@type":"Offer", "price":"0", "priceCurrency":"USD"},
+             "isAccessibleForFree":True, "publisher":{"@id":site_url+"/#organization"},
+             "author":{"@id":site_url+"/#organization"}, "description":tool_desc, "inLanguage":"zh-CN" if zh else "en"},
+            {"@type":"BreadcrumbList","itemListElement":[
+                {"@type":"ListItem","position":1,"name":"首页" if zh else "Home","item":site_url+(pfx or '/')},
+                {"@type":"ListItem","position":2,"name":"免费工具" if zh else "Free Tools","item":site_url+pfx+"/tools"},
+                {"@type":"ListItem","position":3,"name":tool_title,"item":tool_url}]},
+            tool_faq_schema(tool_faqs),
         ]
-
         tool_body = f"""
     <section class="section">
       <div class="container">
@@ -9154,12 +9068,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab" href="{pfx}/tools/send-time-window-planner">🌍 {'6. 跨时区发信排期' if zh else '6. Send-Time Planner'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/container-cbm-load-calculator">📦 {'7. 集装箱 CBM 测算' if zh else '7. Container CBM Calc'}</a>
         </div>
-        <div class="section-head" style="text-align:left;max-width:860px;margin:0 0 28px">
-          <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 实时 Cloudflare DNS-over-HTTPS 检测' if zh else 'FREE ONLINE TOOL · LIVE CLOUDFLARE DNS-OVER-HTTPS'}</div>
-          <h1 style="font-size:clamp(30px,4.5vw,48px);line-height:1.12;margin:0 0 14px">{'免费外贸域名邮箱健康体检：MX / SPF / DKIM / DMARC 实时检测' if zh else 'Free Online Domain Email Health & SPF/DKIM/DMARC Checker'}</h1>
-          <p style="margin:0;color:var(--muted);font-size:16px">{'输入您的企业邮箱域名，3 秒内并行检查 MX、SPF、DMARC 与 7 个常见 DKIM 选择器，生成 0-100 送达就绪评分与一键可复制的 DNS 修复配置。' if zh else 'Check your sending domain MX, SPF, DMARC, and 7 common DKIM selectors in parallel. Get a transparent 0-100 deliverability readiness score and copy-paste DNS fixes in seconds.'}</p>
-        </div>
-
+        {tool_intro}
         <div class="dhc-shell" id="bnDomainChecker" data-zh="{'1' if zh else '0'}">
           <form class="dhc-form" id="dhcForm" novalidate>
             <label for="dhcInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">{'输入企业域名' if zh else 'Enter sending domain'}</label>
@@ -9187,29 +9096,15 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
             </div>
             <div id="dhcCards" class="dhc-grid"></div>
           </div>
-          <div class="tool-inline-cta">
-            <span>{'检测完域名后，在本地桌面端按 30/day (+10/week) 安全节奏管理客户调研与外贸开发信。' if zh else 'Done checking your domain? Manage public buyer research, local mailbox verification, and 30/day (+10/week) outreach pacing on your own computer.'}</span>
-            <span style="display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center">
-              <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
-              <a class="tool-inline-cta-link" style="color:var(--ink-2)" href="{pfx}/activate?plan=trial">{'¥39 试用 24h 体验卡 →' if zh else 'Try 24h Pass ($9) →'}</a>
-            </span>
-          </div>
-          <form id="dhcLeadForm" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2,rgba(255,255,255,.03))" novalidate>
-            <label for="dhcLeadEmail" style="font-size:13.5px;color:var(--ink-2);font-weight:600">{'📋 可选：把该域名的 SPF/DKIM/DMARC 修复清单发我邮箱' if zh else '📋 Optional: Email me the SPF/DKIM/DMARC fix checklist for this domain'}</label>
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
-            <input id="dhcLeadEmail" name="email" type="email" required placeholder="{'输入您的工作邮箱' if zh else 'Your work email'}" style="flex:1 1 200px;min-width:190px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);font-size:14px">
-            <button type="submit" class="btn btn-secondary btn-sm" id="dhcLeadSubmit">{'发送修复清单 →' if zh else 'Email Checklist →'}</button>
-            <span id="dhcLeadStatus" style="width:100%;font-size:13px;color:var(--muted)" aria-live="polite"></span>
-          </form>
-          <script>(function(){{var f=document.getElementById('dhcLeadForm');var emIn=document.getElementById('dhcLeadEmail');var st=document.getElementById('dhcLeadStatus');var sb=document.getElementById('dhcLeadSubmit');var lang={' "zh" ' if zh else ' "en" '}.trim();if(!f||!emIn)return;f.addEventListener('submit',function(ev){{ev.preventDefault();var em=(emIn.value||'').trim();if(!em||em.indexOf('@')<1){{if(st)st.textContent={' "请输入有效的工作邮箱。" ' if zh else ' "Please enter a valid work email." '};return;}}var dom=((document.getElementById('dhcInput')||{{}}).value||'').trim();if(sb)sb.disabled=true;fetch('/api/contact',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify({{email:em,plan:'dns-fix-checklist',page_lang:lang,message:'Requested DNS fix checklist from /tools/domain-health-checker'+(dom?' for domain: '+dom:''),_gotcha:(f.querySelector('[name="_gotcha"]')||{{}}).value||''}})}}).then(function(r){{return r.json();}}).then(function(d){{if(d&&d.ok){{if(typeof window.gtag==='function'){{window.gtag('event','form_submit',{{form_type:'dns_checklist',page_lang:lang}});}}if(st)st.textContent={' "✓ 已登记（单号 " + (d.id||"") + "），修复清单将发至 " + em + "。" ' if zh else ' "✓ Logged (" + (d.id||"") + "). Checklist request recorded for " + em + "." '};emIn.value='';}}else{{throw new Error('fail');}}}}).catch(function(){{if(st)st.textContent={' "提交失败，请联系 support@buyernova.com。" ' if zh else ' "Submission failed. Please contact support@buyernova.com." '};}}).finally(function(){{if(sb)sb.disabled=false;}});}});}})();</script>
+          <p class="dt-small">{'只输入您管理的公开域名。本站通过 Cloudflare 查询域名，不需要邮箱密码或邮件原文。' if zh else 'Enter a public domain you manage. The site queries Cloudflare for the domain. No password or message content is required.'}</p>
         </div>
-
+        {tool_guide}
+        {request_form(zh, "dhc")}
         <div class="dhc-shell" id="bnRampCalc" data-zh="{'1' if zh else '0'}" style="margin-top:26px">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px">
             <div>
-              <span class="card-badge">{'🛡️ 保守阶梯养号与 5% 熔断护栏' if zh else '🛡️ SAFE RAMP-UP & 5% BOUNCE GUARDRAIL'}</span>
-              <h2 style="margin:8px 0 4px;font-size:22px">{'30 封/天（每周 +10）保守养号与硬退信止损计算器' if zh else 'Safe Ramp-Up (30/day +10/week) & 5% Bounce Guardrail Calculator'}</h2>
-              <p style="margin:0;font-size:14px;color:var(--muted)">{'根据您的企业发件邮箱数量，计算每周安全日发上限、5 个工作日总容量与 5% 硬退信自动暂停阈值。' if zh else 'Plan your conservative 1-to-1 sending schedule per mailbox and see the exact hard-bounce stop threshold before sender reputation is affected.'}</p>
+              <h2>{'怎样估算人工复核的工作量？' if zh else 'How much manual review would this schedule require?'}</h2>
+              <p>{'按每周五个工作日做情景测算。以下数据只用于安排复核时间，实际额度取决于邮箱服务商、当前暂停状态和各账号的保护规则。' if zh else 'Plan review time using five business days per week. These inputs do not grant sending permission or change the limits, pauses or safeguards on any account.'}</p>
             </div>
           </div>
           <div class="dhc-calc-controls">
@@ -9218,7 +9113,7 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
               <input id="rampStart" type="number" min="5" max="100" value="30">
             </div>
             <div class="dhc-field">
-              <label for="rampStep">{'每周保守递增（封/天）' if zh else 'Weekly Step (+emails/day)'}</label>
+              <label for="rampStep">{'每周计划增量（封/天）' if zh else 'Weekly Step (+emails/day)'}</label>
               <input id="rampStep" type="number" min="0" max="30" value="10">
             </div>
             <div class="dhc-field">
@@ -9226,10 +9121,10 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
               <input id="rampBoxes" type="number" min="1" max="20" value="1">
             </div>
             <div class="dhc-field">
-              <label for="rampWeeks">{'养号观察周期（周）' if zh else 'Ramp-Up Window (weeks)'}</label>
+              <label for="rampWeeks">{'测算周期（周）' if zh else 'Planning window (weeks)'}</label>
               <select id="rampWeeks">
-                <option value="4" selected>{'4 周（标准）' if zh else '4 weeks (Standard)'}</option>
-                <option value="6">{'6 周（稳健）' if zh else '6 weeks (Gradual)'}</option>
+                <option value="4" selected>{'4 周' if zh else '4 weeks'}</option>
+                <option value="6">{'6 周' if zh else '6 weeks'}</option>
                 <option value="8">{'8 周（全新域名）' if zh else '8 weeks (Brand-new domain)'}</option>
               </select>
             </div>
@@ -9241,8 +9136,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                   <th>{'周期' if zh else 'Week'}</th>
                   <th>{'单箱日上限' if zh else 'Per-Mailbox Cap'}</th>
                   <th>{'团队总日上限' if zh else 'Total Daily Cap'}</th>
-                  <th>{'每周安全容量' if zh else 'Weekly Volume'}</th>
-                  <th>{'5% 硬退信熔断线' if zh else '5% Hard-Bounce Stop'}</th>
+                  <th>{'每周计划量' if zh else 'Weekly Volume'}</th>
+                  <th>{'按单箱举例的复核点（硬退信达 5%）' if zh else 'Example review point per mailbox (5% hard bounces)'}</th>
                 </tr>
               </thead>
               <tbody id="rampTableBody"></tbody>
@@ -9251,42 +9146,11 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <p id="rampSummary" style="margin:14px 0 0;font-size:13.5px;color:var(--ink-2)"></p>
         </div>
 
-        <div class="dhc-cta-box">
-          <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
-          <h2 style="margin:10px 0 8px;font-size:24px">{'DNS 体检只是第 1 步。每次发信前，在 BuyerNova 桌面端运行本地 MX + SMTP RCPT + Catch-All 校验。' if zh else 'DNS is step 1. Before every send, run local MX + SMTP RCPT + Catch-All verification in BuyerNova Desktop.'}</h2>
-          <p style="margin:0 0 18px;color:var(--ink-2);max-width:780px">{'BuyerNova 运行在您自己的 Mac 或 Windows 电脑上，内置 24 国小语种公开买家研究、发信前本地多级邮箱校验、30 封/天（每周 +10）保守养号队列与 5% 硬退信自动熔断，全部客户数据本地 SQLite 私有保存。' if zh else 'BuyerNova runs locally on your Mac or Windows computer with 24-language public buyer research, local pre-send MX/SMTP/Catch-All verification, conservative 30/day (+10/week) outreach scheduling, and automated 5% hard-bounce pause protection.'}</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-            <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'免费下载 BuyerNova →' if zh else 'Free Download BuyerNova →'}</a>
-            <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡 →' if zh else 'Try 24-Hour Pass ($9) →'}</a>
-            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格与即时开通 →' if zh else 'View Pricing & Instant Checkout →'}</a>
-          </div>
-          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套工具、免费插件与实战教程：' if zh else 'Next free tools, extensions & playbooks: '}<a href="{pfx}/tools/spf-dmarc-record-generator">{'免费 SPF & DMARC 记录生成器' if zh else 'Free SPF & DMARC DNS Record Generator'}</a> · <a href="{pfx}/tools/cold-email-deliverability-checker">{'免费开发信送达率与垃圾词检测工具' if zh else 'Free Cold Email Copy & Spam-Trigger Checker'}</a> · <a href="{pfx}/docs/filter-generic-role-inboxes-find-b2b-decision-makers-guide">{'过滤泛用客服信箱与定位 B2B 决策人指南' if zh else 'Filter Generic Role Inboxes & Find B2B Decision-Makers'}</a> · <a href="{pfx}/docs/null-mx-catch-all-smtp-email-verification-guide">{'空 MX 与全收域 SMTP 邮箱核验指南' if zh else 'Null MX & Catch-All SMTP Verification Guide'}</a> · <a href="{pfx}/docs/b2b-cold-email-domain-authentication-benchmark-2026">{'2026 域名认证与 SPF 10 次查询基准' if zh else '2026 Domain Authentication & SPF 10-Lookup Benchmark'}</a> · <a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里邮箱 SPF·DKIM·DMARC 配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信 vs 软退信与 5% 自动熔断规则' if zh else 'Hard Bounce vs Soft Bounce: The 5% Pause Rule'}</a> · <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'SEO & GEO Auditor Chrome 插件 ↗' if zh else 'SEO & GEO Auditor Chrome Extension ↗'}</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'Edge 商店版 ↗' if zh else 'Edge Add-ons ↗'}</a></p>
-        </div>
-
-        <div style="margin-top:42px;max-width:860px">
-          <h2 style="margin:0 0 16px;font-size:24px">{'常见问题（FAQ）' if zh else 'Frequently Asked Questions'}</h2>
-          <div class="faq-list">{tool_faq_html}</div>
-        </div>
+        {faq_block(tool_faqs, zh)}
       </div>
     </section>"""
-
-        write_page(
-            "/tools/domain-health-checker",
-            zh,
-            (
-                f"免费外贸域名邮箱体检：SPF/DKIM/DMARC 实时检测 | {bname}"
-                if zh
-                else f"Free Domain Email & SPF/DKIM/DMARC Checker | {bname}"
-            ),
-            (
-                "免费在线实时检测企业邮箱 MX、SPF、DMARC 与常见 DKIM 选择器，输出 0-100 送达就绪评分、可复制 DNS 修复配置与 30封/天保守养号排期。"
-                if zh
-                else "Check MX, SPF, DMARC, and common DKIM selectors live via Cloudflare DoH. Get a 0-100 deliverability score, copy-paste DNS fixes, and a 30/day ramp-up plan."
-            ),
-            tool_body,
-            tool_schemas,
-            active_nav="tools",
-        )
+        write_page("/tools/domain-health-checker",zh,
+                   (f"{tool_title} | {bname}" if zh else f"Domain Email Health Checker for MX, SPF, DKIM and DMARC | {bname}"),tool_desc,tool_body,tool_schemas,active_nav="tools")
 
         # 8D. FREE INTERACTIVE TOOL #2: /tools/cold-email-deliverability-checker
         ecc_url = f"{site_url}{pfx}/tools/cold-email-deliverability-checker"
@@ -11117,89 +10981,21 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
 
         # 8I. FREE INTERACTIVE TOOL #7 (N5): /tools/container-cbm-load-calculator (+ /zh/tools/container-cbm-load-calculator)
         cbm_url = f"{site_url}{pfx}/tools/container-cbm-load-calculator"
-        cbm_faqs = (
-            [
-                (
-                    "为什么 20GP 理论容积约 33.2 CBM，但外贸装柜实测只按 28 CBM 计算？",
-                    "依据 ISO 668 标准，20GP 集装箱内部尺寸为 5.898 x 2.352 x 2.393 m（理论满容积 33.2 CBM）。实际装货时外箱间存在缝隙、箱门净高略低于内部顶高（2.280 m），且托盘或防潮垫层会占用空间，因此外贸实务通常按 28 CBM（20GP）、58 CBM（40GP）与 68 CBM（40HQ）作为安全可装立方数。",
-                ),
-                (
-                    "外贸出货多少 CBM 时，从 LCL 拼箱切到 20GP FCL 整柜更划算？",
-                    "通用盈亏平衡公式为：盈亏平衡 CBM = 20GP 整柜运价 / LCL 每立方运价。例如 20GP 报 $1,450、LCL 报 $85/CBM 时，盈亏点为 17.06 CBM；加上 LCL 目的港较高的拆箱费与换单费后，实务中往往在 14 至 16 CBM 左右切整柜总落地成本已低于拼箱。",
-                ),
-                (
-                    "重货（五金工具、机械配件）为什么会出现体积没满但先超重？",
-                    "20GP 标准最大载重约 21,500 kg，40GP 与 40HQ 约 26,500 kg（欧美部分内陆公路还有限重）。如果单箱重量较大（如五金件 24 kg/箱），往往在体积仅占 40% 至 55% 时总毛重已接近上限；同时 LCL 货代按 W/M（体积立方与毛重公吨取大者）计费，重货超过 1 吨/CBM 时会按吨计费。",
-                ),
-                (
-                    "这个集装箱 CBM 计算器会上传我的装箱尺寸、毛重或货代运价吗？",
-                    "不会。所有外箱尺寸、毛重、箱数、装柜率与 LCL/FCL 成本对比均在您的浏览器本地通过零依赖纯前端脚本实时完成，无需注册登录，也不会向任何服务器上传您的货物与运价数据。",
-                ),
-            ]
-            if zh
-            else [
-                (
-                    "Why is usable 20GP container volume 28 CBM instead of the 33.2 CBM internal maximum?",
-                    "Under ISO 668 dimensions (5.898 x 2.352 x 2.393 m), a 20GP container has 33.2 CBM of theoretical internal space. Real export loading loses 12% to 15% to carton air gaps, lower door clearance (2.280 m), and optional pallets. Exporters therefore plan around 28 usable CBM for 20GP, 58 CBM for 40GP, and 68 CBM for 40HQ.",
-                ),
-                (
-                    "At what CBM volume does 20GP FCL become cheaper than LCL ocean freight?",
-                    "The ocean-freight break-even formula is 20GP FCL Quote divided by LCL Rate per CBM. At $1,450 for a 20GP and $85/CBM for LCL, the pure freight break-even is 17.06 CBM. Because LCL also carries destination CFS deconsolidation charges, exporters often save total landed cost switching to 20GP FCL around 14 to 16 CBM.",
-                ),
-                (
-                    "Why do heavy shipments like hardware or tools hit payload limits before filling the container?",
-                    "A 20GP container carries roughly 21,500 kg max payload and a 40GP or 40HQ carries roughly 26,500 kg (before destination highway weight limits). Dense cargo can hit the weight ceiling at 40% to 55% volume fill. For LCL, forwarders also bill by W/M (Weight or Measure, whichever is higher between 1 metric ton and 1 CBM).",
-                ),
-                (
-                    "Does this CBM calculator upload my carton dimensions or freight quotes?",
-                    "No. Every carton CBM, gross weight, container utilization percentage, and LCL vs FCL break-even calculation runs 100% locally in your browser with zero-dependency vanilla JavaScript, zero login, and zero server uploads.",
-                ),
-            ]
-        )
-        cbm_faq_html = "".join(
-            f"""
-            <details class="faq-item" {'open' if i == 0 else ''}>
-              <summary>{esc(q)}</summary>
-              <p>{esc(ans)}</p>
-            </details>"""
-            for i, (q, ans) in enumerate(cbm_faqs)
-        )
+        cbm_title, cbm_desc, cbm_faqs, cbm_controls = cbm_content(zh, pfx, LASTMOD_TOKEN)
         cbm_schemas = [
-            {
-                "@type": "WebApplication",
-                "@id": f"{cbm_url}#app",
-                "name": "BuyerNova Export Container CBM & LCL vs FCL Load Calculator" if not zh else "BuyerNova 外贸集装箱 CBM 体积与拼箱整柜测算器",
-                "url": cbm_url,
-                "applicationCategory": "BusinessApplication",
-                "operatingSystem": "Web",
-                "isAccessibleForFree": True,
-                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-                "publisher": {"@id": f"{site_url}#org"},
-                "description": (
-                    "零注册、纯前端外贸集装箱 CBM 体积与 LCL vs FCL 装柜测算器：输入外箱长宽高（cm）、单箱毛重（kg）、总箱数与 LCL/20GP/40HQ 运价，即时计算单箱/总 CBM、总毛重、20GP/40GP/40HQ 装柜率与拼箱整柜盈亏节省金额，支持一键复制装箱摘要。"
-                    if zh
-                    else "Zero-login client-side export container CBM and LCL vs FCL load calculator: compute single carton CBM, total shipment volume, gross weight (kg and MT), 20GP/40GP/40HQ fill percentages (ISO 668), and exact LCL vs FCL break-even savings with 1-click packing summary copy."
-                ),
-            },
-            {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": f"{site_url}{pfx or '/'}"},
-                    {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Free Tools", "item": f"{site_url}{pfx}/tools"},
-                    {"@type": "ListItem", "position": 3, "name": "集装箱 CBM 与拼箱整柜测算器" if zh else "Container CBM & LCL vs FCL Calculator", "item": cbm_url},
-                ],
-            },
-            {
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
-                    for q, ans in cbm_faqs
-                ],
-            },
+            {"@type": "WebApplication", "@id": cbm_url+"#app", "name": cbm_title,
+             "url": cbm_url, "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+             "isAccessibleForFree": True, "publisher": {"@id": site_url+"/#organization"}, "author": {"@id": site_url+"/#organization"},
+             "description": cbm_desc, "inLanguage": "zh-CN" if zh else "en"},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页" if zh else "Home", "item": site_url+(pfx or '/')},
+                {"@type": "ListItem", "position": 2, "name": "免费工具" if zh else "Free Tools", "item": site_url+pfx+"/tools"},
+                {"@type": "ListItem", "position": 3, "name": cbm_title, "item": cbm_url}]},
+            tool_faq_schema(cbm_faqs),
         ]
-
         cbm_body = f"""
-    <!-- kb:BN-F-0001 BN-F-0014 BN-F-0019 -->
+    <!-- kb:BN-F-0001 -->
     <section class="section">
       <div class="container">
         <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><a href="{pfx or '/'}">{'首页' if zh else 'Home'}</a> / <a href="{pfx}/tools">{'免费工具' if zh else 'Free Tools'}</a> / {'集装箱 CBM 与拼箱整柜测算器' if zh else 'Container CBM &amp; LCL vs FCL Calculator'}</p>
@@ -11214,435 +11010,27 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
           <a class="tool-switch-tab active" href="{pfx}/tools/container-cbm-load-calculator">📦 {'7. 集装箱 CBM 测算' if zh else '7. Container CBM Calc'}</a>
         </div>
 
-        <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 24px">
-          <div class="eyebrow"><span class="pulse-ring"></span> {'免费在线工具 · 100% 浏览器本地计算 · ISO 668 集装箱装柜标准' if zh else 'FREE ONLINE TOOL · 100% CLIENT-SIDE · ISO 668 CONTAINER SPECS'}</div>
-          <h1 style="font-size:clamp(28px,4.5vw,44px);line-height:1.12;margin:0 0 14px">{'免费外贸集装箱 CBM 体积与 LCL 拼箱 vs FCL 整柜测算器' if zh else 'Free Export Container CBM &amp; LCL vs FCL Load Calculator'}</h1>
-          <p style="margin:0;color:var(--muted);font-size:16px;line-height:1.68">{'直接答案：输入出口外箱长 x 宽 x 高（cm）、单箱毛重（kg）、总箱数，以及 LCL 拼箱运价（默认 $85/CBM）、20GP（默认 $1,450）与 40HQ（默认 $2,350）整柜海运报价，本纯前端工具即时计算单箱与总体积 CBM、总毛重（kg / 公吨）、20GP（28 CBM / 21,500 kg）、40GP（58 CBM）与 40HQ（68 CBM / 26,500 kg）装柜率，并给出 LCL vs FCL 成本盈亏结论与具体节省美元数，支持一键复制装箱摘要。' if zh else 'Quick answer: Enter export carton L x W x H (cm), gross weight per carton (kg), total cartons, and your LCL ($85/CBM default), 20GP ($1,450), and 40HQ ($2,350) freight quotes to compute single-carton and total CBM, gross weight (kg and metric tons), 20GP (28 usable CBM / 21,500 kg), 40GP (58 CBM), and 40HQ (68 CBM / 26,500 kg) fill percentages, plus an instant LCL vs FCL Cost Break-Even Verdict with exact dollar savings and 1-click Copy Packing Summary.'}</p>
-          <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">{'作者：' if zh else 'By '}<a href="{pfx}/about">Hugo He</a> · Updated 2026-12-15 · {'参考标准：' if zh else 'Aligned with '}<a href="https://www.iso.org/standard/76912.html" target="_blank" rel="noopener">{'ISO 668 国际货运集装箱尺寸与载重标准 ↗' if zh else 'ISO 668 Series 1 Freight Container Standards ↗'}</a></p>
-        </div>
-
-        <div class="dhc-shell" id="bnCbmCalc" data-zh="{'1' if zh else '0'}">
-          <h2 style="margin:0 0 14px;font-size:21px">{'交互式外贸 CBM 体积、装柜率与 LCL vs FCL 盈亏测算' if zh else 'Interactive Export Carton CBM &amp; LCL vs FCL Load Estimator'}</h2>
-          <div class="ecc-presets" style="margin-bottom:18px">
-            <div class="ecc-preset-group">
-              <span style="font-size:13px;color:var(--muted);font-weight:600">{'4 类常见外贸出口货品预设：' if zh else 'Quick export cargo presets:'}</span>
-              <button type="button" class="ecc-preset-btn" data-cbm-preset="hardware">{'五金工具（重货 350 箱）' if zh else 'Hardware / Tools (350 ctns)'}</button>
-              <button type="button" class="ecc-preset-btn" data-cbm-preset="textiles">{'纺织服装（泡货 420 箱）' if zh else 'Textiles / Apparel (420 ctns)'}</button>
-              <button type="button" class="ecc-preset-btn" data-cbm-preset="electronics">{'电子配件（拼箱 200 箱）' if zh else 'Electronics / Accessories (200 ctns)'}</button>
-              <button type="button" class="ecc-preset-btn" data-cbm-preset="consumer">{'日用消费品（20GP 临界 260 箱）' if zh else 'Consumer Goods (260 ctns)'}</button>
-            </div>
-          </div>
-
-          <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:14px;margin-bottom:20px">
-            <div class="card" style="padding:14px">
-              <label for="cbmLen" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'外箱长度 L（cm）' if zh else 'Carton Length L (cm)'}</label>
-              <input id="cbmLen" class="qec-input" type="number" min="1" max="1200" step="1" value="50" />
-              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'出口外箱外部测量长度' if zh else 'Outer export carton length'}</p>
-            </div>
-            <div class="card" style="padding:14px">
-              <label for="cbmWid" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'外箱宽度 W（cm）' if zh else 'Carton Width W (cm)'}</label>
-              <input id="cbmWid" class="qec-input" type="number" min="1" max="300" step="1" value="40" />
-              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'出口外箱外部测量宽度' if zh else 'Outer export carton width'}</p>
-            </div>
-            <div class="card" style="padding:14px">
-              <label for="cbmHei" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'外箱高度 H（cm）' if zh else 'Carton Height H (cm)'}</label>
-              <input id="cbmHei" class="qec-input" type="number" min="1" max="300" step="1" value="35" />
-              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'出口外箱外部测量高度' if zh else 'Outer export carton height'}</p>
-            </div>
-            <div class="card" style="padding:14px">
-              <label for="cbmWeight" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'单箱毛重（kg / 箱）' if zh else 'Gross Weight / Carton (kg)'}</label>
-              <input id="cbmWeight" class="qec-input" type="number" min="0.1" max="5000" step="0.5" value="18" />
-              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'含产品与外箱的整箱毛重' if zh else 'Gross weight incl. export carton'}</p>
-            </div>
-            <div class="card" style="padding:14px">
-              <label for="cbmQty" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'出货总箱数（Cartons）' if zh else 'Total Carton Quantity'}</label>
-              <input id="cbmQty" class="qec-input" type="number" min="1" max="500000" step="10" value="260" />
-              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'本票订单总计发运箱数' if zh else 'Total cartons in this shipment'}</p>
-            </div>
-            <div class="card" style="padding:14px">
-              <label for="cbmLclRate" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'LCL 拼箱海运价（USD / CBM）' if zh else 'LCL Ocean Rate ($ / CBM)'}</label>
-              <input id="cbmLclRate" class="qec-input" type="number" min="1" max="2000" step="5" value="85" />
-              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'默认 $85/CBM（最低按 1 CBM 计）' if zh else 'Default $85/CBM (min. 1 CBM)'}</p>
-            </div>
-            <div class="card" style="padding:14px">
-              <label for="cbm20Quote" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'20GP 整柜海运报价（USD）' if zh else '20GP FCL Quote (USD)'}</label>
-              <input id="cbm20Quote" class="qec-input" type="number" min="50" max="50000" step="50" value="1450" />
-              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'默认 $1,450 / 20GP 整柜' if zh else 'Default $1,450 per 20GP'}</p>
-            </div>
-            <div class="card" style="padding:14px">
-              <label for="cbm40HqQuote" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{'40HQ 高柜海运报价（USD）' if zh else '40HQ FCL Quote (USD)'}</label>
-              <input id="cbm40HqQuote" class="qec-input" type="number" min="50" max="80000" step="50" value="2350" />
-              <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">{'默认 $2,350 / 40HQ 高柜' if zh else 'Default $2,350 per 40HQ'}</p>
-            </div>
-          </div>
-
-          <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;margin-bottom:16px" aria-live="polite">
-            <div class="card" style="padding:14px;background:var(--bg)">
-              <div style="font-size:12px;color:var(--muted)">{'单箱体积（Single Carton CBM）' if zh else 'Single Carton CBM'}</div>
-              <div id="cbmOutSingle" style="font-size:24px;font-weight:800;margin-top:4px">0.0700 m³</div>
-              <div id="cbmOutDimSub" style="font-size:12.5px;color:var(--muted);margin-top:4px">50 x 40 x 35 cm</div>
-            </div>
-            <div class="card" style="padding:14px;background:var(--bg);border-color:rgba(10,123,104,0.35)">
-              <div style="font-size:12px;color:var(--accent);font-weight:700">{'整票总体积（Total CBM）' if zh else 'Total Shipment CBM'}</div>
-              <div id="cbmOutTotal" style="font-size:24px;font-weight:800;margin-top:4px;color:var(--accent)">18.20 m³</div>
-              <div id="cbmOutQtySub" style="font-size:12.5px;color:var(--muted);margin-top:4px">{'共 260 箱 · 折合 642.7 ft³' if zh else '260 cartons · 642.7 cu ft'}</div>
-            </div>
-            <div class="card" style="padding:14px;background:var(--bg);border-color:rgba(37,99,235,0.32)">
-              <div style="font-size:12px;color:#1d4ed8;font-weight:700">{'总毛重（Gross Weight）' if zh else 'Total Gross Weight'}</div>
-              <div id="cbmOutWeight" style="font-size:24px;font-weight:800;margin-top:4px;color:#1d4ed8">4,680 kg</div>
-              <div id="cbmOutMtSub" style="font-size:12.5px;color:var(--muted);margin-top:4px">{'4.68 公吨（MT）· 泡货体积计费' if zh else '4.68 Metric Tons · Volume-based'}</div>
-            </div>
-            <div class="card" style="padding:14px;background:#f0fdf4;border-color:#bbf7d0">
-              <div style="font-size:12px;color:#166534;font-weight:700">{'LCL vs FCL 盈亏平衡点' if zh else 'LCL vs FCL Break-Even'}</div>
-              <div id="cbmOutBreakEven" style="font-size:22px;font-weight:800;margin-top:4px;color:#15803d">17.06 CBM</div>
-              <div id="cbmOutBreakSub" style="font-size:12.5px;color:#166534;margin-top:4px">{'20GP 临界 17.06 · 40HQ 临界 27.65' if zh else '20GP at 17.06 · 40HQ at 27.65 CBM'}</div>
-            </div>
-          </div>
-
-          <div id="cbmVerdictBox" class="card" style="padding:16px 18px;margin-bottom:20px;background:#f0fdf4;border:1.5px solid #86efac" aria-live="polite">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-              <div>
-                <div style="font-size:12px;font-weight:700;letter-spacing:0.04em;color:#166534;text-transform:uppercase">{'LCL 拼箱 vs FCL 整柜成本盈亏结论' if zh else 'LCL VS FCL COST BREAK-EVEN VERDICT'}</div>
-                <div id="cbmVerdictTitle" style="font-size:20px;font-weight:800;color:#14532d;margin-top:4px">{'建议走 1 x 20GP 整柜：比 LCL 拼箱直省 $97.00' if zh else 'Book 1 x 20GP FCL: Save $97.00 vs LCL'}</div>
-                <p id="cbmVerdictDesc" style="margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#166534">{'LCL 拼箱运费预估 $1,547.00（18.20 CBM x $85），1 x 20GP 整柜报价 $1,450.00，1 x 40HQ 报价 $2,350.00。当前体积已超过 20GP 盈亏点 17.06 CBM，走整柜不仅更省主程运费，还可避免目的港高额 LCL 拆箱费。' if zh else 'Estimated LCL ocean freight is $1,547.00 (18.20 CBM x $85) vs $1,450.00 for 1 x 20GP FCL and $2,350.00 for 1 x 40HQ FCL. Shipment volume exceeds the 17.06 CBM break-even threshold, saving main freight plus avoiding destination LCL deconsolidation fees.'}</p>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm" id="cbmCopyBtn">📋 {'一键复制装箱摘要' if zh else 'Copy Packing Summary'}</button>
-            </div>
-          </div>
-
-          <h3 style="margin:0 0 12px;font-size:19px">{'20GP / 40GP / 40HQ 装柜率与载重核对明细' if zh else '20GP / 40GP / 40HQ Container Fill &amp; Payload Breakdown'}</h3>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>{'集装箱型（ISO 668）' if zh else 'Container Type (ISO 668)'}</th>
-                  <th>{'实装可用体积 / 限重' if zh else 'Usable CBM / Max Payload'}</th>
-                  <th>{'体积装柜率' if zh else 'Volume Fill %'}</th>
-                  <th>{'载重占比' if zh else 'Weight Fill %'}</th>
-                  <th>{'所需柜量与预估运价' if zh else 'Containers &amp; Est. Cost'}</th>
-                </tr>
-              </thead>
-              <tbody id="cbmFillBody">
-                <tr><td><strong>20GP Standard</strong></td><td>28 CBM / 21,500 kg</td><td><strong>65.0%</strong></td><td>21.8%</td><td><strong>1 x 20GP ($1,450.00)</strong></td></tr>
-                <tr><td><strong>40GP Standard</strong></td><td>58 CBM / 26,500 kg</td><td><strong>31.4%</strong></td><td>17.7%</td><td>1 x 40GP ({'约参考 40HQ 运价' if zh else 'ref. 40HQ quote'})</td></tr>
-                <tr><td><strong>40HQ High Cube</strong></td><td>68 CBM / 26,500 kg</td><td><strong>26.8%</strong></td><td>17.7%</td><td>1 x 40HQ ($2,350.00)</td></tr>
-                <tr><td><strong>{'LCL 拼箱海运' if zh else 'LCL Consolidation'}</strong></td><td>{'按实测 CBM / W/M 计费' if zh else 'Billed per CBM / W/M'}</td><td>18.20 CBM</td><td>4.68 MT</td><td>$1,547.00 ($85.00/CBM)</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">{'提示：装柜率按国际外贸行业实装容积（20GP 28 CBM、40GP 58 CBM、40HQ 68 CBM）核算；若采用托盘打托装柜，建议额外预留 10% 至 15% 空间损耗。' if zh else 'Note: Fill rates use practical export loading capacities (20GP 28 CBM, 40GP 58 CBM, 40HQ 68 CBM). Allow an extra 10% to 15% space buffer if palletizing cartons before stuffing.'}</p>
-          <noscript><p style="margin:10px 0 0;font-size:13px;color:var(--muted)">{'当前未启用 JavaScript，上方已为您预渲染默认算例（50 x 40 x 35 cm、18 kg/箱、260 箱、LCL $85/CBM、20GP $1,450、40HQ $2,350）的完整装柜率与 LCL vs FCL 盈亏测算结果。' if zh else 'JavaScript is disabled. The cards and table above display the pre-rendered worked example (50 x 40 x 35 cm, 18 kg/ctn, 260 ctns, LCL $85/CBM, 20GP $1,450, 40HQ $2,350).'}</p></noscript>
-        </div>
-
-        <script>
-        (function() {{
-          var root = document.getElementById('bnCbmCalc');
-          if (!root) return;
-          var zh = root.getAttribute('data-zh') === '1';
-          var elLen = document.getElementById('cbmLen');
-          var elWid = document.getElementById('cbmWid');
-          var elHei = document.getElementById('cbmHei');
-          var elWt = document.getElementById('cbmWeight');
-          var elQty = document.getElementById('cbmQty');
-          var elLcl = document.getElementById('cbmLclRate');
-          var el20 = document.getElementById('cbm20Quote');
-          var el40Hq = document.getElementById('cbm40HqQuote');
-
-          var outSingle = document.getElementById('cbmOutSingle');
-          var outDimSub = document.getElementById('cbmOutDimSub');
-          var outTotal = document.getElementById('cbmOutTotal');
-          var outQtySub = document.getElementById('cbmOutQtySub');
-          var outWeight = document.getElementById('cbmOutWeight');
-          var outMtSub = document.getElementById('cbmOutMtSub');
-          var outBreak = document.getElementById('cbmOutBreakEven');
-          var outBreakSub = document.getElementById('cbmOutBreakSub');
-          var verdictBox = document.getElementById('cbmVerdictBox');
-          var verdictTitle = document.getElementById('cbmVerdictTitle');
-          var verdictDesc = document.getElementById('cbmVerdictDesc');
-          var tbody = document.getElementById('cbmFillBody');
-          var copyBtn = document.getElementById('cbmCopyBtn');
-          var lastSummary = '';
-
-          var PRESETS = {{
-            hardware: {{ l: 42, w: 32, h: 28, wt: 24, qty: 350, lcl: 85, q20: 1450, q40: 2350 }},
-            textiles: {{ l: 60, w: 40, h: 40, wt: 14.5, qty: 420, lcl: 85, q20: 1450, q40: 2350 }},
-            electronics: {{ l: 45, w: 35, h: 30, wt: 12, qty: 200, lcl: 90, q20: 1450, q40: 2350 }},
-            consumer: {{ l: 50, w: 40, h: 35, wt: 18, qty: 260, lcl: 85, q20: 1450, q40: 2350 }}
-          }};
-
-          function clamp(v, lo, hi, fb) {{
-            var n = parseFloat(v);
-            if (!isFinite(n)) return fb;
-            return Math.min(hi, Math.max(lo, n));
-          }}
-          function fmtUsd(n) {{
-            return '$' + Number(n || 0).toLocaleString('en-US', {{ minimumFractionDigits: 2, maximumFractionDigits: 2 }});
-          }}
-          function fmtInt(n) {{
-            return Math.round(Number(n || 0)).toLocaleString('en-US');
-          }}
-          function pctBar(pct, warn) {{
-            var capped = Math.min(100, Math.max(0, pct));
-            var color = warn ? '#dc2626' : (pct > 85 ? '#d97706' : '#0a7b68');
-            return '<div style="display:flex;align-items:center;gap:8px;min-width:115px"><strong style="min-width:50px">' + pct.toFixed(1) + '%</strong><div style="flex:1;height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden"><div style="width:' + capped.toFixed(1) + '%;height:100%;background:' + color + '"></div></div></div>';
-          }}
-
-          function recalc() {{
-            var L = clamp(elLen.value, 1, 1200, 50);
-            var W = clamp(elWid.value, 1, 300, 40);
-            var H = clamp(elHei.value, 1, 300, 35);
-            var wt = clamp(elWt.value, 0.1, 5000, 18);
-            var qty = Math.round(clamp(elQty.value, 1, 500000, 260));
-            var lclRate = clamp(elLcl.value, 1, 2000, 85);
-            var q20 = clamp(el20.value, 50, 50000, 1450);
-            var q40Hq = clamp(el40Hq.value, 50, 80000, 2350);
-
-            var singleCbm = (L * W * H) / 1000000;
-            var totalCbm = singleCbm * qty;
-            var totalCuft = totalCbm * 35.3147;
-            var totalKg = wt * qty;
-            var totalMt = totalKg / 1000;
-            var isHeavy = totalMt > totalCbm;
-            var billableWm = Math.max(1, totalCbm, totalMt);
-
-            var fill20Vol = (totalCbm / 28) * 100;
-            var fill20Wt = (totalKg / 21500) * 100;
-            var cnt20 = Math.max(1, Math.ceil(totalCbm / 28), Math.ceil(totalKg / 21500));
-
-            var fill40GpVol = (totalCbm / 58) * 100;
-            var fill40GpWt = (totalKg / 26500) * 100;
-            var cnt40Gp = Math.max(1, Math.ceil(totalCbm / 58), Math.ceil(totalKg / 26500));
-
-            var fill40HqVol = (totalCbm / 68) * 100;
-            var fill40HqWt = (totalKg / 26500) * 100;
-            var cnt40Hq = Math.max(1, Math.ceil(totalCbm / 68), Math.ceil(totalKg / 26500));
-
-            var lclCost = billableWm * lclRate;
-            var fcl20Cost = cnt20 * q20;
-            var fcl40HqCost = cnt40Hq * q40Hq;
-            var breakEven20 = q20 / lclRate;
-            var breakEven40 = q40Hq / lclRate;
-
-            outSingle.textContent = singleCbm.toFixed(4) + ' m³';
-            outDimSub.textContent = L + ' x ' + W + ' x ' + H + ' cm';
-            outTotal.textContent = totalCbm.toFixed(2) + ' m³';
-            outQtySub.textContent = zh
-              ? ('共 ' + fmtInt(qty) + ' 箱 · 折合 ' + totalCuft.toFixed(1) + ' ft³')
-              : (fmtInt(qty) + ' cartons · ' + totalCuft.toFixed(1) + ' cu ft');
-            outWeight.textContent = fmtInt(totalKg) + ' kg';
-            outMtSub.textContent = totalMt.toFixed(2) + (zh ? ' 公吨（MT）· ' : ' Metric Tons · ')
-              + (isHeavy ? (zh ? '重货按 W/M 计费' : 'Heavy cargo (W/M billed)') : (zh ? '泡货按体积计费' : 'Volume-based'));
-            outBreak.textContent = breakEven20.toFixed(2) + ' CBM';
-            outBreakSub.textContent = zh
-              ? ('20GP 临界 ' + breakEven20.toFixed(2) + ' · 40HQ 临界 ' + breakEven40.toFixed(2))
-              : ('20GP at ' + breakEven20.toFixed(2) + ' · 40HQ at ' + breakEven40.toFixed(2) + ' CBM');
-
-            var options = [
-              {{ id: 'lcl', cost: lclCost, labelZh: 'LCL 拼箱海运', labelEn: 'LCL Consolidation' }},
-              {{ id: '20gp', cost: fcl20Cost, labelZh: cnt20 + ' x 20GP 整柜', labelEn: cnt20 + ' x 20GP FCL' }},
-              {{ id: '40hq', cost: fcl40HqCost, labelZh: cnt40Hq + ' x 40HQ 高柜', labelEn: cnt40Hq + ' x 40HQ FCL' }}
-            ];
-            options.sort(function(a, b) {{ return a.cost - b.cost; }});
-            var best = options[0];
-            var cheapestFcl = fcl20Cost <= fcl40HqCost ? {{ labelZh: cnt20 + ' x 20GP 整柜', labelEn: cnt20 + ' x 20GP FCL', cost: fcl20Cost }} : {{ labelZh: cnt40Hq + ' x 40HQ 高柜', labelEn: cnt40Hq + ' x 40HQ FCL', cost: fcl40HqCost }};
-
-            var vTitle = '';
-            var vDesc = '';
-            if (best.id === 'lcl') {{
-              var saveVsFcl = cheapestFcl.cost - lclCost;
-              verdictBox.style.background = '#eff6ff';
-              verdictBox.style.borderColor = '#93c5fd';
-              vTitle = zh
-                ? ('建议走 LCL 拼箱：比 ' + cheapestFcl.labelZh + ' 节省 ' + fmtUsd(saveVsFcl))
-                : ('Book LCL Consolidation: Save ' + fmtUsd(saveVsFcl) + ' vs ' + cheapestFcl.labelEn);
-              vDesc = zh
-                ? ('LCL 预估海运费 ' + fmtUsd(lclCost) + '（计费量 ' + billableWm.toFixed(2) + (isHeavy ? ' W/M 重货' : ' CBM') + ' x ' + fmtUsd(lclRate) + '），低于 ' + cheapestFcl.labelZh + ' 的 ' + fmtUsd(cheapestFcl.cost) + '。若后续加单超过 ' + breakEven20.toFixed(2) + ' CBM，切换 20GP 整柜更省。')
-                : ('Estimated LCL ocean freight is ' + fmtUsd(lclCost) + ' (' + billableWm.toFixed(2) + (isHeavy ? ' W/M' : ' CBM') + ' x ' + fmtUsd(lclRate) + '), saving ' + fmtUsd(saveVsFcl) + ' compared to ' + cheapestFcl.labelEn + ' (' + fmtUsd(cheapestFcl.cost) + '). Switch to 20GP FCL once volume crosses ' + breakEven20.toFixed(2) + ' CBM.');
-            }} else {{
-              var saveVsLcl = lclCost - best.cost;
-              verdictBox.style.background = '#f0fdf4';
-              verdictBox.style.borderColor = '#86efac';
-              vTitle = zh
-                ? ('建议走 ' + best.labelZh + '：比 LCL 拼箱直省 ' + fmtUsd(saveVsLcl))
-                : ('Book ' + best.labelEn + ': Save ' + fmtUsd(saveVsLcl) + ' vs LCL');
-              vDesc = zh
-                ? ('LCL 拼箱海运费预估 ' + fmtUsd(lclCost) + '（' + billableWm.toFixed(2) + (isHeavy ? ' W/M' : ' CBM') + ' x ' + fmtUsd(lclRate) + '），' + cnt20 + ' x 20GP 报价 ' + fmtUsd(fcl20Cost) + '，' + cnt40Hq + ' x 40HQ 报价 ' + fmtUsd(fcl40HqCost) + '。走 ' + best.labelZh + ' 不仅主程运费立省 ' + fmtUsd(saveVsLcl) + '，还能避免目的港高额 LCL 拆箱费。')
-                : ('Estimated LCL ocean freight is ' + fmtUsd(lclCost) + ' (' + billableWm.toFixed(2) + (isHeavy ? ' W/M' : ' CBM') + ' x ' + fmtUsd(lclRate) + ') vs ' + fmtUsd(fcl20Cost) + ' for ' + cnt20 + ' x 20GP FCL and ' + fmtUsd(fcl40HqCost) + ' for ' + cnt40Hq + ' x 40HQ FCL. Choosing ' + best.labelEn + ' saves ' + fmtUsd(saveVsLcl) + ' on main freight and avoids destination LCL deconsolidation fees.');
-            }}
-            verdictTitle.textContent = vTitle;
-            verdictDesc.textContent = vDesc;
-
-            var row20 = '<tr><td><strong>20GP Standard</strong></td><td>28 CBM / 21,500 kg</td><td>' + pctBar(fill20Vol, fill20Vol > 100) + '</td><td>' + pctBar(fill20Wt, fill20Wt > 100) + '</td><td><strong>' + cnt20 + ' x 20GP (' + fmtUsd(fcl20Cost) + ')</strong></td></tr>';
-            var row40Gp = '<tr><td><strong>40GP Standard</strong></td><td>58 CBM / 26,500 kg</td><td>' + pctBar(fill40GpVol, fill40GpVol > 100) + '</td><td>' + pctBar(fill40GpWt, fill40GpWt > 100) + '</td><td>' + cnt40Gp + ' x 40GP (' + (zh ? '参考 40HQ 报价' : 'ref. 40HQ quote') + ')</td></tr>';
-            var row40Hq = '<tr><td><strong>40HQ High Cube</strong></td><td>68 CBM / 26,500 kg</td><td>' + pctBar(fill40HqVol, fill40HqVol > 100) + '</td><td>' + pctBar(fill40HqWt, fill40HqWt > 100) + '</td><td><strong>' + cnt40Hq + ' x 40HQ (' + fmtUsd(fcl40HqCost) + ')</strong></td></tr>';
-            var rowLcl = '<tr><td><strong>' + (zh ? 'LCL 拼箱海运' : 'LCL Consolidation') + '</strong></td><td>' + (zh ? '按 CBM / W/M 计费' : 'Billed per CBM / W/M') + '</td><td>' + totalCbm.toFixed(2) + ' CBM</td><td>' + totalMt.toFixed(2) + ' MT</td><td><strong>' + fmtUsd(lclCost) + '</strong> (' + fmtUsd(lclRate) + '/CBM)</td></tr>';
-            tbody.innerHTML = row20 + row40Gp + row40Hq + rowLcl;
-
-            if (zh) {{
-              lastSummary = [
-                '外贸集装箱 CBM 与装柜测算摘要（ISO 668）',
-                '外箱尺寸：' + L + ' x ' + W + ' x ' + H + ' cm | 单箱体积：' + singleCbm.toFixed(4) + ' CBM | 单箱毛重：' + wt + ' kg',
-                '出货数量：' + fmtInt(qty) + ' 箱 | 总体积：' + totalCbm.toFixed(2) + ' CBM (' + totalCuft.toFixed(1) + ' ft³) | 总毛重：' + fmtInt(totalKg) + ' kg (' + totalMt.toFixed(2) + ' MT)',
-                '----------------------------------------',
-                '20GP (28 CBM / 21,500 kg)：体积 ' + fill20Vol.toFixed(1) + '% | 载重 ' + fill20Wt.toFixed(1) + '% -> ' + cnt20 + ' x 20GP (' + fmtUsd(fcl20Cost) + ')',
-                '40GP (58 CBM / 26,500 kg)：体积 ' + fill40GpVol.toFixed(1) + '% | 载重 ' + fill40GpWt.toFixed(1) + '% -> ' + cnt40Gp + ' x 40GP',
-                '40HQ (68 CBM / 26,500 kg)：体积 ' + fill40HqVol.toFixed(1) + '% | 载重 ' + fill40HqWt.toFixed(1) + '% -> ' + cnt40Hq + ' x 40HQ (' + fmtUsd(fcl40HqCost) + ')',
-                'LCL 拼箱预估：' + fmtUsd(lclCost) + '（' + billableWm.toFixed(2) + (isHeavy ? ' W/M' : ' CBM') + ' x ' + fmtUsd(lclRate) + '）',
-                '盈亏结论：' + vTitle,
-                '由 BuyerNova 免费外贸集装箱 CBM 测算器生成：https://buyernova.com/zh/tools/container-cbm-load-calculator'
-              ].join('\\n');
-            }} else {{
-              lastSummary = [
-                'Export Packing & Container Load Summary (ISO 668)',
-                'Carton Size: ' + L + ' x ' + W + ' x ' + H + ' cm | Single CBM: ' + singleCbm.toFixed(4) + ' m3 | Carton G.W.: ' + wt + ' kg',
-                'Quantity: ' + fmtInt(qty) + ' cartons | Total Volume: ' + totalCbm.toFixed(2) + ' CBM (' + totalCuft.toFixed(1) + ' cu ft) | Total G.W.: ' + fmtInt(totalKg) + ' kg (' + totalMt.toFixed(2) + ' MT)',
-                '----------------------------------------',
-                '20GP (28 CBM / 21,500 kg): Vol ' + fill20Vol.toFixed(1) + '% | Wt ' + fill20Wt.toFixed(1) + '% -> ' + cnt20 + ' x 20GP (' + fmtUsd(fcl20Cost) + ')',
-                '40GP (58 CBM / 26,500 kg): Vol ' + fill40GpVol.toFixed(1) + '% | Wt ' + fill40GpWt.toFixed(1) + '% -> ' + cnt40Gp + ' x 40GP',
-                '40HQ (68 CBM / 26,500 kg): Vol ' + fill40HqVol.toFixed(1) + '% | Wt ' + fill40HqWt.toFixed(1) + '% -> ' + cnt40Hq + ' x 40HQ (' + fmtUsd(fcl40HqCost) + ')',
-                'LCL Estimate: ' + fmtUsd(lclCost) + ' (' + billableWm.toFixed(2) + (isHeavy ? ' W/M' : ' CBM') + ' x ' + fmtUsd(lclRate) + ')',
-                'Break-Even Verdict: ' + vTitle,
-                'Calculated with BuyerNova Free Container CBM Calculator: https://buyernova.com/tools/container-cbm-load-calculator'
-              ].join('\\n');
-            }}
-          }}
-
-          [elLen, elWid, elHei, elWt, elQty, elLcl, el20, el40Hq].forEach(function(inp) {{
-            inp.addEventListener('input', recalc);
-            inp.addEventListener('change', recalc);
-          }});
-
-          var presetBtns = root.querySelectorAll('[data-cbm-preset]');
-          for (var j = 0; j < presetBtns.length; j++) {{
-            presetBtns[j].addEventListener('click', function() {{
-              var p = PRESETS[this.getAttribute('data-cbm-preset')];
-              if (!p) return;
-              elLen.value = p.l;
-              elWid.value = p.w;
-              elHei.value = p.h;
-              elWt.value = p.wt;
-              elQty.value = p.qty;
-              elLcl.value = p.lcl;
-              el20.value = p.q20;
-              el40Hq.value = p.q40;
-              recalc();
-            }});
-          }}
-
-          copyBtn.addEventListener('click', function() {{
-            if (!lastSummary) recalc();
-            var doneLabel = zh ? '✅ 已复制装箱摘要' : '✅ Packing Summary Copied';
-            var origLabel = zh ? '📋 一键复制装箱摘要' : '📋 Copy Packing Summary';
-            function showDone() {{
-              copyBtn.textContent = doneLabel;
-              setTimeout(function() {{ copyBtn.textContent = origLabel; }}, 2200);
-            }}
-            if (navigator.clipboard && navigator.clipboard.writeText) {{
-              navigator.clipboard.writeText(lastSummary).then(showDone, function() {{
-                var ta = document.createElement('textarea');
-                ta.value = lastSummary;
-                document.body.appendChild(ta);
-                ta.select();
-                try {{ document.execCommand('copy'); }} catch (e) {{}}
-                document.body.removeChild(ta);
-                showDone();
-              }});
-            }} else {{
-              var ta = document.createElement('textarea');
-              ta.value = lastSummary;
-              document.body.appendChild(ta);
-              ta.select();
-              try {{ document.execCommand('copy'); }} catch (e) {{}}
-              document.body.removeChild(ta);
-              showDone();
-            }}
-          }});
-
-          recalc();
-        }})();
-        </script>
-
-        <div class="card" style="margin-top:26px">
-          <span class="card-badge">📐 {'ISO 668 国际标准集装箱内部尺寸与实装参数表' if zh else 'ISO 668 STANDARD CONTAINER INTERNAL SPECIFICATIONS'}</span>
-          <h2 style="margin:10px 0 12px;font-size:22px">{'20GP / 40GP / 40HQ 标准海运集装箱内部尺寸、实装 CBM 与限重对照' if zh else 'Standard 20GP, 40GP &amp; 40HQ Container Internal Specs (ISO 668)'}</h2>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>{'集装箱型' if zh else 'Container Type'}</th>
-                  <th>{'内部尺寸 L x W x H (m)' if zh else 'Internal L x W x H (m)'}</th>
-                  <th>{'箱门净尺寸 W x H (m)' if zh else 'Door Opening W x H (m)'}</th>
-                  <th>{'理论满容积 / 实装可用 CBM' if zh else 'Max vs Usable CBM'}</th>
-                  <th>{'最大安全载重（Payload）' if zh else 'Max Payload (kg)'}</th>
-                  <th>{'标准托盘参考（欧标 / 美标）' if zh else 'Est. Pallets (Euro / US)'}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>20GP Standard</strong></td><td>5.898 x 2.352 x 2.393</td><td>2.340 x 2.280</td><td>33.2 / <strong>28.0 CBM</strong></td><td><strong>21,500 kg</strong> (21.5 MT)</td><td>11 Euro / 10 US</td></tr>
-                <tr><td><strong>40GP Standard</strong></td><td>12.032 x 2.352 x 2.393</td><td>2.340 x 2.280</td><td>67.7 / <strong>58.0 CBM</strong></td><td><strong>26,500 kg</strong> (26.5 MT)</td><td>25 Euro / 21 US</td></tr>
-                <tr><td><strong>40HQ High Cube</strong></td><td>12.032 x 2.352 x 2.698</td><td>2.340 x 2.585</td><td>76.3 / <strong>68.0 CBM</strong></td><td><strong>26,500 kg</strong> (26.5 MT)</td><td>25 Euro / 21 US</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">{'说明：不同船公司箱体内部尺寸存在 +/- 1 至 2 cm 制造公差，且美国、欧盟部分内陆公路对单柜货重有额外限重（如美国公路 20GP 常见限重 17,500 至 19,500 kg），超重货物请提前与指定货代核对提单与拖车限重。' if zh else 'Reference note: Internal dimensions vary by 1 to 2 cm across shipping lines, and destination highway rules (such as US tri-axle limits) may cap 20GP cargo weight between 17,500 and 19,500 kg. Confirm inland weight limits with your forwarder before stuffing heavy cargo.'}</p>
-        </div>
-
-        <div class="card" style="margin-top:24px;border:1px solid rgba(10,123,104,0.3);background:linear-gradient(135deg,rgba(16,185,129,0.05),rgba(15,23,42,0.02))">
-          <span class="card-badge">🚀 {'下一步：把装柜方案与海外买家询盘锁在本机私有 CRM' if zh else 'NEXT STEP · TRACK BUYER QUOTES &amp; CONTAINER ORDERS LOCALLY'}</span>
-          <h2 style="margin:10px 0 8px;font-size:21px">{'算好 CBM 与整柜方案后，用 BuyerNova 找到更多海外整柜进口商并沉淀客户档案' if zh else 'Ready to fill more 20GP and 40HQ containers? Find direct importers in 24 languages.'}</h2>
-          <p style="margin:0 0 16px;font-size:14.5px;line-height:1.65;color:var(--ink-2)">{'BuyerNova 桌面端把 24 语种海外进口商官网研究、本机 MX/SMTP 邮箱核验、30 封/天（每周 +10）保守升温发信与本地 SQLite 外贸 CRM 整合在一台 Mac/Windows 电脑上，您的买家名单、装箱单与报价底价绝不上传云端。新机免注册试搜 3 次，24 小时体验卡仅 ¥39（$9，48 小时内升年卡全额抵扣）<!-- kb:BN-F-0014 BN-F-0019 -->。' if zh else 'BuyerNova Desktop brings 24-language importer research, local MX/SMTP verification, conservative 30/day (+10/week) outreach pacing, and a local SQLite CRM onto your Mac or Windows PC. Your buyer accounts, quotes, and container packing histories never leave your computer. Start with 3 free sandbox searches or a $9 24-Hour Sprint Pass credited in full within 48h<!-- kb:BN-F-0014 BN-F-0019 -->.'}</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-            <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载 BuyerNova（试搜 3 次）→' if zh else 'Download BuyerNova Free (3 Searches) →'}</a>
-            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看 ¥39 体验卡与年卡方案 →' if zh else 'View $9 Trial &amp; $199/yr Pro Pricing →'}</a>
-          </div>
-          <form id="cbmLeadForm" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2,rgba(255,255,255,.03))" novalidate>
-            <label for="cbmLeadEmail" style="font-size:13.5px;color:var(--ink-2);font-weight:600">{'📦 可选：把装柜装箱单模板与 20GP/40HQ 对照表发我邮箱' if zh else '📦 Optional: Email me the container packing list template & 20GP/40HQ cheat sheet'}</label>
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
-            <input id="cbmLeadEmail" name="email" type="email" required placeholder="{'输入您的工作邮箱' if zh else 'Your work email'}" style="flex:1 1 200px;min-width:190px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);font-size:14px">
-            <button type="submit" class="btn btn-secondary btn-sm" id="cbmLeadSubmit">{'发送到邮箱 →' if zh else 'Email Template →'}</button>
-            <span id="cbmLeadStatus" style="width:100%;font-size:13px;color:var(--muted)" aria-live="polite"></span>
-          </form>
-          <script>(function(){{var f=document.getElementById('cbmLeadForm');var emIn=document.getElementById('cbmLeadEmail');var st=document.getElementById('cbmLeadStatus');var sb=document.getElementById('cbmLeadSubmit');var lang={' "zh" ' if zh else ' "en" '}.trim();if(!f||!emIn)return;f.addEventListener('submit',function(ev){{ev.preventDefault();var em=(emIn.value||'').trim();if(!em||em.indexOf('@')<1){{if(st)st.textContent={' "请输入有效的工作邮箱。" ' if zh else ' "Please enter a valid work email." '};return;}}if(sb)sb.disabled=true;fetch('/api/contact',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify({{email:em,plan:'container-packing-template',page_lang:lang,message:'Requested container packing list & 20GP/40HQ sheet from /tools/container-cbm-load-calculator',_gotcha:(f.querySelector('[name="_gotcha"]')||{{}}).value||''}})}}).then(function(r){{return r.json();}}).then(function(d){{if(d&&d.ok){{if(typeof window.gtag==='function'){{window.gtag('event','form_submit',{{form_type:'container_cbm_template',page_lang:lang}});}}if(st)st.textContent={' "✓ 已登记（单号 " + (d.id||"") + "），装箱模板将发至 " + em + "。" ' if zh else ' "✓ Logged (" + (d.id||"") + "). Template request recorded for " + em + "." '};emIn.value='';}}else{{throw new Error('fail');}}}}).catch(function(){{if(st)st.textContent={' "提交失败，请联系 support@buyernova.com。" ' if zh else ' "Submission failed. Please contact support@buyernova.com." '};}}).finally(function(){{if(sb)sb.disabled=false;}});}});}})();</script>
-          <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">{'延伸工具与实战指南：' if zh else 'Related tools &amp; playbooks: '}<a href="{pfx}/tools/export-quote-fob-cif-calculator">{'外贸 FOB/CIF/EXW 报价与毛利计算器' if zh else 'FOB, CIF &amp; EXW Export Quote Calculator'}</a> · <a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a> · <a href="{pfx}/docs/hardware-tools-b2b-distributor-outreach-guide">{'五金工具海外经销商开发指南' if zh else 'Hardware &amp; Tools Distributor Outreach Guide'}</a> · <a href="{pfx}/docs/b2b-export-ideal-customer-profile">{'外贸 B2B 理想买家画像（ICP）建模指南' if zh else 'B2B Export Ideal Customer Profile Guide'}</a> · <a href="{pfx}/tools/send-time-window-planner">{'跨时区发信窗口排期计算器' if zh else 'Global Send-Time Planner'}</a></p>
-        </div>
-
-        <div style="margin-top:38px;max-width:860px">
-          <h2 style="margin:0 0 16px;font-size:24px">{'常见问题（FAQ）' if zh else 'Frequently Asked Questions'}</h2>
-          <div class="faq-list">{cbm_faq_html}</div>
-        </div>
+        {cbm_controls}
+        {request_form(zh, "cbm")}
+        {faq_block(cbm_faqs, zh)}
       </div>
     </section>"""
-
-        write_page(
-            "/tools/container-cbm-load-calculator",
-            zh,
-            (
-                f"免费外贸集装箱 CBM 体积与拼箱整柜测算器 | {bname}"
-                if zh
-                else f"Free Export Container CBM & LCL vs FCL Calculator | {bname}"
-            ),
-            (
-                "零注册纯前端外贸集装箱 CBM 与装柜测算器：实时计算单箱/总体积 CBM、毛重、20GP/40GP/40HQ 装柜率与 LCL 拼箱 vs FCL 整柜盈亏平衡点，支持一键复制装箱摘要。"
-                if zh
-                else "Free client-side export container CBM calculator: compute carton CBM, gross weight, 20GP/40GP/40HQ fill %, and LCL vs FCL break-even savings with 1-click copy."
-            ),
-            cbm_body,
-            cbm_schemas,
-            active_nav="tools",
-        )
+        write_page("/tools/container-cbm-load-calculator", zh,
+                   f"{cbm_title} | {bname}", cbm_desc, cbm_body, cbm_schemas, active_nav="tools")
 
         # 8B. CONTACT, TEAM DEMO & ENTERPRISE INQUIRY PAGE: /contact
         contact_body = f"""
     <section class="section">
       <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">💬 {'企业团队版演示 · 1 对 1 选型咨询' if zh else 'TEAM DEMO · DIRECT FOUNDER SUPPORT'}</div>
-          <h1>{'联系 BuyerNova：预约演示、企业采购与定制咨询' if zh else 'Contact BuyerNova: Team Demos & Setup Help'}</h1>
-          <p>{'联系 BuyerNova 团队预约 5 席企业团队版演示、定制行业小语种搜客词库、获取企业对公发票或排查 macOS 与 Windows 安装及企业邮箱绑定问题。所有工单与邮件均在 1 个工作日内回复，工作时间（北京时间 09:00-21:00）可通过微信与 WhatsApp 快速直连。' if zh else 'Contact the BuyerNova team directly for 5-seat export team demos, custom B2B buyer-research keyword setups, invoice requests, or macOS and Windows installation help. We respond to all email and ticket inquiries within 1 business day, with faster live troubleshooting on WhatsApp and WeChat during business hours (09:00-21:00 UTC+8).'}</p>
+        <!-- kb:BN-F-0001 -->
+        <div class="dt-head">
+          <h1>{'联系 BuyerNova 团队预约演示或获取安装支持' if zh else 'Contact BuyerNova for Team Demos and Setup Help'}</h1>
+          <p>{'联系 BuyerNova 团队，预约面向外贸企业的客户研究与 CRM 演示，或提交安装和激活问题。演示申请请注明产品与目标市场，安装问题请提供系统版本和已脱敏的报错信息。请勿附上客户名单、密码或完整授权码。' if zh else 'Contact BuyerNova to arrange a buyer research and CRM demo or get help with installation and activation. For a demo, share your product category and target market. For support, provide your operating system and a redacted error message. Keep passwords and license keys private.'}</p>
+          <p class="dt-by">{'由' if zh else 'By'} <a href="{pfx}/about">BuyerNova</a> · {'更新于' if zh else 'Updated'} <time datetime="{LASTMOD_TOKEN}">{LASTMOD_TOKEN}</time></p>
         </div>
         <div class="grid-2" style="gap:24px;align-items:start">
           <div class="card">
-            <h2>{'在线提交询盘 / 预约演示（附来源自动归因）' if zh else 'Send an Inquiry / Request a Live Demo'}</h2>
+            <h2>{'提交咨询或预约演示' if zh else 'Send an Inquiry / Request a Live Demo'}</h2>
             <form id="bnContactForm" action="/api/contact" method="POST" style="display:grid;gap:12px;margin-top:12px">
               <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
               <input type="hidden" name="source_site" value="{esc(site_url)}">
@@ -11651,8 +11039,8 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
               <label style="font-size:13px;font-weight:600;color:var(--ink)">{'您的称呼与公司名称' if zh else 'Your Name & Company'}
                 <input name="name" required placeholder="{'例如：陈经理 · 外贸出口事业部' if zh else 'e.g. Alex Chen · Global Export Co.'}" style="width:100%;margin-top:5px;padding:10px 12px;border-radius:10px;border:1px solid rgba(11,13,18,0.18);background:#FFFFFF;color:var(--ink)">
               </label>
-              <label style="font-size:13px;font-weight:600;color:var(--ink)">{'联系邮箱 / 微信 / WhatsApp' if zh else 'Work Email / WhatsApp / WeChat'}
-                <input name="email" required placeholder="{'name@company.com / WhatsApp' if zh else 'name@company.com / +1...'}" style="width:100%;margin-top:5px;padding:10px 12px;border-radius:10px;border:1px solid rgba(11,13,18,0.18);background:#FFFFFF;color:var(--ink)">
+              <label style="font-size:13px;font-weight:600;color:var(--ink)">{'联系邮箱（如需微信或 WhatsApp 回复，可在下方留言中注明）' if zh else 'Work email (include an alternative contact in your message if needed)'}
+                <input type="email" name="email" required maxlength="200" autocomplete="email" placeholder="name@company.com" style="width:100%;margin-top:5px;padding:10px 12px;border-radius:10px;border:1px solid rgba(11,13,18,0.18);background:#FFFFFF;color:var(--ink)">
               </label>
               <label style="font-size:13px;font-weight:600;color:var(--ink)">{'意向方案' if zh else 'Interested Plan'}
                 <select name="plan" style="width:100%;margin-top:5px;padding:10px 12px;border-radius:10px;border:1px solid rgba(11,13,18,0.18);background:#FFFFFF;color:var(--ink)">
@@ -11663,87 +11051,66 @@ Before sending, paste your draft into the [Cold Email Deliverability Checker](ht
                 </select>
               </label>
               <label style="font-size:13px;font-weight:600;color:var(--ink)">{'您的主营出口产品与痛点' if zh else 'Your Export Products & Main Challenge'}
-                <textarea name="message" rows="4" required placeholder="{'例如：我们做工业五金/家居/美妆出口，想开发欧洲中小独立品牌，目前缺客户邮箱和CRM跟进…' if zh else 'Tell us what you export, target countries, team size, and whether you run Windows or macOS...'}" style="width:100%;margin-top:5px;padding:10px 12px;border-radius:10px;border:1px solid rgba(11,13,18,0.18);background:#FFFFFF;color:var(--ink)"></textarea>
+                <textarea name="message" rows="4" maxlength="2000" required placeholder="{'例如：我们做工业五金/家居/美妆出口，想开发欧洲中小独立品牌，目前缺客户邮箱和CRM跟进…' if zh else 'Tell us what you export, target countries, team size, and whether you run Windows or macOS...'}" style="width:100%;margin-top:5px;padding:10px 12px;border-radius:10px;border:1px solid rgba(11,13,18,0.18);background:#FFFFFF;color:var(--ink)"></textarea>
               </label>
-              <button class="btn btn-primary" type="submit">{'立即发送咨询 →' if zh else 'Send Inquiry →'}</button>
-              <p id="bnContactMsg" style="font-size:13px;color:var(--accent);font-weight:600;margin:0"></p>
+              <button class="btn btn-primary" type="submit">{'提交咨询 →' if zh else 'Send Inquiry →'}</button>
+              <p id="bnContactMsg" role="status" aria-live="polite" style="font-size:13px;color:var(--accent);font-weight:600;margin:0"></p>
             </form>
-            <script>(function(){{try{{var el=document.getElementById('bnAttrField');if(el)el.value=localStorage.getItem('bn_first_touch')||'';var f=document.getElementById('bnContactForm');if(f)f.addEventListener('submit',async function(e){{e.preventDefault();var msg=document.getElementById('bnContactMsg');var fd=new FormData(f);var obj={{}};fd.forEach(function(v,k){{obj[k]=v;}});msg.textContent='{'正在提交…' if zh else 'Sending…'}';var fallbackMail='mailto:{esc(brand['supportEmail'])}?subject='+encodeURIComponent('[BuyerNova Inquiry] '+(obj.plan||''))+'&body='+encodeURIComponent((obj.name||'')+' | '+(obj.email||'')+' | '+(obj.message||''));try{{var r=await fetch(f.action,{{method:'POST',body:JSON.stringify(obj),headers:{{'Content-Type':'application/json','Accept':'application/json'}}}});var j=await r.json().catch(function(){{return {{}};}});if(r.ok&&j.ok){{msg.innerHTML='{'✓ 已收到您的工单（编号 ' if zh else '✓ Ticket received (ID '}'+ (j.id||'OK') + '{'）！我们将在 1 个工作日内通过邮箱回复您，也可直接发送邮件至 ' if zh else ')! We will reply within 1 business day, or email '}<a href="'+(j.mailto_url||fallbackMail)+'" style="color:#34d399;text-decoration:underline">{esc(brand['supportEmail'])}</a>';f.reset();}}else{{msg.innerHTML='{'请直接发送邮件至 ' if zh else 'Please email '}<a href="'+fallbackMail+'" style="color:#34d399;text-decoration:underline">{esc(brand['supportEmail'])}</a>{' 或添加官方微信：' + esc(brand['wechatId']) if zh else ''}';}}}}catch(err){{msg.innerHTML='{'请直接发送邮件至 ' if zh else 'Please email '}<a href="'+fallbackMail+'" style="color:#34d399;text-decoration:underline">{esc(brand['supportEmail'])}</a>{' 或添加官方微信：' + esc(brand['wechatId']) if zh else ''}';}}}});}}catch(e){{}}}})();</script>
           </div>
           <div class="card">
-            <h2>{'最快人工直连通道 & 免费试搜' if zh else 'Direct Channels & Free Sandbox'}</h2>
-            <ul class="check-list" style="margin:12px 0 16px">
-              <li><strong>{'官方邮箱' if zh else 'Support Email'}</strong>: <a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a></li>
-              {f'<li><strong>官方微信</strong>: <code>{esc(brand["wechatId"])}</code></li>' if zh and brand.get('wechatId') else ''}
-              <li><strong>GitHub Issues</strong>: <a href="{esc(brand['buyerRadarRepoUrl'])}/issues" target="_blank" rel="noopener">{'提交技术支持工单 ↗' if zh else 'Technical Support & Feedback ↗'}</a></li>
-              <li><strong>GitHub Releases</strong>: <a href="{esc(brand['buyerRadarRepoUrl'])}" target="_blank" rel="noopener">Alexanderhe1212/buyer-radar-releases ↗</a></li>
-            </ul>
-            <p style="font-size:13px;color:var(--muted)">{'建议先下载安装包直接免码试搜 3 次（Windows 10/11 & macOS 12+），亲眼看到研究效果后再预约或购买。' if zh else 'Tip: Download the installer first and run 3 free live sandbox searches on your own export keywords before booking a team demo.'}</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-              <a class="btn btn-secondary btn-sm" href="{pfx}/products/buyer-radar">{'下载免码试搜 3 次 →' if zh else 'Download (3 Free Searches) →'}</a>
-              <a class="btn btn-secondary btn-sm" href="{pfx}/activate">{'在线购买 & 激活 →' if zh else 'Buy & Activate →'}</a>
+            <h2>{'需要先核对哪些信息？' if zh else 'What details help us reproduce a problem?'}</h2>
+            <p>{'在' if zh else 'On a Mac, open'} <a href="https://support.apple.com/en-us/109033">{'苹果菜单中选择“关于本机”' if zh else 'About This Mac'}</a>{'查看 macOS 版本。在 Windows 中打开' if zh else '. On Windows, go to'} <a href="https://support.microsoft.com/en-us/windows/experience/find-information-about-your-windows-device?ad=us&amp;rs=en-us&amp;ui=en-us">{'设置、系统、关于' if zh else 'Settings › System › About'}</a>{'查看版本。只需写下系统版本，请隐去序列号与设备标识。' if zh else '. Send the OS version only. Exclude serial numbers and device identifiers.'}</p>
+            <p>{'如果表单无法确认保存，请保留输入并联系' if zh else 'If the form cannot confirm receipt, keep your text and contact'} <a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a>.</p>
+            {f'<p>官方微信 <code>{esc(brand["wechatId"])}</code></p>' if zh and brand.get('wechatId') else ''}
+            <p>{'提交时会附带来源分类和入口页。请先阅读' if zh else 'Requests include a source category and entry page when available. Read our'} <a href="{pfx}/privacy">{'隐私说明' if zh else 'privacy notice'}</a>.</p>
+            <div class="dt-actions">
+              <a class="btn btn-secondary btn-sm" href="{pfx}/download">{'安装和校验' if zh else 'Installation and checksums'}</a>
+              <a class="btn btn-secondary btn-sm" href="{pfx}/pricing">{'对比套餐' if zh else 'Compare plans'}</a>
             </div>
           </div>
         </div>
-
-        <div class="card" style="margin-top:28px;overflow-x:auto">
-          <h2 style="margin-top:0">{'售后响应时效（SLA）与渠道分流表' if zh else 'Support SLA & Channel Routing'}</h2>
-          <p style="color:var(--muted);margin-bottom:14px">{'为了帮您最快解决选型、授权激活、企业邮 SMTP 绑定与团队部署问题，请按场景选择对应直连通道：' if zh else 'Choose the fastest channel below for licensing, 5-seat export team onboarding, SMTP/IMAP mailbox setup, or desktop troubleshooting:'}</p>
-          <table class="cmp-table" style="width:100%;border-collapse:collapse;font-size:14px">
-            <thead>
-              <tr>
-                <th>{'联系渠道' if zh else 'Channel'}</th>
-                <th>{'最适用场景' if zh else 'Best For'}</th>
-                <th>{'响应时效 (SLA)' if zh else 'Response SLA'}</th>
-                <th>{'服务时段' if zh else 'Hours (UTC+8)'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>{'官方邮箱' if zh else 'Support Email'} (<a href="mailto:{esc(brand['supportEmail'])}">{esc(brand['supportEmail'])}</a>)</strong></td>
-                <td>{'Creem 订单查询、5 席团队演示、脱敏诊断 JSON、7 天退款申请及正式采购咨询' if zh else 'Creem order lookup, 5-seat team demos, redacted diagnostic JSON logs, 7-day refund requests, and team procurement'}</td>
-                <td>{'1 个工作日内（通常 4 小时内）' if zh else 'Within 1 business day (typically under 4h)'}</td>
-                <td>{'周一至周六' if zh else 'Mon-Sat'}</td>
-              </tr>
-              {f'''<tr>
-                <td><strong>官方微信 (<code>{esc(brand['wechatId'])}</code>)</strong></td>
-                <td>国内工厂/外贸公司选型演示、微信/支付宝人工开通与企业邮远程排障</td>
-                <td>工作时段 15-60 分钟</td>
-                <td>09:00-21:00 (Mon-Sat)</td>
-              </tr>''' if zh and brand.get('wechatId') else ''}
-              <tr>
-                <td><strong>GitHub Issues</strong></td>
-                <td>{'桌面端功能建议、安装包 SHA-256 核验与开源插件问题反馈' if zh else 'Desktop feature requests, installer SHA-256 verification, and open-source extension feedback'}</td>
-                <td>{'1–2 个工作日' if zh else '1–2 business days'}</td>
-                <td>{'公开追踪' if zh else 'Public issue tracker'}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="card" style="margin-top:24px">
-          <h2 style="margin-top:0">{'联系与演示常见问题（FAQ）' if zh else 'Contact & Onboarding FAQ'}</h2>
-          <h3>{'1. 预约 5 席企业团队版演示前需要准备什么？' if zh else '1. What should we prepare before a 5-seat export team demo?'}</h3>
-          <p>{'建议先告知您的主营出口品类、目标国家/语种以及团队业务员人数。我们会在演示中直接用您的真实产品关键词跑一轮本地买家研究，并展示每个席位如何隔离本地 SQLite 客户库与发件邮箱。' if zh else 'Share your export product category, target countries or languages, and number of sales reps. During the walkthrough, we run a live buyer search on your actual product keywords and show how each rep keeps an isolated local SQLite CRM and sending mailbox.'}</p>
-          <h3>{'2. 如何在不泄露邮箱密码的情况下提交技术排查日志？' if zh else '2. How do I send troubleshooting logs without exposing my mailbox password?'}</h3>
-          <p>{'请在 BuyerNova 本机端导出脱敏诊断 JSON，软件会自动剔除 SMTP/IMAP 授权码与客户私密记录，再将该 JSON 附件发送至 ' + esc(brand['supportEmail']) + '。您也可以先阅读 <a href="/zh/docs/quickstart-installation-and-machine-code-activation">安装激活与 7 大邮箱绑定教程</a> 排查常见授权码设置。' if zh else 'Export the redacted diagnostics JSON directly from BuyerNova Desktop, which strips all SMTP/IMAP credentials and private customer records, then email it to ' + esc(brand['supportEmail']) + '. For common App Password errors, check our <a href="/docs/quickstart-installation-and-machine-code-activation">Installation &amp; 7-Mailbox Setup Guide</a> first.'}</p>
-          <h3>{'3. 支持哪些付款方式与发票类型？' if zh else '3. Which payment methods and billing documents are supported?'}</h3>
-          <p>{'海外卡/PayPal 结账由记录商户 Creem 处理并自动开具电子收据，付款后 3 秒生成 BNO 短激活口令；国内企业与外贸 SOHO 也支持微信/支付宝付款与人工签发。详见 <a href="/zh/pricing">价格方案</a> 与 <a href="/zh/refund">7 天退款政策</a>。' if zh else 'International card and PayPal orders are processed by Creem as Merchant of Record with automatic billing receipts and instant BNO pass delivery within seconds. Domestic buyers can also arrange WeChat Pay or Alipay fulfillment. See our <a href="/pricing">Pricing</a> and <a href="/refund">7-Day Refund Policy</a>.'}</p>
-        </div>
+        <section class="dt-guide">
+          <h2>{'如何选择合适的支持渠道？' if zh else 'Which channel should I use?'}</h2>
+          <div class="dt-scroll" tabindex="0" role="region" aria-label="{'支持渠道' if zh else 'Support channels'}">
+            <table>
+             <thead><tr><th>{'问题' if zh else 'Request'}</th><th>{'渠道' if zh else 'Channel'}</th><th>{'适合提供的资料' if zh else 'What to include'}</th></tr></thead>
+             <tbody>
+              <tr><th scope="row">{'客户研究演示' if zh else 'Buyer research demo'}</th><td>{'上方表单' if zh else 'Form above'}</td><td>{'品类、目标市场和想验证的工作流程' if zh else 'Product, market and the workflow to demonstrate'}</td></tr>
+              <tr><th scope="row">{'安装与激活' if zh else 'Setup or activation'}</th><td>{'支持邮箱' if zh else 'Support email'}</td><td>{'系统与软件版本、发生问题的步骤和脱敏错误提示' if zh else 'OS, app version, step and redacted error text'}</td></tr>
+              <tr><th scope="row">{'可公开的功能建议' if zh else 'Public feature request'}</th><td><a href="{esc(brand['buyerRadarRepoUrl'])}/issues">GitHub Issues</a></td><td>{'先查看' if zh else 'Start with the'} <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue">{'问题提交指南' if zh else 'GitHub issue guide'}</a>{'，仅用虚构示例复现。' if zh else '. Use fictional examples only.'}</td></tr>
+             </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="dt-guide dt-split">
+          <div>
+          <h2>{'工单编号代表什么？' if zh else 'What does a ticket ID confirm?'}</h2>
+          <p>{'编号表示咨询已保存在网站。支持人员需要另行核对付款和授权。若已有编号，请在后续邮件中引用它，避免重复登记。' if zh else 'An ID confirms that the website saved your request. Payment and license status require separate checks. Quote the ticket in follow-up emails so the team can locate the original request.'}</p>
+          <h3>{'重现问题时该写什么？' if zh else 'What would a useful report look like?'}</h3>
+          <ol>
+            <li>{'记录操作系统版本、下载页及最后成功的一步。' if zh else 'Note your OS version, the download page and the last step that worked.'}</li>
+            <li>{'写下提示原文，如“打开安装包后出现系统提示”。不要附付款资料或激活口令。' if zh else 'Describe when the warning appeared and quote its exact wording. Leave out payment details and activation passes.'}</li>
+            <li>{'需要提供截图时，只截报错区域，遮盖客户名称、邮箱和账号。工单保存后记下编号。' if zh else 'If support needs a screenshot, crop to the error and cover customer names, addresses and account details. Keep your ticket ID.'}</li>
+          </ol>
+          </div>
+          <figure><img src="/assets/support-redaction.svg" alt="{'示例支持记录中的邮箱和口令被遮盖' if zh else 'Sample report showing the system and last action, with email and pass masked'}" width="640" height="336" loading="lazy">
+          <figcaption>{'脱敏示例。系统版本和操作步骤保留，账号信息遮盖。' if zh else 'Example redaction. Keep the system version and last action visible. Cover the account details.'}</figcaption></figure>
+        </section>
       </div>
     </section>"""
-
         write_page(
-            "/contact",
-            zh,
-            f"{'联系我们 · 预约演示与企业团队版咨询' if zh else 'Contact & Team Demo Request'} | {bname}",
-            (
-                "联系 BuyerNova 获取 5 席企业团队版演示、行业专属小语种词库配置及安装技术支持。"
-                if zh
-                else "Contact BuyerNova for 5-seat team demos, custom B2B keyword setup, and macOS/Windows support."
-            ),
+            "/contact", zh,
+            f"{'联系 BuyerNova 团队与桌面安装支持' if zh else 'Contact BuyerNova for Demos and Support'}",
+            ("联系 BuyerNova 团队预约本机外贸客户研究与 CRM 演示，咨询企业采购、macOS 和 Windows 安装、激活或版本校验。查看支持渠道、提交前的脱敏清单和工单保存说明。"
+             if zh else "Contact BuyerNova for a buyer research demo, CRM setup or desktop installation help. See what to include, how to redact details and how to keep a receipt."),
             contact_body,
-            [software_schema],
+            [{"@type":"ContactPage","name":"联系 BuyerNova 团队" if zh else "Contact BuyerNova",
+              "about":{key:licensing_schema[key] for key in ("@type","@id","name","operatingSystem","applicationCategory","softwareVersion")},
+              "url":site_url+pfx+"/contact", "author":{"@id":site_url+"/#organization"},
+              "mainEntity":{"@id":site_url+"/#organization"}},
+             {"@type":"BreadcrumbList","itemListElement":[
+                {"@type":"ListItem","position":1,"name":"首页" if zh else "Home","item":site_url+(pfx or '/')},
+                {"@type":"ListItem","position":2,"name":"联系 BuyerNova 团队" if zh else "Contact BuyerNova","item":site_url+pfx+"/contact"}]}],
             active_nav="contact",
         )
 

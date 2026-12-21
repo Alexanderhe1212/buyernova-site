@@ -1,179 +1,167 @@
 /**
- * Cloudflare Pages Function: /api/contact
- * - POST: Captures website inquiries & BRM license orders into BUYERNOVA_LEADS KV
- * - GET:  Authenticated pull bridge for Hugo's local BuyerNova CRM auto-sync daemon
+ * A public submission is an inquiry only. The private bridge acknowledges a
+ * committed local copy without deleting the source or extending its retention.
  */
+const KEEP_SECONDS = 90 * 86400;
+const PAGE = 50;
+const KEY = /^lead:(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z):(BN-\d{8}-[A-Z0-9]{4,32})$/;
 
-function corsHeaders() {
-  return {
-    "Access-Control-Allow-Origin": "https://buyernova.com",
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Accept, X-BuyerNova-Sync-Token",
-  };
+function json(data, status = 200) {
+  return Response.json(data, {
+    status,
+    headers: {
+      'Cache-Control': 'private, no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'Access-Control-Allow-Origin': 'https://buyernova.com',
+      'Access-Control-Allow-Methods': 'GET, POST, PUT, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Accept, X-BuyerNova-Sync-Token',
+    },
+  });
 }
 
-export async function onRequestOptions() {
-  return new Response(null, { status: 204, headers: corsHeaders() });
+export function onRequestOptions() {
+  return new Response(null, { status: 204, headers: json({}).headers });
 }
 
-const LEADS_INDEX_KEY = "leads:index";
-
-async function readLeadsIndex(kv) {
-  const raw = await kv.get(LEADS_INDEX_KEY, "json");
-  if (Array.isArray(raw)) {
-    return raw.filter((k) => typeof k === "string" && k.startsWith("lead:"));
+function privateGuard({ request, env }) {
+  const token = (env?.SYNC_TOKEN || '').trim();
+  if (token.length < 16 || request.headers.get('X-BuyerNova-Sync-Token') !== token) {
+    return json({ ok: false, error: 'Unauthorized' }, 401);
   }
-  // One-time migration from legacy prefix scan -> indexed reads (cuts KV.list() by ~99.9%)
-  const listed = await kv.list({ prefix: "lead:", limit: 100 });
-  const keys = (listed.keys || []).map((k) => k.name).filter((k) => k.startsWith("lead:"));
-  await kv.put(LEADS_INDEX_KEY, JSON.stringify(keys));
-  return keys;
+  if (!env.BUYERNOVA_LEADS) return unavailable();
+  return null;
+}
+
+function unavailable() {
+  return json({ ok: false, error: 'Receipt unavailable. Keep your copy and contact support.' }, 503);
 }
 
 export async function onRequestGet(context) {
-  const { request, env } = context;
-  const expected = (env?.SYNC_TOKEN || "").trim();
-  const supplied = (request.headers.get("X-BuyerNova-Sync-Token") || "").trim();
-  if (!expected || supplied.length < 16 || supplied !== expected) {
-    return new Response(JSON.stringify({ ok: false, error: "Unauthorized" }), {
-      status: 401,
-      headers: { "Content-Type": "application/json" },
-    });
+  const failure = privateGuard(context);
+  if (failure) return failure;
+  const url = new URL(context.request.url);
+  if (url.searchParams.has('ack')) return json({ ok: false, error: 'Use receipt v2' }, 405);
+  if (url.searchParams.get('health') === '1') {
+    // Authenticate and read only a dedicated, non-inquiry key.
+    try {
+      await context.env.BUYERNOVA_LEADS.get('health:connection');
+      return json({ ok: true, kv_bound: true, receipt_v: 2 });
+    } catch { return unavailable(); }
   }
-  if (!env?.BUYERNOVA_LEADS) {
-    return new Response(JSON.stringify({ ok: true, items: [], kv_bound: false }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-  const url = new URL(request.url);
-  const ackRaw = url.searchParams.get("ack") || "";
-  if (ackRaw) {
-    const ackKeys = ackRaw.split(",").map((s) => s.trim()).filter((s) => s.startsWith("lead:"));
-    const ackSet = new Set(ackKeys);
-    for (const k of ackKeys) {
-      await env.BUYERNOVA_LEADS.delete(k);
-    }
-    if (ackKeys.length > 0) {
-      const current = await readLeadsIndex(env.BUYERNOVA_LEADS);
-      const next = current.filter((k) => !ackSet.has(k));
-      if (next.length !== current.length) {
-        await env.BUYERNOVA_LEADS.put(LEADS_INDEX_KEY, JSON.stringify(next));
-      }
-    }
-    return new Response(JSON.stringify({ ok: true, acked: true }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-  const keyNames = (await readLeadsIndex(env.BUYERNOVA_LEADS)).slice(0, 50);
+  const kv = context.env.BUYERNOVA_LEADS;
   const items = [];
-  const stale = [];
-  for (const keyName of keyNames) {
-    const val = await env.BUYERNOVA_LEADS.get(keyName, "json");
-    if (val) {
-      items.push({ kv_key: keyName, ...val });
-    } else {
-      stale.push(keyName);
+  // Each immutable ticket has a unique key. A read-modify-write on one shared
+  // index can drop simultaneous submissions or hide older (>50) tickets.
+  let cursor;
+  let held = 0;
+  try {
+    do {
+      const page = await kv.list({ prefix: 'lead:', limit: 1000, cursor });
+      for (const { name, metadata } of page.keys) {
+        if (metadata?.received === true) continue;
+        const m = KEY.exec(name);
+        if (!m) { held++; continue; }
+        const item = await kv.get(name, 'json');
+        if (!item || item.crm_received_at) continue;
+        if (item.ticket_id !== m[2] || item.submitted_at !== m[1]) { held++; continue; }
+        items.push({ ...item, kv_key: name });
+        if (items.length === PAGE) break;
+      }
+      if (page.list_complete || items.length === PAGE) break;
+      if (!page.cursor || cursor === page.cursor) return unavailable();
+      cursor = page.cursor;
+    } while (cursor);
+    return json({ ok: true, receipt_v: 2, kv_bound: true, items, held });
+  } catch {
+    return unavailable();
+  }
+}
+
+export async function onRequestPut(context) {
+  const failure = privateGuard(context);
+  if (failure) return failure;
+  const { received } = await context.request.json().catch(() => null) || {};
+  if (!Array.isArray(received) || !received.length || received.length > PAGE ||
+      received.some(k => typeof k !== 'string' || !KEY.test(k)) || new Set(received).size !== received.length) {
+    return json({ ok: false, error: 'Invalid receipts' }, 400);
+  }
+  const kv = context.env.BUYERNOVA_LEADS;
+  const now = new Date();
+  try {
+    for (const key of received) {
+      const [, stamp, ticket] = KEY.exec(key);
+      const item = await kv.get(key, 'json');
+      if (!item || item.ticket_id !== ticket || item.submitted_at !== stamp) {
+        return json({ ok: false, error: 'Receipt unavailable or mismatched' }, 409);
+      }
+      if (item.crm_received_at) continue;
+      const expiration = Math.floor(Date.parse(stamp) / 1000) + KEEP_SECONDS;
+      if (!Number.isFinite(expiration) || expiration <= now.getTime() / 1000 + 60) {
+        return json({ ok: false, error: 'Ticket expiring' }, 409);
+      }
+      await kv.put(key, JSON.stringify({ ...item, crm_received_at: now.toISOString() }),
+        { expiration, metadata: { received: true } });
     }
+    return json({ ok: true, acked: true, count: received.length });
+  } catch {
+    // Whole-batch replay is safe even if the first records were already saved.
+    return unavailable();
   }
-  if (stale.length > 0) {
-    const staleSet = new Set(stale);
-    const cleaned = keyNames.filter((k) => !staleSet.has(k));
-    await env.BUYERNOVA_LEADS.put(LEADS_INDEX_KEY, JSON.stringify(cleaned));
+}
+
+function attribution(raw) {
+  try {
+    const source = JSON.parse(raw);
+    const cat = ['ai_search', 'campaign', 'referral', 'direct'].includes(source.cat) ? source.cat : 'unknown';
+    const entry = /^\/(?:zh\/)?(?:tools|guides|compare|products|pricing|download|contact)(?:\/[a-z0-9-]{1,90})?$/.test(source.entry) ? source.entry : '';
+    return JSON.stringify({ cat, entry });
+  } catch { return ''; }
+}
+
+function validate(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input) || input._gotcha) return null;
+  const fields = {};
+  for (const [key, max] of Object.entries({ name: 200, company: 200, email: 200, plan: 120, machine_code: 120,
+    payment_ref: 200, message: 2000, page_lang: 16, first_touch_attribution: 2000 })) {
+    const value = input[key] ?? '';
+    if (typeof value !== 'string' || value.length > max) return null;
+    fields[key] = value.trim();
   }
-  return new Response(JSON.stringify({ ok: true, kv_bound: true, items }), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
+  const mail = fields.email;
+  if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}$/i.test(mail) || mail.includes('..')) return null;
+  if (!(fields.message || fields.plan || fields.machine_code)) return null;
+  fields.name ||= fields.company;
+  delete fields.company;
+  fields.first_touch_attribution = attribution(fields.first_touch_attribution);
+  return fields;
 }
 
 export async function onRequestPost(context) {
   const { request, env } = context;
-  let data = {};
-  const ct = (request.headers.get("content-type") || "").toLowerCase();
-
+  if (Number(request.headers.get('Content-Length')) > 32768) return json({ ok: false }, 413);
+  let data = null;
   try {
-    if (ct.includes("application/json")) {
-      data = await request.json();
-    } else {
-      const fd = await request.formData();
-      for (const [k, v] of fd.entries()) {
-        data[k] = typeof v === "string" ? v : v.name;
-      }
-    }
-  } catch {
-    return new Response(JSON.stringify({ ok: false, error: "Invalid request payload" }), {
-      status: 400,
-      headers: { "Content-Type": "application/json", ...corsHeaders() },
-    });
+    const ct = (request.headers.get('content-type') || '').toLowerCase();
+    const body = ct.includes('application/json') ? await request.json() : Object.fromEntries(await request.formData());
+    data = validate(body);
+  } catch { /* explicit validation response below */ }
+  if (!data) return json({ ok: false, error: 'Check the email and required fields.' }, 400);
+  const kv = env?.BUYERNOVA_LEADS;
+  if (!kv) return unavailable();
+  const stamp = new Date().toISOString();
+  const suffix = crypto.randomUUID().replaceAll('-', '').slice(0, 16).toUpperCase();
+  const id = 'BN-' + stamp.slice(0, 10).replaceAll('-', '') + '-' + suffix;
+  const record = { ticket_id: id, submitted_at: stamp, ...data, cf_country: request.cf?.country || '' };
+  try {
+    await kv.put('lead:' + stamp + ':' + id, JSON.stringify(record), { expirationTtl: KEEP_SECONDS });
+  } catch { return unavailable(); }
+
+  const relay = env.INQUIRY_WEBHOOK_URL || env.FORMSPREE_URL || '';
+  if (relay && context.waitUntil) {
+    context.waitUntil(fetch(relay, {
+      method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(record),
+    }).catch(() => {}));
   }
-
-  // Honeypot spam filter
-  if (data._gotcha) {
-    return new Response(JSON.stringify({ ok: true, id: "BN-FILTERED" }), {
-      status: 200,
-      headers: { "Content-Type": "application/json", ...corsHeaders() },
-    });
-  }
-
-  const now = new Date();
-  const ymd = now.toISOString().slice(0, 10).replace(/-/g, "");
-  const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-  const ticketId = `BN-${ymd}-${rand}`;
-
-  const record = {
-    ticket_id: ticketId,
-    submitted_at: now.toISOString(),
-    name: String(data.name || data.company || "").trim().slice(0, 200),
-    email: String(data.email || "").trim().slice(0, 200),
-    plan: String(data.plan || "").trim().slice(0, 120),
-    machine_code: String(data.machine_code || "").trim().slice(0, 120),
-    payment_ref: String(data.payment_ref || "").trim().slice(0, 200),
-    message: String(data.message || "").trim().slice(0, 2000),
-    page_lang: String(data.page_lang || "en").slice(0, 16),
-    first_touch_attribution: String(data.first_touch_attribution || "").slice(0, 500),
-    cf_country: request.cf?.country || "",
-  };
-
-  console.log("[BUYERNOVA_INQUIRY]", JSON.stringify(record));
-
-  if (env?.BUYERNOVA_LEADS) {
-    const kvKey = `lead:${now.toISOString()}:${ticketId}`;
-    await env.BUYERNOVA_LEADS.put(kvKey, JSON.stringify(record), { expirationTtl: 60 * 60 * 24 * 90 });
-    const current = await readLeadsIndex(env.BUYERNOVA_LEADS);
-    if (!current.includes(kvKey)) {
-      current.push(kvKey);
-      await env.BUYERNOVA_LEADS.put(LEADS_INDEX_KEY, JSON.stringify(current.slice(-200)));
-    }
-  }
-
-  const relayUrl = env?.INQUIRY_WEBHOOK_URL || env?.FORMSPREE_URL || "";
-  if (relayUrl) {
-    context.waitUntil(
-      fetch(relayUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(record),
-      }).catch(() => {})
-    );
-  }
-
-  const summaryText = [
-    `[BuyerNova Ticket ${ticketId}]`,
-    record.plan ? `Plan: ${record.plan}` : "",
-    record.machine_code ? `Machine: ${record.machine_code}` : "",
-    record.name ? `Name/Co: ${record.name}` : "",
-    record.email ? `Contact: ${record.email}` : "",
-    record.message ? `Note: ${record.message}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  const mailtoUrl = `mailto:support@buyernova.com?subject=${encodeURIComponent(`[BuyerNova Ticket ${ticketId}]`)}&body=${encodeURIComponent(summaryText)}`;
-
-  return new Response(JSON.stringify({ ok: true, id: ticketId, mailto_url: mailtoUrl }), {
-    status: 200,
-    headers: { "Content-Type": "application/json", ...corsHeaders() },
-  });
+  return json({ ok: true, saved: true, id });
 }

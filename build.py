@@ -106,6 +106,7 @@ def build_site() -> None:
             "https://zenodo.org/records/25276021",
             "https://dev.to/hugo_he_0c888c1cee716bc47",
             "https://www.saashub.com/buyernova",
+            "https://www.g2.com/products/buyernova/reviews",
             "https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo",
             "https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn",
             "https://youtu.be/xgThXumO9Nk",

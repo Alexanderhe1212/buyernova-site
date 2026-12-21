@@ -1,0 +1,25 @@
+#guide-index{color:#11282b;overflow-wrap:anywhere;text-align:left}
+#guide-index *{box-sizing:border-box}
+#guide-index h1{font-size:clamp(31px,4vw,52px);letter-spacing:-.035em;max-width:29ch;line-height:1.12;margin:14px 0;text-align:left}
+#guide-index .guide-meta,#guide-index time{color:#4d6169;font-size:14px;font-weight:520;font-variant-numeric:tabular-nums}
+#guide-index .guide-lead{font-size:17px;line-height:1.62;max-width:760px;color:#3b5155}
+#guide-index a{color:#075d51;text-underline-offset:3px}
+#guide-index a:hover,#guide-index .guide-reference a{text-decoration:underline}
+#guide-index a:focus-visible{outline:3px solid #154bb4;outline-offset:3px}
+#guide-index .guide-jump,#guide-index .guide-shortcuts,#guide-index .guide-top{display:flex;gap:8px 17px;align-items:center;flex-wrap:wrap}
+#guide-index .guide-jump{margin:24px 0;gap:10px}
+#guide-index .guide-jump a{padding:11px 16px;background:#075d51;color:#fff;min-height:44px;border-radius:22px;font-size:15px;font-weight:620}
+#guide-index .guide-shortcuts{font-size:15px;line-height:1.55;padding:14px 20px;border-radius:12px;background:#ebf5f3}
+#guide-index .guide-shortcuts a{text-decoration:underline}
+#guide-index section{scroll-margin-top:110px;margin:40px 0 50px}
+#guide-index .guide-top{justify-content:space-between;margin:0 0 16px}
+#guide-index .guide-top h2{font-size:clamp(24px,3vw,33px);font-weight:660;margin:0;text-align:left}
+#guide-index .guide-top a{font-size:14px}
+#guide-index ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(308px,100%),1fr))}
+#guide-index li{display:flex;flex-direction:column;align-items:flex-start;padding:21px;border:1px solid #d5e1e1;border-radius:15px;background:#fff}
+#guide-index li h3{margin:0;line-height:1.31;font-size:18px;letter-spacing:-.01em}
+#guide-index li p{font-size:15px;line-height:1.52;margin:11px 0 18px;color:#384c53}
+#guide-index li time{margin-top:auto;font-size:13px}
+@media(max-width:500px){#guide-index .guide-jump a{font-size:14px;padding:11px 13px}#guide-index li{padding:16px}}
+
+#guide-index .guide-reference{color:#4d6169;font-size:14px;margin:12px 0}

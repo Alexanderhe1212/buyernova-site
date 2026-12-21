@@ -1,0 +1,60 @@
+/* Long-form guides only. Keep comparison columns readable on small screens. */
+.prose { overflow-wrap: anywhere; max-width: 820px; }
+.prose > p, .prose > li { max-width: 76ch; }
+.prose h1, .prose h2, .prose h3 { text-wrap: balance; scroll-margin-block-start: 110px; }
+.prose h1 { line-height: 1.2; }
+.prose h2 { margin-block-start: 2em; }
+.prose h3 { font-size: 1.12rem; line-height: 1.4; margin: 1.5em 0 .45em; }
+.prose h3 + p { margin-top: .5em; }
+.prose > ul { padding-inline-start: 1.4em; }
+.prose > ul > li + li { margin-block-start: .75em; }
+.prose a:not(.btn) { color: #056657; text-decoration: underline; text-underline-offset: .2em; }
+.prose :is(a, button, summary, .guide-scroll):focus-visible {
+  outline: 3px solid #06675b; outline-offset: 3px;
+}
+.prose .quick-answer strong { color: #056657; font-size: 13px; }
+.prose .guide-links { margin: 1.5em 0; border-block: 1px solid var(--border); }
+.guide-links summary { font-weight: 650; padding: 1em 0; cursor: pointer; }
+.guide-links ol { margin: .25em 0 1.25em; padding-inline-start: 1.6em; }
+.guide-links li + li { margin-block-start: .6em; }
+.guide-scroll {
+  overflow: auto; max-width: 100%; margin-block: 1.3em;
+  border: 1px solid #d2dfdd; border-radius: 12px; background: white;
+}
+.guide-scroll table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+.guide-scroll :is(th,td) {
+  padding: 12px 15px; text-align: left; vertical-align: top;
+  font: inherit; font-size: 15px; line-height: 1.5; color: #303e44; white-space: normal;
+  border: 0; border-bottom: 1px solid #dce6e5; min-width: 8rem; overflow-wrap: normal;
+}
+.guide-scroll th { color: #11493f; background: #e8f4f1; font-weight: 660; }
+.guide-scroll tbody tr:nth-child(even) { background: #f7faf9; }
+.guide-scroll tr:last-child td { border-bottom: 0; }
+.prose figure { margin: 1.6em 0; }
+.prose figure svg { display: block; height: auto; min-width: 600px; margin: 0 auto; }
+.prose .guide-shot a { display: block; }
+.prose figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #c2d3d1; }
+.prose figure .guide-scroll { margin-bottom: 0; }
+.prose figcaption { margin-top: .65rem; color: #4c5966; font-size: 14px; line-height: 1.65; }
+.prose .guide-share { margin-top: 20px; background: white; }
+.guide-share p { font-size: .95rem; margin: .7em 0 1em; }
+.guide-share textarea { padding: 12px; width: 100%; margin-top: 1rem; font: inherit; min-height: 9em; }
+.guide-share button, .prose .guide-cta a { min-height: 42px; white-space: normal; }
+.guide-share [role=status] { margin-inline-start: .6em; color: #294943; }
+.prose .guide-cta h2 { margin: 0; }
+@media (max-width: 560px) {
+  .prose { padding-inline: 0; width: calc(100% - 36px); }
+  .prose h1 { font-size: clamp(24px, 6.5vw, 32px); text-wrap: pretty; }
+  .prose .card, .prose .quick-answer { padding: 16px; }
+  .prose .guide-cta p:last-child { flex-direction: column; gap: 0 !important; }
+  .prose .guide-cta a { display: flex; align-items: center; }
+  .guide-share [role=status] { display: block; margin: .45em 0 0; }
+  .guide-scroll td, .guide-scroll th { padding: 10px; }
+}
+@media print {
+  .prose .guide-links, .guide-share button { display: none; }
+  .prose .guide-scroll { overflow: visible; }
+  .prose .guide-scroll :is(svg,table,th,td) { min-width: 0; }
+  .prose .guide-scroll :is(th,td) { font-size: 10pt; }
+  .prose :is(figure,tr) { break-inside: avoid; }
+}

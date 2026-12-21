@@ -1,5 +1,6 @@
 """Reject any gallery change until a data-free render has been inspected."""
 import hashlib
+import re
 from pathlib import Path
 import unittest
 
@@ -35,10 +36,12 @@ class PublicDemoTest(unittest.TestCase):
         headers = (ROOT / "dist/_headers").read_text()
         self.assertIn("/assets/screenshots/*\n  ! Cache-Control\n  Cache-Control: no-store\n", headers)
         self.assertGreater(headers.index("/assets/screenshots/*"), headers.index("/assets/*"))
-        for page in ("index.html", "zh/index.html"):
+        for page in ("index.html", "zh/index.html", "zh.html"):
             content = (ROOT / "dist" / page).read_text()
-            for name in REVIEWED:
-                self.assertIn("/assets/screenshots/" + name, content)
+            references = re.findall(r'(?:src|data-stage-src|data-wf-src)="(/assets/screenshots/[^"]+)"', content)
+            expected = {f"/assets/screenshots/{name}?v={sha[:10]}" for name, sha in REVIEWED.items()}
+            self.assertEqual(len(references), 9)
+            self.assertEqual(set(references), expected)
 
 
 if __name__ == "__main__":

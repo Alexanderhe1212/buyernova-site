@@ -84,6 +84,13 @@ def build_site() -> None:
     css_href = f"/assets/styles.css?v={asset_v['styles.css']}"
     js_src = f"/assets/app.js?v={asset_v['app.js']}"
 
+    # Old gallery responses may be immutable in returning browsers.
+    # Tie both initial images and every tab swap to the reviewed JPEG.
+    def screenshot_url(name):
+        image = "screenshots/app-" + name + ".jpg"
+        digest = hashlib.sha256((ROOT / "public/assets" / image).read_bytes()).hexdigest()[:10]
+        return f"/assets/{image}?v={digest}"
+
     contact_pt = {
         "@type": "ContactPoint",
         "contactType": "customer support",
@@ -1182,10 +1189,10 @@ def build_site() -> None:
 
     <section class="stage-3d-outer container" id="stage">
       <div class="stage-tabs" role="tablist" aria-label="{'BuyerNova 真实界面预览' if zh else 'BuyerNova Live Interface Preview'}">
-        <button type="button" role="tab" aria-selected="true" class="s-tab active" data-stage-src="/assets/screenshots/app-crm.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'CRM 4.0 客户跟进总览' if zh else 'CRM 4.0 Pipeline'}">{'CRM 4.0 总览' if zh else 'CRM 4.0'}</button>
-        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-customer.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'360° 客户档案与双渠道回信' if zh else '360° Buyer Drawer'}">{'360° 档案' if zh else '360° Profile'}</button>
-        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-business.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'商务报价与 PI 中心' if zh else 'Quotes & PI Center'}">{'报价与 PI' if zh else 'Quotes & PI'}</button>
-        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="/assets/screenshots/app-deliverability.jpg" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'5 道门禁发信风控台' if zh else '5-Gate MX Deliverability Guard'}">{'MX 防退信风控' if zh else 'MX Guard'}</button>
+        <button type="button" role="tab" aria-selected="true" class="s-tab active" data-stage-src="{screenshot_url('crm')}" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'CRM 4.0 客户跟进总览' if zh else 'CRM 4.0 Pipeline'}">{'CRM 4.0 总览' if zh else 'CRM 4.0'}</button>
+        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="{screenshot_url('customer')}" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'360° 客户档案与双渠道回信' if zh else '360° Buyer Drawer'}">{'360° 档案' if zh else '360° Profile'}</button>
+        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="{screenshot_url('business')}" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'商务报价与 PI 中心' if zh else 'Quotes & PI Center'}">{'报价与 PI' if zh else 'Quotes & PI'}</button>
+        <button type="button" role="tab" aria-selected="false" class="s-tab" data-stage-src="{screenshot_url('deliverability')}" data-stage-label="BuyerNova {esc(dl['latestVersion'])} · {'5 道门禁发信风控台' if zh else '5-Gate MX Deliverability Guard'}">{'MX 防退信风控' if zh else 'MX Guard'}</button>
       </div>
       <div class="float-chip chip-left" id="bnChipL"><span class="chip-pill">VERIFIED MX</span><span>{'跳过法务/隐私信箱' if zh else 'Legal inboxes skipped'}</span></div>
       <div class="float-chip chip-right" id="bnChipR"><span class="chip-pill">LOCAL</span><span>{'SQLite 客户库锁在本机硬盘' if zh else 'SQLite vault on disk'}</span></div>
@@ -1195,7 +1202,7 @@ def build_site() -> None:
           <div class="hw-label" id="bnHwLabel">BuyerNova {esc(dl['latestVersion'])} · {'CRM 4.0 客户跟进总览' if zh else 'CRM 4.0 Pipeline'}</div>
           <div class="hw-badge">ECDSA P-256</div>
         </div>
-        <img id="bnHwImg" src="/assets/screenshots/app-crm.jpg" alt="{'BuyerNova 桌面端 CRM 4.0 与外贸买家研究真实界面截图' if zh else 'BuyerNova desktop app real interface screenshot showing local CRM and buyer research'}" width="1280" height="800" fetchpriority="high" decoding="async">
+        <img id="bnHwImg" src="{screenshot_url('crm')}" alt="{'BuyerNova 桌面端 CRM 4.0 与外贸买家研究真实界面截图' if zh else 'BuyerNova desktop app real interface screenshot showing local CRM and buyer research'}" width="1280" height="800" fetchpriority="high" decoding="async">
       </div>
     </section>
 
@@ -1231,24 +1238,24 @@ def build_site() -> None:
         </div>
         <div class="theatre-grid">
           <div class="step-cards">
-            <div class="wf-step active" data-wf-idx="0" data-wf-src="/assets/screenshots/app-deliverability.jpg">
+            <div class="wf-step active" data-wf-idx="0" data-wf-src="{screenshot_url('deliverability')}">
               <h3>01 · {'发信前 MX 核验，跳过法务信箱' if zh else 'Pre-Send Email Verification'}</h3>
               <p>{'入库与发送前跳过 recht@、datenschutz@、失效 MX 域名及售后客服信箱，配合每天 30 封起步的保守节奏，保护企业邮域名信誉。' if zh else 'Skips recht@, datenschutz@, dead MX domains and retail support inboxes before anything reaches your list, with a conservative 30/day starting pace.'}</p>
               <div class="wf-progress"></div>
             </div>
-            <div class="wf-step" data-wf-idx="1" data-wf-src="/assets/screenshots/app-customer.jpg">
+            <div class="wf-step" data-wf-idx="1" data-wf-src="{screenshot_url('customer')}">
               <h3>02 · {'360° 客户抽屉：邮件 + WhatsApp 同屏跟进' if zh else '360° Email & WhatsApp Drawer'}</h3>
               <p>{'带品牌独立签名直接回复客户，同屏归档 WhatsApp 聊天记录与图纸，并自动提醒超时未复的热门报价单。' if zh else 'Reply directly with synced brand signatures, track WhatsApp chats alongside quotes, and catch forgotten buyer replies before deals go cold.'}</p>
               <div class="wf-progress"></div>
             </div>
-            <div class="wf-step" data-wf-idx="2" data-wf-src="/assets/screenshots/app-business.jpg">
+            <div class="wf-step" data-wf-idx="2" data-wf-src="{screenshot_url('business')}">
               <h3>03 · {'报价、PI 与本地 SQLite 私有库' if zh else 'Quotes, PI & Local SQLite Vault'}</h3>
               <p>{'一键生成外贸报价单与形式发票（PI），客户资料保存在本机，邮箱密码由系统钥匙串加密保存。' if zh else 'Generate quotes and proforma invoices. Customer records stay on your own Mac or PC, and mailbox passwords are kept in the system keychain.'}</p>
               <div class="wf-progress"></div>
             </div>
           </div>
         <div class="theatre-view">
-            <img id="bnWfImg" src="/assets/screenshots/app-deliverability.jpg" alt="{'BuyerNova 工作流实机界面' if zh else 'BuyerNova Workflow Step Preview'}" width="1280" height="800" loading="lazy" decoding="async">
+            <img id="bnWfImg" src="{screenshot_url('deliverability')}" alt="{'BuyerNova 工作流实机界面' if zh else 'BuyerNova Workflow Step Preview'}" width="1280" height="800" loading="lazy" decoding="async">
           </div>
         </div>
       </div>

@@ -246,3 +246,39 @@ test('partial refund does not revoke and unknown checkout refund is flagged manu
   assert.deepEqual(await rUnk.json(), { ok: true, manual: true });
   assert.equal((await postWebhook(e, refundEvent(), 'deadbeef')).status, 401);
 });
+
+test('a Team transfer shows which seat is next and never treats other inputs as consent', async () => {
+  const e = env();
+  const w = await (await postWebhook(e, event('', 'team', 'ch_team_move'))).json();
+  const mids = Array.from({length:7}, (_,i)=>`BRM-1200-8100-000${i + 1}`);
+  const assigned = [];
+  const claimFor = (mid, args = {}) => postClaim(e, {pass_code:w.pass_code, mid, ...args});
+  for (const mid of mids.slice(0,5)) {
+    const r = await claimFor(mid);
+    assert.equal(r.status,200);
+    assigned.push((await r.json()).sn);
+  }
+  const before = [...e.BUYERNOVA_LEADS.m.entries()];
+  for (const transfer of ['false', 'true', false, undefined, 0, null, {}, 1]) {
+    const r = await claimFor(mids[5],{transfer});
+    assert.equal(r.status,409);
+    const out = await r.json();
+    assert.equal(out.error_code,'SEAT_FULL');
+    assert.equal(out.transfers_left,5);
+    assert.ok(out.error.includes('BRM-1200****0001'));
+    assert.ok(!out.error.includes('0002'));
+    assert.ok(!out.error.includes(w.pass_code));
+    assert.equal(out.bound_machines.split(', ').length,5);
+    assert.deepEqual([...e.BUYERNOVA_LEADS.m.entries()],before);
+  }
+  const moved=await claimFor(mids[5],{transfer:true});
+  assert.equal(moved.status,200);
+  assert.equal((await moved.json()).transfers_left,4);
+  const next=await claimFor(mids[6]);
+  assert.equal(next.status,409);
+  const warn=await next.json();
+  assert.equal(warn.transfers_left,4);
+  assert.ok(warn.error.includes('BRM-1200****0002'));
+  assert.ok(!warn.error.includes('0001'));
+  assert.deepEqual(await e.BUYERNOVA_LEADS.get('revoked:list','json'),[assigned[0]]);
+});

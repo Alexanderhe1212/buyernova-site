@@ -1,378 +1,378 @@
 {
   "/": {
-    "fp": "a84900b406258f76",
-    "lastmod": "2026-12-19"
+    "fp": "2e7bb92d4b03056d",
+    "lastmod": "2026-12-22"
   },
   "/about": {
-    "fp": "f63d9874a06013e9",
-    "lastmod": "2026-12-18"
+    "fp": "b4ea38b95e9027fd",
+    "lastmod": "2026-12-22"
   },
   "/activate": {
-    "fp": "c7071a6fa88527c9",
-    "lastmod": "2026-12-21"
+    "fp": "83cfc067f5e85de7",
+    "lastmod": "2026-12-22"
   },
   "/activate/success": {
-    "fp": "72e9864764c74b2a",
-    "lastmod": "2026-12-09"
+    "fp": "abec1c660b05fc28",
+    "lastmod": "2026-12-22"
   },
   "/alternatives": {
-    "fp": "d90cfd80f729771c",
-    "lastmod": "2026-12-18"
+    "fp": "0baf2575d96160fc",
+    "lastmod": "2026-12-22"
   },
   "/alternatives/apollo": {
-    "fp": "6e35e8ee25653d51",
-    "lastmod": "2026-12-20"
+    "fp": "ffbac47019dfb020",
+    "lastmod": "2026-12-22"
   },
   "/alternatives/hunter": {
-    "fp": "8c7f50b85c99b6f0",
-    "lastmod": "2026-12-15"
+    "fp": "ddef5c590966a06f",
+    "lastmod": "2026-12-22"
   },
   "/alternatives/instantly": {
-    "fp": "75cb6310e0f9578d",
-    "lastmod": "2026-12-15"
+    "fp": "b5d047cb2baa122d",
+    "lastmod": "2026-12-22"
   },
   "/alternatives/lemlist": {
-    "fp": "fa258d4203f2ca92",
-    "lastmod": "2026-12-15"
+    "fp": "f6603bc4242e6828",
+    "lastmod": "2026-12-22"
   },
   "/alternatives/lusha": {
-    "fp": "98c4004dda053aa6",
-    "lastmod": "2026-12-15"
+    "fp": "88c2b2c2dec31d1a",
+    "lastmod": "2026-12-22"
   },
   "/alternatives/smartlead": {
-    "fp": "2231620782a6ccbf",
-    "lastmod": "2026-12-15"
+    "fp": "0c40728e54790ff2",
+    "lastmod": "2026-12-22"
   },
   "/alternatives/snov": {
-    "fp": "b1e385762d2f9cd5",
-    "lastmod": "2026-12-15"
+    "fp": "84dc4fb8e043cacd",
+    "lastmod": "2026-12-22"
   },
   "/alternatives/zoominfo": {
-    "fp": "9f7dad629a091059",
-    "lastmod": "2026-12-15"
+    "fp": "f0f3fe0e917ac2c3",
+    "lastmod": "2026-12-22"
   },
   "/changelog": {
-    "fp": "d6ef0fd709ab6ac3",
-    "lastmod": "2026-12-19"
+    "fp": "9572835739d97dbd",
+    "lastmod": "2026-12-22"
   },
   "/contact": {
     "fp": "d4ce5c68e1f58e23",
     "lastmod": "2026-12-21"
   },
   "/docs": {
-    "fp": "8e7787be96d2af49",
+    "fp": "45dd4167eec0bfaa",
     "lastmod": "2026-12-22"
   },
   "/download": {
-    "fp": "dd6fe9543ccdbfee",
-    "lastmod": "2026-12-21"
+    "fp": "fe7017a977a5a9cc",
+    "lastmod": "2026-12-22"
   },
   "/glossary": {
-    "fp": "f8bdb340d36de1da",
-    "lastmod": "2026-12-13"
+    "fp": "86e646b080d377d7",
+    "lastmod": "2026-12-22"
   },
   "/integrations": {
-    "fp": "c93c575b64211832",
-    "lastmod": "2026-12-19"
+    "fp": "2f1f81a38eb36a6a",
+    "lastmod": "2026-12-22"
   },
   "/open-source": {
-    "fp": "424e7776371c8657",
-    "lastmod": "2026-12-19"
+    "fp": "643777bdf6258465",
+    "lastmod": "2026-12-22"
   },
   "/pricing": {
-    "fp": "a3c9df41af8f9de3",
-    "lastmod": "2026-12-14"
+    "fp": "fde46ff9d5b3ecd0",
+    "lastmod": "2026-12-22"
   },
   "/privacy": {
-    "fp": "b5610d21203befba",
-    "lastmod": "2026-12-09"
+    "fp": "06443d27d205fd96",
+    "lastmod": "2026-12-22"
   },
   "/products": {
-    "fp": "7900ac1ab0b1a3a0",
-    "lastmod": "2026-12-13"
+    "fp": "af28d50a1768d3e3",
+    "lastmod": "2026-12-22"
   },
   "/products/buyer-radar": {
-    "fp": "2b3353bae2e2a889",
-    "lastmod": "2026-12-19"
+    "fp": "1d1e2bceacb26c77",
+    "lastmod": "2026-12-22"
   },
   "/refund": {
-    "fp": "f24f3877ae1e4240",
-    "lastmod": "2026-12-09"
+    "fp": "42306cbaa85c0090",
+    "lastmod": "2026-12-22"
   },
   "/security": {
-    "fp": "889ea3918224035b",
-    "lastmod": "2026-12-19"
+    "fp": "b19e6f1ae8632312",
+    "lastmod": "2026-12-22"
   },
   "/solutions": {
-    "fp": "7f3562936780b0e7",
-    "lastmod": "2026-12-17"
+    "fp": "85cb28286575a799",
+    "lastmod": "2026-12-22"
   },
   "/solutions/dach-b2b-distributor-outreach": {
-    "fp": "313c4c382c8a06b8",
-    "lastmod": "2026-12-15"
+    "fp": "3ba86ff4a76c1c3a",
+    "lastmod": "2026-12-22"
   },
   "/solutions/europe-b2b-importer-discovery": {
-    "fp": "9e2ebe703dc09153",
-    "lastmod": "2026-12-15"
+    "fp": "e0c26d1fd074e11d",
+    "lastmod": "2026-12-22"
   },
   "/solutions/export-factory-local-crm": {
-    "fp": "7d529499e3a129df",
-    "lastmod": "2026-12-18"
+    "fp": "e42c54aed56168e7",
+    "lastmod": "2026-12-22"
   },
   "/solutions/factory-direct-seo-geo-workflow": {
-    "fp": "21f691a77f879637",
-    "lastmod": "2026-12-17"
+    "fp": "7699e13568b878bd",
+    "lastmod": "2026-12-22"
   },
   "/solutions/france-benelux-b2b-distributor-research": {
-    "fp": "144267bc97393977",
-    "lastmod": "2026-12-15"
+    "fp": "0744e5450176dae4",
+    "lastmod": "2026-12-22"
   },
   "/solutions/industrial-machinery-oem-buyer-discovery": {
-    "fp": "e838849983b889c6",
-    "lastmod": "2026-12-15"
+    "fp": "35281ba7f673a21e",
+    "lastmod": "2026-12-22"
   },
   "/solutions/japan-korea-b2b-importer-research": {
-    "fp": "c505a98efba4f192",
-    "lastmod": "2026-12-14"
+    "fp": "7df17fb8d2a88bc4",
+    "lastmod": "2026-12-22"
   },
   "/solutions/latin-america-spanish-portuguese-buyer-discovery": {
-    "fp": "29966cbe213cfac4",
-    "lastmod": "2026-12-15"
+    "fp": "cf17d0eb9efc2583",
+    "lastmod": "2026-12-22"
   },
   "/solutions/medical-device-distributor-research": {
-    "fp": "5baaf1664a70addd",
-    "lastmod": "2026-12-16"
+    "fp": "cf010472b46b27a0",
+    "lastmod": "2026-12-22"
   },
   "/solutions/middle-east-uae-saudi-b2b-buyer-discovery": {
-    "fp": "edb08b619a9161ea",
-    "lastmod": "2026-12-15"
+    "fp": "f242afe6483dd6b3",
+    "lastmod": "2026-12-22"
   },
   "/solutions/uk-us-wholesale-buyer-discovery": {
-    "fp": "9c14bbec9f13305f",
-    "lastmod": "2026-12-13"
+    "fp": "c06ad4e93791c12e",
+    "lastmod": "2026-12-22"
   },
   "/terms": {
-    "fp": "227463cdda890beb",
-    "lastmod": "2026-12-09"
+    "fp": "ccfdf0c1c710cdd6",
+    "lastmod": "2026-12-22"
   },
   "/tools": {
-    "fp": "69da864ebd687191",
-    "lastmod": "2026-12-21"
+    "fp": "2aa41d67ba421aa6",
+    "lastmod": "2026-12-22"
   },
   "/tools/cold-email-deliverability-checker": {
-    "fp": "6a9dc878b16641c4",
-    "lastmod": "2026-12-19"
+    "fp": "06ef9b7a22f452c2",
+    "lastmod": "2026-12-22"
   },
   "/tools/container-cbm-load-calculator": {
-    "fp": "45b8bf8966959c02",
-    "lastmod": "2026-12-21"
+    "fp": "f03c6f3e32eb90d8",
+    "lastmod": "2026-12-22"
   },
   "/tools/domain-health-checker": {
-    "fp": "d42ffc9c8f63d436",
-    "lastmod": "2026-12-21"
+    "fp": "a89dab685737a959",
+    "lastmod": "2026-12-22"
   },
   "/tools/export-quote-fob-cif-calculator": {
-    "fp": "b2f645b6d748d8cd",
-    "lastmod": "2026-12-18"
+    "fp": "f74bff7a02d0dfe2",
+    "lastmod": "2026-12-22"
   },
   "/tools/ramp-up-calculator": {
-    "fp": "60b62afd95fc2d79",
-    "lastmod": "2026-12-18"
+    "fp": "1375f995c31f8ebe",
+    "lastmod": "2026-12-22"
   },
   "/tools/send-time-window-planner": {
-    "fp": "3888c34096ea7daa",
+    "fp": "77c3c5d1857700ee",
     "lastmod": "2026-12-22"
   },
   "/tools/spf-dmarc-record-generator": {
-    "fp": "fff3f1fa8b793bfa",
-    "lastmod": "2026-12-18"
+    "fp": "ac98ab8888b1a208",
+    "lastmod": "2026-12-22"
   },
   "/zh": {
-    "fp": "19194232cbee0746",
-    "lastmod": "2026-12-19"
+    "fp": "3f21fba122866203",
+    "lastmod": "2026-12-22"
   },
   "/zh/about": {
-    "fp": "bfebd5cdda45a46e",
-    "lastmod": "2026-12-18"
+    "fp": "17104292c993986a",
+    "lastmod": "2026-12-22"
   },
   "/zh/activate": {
-    "fp": "133150176882deb0",
-    "lastmod": "2026-12-21"
+    "fp": "07d2b1c1edfb69d0",
+    "lastmod": "2026-12-22"
   },
   "/zh/activate/success": {
-    "fp": "13e187ce6485c119",
-    "lastmod": "2026-12-09"
+    "fp": "cce80e0986bc7458",
+    "lastmod": "2026-12-22"
   },
   "/zh/alternatives": {
-    "fp": "e7b5b8d757bf7861",
-    "lastmod": "2026-12-18"
+    "fp": "9f2d92e454f1de16",
+    "lastmod": "2026-12-22"
   },
   "/zh/alternatives/apollo": {
-    "fp": "8d180f78e89f476c",
-    "lastmod": "2026-12-20"
+    "fp": "217dd761d973120b",
+    "lastmod": "2026-12-22"
   },
   "/zh/alternatives/hunter": {
-    "fp": "1ca69e0393b5230e",
-    "lastmod": "2026-12-15"
+    "fp": "f8f08ebfd8d2855e",
+    "lastmod": "2026-12-22"
   },
   "/zh/alternatives/instantly": {
-    "fp": "c046d58e1892d817",
-    "lastmod": "2026-12-15"
+    "fp": "1f9829d6ae3458a8",
+    "lastmod": "2026-12-22"
   },
   "/zh/alternatives/lemlist": {
-    "fp": "f61f270e987ff28f",
-    "lastmod": "2026-12-15"
+    "fp": "866170fb9a690dc9",
+    "lastmod": "2026-12-22"
   },
   "/zh/alternatives/lusha": {
-    "fp": "50e4b640d7772374",
-    "lastmod": "2026-12-15"
+    "fp": "8a10dcffc81bc897",
+    "lastmod": "2026-12-22"
   },
   "/zh/alternatives/smartlead": {
-    "fp": "5c3cae188999216c",
-    "lastmod": "2026-12-15"
+    "fp": "278feeceb3a80eaa",
+    "lastmod": "2026-12-22"
   },
   "/zh/alternatives/snov": {
-    "fp": "49839bb956fc8805",
-    "lastmod": "2026-12-15"
+    "fp": "2e6175d55ec24567",
+    "lastmod": "2026-12-22"
   },
   "/zh/alternatives/zoominfo": {
-    "fp": "da8e6a83939eb324",
-    "lastmod": "2026-12-15"
+    "fp": "2bd9ae9d48a64d2c",
+    "lastmod": "2026-12-22"
   },
   "/zh/changelog": {
-    "fp": "1fe598502f35901f",
-    "lastmod": "2026-12-19"
+    "fp": "7c24d89c6e0bb993",
+    "lastmod": "2026-12-22"
   },
   "/zh/contact": {
     "fp": "c18281b54393f942",
     "lastmod": "2026-12-21"
   },
   "/zh/docs": {
-    "fp": "4cd5472d12db0430",
+    "fp": "072b29607d0b6a67",
     "lastmod": "2026-12-22"
   },
   "/zh/download": {
-    "fp": "ce365847b2b0ed93",
-    "lastmod": "2026-12-21"
+    "fp": "7c89bb4c65284b93",
+    "lastmod": "2026-12-22"
   },
   "/zh/glossary": {
-    "fp": "36d69536f96f3fd0",
-    "lastmod": "2026-12-13"
+    "fp": "2c99e50a2f2586b7",
+    "lastmod": "2026-12-22"
   },
   "/zh/integrations": {
-    "fp": "ede6518c14d8b624",
-    "lastmod": "2026-12-19"
+    "fp": "23bd681f75feaebe",
+    "lastmod": "2026-12-22"
   },
   "/zh/open-source": {
-    "fp": "1dfcda678711ebb7",
-    "lastmod": "2026-12-19"
+    "fp": "a07a268ae5ac1503",
+    "lastmod": "2026-12-22"
   },
   "/zh/pricing": {
-    "fp": "1dd92020d6745fb3",
-    "lastmod": "2026-12-14"
+    "fp": "74ae660de8d6cdaf",
+    "lastmod": "2026-12-22"
   },
   "/zh/privacy": {
-    "fp": "226c0038d5460e5f",
-    "lastmod": "2026-12-09"
+    "fp": "c976857f867d2610",
+    "lastmod": "2026-12-22"
   },
   "/zh/products": {
-    "fp": "fbf8356e6c2cc783",
-    "lastmod": "2026-12-13"
+    "fp": "01efb648b4395a4c",
+    "lastmod": "2026-12-22"
   },
   "/zh/products/buyer-radar": {
-    "fp": "2ed34107d7845408",
-    "lastmod": "2026-12-19"
+    "fp": "e53cdd7f668a6daf",
+    "lastmod": "2026-12-22"
   },
   "/zh/refund": {
-    "fp": "086f08800d549c9e",
-    "lastmod": "2026-12-09"
+    "fp": "3fe0241f824aa5ec",
+    "lastmod": "2026-12-22"
   },
   "/zh/security": {
-    "fp": "803281e3a90da980",
-    "lastmod": "2026-12-19"
+    "fp": "9c647fdfef903d9f",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions": {
-    "fp": "6d7d7b37cedcae4c",
-    "lastmod": "2026-12-17"
+    "fp": "2f5b9b6a6c4b9f1c",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions/dach-b2b-distributor-outreach": {
-    "fp": "5e481a3922d66ca7",
-    "lastmod": "2026-12-15"
+    "fp": "e789881aa24a9b3e",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions/europe-b2b-importer-discovery": {
-    "fp": "41a83385cc605a53",
-    "lastmod": "2026-12-15"
+    "fp": "9811d4507cceadf8",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions/export-factory-local-crm": {
-    "fp": "b196e136b780b29f",
-    "lastmod": "2026-12-18"
+    "fp": "39a344680bb90e6b",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions/factory-direct-seo-geo-workflow": {
-    "fp": "fec9eff3c675295a",
-    "lastmod": "2026-12-17"
+    "fp": "9a98f391e05976a2",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions/france-benelux-b2b-distributor-research": {
-    "fp": "e87f54ce9b4489bb",
-    "lastmod": "2026-12-15"
+    "fp": "888784bd4b936a4c",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions/industrial-machinery-oem-buyer-discovery": {
-    "fp": "919da295062689e8",
-    "lastmod": "2026-12-15"
+    "fp": "4987422cd5dca915",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions/japan-korea-b2b-importer-research": {
-    "fp": "a37a49829442e4c2",
-    "lastmod": "2026-12-14"
+    "fp": "ca8f6189d7a058f6",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions/latin-america-spanish-portuguese-buyer-discovery": {
-    "fp": "a9848941b09aa457",
-    "lastmod": "2026-12-15"
+    "fp": "a6697900e0bc1fbb",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions/medical-device-distributor-research": {
-    "fp": "be5080a51394d499",
-    "lastmod": "2026-12-16"
+    "fp": "6bca325f20e1a879",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions/middle-east-uae-saudi-b2b-buyer-discovery": {
-    "fp": "da1a043167165e6e",
-    "lastmod": "2026-12-15"
+    "fp": "352c19f814ef2a21",
+    "lastmod": "2026-12-22"
   },
   "/zh/solutions/uk-us-wholesale-buyer-discovery": {
-    "fp": "29af321bb2467b89",
-    "lastmod": "2026-12-13"
+    "fp": "c3dd766efe15e8c1",
+    "lastmod": "2026-12-22"
   },
   "/zh/terms": {
-    "fp": "32b7b0979784ad71",
-    "lastmod": "2026-12-09"
+    "fp": "ff406a14daac76a0",
+    "lastmod": "2026-12-22"
   },
   "/zh/tools": {
-    "fp": "9878d1f77494c224",
-    "lastmod": "2026-12-21"
+    "fp": "e95ed29c1b5fa6c2",
+    "lastmod": "2026-12-22"
   },
   "/zh/tools/cold-email-deliverability-checker": {
-    "fp": "f9871f2e30bb9ace",
-    "lastmod": "2026-12-19"
+    "fp": "22032d09914543f9",
+    "lastmod": "2026-12-22"
   },
   "/zh/tools/container-cbm-load-calculator": {
-    "fp": "968fca25a65a92b5",
-    "lastmod": "2026-12-21"
+    "fp": "33b0320de319e97b",
+    "lastmod": "2026-12-22"
   },
   "/zh/tools/domain-health-checker": {
-    "fp": "114bbb1c802bd218",
-    "lastmod": "2026-12-21"
+    "fp": "e8c4bc40706a3a13",
+    "lastmod": "2026-12-22"
   },
   "/zh/tools/export-quote-fob-cif-calculator": {
-    "fp": "6592749b68ba642c",
-    "lastmod": "2026-12-18"
+    "fp": "fe0194357bc0aab6",
+    "lastmod": "2026-12-22"
   },
   "/zh/tools/ramp-up-calculator": {
-    "fp": "82b7ac54863c3b2f",
-    "lastmod": "2026-12-18"
+    "fp": "fb576b292551238f",
+    "lastmod": "2026-12-22"
   },
   "/zh/tools/send-time-window-planner": {
-    "fp": "7e2e59d950951c58",
+    "fp": "588ad04931c51586",
     "lastmod": "2026-12-22"
   },
   "/zh/tools/spf-dmarc-record-generator": {
-    "fp": "9d2ff187fe3caf93",
-    "lastmod": "2026-12-18"
+    "fp": "9067d25705bb002b",
+    "lastmod": "2026-12-22"
   }
 }

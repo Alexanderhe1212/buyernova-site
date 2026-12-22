@@ -1,0 +1,19 @@
+BuyerNova | Historical aggregate note
+Original public article date 2026-12-13     Cross-check 2026-12-22
+https://buyernova.com/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026
+
+The original methods text gave the following figures. They describe a different unit from the four released CSV tables.
+Follow-up messages, first step    694
+Follow-up messages, second step   434
+Total reported follow-ups       1128
+The two steps sum to the reported total. The follow-up events are not present in the downloadable tables. Their accuracy cannot be established from this arithmetic.
+The earlier article also reported 23 distinct responding domains. The inbound table adds up to 24 counts across categories (9 + 7 + 6 + 2). Accounts can repeat across categories. There is no public crosswalk between accounts and domains.
+Use these values only to interpret the earlier publication. Do not add follow-ups to first-contact domains or infer qualified inquiries.
+
+BuyerNova | 早期已公开汇总数字说明
+首发于 2026 年 12 月 13 日，2026 年 12 月 22 日复核
+https://buyernova.com/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026
+
+原版方法段记录了第一步跟进 694 次、第二步跟进 434 次、合计 1,128 次。两项相加与原报告一致。公开的四份 CSV 不含跟进明细，无法据此独立验证这些次数。
+早期正文另称有 23 个不同的回信域名。入站表按标签统计的账号数相加为 9 + 7 + 6 + 2 = 24。一个账号可能跨多个类别，公开数据没有账号与域名的对应关系。
+这份说明仅用于理解早期报告的数字口径。跟进次数不得与首封域名数相加，也不能据此推断有效询价数。

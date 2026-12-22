@@ -154,3 +154,58 @@ test('a missing selector and a failed query are different states',async t=>{
   assert.equal(data.checks.mx.status,'fail');
   assert.equal(data.grade,'incomplete');
 });
+
+function assess(spf, dmarc){
+  return evaluateDomainHealth({domain:'mail.example.org',mxRecords:[{priority:10,exchange:'mx.example.org'}],
+    rootTxt:spf?[spf]:[],dmarcTxt:dmarc?[dmarc]:[],dkimHits:[{selector:'default',record:'v=DKIM1; p=public'}]});
+}
+test('no newly suggested provider, invented report inbox, or automatic tightening',()=>{
+  const empty=assess('', '');
+  assert.equal(empty.checks.spf.recommendation,null);
+  assert.equal(empty.checks.dmarc.recommendation.value,'v=DMARC1; p=none');
+  assert.match(empty.checks.dmarc.summary,/parent/i);
+  for(const record of ['p=none','p=reject','p=quarantine; rua=mailto:reports@example.org','p=odd']){
+    const r=assess('v=spf1 redirect=_spf.example.org','v=DMARC1; '+record);
+    assert.equal(r.checks.spf.recommendation,null);
+    assert.equal(r.checks.dmarc.recommendation,null);
+  }
+});
+test('DMARC testing and historical partial policies are labelled for review',()=>{
+  for(const suffix of ['pct=0','pct=10','pct=95','pct=100','t=y','t=Y','t=invalid']){
+    const r=assess('v=spf1 -all','v=DMARC1; p=reject; '+suffix);
+    assert.equal(r.checks.dmarc.status,'warn',suffix);
+    assert.notEqual(r.grade,'ready');
+  }
+  assert.equal(assess('v=spf1 -all','v=DMARC1; p=reject; t=n').checks.dmarc.status,'pass');
+});
+test('malformed, ambiguous or repeated DMARC policy values never earn an enforcement pass',()=>{
+  for(const suffix of ['p=reject-not-real','p=reject; p=none','p=reject; sp=invalid','p=reject; np=garbage','p=none;p=reject','p=reject; t=n;t=y']){
+    const r=assess('v=spf1 -all','v=DMARC1; '+suffix);
+    assert.notEqual(r.checks.dmarc.status,'pass',suffix);assert.notEqual(r.grade,'ready');
+  }
+});
+test('unsafe or ambiguous SPF sequences, overlong direct paths and redirects require review',()=>{
+  for(const rule of ['+all -all','all ~all','ip4:0.0.0.0/0 -all','ip6:::/0 ~all','-all +all','?all -all','redirect=_spf.example.net','include:mail.example.org -all',
+    Array.from({length:11},(_,i)=>'include:s'+i+'.example.org').join(' ')+' -all']){
+    const r=assess('v=spf1 '+rule,'v=DMARC1; p=reject; rua=mailto:reports@example.org');
+    assert.notEqual(r.checks.spf.status,'pass',rule);assert.notEqual(r.grade,'ready');
+    assert.equal(r.checks.spf.recommendation,null);
+  }
+});
+
+test('an invalid SPF address or mechanism does not earn a configuration pass',()=>{
+  for(const term of ['ip4:300.2.2.2','ip4:203.0.113.5/35','ip6:badbadbad','ip6:2001:db8::1/135','include:a..example.org']){
+    assert.notEqual(assess('v=spf1 '+term+' -all','v=DMARC1; p=reject').checks.spf.status,'pass',term);
+  }
+  for(const term of ['ip4:203.0.113.5','ip4:198.51.100.0/24','ip6:2001:db8::5/64','include:_spf.example.org']){
+    assert.equal(assess('v=spf1 '+term+' -all','v=DMARC1; p=reject').checks.spf.status,'pass',term);
+  }
+});
+
+test('API keeps replacements private and reports the scope of the observation',async t=>{
+  const r=await simulate(t,()=>({Status:3}));
+  const payload=await r.json();
+  assert(Object.values(payload.checks).every(c=>c.recommendation===null));
+  assert.equal(payload.checks.dmarc.inheritedPolicyChecked,false);
+  assert.equal(payload.checks.spf.nestedLookupsChecked,false);
+});

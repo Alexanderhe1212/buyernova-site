@@ -1,0 +1,8 @@
+code_group,log_entries,share_of_entries_pct
+smtp_5.7.1,14,20.3
+smtp_5.1.1,14,20.3
+smtp_5.4.1,6,8.7
+smtp_550,5,7.2
+smtp_5.1.3,5,7.2
+smtp_5.1.10,5,7.2
+other_5xx,20,29.0

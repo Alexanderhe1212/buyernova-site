@@ -113,8 +113,8 @@ def reviewed_guide_links(zh, pfx):
     return f"""
         <section class="card guide-cta" style="margin-top:26px;padding:22px">
           <h2 style="margin-top:0;font-size:21px">{t('核对桌面跟进设置','Check your desktop follow-up settings')}</h2>
-          <p>{t('新工作区的跟进检查默认在首封后 4 天和 10 天到期，已有工作区请查看自己的设置。','For new workspaces the default follow-ups fall due 4 days and 10 days after the first email. Check your own settings for existing accounts.')}<!-- kb:BN-F-0060 --></p>
-          <p>{t('收到一般的休假自动回复时，系统会把过早的跟进推迟到处理通知的 4 天后。排期原本更晚时保持不变。','An ordinary absence notice sets a minimum wait of 4 days from processing. A later scheduled date stays in place.')}<!-- kb:BN-F-0057 --></p>
+          <p>{t('新工作区的跟进检查默认在加入序列后 4 天和 10 天 [1]到期，已有工作区请查看自己的设置。','For new workspaces follow-up checks default to 4 days and 10 days after enrollment [1]. Check your own settings for existing accounts.')}<!-- kb:BN-F-0060 --></p>
+          <p>{t('收到一般的休假自动回复时，系统会把过早的跟进推迟到处理通知的 4 天后 [1]。排期原本更晚时保持不变。','An ordinary out-of-office notice sets a minimum wait of 4 days from processing [1]. A later scheduled date stays in place.')}<!-- kb:BN-F-0057 --> <a class="bn-cite" href="/assets/desktop-defaults-5.1.0.txt">{t('[1] 核对 5.1.0 的 C 节设置', '[1] See section C of the 5.1.0 settings')}</a></p>
           <p>{t('发件前还要核对买家回复、退订、已暂停账户、邮箱额度和工作时间。客户档案默认保存在本机，邮箱与选配的 AI 服务会处理你交给它们的数据。',
           'Check replies, opt-outs, account pauses, mailbox limits and working hours before sending. CRM records live on your device. Your mail provider and optional AI services process data you choose to send through them.')}<!-- kb:BN-F-0064 BN-F-0065 BN-F-0138 --></p>
           <p style="display:flex;gap:12px 22px;flex-wrap:wrap;margin-bottom:0">
@@ -153,14 +153,25 @@ def guide_outline(body, zh):
             f'<ol>{"".join(contents)}</ol></details>\n' + body)
 
 
-def copy_summary(zh, takeaway, summary, version):
+def copy_summary(zh, takeaway, summary, version, slug):
+    summary_sources = {
+        "safe-cold-email-warmup-5-gate-verification": "#guide-part-1",
+        "hunter-io-vs-snov-io-vs-buyernova-b2b-buyer-research-comparison": "#guide-part-1",
+        "apollo-vs-zoominfo-vs-buyernova-for-small-export-teams-2026": "#guide-part-3",
+        "hard-bounce-vs-soft-bounce-cold-email-5-percent-rule": "#guide-part-3",
+        "handle-b2b-export-price-objections-without-discounting-guide": "#guide-part-2",
+        "b2b-cold-email-real-world-deliverability-reply-benchmark-2026": "#study-files"
+    }
+    anchor = summary_sources.get(slug)
+    caption = "核对数据与算例" if zh else "Check figures and assumptions"
+    source = f' <a class="bn-cite" href="{anchor}">[1] {caption}</a>' if anchor else ""
     from html import escape
 
     def t(cn, en):
         return cn if zh else en
     return f"""        <section class="card guide-share" aria-labelledby="guide-copy-title">
           <strong id="guide-copy-title">{t("分享给同事", "Share with your team")}</strong>
-          <p>{escape(summary)}</p>
+          <p>{escape(summary)}{source}</p>
           <button class="btn btn-secondary btn-sm" type="button" data-guide-copy
             data-done="{t("已复制", "Copied")}" data-manual="{t("请手动复制下方已选文字", "Copy the selected text below.")}">{t("复制摘要和链接", "Copy summary and link")}</button>
           <span role="status" id="guide-copy-status"></span>

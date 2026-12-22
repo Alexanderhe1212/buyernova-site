@@ -245,8 +245,8 @@ def explain(zh, pfx):
       </section>
       <section>
         <h2>{t('桌面端什么时候才会发出？','When is a desktop follow-up due?')}</h2>
-        <p>{t('新工作区默认在首封发出后第 4 天和第 10 天检查跟进。已有工作区沿用自己的设置。买家回复、退订、停发和邮箱额度都可能推迟或取消发送。',
-          'In a new workspace, the default follow-ups are due 4 days and 10 days after the first email. Existing workspaces keep their settings. Replies, opt-outs, account pauses and mailbox limits can delay or cancel a send.')}<!-- kb:BN-F-0060 BN-F-0064 --></p>
+        <p>{t('新工作区默认在加入序列后第 4 天和第 10 天检查跟进 [1]。前一步延迟，下一步也可能顺延。已有工作区沿用自己的设置。买家回复、退订、停发和邮箱额度都可能推迟或取消发送。',
+          'A new workspace schedules follow-up checks 4 and 10 days after enrollment [1]. A late step can delay the next one. Existing workspaces keep their settings. Replies, opt-outs, account pauses and mailbox limits can delay or cancel a send.')}<!-- kb:BN-F-0060 BN-F-0064 --> <a href="/assets/desktop-defaults-5.1.0.txt">{t('[1] 复核默认设置和起算时间（C 节）','[1] Check the timing defaults in section C')}</a></p>
         <p>{t('批量首封只在开启买家工作时间选项后检查窗口。自动跟进会单独检查，默认是工作日 08:30 至 17:30。时区无法识别时，这条规则不会挡住发送。请补全国家并确认实际办公城市。',
           'For a first batch, turn on recipient business hours to apply the time check. Automated follow-ups run their own check. The default is 08:30 to 17:30 on weekdays. An unknown time zone leaves this check inactive. Add the country and confirm the buyer’s actual office city.')}<!-- kb:BN-F-0065 BN-F-0066 BN-F-0197 --></p>
         <p>{t('换算、复制和下载在浏览器内运行。桌面版的客户档案保存在本机。使用邮箱或选配的 AI 功能时，相应服务商会处理执行该功能所需的信息。',

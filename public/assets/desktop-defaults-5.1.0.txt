@@ -1,0 +1,52 @@
+BuyerNova desktop settings · v5.1.0
+Checked on 2026-12-22 against the release source. This is a description of the defaults in this release. It cannot report the current state of any account.
+https://github.com/Alexanderhe1212/buyer-radar-releases/releases/tag/v5.1.0
+
+A. Workload
+The starting profile is 30 new messages a day. The daily limit rises by 10 each week up to 150. A pause, a smaller account limit or another restriction can still prevent a send. The website calculator models a separate workload with five working days per week. It has no mailbox access.
+Example per mailbox, 30 a day for five days gives 150. Two mailboxes would make 300 reviews. Do not pool their bounce histories.
+
+B. Hard bounces
+The default per-mailbox check uses first contacts in the last seven days. With 20 or more since the measurement baseline, compare the hard-bounce percentage, rounded to one decimal place, with the configured threshold and twice that threshold. The defaults are recovery above 3% and pause above 6%. At either boundary, equality alone does not cross that boundary. If fewer than 20 post-baseline contacts qualify, the full seven-day history of 20 or more above the threshold can still cause recovery.
+At a denominator of 150, counts 4, 5, 9 and 10 give 2.7%, 3.3%, 6.0% and 6.7%. A count of 5 crosses the default recovery boundary. A count of 10 crosses the default pause boundary. An existing hold can remain in force at any count.
+
+C. Follow-up timing
+In a new workspace, follow-ups are scheduled for checks 4 and 10 days after enrollment by default. If the first follow-up runs late, the next one is due no earlier than a day later. The default recipient window is 08:30 inclusive to 17:30 exclusive on weekdays. A missing time zone can leave the hours check inactive. Confirm the actual city and the settings for first messages and follow-ups separately.
+An ordinary out-of-office notice can push the next review to at least 4 days after processing. A later due date stays later. Review the return date and the actual reply before continuing.
+In recovery, the mailbox is limited to at most 10 messages per day and 2 per hour and requires a verified address. Verification does not establish a purchasing role.
+A due time does not establish that anything was sent. Honor replies, opt-outs, suppression, pauses and limits first.
+
+BuyerNova 桌面端默认设置 · v5.1.0
+于 2026 年 12 月 22 日按对应版本源码复核。这份说明无法读取用户当前的账号配置。
+
+A. 复核工作量
+起始配置每天 30 封新邮件，每周将日上限提高 10 封，最高 150 封。暂停、更低的账号额度或其他限制仍然有效。网站计算器另按每周五个工作日演算复核量，无权读取发件箱。
+单箱每天 30 条，五天共 150 条，两个邮箱合计需复核 300 条。请分邮箱统计退信。
+
+B. 硬退信
+按发件邮箱统计最近七天的首封。基线后的有效首封达到 20 封时，将硬退信百分比保留一位小数，再与设定阈值及其两倍比较。默认超过 3% 限量恢复，超过 6% 暂停。恰好等于边界不会越过该边界。基线后不足 20 封时，近七天历史首封达到 20 封且超过阈值仍可能触发限量。
+以单箱 150 封首封为分母，硬退信 4、5、9、10 封分别是 2.7%、3.3%、6.0%、6.7%。第 5 封超过默认恢复阈值，第 10 封超过默认暂停阈值。已有暂停仍可能有效。
+
+C. 跟进时间
+新工作区默认在加入跟进序列后第 4 天和第 10 天检查。若第一步执行晚了，下一步至少顺延到实际执行的一天之后。默认买家时段为工作日 08:30 起至 17:30 前。缺少时区时，时段检查可能不起作用。请核对实际城市，并分别确认首封与跟进设置。
+收到普通休假自动回复时，过早的跟进检查可被推迟至处理通知至少 4 天后。原本较晚的时间不变。请先查返回日期和实际回信。
+恢复模式下，单箱每天最多 10 封，每小时最多 2 封，仅限已核验地址。核验结果无法证明收件人的采购职责。
+到期只表示应当检查。回复、退订、禁止联系、暂停和发送额度仍须逐项复核。
+
+D. Record review and export
+In this release the IMAP handler can suppress an address after 3 saved soft-bounce records. It uses saved history, with no consecutive-event test in that count. Verify the original notices. A positive status can be classified incorrectly, and an address restriction and a mailbox-wide pause are separate controls. Do not resend a message of unknown status.
+The buyer matching screen rounds fit × 0.60 + timing × 0.30 + reach × 0.10. Grade A requires at least 70 in total and at least 60 for fit. This priority score cannot confirm an order. Other queues can use a different ranking.
+A diagnostics export may attempt a DNS lookup and a network connection to buyernova.com on port 443. Review the file for paths, addresses and other identifiers before sharing a redacted copy.
+
+E. Backup retention
+In each snapshot folder the rotation rule retains the newest 3 matching ZIPs, the last snapshot on each of the latest 30 dates with snapshots, and the last snapshot of each of the latest 12 months with snapshots. The groups can overlap. Check the actual files in each destination and test a restore in isolation.
+For example, if four weekly files are the only snapshots in one month, the daily selections cover all four, the monthly selection repeats one of them and the newest three already belong to the daily group. The directory has four distinct recovery candidates. Verify which files can actually be restored.
+
+D. 记录复核与导出
+本版本 IMAP 处理程序对同一地址累计 3 条已保存的软退信记录后，可能将其列入排除名单。它统计已保存历史，不检查是否连续。成功通知也可能被误分，请保留并核对原始回执。单地址排除与整个发件邮箱暂停是两项不同控制。结果未知时不得重发。
+买家匹配界面将匹配度 × 0.60、时机 × 0.30、可触达性 × 0.10 的总和取整。A级要求总分至少 70，匹配度至少 60。研究优先级无法确认采购需求或订单。其他队列可能使用不同的排序方式。
+导出诊断文件时，程序可能尝试解析 buyernova.com 并连接其 443 端口。分享前请在副本中核对并清除路径、邮箱和可识别信息。
+
+E. 备份保留范围
+每个快照目录保留最新 3 份符合命名的 ZIP、最近 30 个有快照日期中各自最后一份，以及最近 12 个有快照月份中各自最后一份。分组会重叠。逐个核对备份目标和文件，在隔离位置测试恢复。
+例如一个月内只有四份每周备份，日期组包含全部四份，月份组与最新三份都已计入。目录里共四个不同的恢复候选文件。能否实际恢复仍需验证。

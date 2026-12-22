@@ -1,0 +1,1746 @@
+{
+  "minor-language-b2b-buyer-discovery": {
+    "kind": "file",
+    "context": "example",
+    "zh": {
+      "headline": "德国蜡烛品牌\n怎么搜？",
+      "rows": [
+        [
+          "英文起点",
+          "candle maker"
+        ],
+        [
+          "德文试词",
+          "Duftkerzen Manufaktur"
+        ],
+        [
+          "再查什么",
+          "法律主体和自有产品线"
+        ]
+      ],
+      "note": "两组各查到八家公司，重叠五家时，合计十一家。"
+    },
+    "en": {
+      "headline": "Find a German candle maker",
+      "rows": [
+        [
+          "English",
+          "candle maker"
+        ],
+        [
+          "German",
+          "Duftkerzen Manufaktur"
+        ],
+        [
+          "Next check",
+          "Operator and product range"
+        ]
+      ],
+      "note": "Eight matches per search and five overlaps give eleven distinct companies."
+    }
+  },
+  "safe-cold-email-warmup-5-gate-verification": {
+    "kind": "file",
+    "context": "example",
+    "zh": {
+      "headline": "发信有上限\n还要逐家核查",
+      "rows": [
+        [
+          "首周上限",
+          "30 封"
+        ],
+        [
+          "通过复核",
+          "8 家"
+        ],
+        [
+          "最后一步",
+          "仍须排除暂停和退订"
+        ]
+      ],
+      "note": "假设只有八家公司符合条件，剩余额度不需要补满。"
+    },
+    "en": {
+      "headline": "A cap is a planning limit",
+      "rows": [
+        [
+          "Week one cap",
+          "30 messages"
+        ],
+        [
+          "Eligible",
+          "8 firms"
+        ],
+        [
+          "Final review",
+          "Check holds and opt-outs"
+        ]
+      ],
+      "note": "With only eight eligible firms, leave unused capacity open."
+    }
+  },
+  "quickstart-installation-and-machine-code-activation": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "检查安装包\n再确认激活",
+      "rows": [
+        [
+          "安装之前",
+          "同版校验清单"
+        ],
+        [
+          "付款之后",
+          "付款状态与设备授权"
+        ],
+        [
+          "邮箱设置",
+          "收发权限分开确认"
+        ]
+      ],
+      "note": "系统发出安全警告时，先暂停安装并核实来源。"
+    },
+    "en": {
+      "headline": "Check the package and licence",
+      "rows": [
+        [
+          "Installer",
+          "Matching checksum file"
+        ],
+        [
+          "Order",
+          "Payment and licence status"
+        ],
+        [
+          "Mailbox",
+          "Check send and read access"
+        ]
+      ],
+      "note": "If the system warns you, stop and verify the source before installation."
+    }
+  },
+  "multi-brand-sender-relay-and-sent-mail-ledger-crm": {
+    "kind": "calc",
+    "context": "example",
+    "zh": {
+      "headline": "今天还剩\n多少额度？",
+      "rows": [
+        [
+          "工作区上限",
+          "30"
+        ],
+        [
+          "已使用",
+          "12 + 8 = 20"
+        ],
+        [
+          "剩余上限",
+          "30 − 20 = 10"
+        ]
+      ],
+      "note": "同一工作区的两个发件账号共用额度，客户仍归原账号。"
+    },
+    "en": {
+      "headline": "What is left today?",
+      "rows": [
+        [
+          "Workspace cap",
+          "30"
+        ],
+        [
+          "Already used",
+          "12 + 8 = 20"
+        ],
+        [
+          "At most",
+          "30 − 20 = 10"
+        ]
+      ],
+      "note": "Two senders share a workspace cap. Keep each customer with the original owner."
+    }
+  },
+  "local-first-export-crm-whatsapp-imap-anti-loss-guide": {
+    "kind": "calc",
+    "context": "example",
+    "zh": {
+      "headline": "装箱数据\n能复算吗？",
+      "rows": [
+        [
+          "数量",
+          "500 件 ÷ 每箱 20 件"
+        ],
+        [
+          "外箱尺寸",
+          "50 × 40 × 30 厘米"
+        ],
+        [
+          "总体积",
+          "25 × 0.06 = 1.50 m³"
+        ]
+      ],
+      "note": "从原附件复算外箱体积，再用实测毛重核对货代报价。"
+    },
+    "en": {
+      "headline": "Rebuild the packing estimate",
+      "rows": [
+        [
+          "Cartons",
+          "500 units ÷ 20 per carton"
+        ],
+        [
+          "Carton size",
+          "50 × 40 × 30 cm"
+        ],
+        [
+          "Total volume",
+          "25 × 0.06 = 1.50 m³"
+        ]
+      ],
+      "note": "Reconstruct volume from the attachment. Check gross weight separately."
+    }
+  },
+  "buyernova-vs-apollo-hunter-snov-comparison": {
+    "kind": "bar",
+    "context": "example",
+    "bars": [
+      12,
+      36
+    ],
+    "zh": {
+      "headline": "同一笔试用费\n结果差多少？",
+      "rows": [
+        [
+          "合格 12 家",
+          "$12 / 家"
+        ],
+        [
+          "合格 4 家",
+          "$36 / 家"
+        ],
+        [
+          "投入合计",
+          "$36 + 6 × $18 = $144"
+        ]
+      ],
+      "note": "把工具费用和复核工时都计入分子，再按同一资格口径比较。"
+    },
+    "en": {
+      "headline": "Cost per qualified company",
+      "rows": [
+        [
+          "12 qualify",
+          "$12 per firm"
+        ],
+        [
+          "4 qualify",
+          "$36 per firm"
+        ],
+        [
+          "Pilot cost",
+          "$36 + 6 × $18 = $144"
+        ]
+      ],
+      "note": "Count tools and review time together. Apply the same qualification rule."
+    }
+  },
+  "local-desktop-outreach-vs-cloud-email-blasters": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "一封报价邮件\n经过哪里？",
+      "rows": [
+        [
+          "工作区",
+          "客户记录与附件"
+        ],
+        [
+          "发信服务",
+          "发件身份与服务器响应"
+        ],
+        [
+          "买家反馈",
+          "原始回复与改价要求"
+        ]
+      ],
+      "note": "沿同一封邮件逐项核对，分别确认存储、发送和回复。"
+    },
+    "en": {
+      "headline": "Where does a quote travel?",
+      "rows": [
+        [
+          "Workspace",
+          "Customer record and files"
+        ],
+        [
+          "Mail service",
+          "Sender and server response"
+        ],
+        [
+          "Buyer",
+          "Reply and change request"
+        ]
+      ],
+      "note": "Trace one message through storage, sending and buyer feedback."
+    }
+  },
+  "find-indie-dtc-shopify-buyers-for-export-factories": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "从香薰礼盒\n找到采购入口",
+      "rows": [
+        [
+          "官网看到",
+          "在售香薰套装"
+        ],
+        [
+          "仍需确认",
+          "谁确定礼盒结构"
+        ],
+        [
+          "采购证据",
+          "供应商入口或明确询问"
+        ]
+      ],
+      "note": "独立站能证明产品在售。打样意向要查买家的实际要求。"
+    },
+    "en": {
+      "headline": "Who specifies the candle box?",
+      "rows": [
+        [
+          "Observed",
+          "A gift set on sale"
+        ],
+        [
+          "Unknown",
+          "Who specifies the box"
+        ],
+        [
+          "Evidence",
+          "Supplier route or inquiry"
+        ]
+      ],
+      "note": "A storefront shows the range. Check for an explicit sample request."
+    }
+  },
+  "packaging-printing-export-buyer-discovery-guide": {
+    "kind": "bar",
+    "context": "example",
+    "bars": [
+      1.2,
+      1.02
+    ],
+    "zh": {
+      "headline": "数量增加\n每套省多少？",
+      "rows": [
+        [
+          "1,000 套",
+          "$1.20 / 套"
+        ],
+        [
+          "2,500 套",
+          "$1.02 / 套"
+        ],
+        [
+          "首批总额",
+          "$1,200 / $2,550"
+        ]
+      ],
+      "note": "按每套生产费 0.90 美元、一次性刀版费 300 美元试算。"
+    },
+    "en": {
+      "headline": "How does tooling change unit cost?",
+      "rows": [
+        [
+          "1,000 sets",
+          "$1.20 per set"
+        ],
+        [
+          "2,500 sets",
+          "$1.02 per set"
+        ],
+        [
+          "Order totals",
+          "$1,200 / $2,550"
+        ]
+      ],
+      "note": "The example assumes $0.90 per set and a one-time $300 tooling fee."
+    }
+  },
+  "cosmetics-skincare-export-buyer-discovery-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "护肤礼盒打样\n先查什么？",
+      "rows": [
+        [
+          "瓶泵",
+          "灌装尺寸和泵头方向"
+        ],
+        [
+          "内托",
+          "受力点与装入方向"
+        ],
+        [
+          "成套礼盒",
+          "正装与补充装版本"
+        ]
+      ],
+      "note": "按实际灌装后的样品核对，标称容量无法决定内盒尺寸。"
+    },
+    "en": {
+      "headline": "Before a skincare sample",
+      "rows": [
+        [
+          "Bottle",
+          "Filled size and pump angle"
+        ],
+        [
+          "Insert",
+          "Support and insertion"
+        ],
+        [
+          "Set",
+          "Original and refill versions"
+        ]
+      ],
+      "note": "Use filled samples. Label volume alone cannot establish the carton dimensions."
+    }
+  },
+  "hardware-tools-b2b-distributor-outreach-guide": {
+    "kind": "calc",
+    "context": "example",
+    "zh": {
+      "headline": "按件、按套\n还是按箱？",
+      "rows": [
+        [
+          "工具数量",
+          "1,200 套 × 9 = 10,800 件"
+        ],
+        [
+          "内包数量",
+          "1,200 ÷ 10 = 120"
+        ],
+        [
+          "外箱数量",
+          "120 ÷ 6 = 20"
+        ]
+      ],
+      "note": "先写清数量单位，再按每套件数和每箱内包数换算。"
+    },
+    "en": {
+      "headline": "Pieces, sets or cartons?",
+      "rows": [
+        [
+          "Tools",
+          "1,200 sets × 9 = 10,800"
+        ],
+        [
+          "Inner packs",
+          "1,200 ÷ 10 = 120"
+        ],
+        [
+          "Cartons",
+          "120 ÷ 6 = 20"
+        ]
+      ],
+      "note": "Record the unit of sale before converting sets into shipment quantities."
+    }
+  },
+  "export-soho-1-person-crm-and-outreach-system": {
+    "kind": "file",
+    "context": "example",
+    "zh": {
+      "headline": "一个人怎样\n安排上午？",
+      "rows": [
+        [
+          "先处理",
+          "到期的样品照片"
+        ],
+        [
+          "再核对",
+          "原始报价和买家问题"
+        ],
+        [
+          "空出时间",
+          "新公司的产品与采购入口"
+        ]
+      ],
+      "note": "将客户承诺、未决回复与新公司研究分开排队。"
+    },
+    "en": {
+      "headline": "A solo seller’s morning",
+      "rows": [
+        [
+          "First",
+          "Promised sample photo"
+        ],
+        [
+          "Review",
+          "Quote and buyer question"
+        ],
+        [
+          "Research",
+          "New firms and buyer routes"
+        ]
+      ],
+      "note": "Separate commitments, unanswered questions and new research."
+    }
+  },
+  "email-whatsapp-unified-b2b-export-crm-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "邮件和聊天\n怎样对上？",
+      "rows": [
+        [
+          "原邮件",
+          "收件公司和报价附件"
+        ],
+        [
+          "聊天",
+          "要求改动的内托"
+        ],
+        [
+          "下一步",
+          "核对版本，等买家确认"
+        ]
+      ],
+      "note": "保留原消息时间和实际附件，区分预填内容与买家回复。"
+    },
+    "en": {
+      "headline": "Match a chat to a quote",
+      "rows": [
+        [
+          "Email",
+          "Buyer and original file"
+        ],
+        [
+          "Chat",
+          "Requested insert change"
+        ],
+        [
+          "Handover",
+          "Match revisions and confirm"
+        ]
+      ],
+      "note": "Keep timestamps and files. A prefilled message alone cannot prove a reply."
+    }
+  },
+  "b2b-cold-email-verification-zero-bounce-mx-smtp-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "邮件检查\n能说明什么？",
+      "rows": [
+        [
+          "MX 记录",
+          "域名公布的邮件路由"
+        ],
+        [
+          "SMTP 应答",
+          "服务器当次的回答"
+        ],
+        [
+          "采购身份",
+          "去官网或原始对话核对"
+        ]
+      ],
+      "note": "即使技术检查通过，仍须判断收件人职责和联系依据。"
+    },
+    "en": {
+      "headline": "What did the mail check prove?",
+      "rows": [
+        [
+          "MX",
+          "Published mail route"
+        ],
+        [
+          "SMTP",
+          "One server response"
+        ],
+        [
+          "Purchasing",
+          "Verify through the company"
+        ]
+      ],
+      "note": "Technical checks leave the recipient’s role and contact permission unresolved."
+    }
+  },
+  "best-apollo-io-alternatives-for-export-factories-local-crm": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "找出检索工具\n漏了哪一步",
+      "rows": [
+        [
+          "公司",
+          "经营主体和市场"
+        ],
+        [
+          "联系人",
+          "采购角色与证据"
+        ],
+        [
+          "交接",
+          "同事能否复核原始页面"
+        ]
+      ],
+      "note": "对照同一批公司，先找缺失信息，再决定是否更换工具。"
+    },
+    "en": {
+      "headline": "Which part of the search is missing?",
+      "rows": [
+        [
+          "Company",
+          "Operator and market"
+        ],
+        [
+          "Contact",
+          "Buying role and evidence"
+        ],
+        [
+          "Handover",
+          "Can a colleague verify it?"
+        ]
+      ],
+      "note": "Use one list to identify missing evidence before changing providers."
+    }
+  },
+  "hunter-io-vs-snov-io-vs-buyernova-b2b-buyer-research-comparison": {
+    "kind": "calc",
+    "context": "example",
+    "zh": {
+      "headline": "如何换算\n核验积分？",
+      "rows": [
+        [
+          "样本地址",
+          "1,500"
+        ],
+        [
+          "计费结果",
+          "900 + 150 + 250 = 1,300"
+        ],
+        [
+          "统一积分",
+          "1,300 × 0.5 = 650"
+        ]
+      ],
+      "note": "按文中的 Hunter 统一积分算例计算，旧计划另查规则。"
+    },
+    "en": {
+      "headline": "Count billable checks",
+      "rows": [
+        [
+          "Sample",
+          "1,500"
+        ],
+        [
+          "Billable",
+          "900 + 150 + 250 = 1,300"
+        ],
+        [
+          "Unified units",
+          "1,300 × 0.5 = 650"
+        ]
+      ],
+      "note": "This example uses Hunter unified credits. Check legacy plans separately."
+    }
+  },
+  "best-7-local-first-b2b-crm-tools-for-export-sales-teams-2026": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "把一笔订单\n交给同事",
+      "rows": [
+        [
+          "保留原单",
+          "原始交货点和运费"
+        ],
+        [
+          "提出修改",
+          "核对新目的地"
+        ],
+        [
+          "验收",
+          "两份报价及原始附件"
+        ]
+      ],
+      "note": "用虚构订单测试访问、修订和恢复，再比较授权成本。"
+    },
+    "en": {
+      "headline": "Can someone else take over?",
+      "rows": [
+        [
+          "Preserve",
+          "Destination and freight"
+        ],
+        [
+          "Revise",
+          "Confirm the new destination"
+        ],
+        [
+          "Restore",
+          "Both quotes and files"
+        ]
+      ],
+      "note": "Try viewing, revising and restoring one fictional order before comparing fees."
+    }
+  },
+  "best-lusha-alternatives-for-small-export-sales-teams-2026": {
+    "kind": "bar",
+    "context": "example",
+    "bars": [
+      160,
+      80
+    ],
+    "zh": {
+      "headline": "查电话号码\n要多少积分？",
+      "rows": [
+        [
+          "查询 20 次",
+          "160 积分"
+        ],
+        [
+          "查询 4 次",
+          "80 积分"
+        ],
+        [
+          "共同条件",
+          "另查 60 个邮箱"
+        ]
+      ],
+      "note": "按文中的 Lusha 算例，分别计算邮箱和电话用量。"
+    },
+    "en": {
+      "headline": "Which roles need a phone number?",
+      "rows": [
+        [
+          "20 phones",
+          "160 credits"
+        ],
+        [
+          "4 phones",
+          "80 credits"
+        ],
+        [
+          "Both cases",
+          "60 email reveals"
+        ]
+      ],
+      "note": "The Lusha example prices email and phone reveals separately."
+    }
+  },
+  "apollo-vs-zoominfo-vs-buyernova-for-small-export-teams-2026": {
+    "kind": "calc",
+    "context": "example",
+    "zh": {
+      "headline": "团队预算\n还漏了什么？",
+      "rows": [
+        [
+          "授权",
+          "$499"
+        ],
+        [
+          "服务和工时",
+          "12 × $150 + 40 × $25"
+        ],
+        [
+          "首年小计",
+          "$3,299"
+        ]
+      ],
+      "note": "假设服务按月付费，另将全年四十小时交接维护计入预算。"
+    },
+    "en": {
+      "headline": "What else belongs in the budget?",
+      "rows": [
+        [
+          "Licence",
+          "$499"
+        ],
+        [
+          "Services + time",
+          "12 × $150 + 40 × $25"
+        ],
+        [
+          "Year one",
+          "$3,299"
+        ]
+      ],
+      "note": "The example adds monthly services and forty hours of handover and upkeep."
+    }
+  },
+  "tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "逐项核对\n发件身份",
+      "rows": [
+        [
+          "SPF",
+          "实际信封域名"
+        ],
+        [
+          "DKIM",
+          "签名域与选择器"
+        ],
+        [
+          "DMARC",
+          "核对与可见发件域的对齐"
+        ]
+      ],
+      "note": "从自有测试邮件的原始信头读取验证结果。"
+    },
+    "en": {
+      "headline": "Check one signed message",
+      "rows": [
+        [
+          "SPF",
+          "Envelope domain"
+        ],
+        [
+          "DKIM",
+          "Signing domain and selector"
+        ],
+        [
+          "DMARC",
+          "Alignment with From"
+        ]
+      ],
+      "note": "Read authentication results in the original headers of an owned test message."
+    }
+  },
+  "hard-bounce-vs-soft-bounce-cold-email-5-percent-rule": {
+    "kind": "file",
+    "context": "example",
+    "zh": {
+      "headline": "同一邮箱的\n三种退信率",
+      "rows": [
+        [
+          "3 / 100",
+          "等于默认阈值"
+        ],
+        [
+          "5 / 100",
+          "进入恢复限量"
+        ],
+        [
+          "7 / 100",
+          "单箱暂停"
+        ]
+      ],
+      "note": "假设基线后有一百封有效首封。既有暂停和更低限制仍然有效。"
+    },
+    "en": {
+      "headline": "Three hard bounce rates",
+      "rows": [
+        [
+          "3 / 100",
+          "At the default limit"
+        ],
+        [
+          "5 / 100",
+          "Recovery limits"
+        ],
+        [
+          "7 / 100",
+          "Mailbox pause"
+        ]
+      ],
+      "note": "Example with 100 eligible first contacts under the defaults. Existing holds still apply."
+    }
+  },
+  "buyernova-payment-methods-and-activation": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "付款后怎样\n核对授权？",
+      "rows": [
+        [
+          "BRM",
+          "目标电脑的设备号"
+        ],
+        [
+          "BNO",
+          "在目标电脑使用的口令"
+        ],
+        [
+          "BRK1",
+          "核对授权与设备"
+        ]
+      ],
+      "note": "先核实订单，再检查实际激活状态和有效期。"
+    },
+    "en": {
+      "headline": "Match the order to the device",
+      "rows": [
+        [
+          "BRM",
+          "Computer identifier"
+        ],
+        [
+          "BNO",
+          "Pass for the chosen device"
+        ],
+        [
+          "BRK1",
+          "Verify the bound licence"
+        ]
+      ],
+      "note": "Check the order first. Confirm activation status and expiry on the device."
+    }
+  },
+  "b2b-export-ideal-customer-profile": {
+    "kind": "calc",
+    "context": "example",
+    "zh": {
+      "headline": "匹配分数高\n谁负责采购？",
+      "rows": [
+        [
+          "匹配度",
+          "80 × 0.60 = 48"
+        ],
+        [
+          "时机",
+          "80 × 0.30 = 24"
+        ],
+        [
+          "触达",
+          "0 × 0.10 = 0"
+        ]
+      ],
+      "note": "算例合计 72 分。优先核实这家公司，采购需求尚未知。"
+    },
+    "en": {
+      "headline": "High fit with no buying route",
+      "rows": [
+        [
+          "Fit",
+          "80 × 0.60 = 48"
+        ],
+        [
+          "Timing",
+          "80 × 0.30 = 24"
+        ],
+        [
+          "Reach",
+          "0 × 0.10 = 0"
+        ]
+      ],
+      "note": "A score of 72 prioritizes research. It cannot establish purchasing intent."
+    }
+  },
+  "cold-email-out-of-office-reply-handling": {
+    "kind": "file",
+    "context": "example",
+    "zh": {
+      "headline": "收到休假回复\n怎样排期？",
+      "rows": [
+        [
+          "周二",
+          "处理休假通知"
+        ],
+        [
+          "周六",
+          "四天后的最早复核点"
+        ],
+        [
+          "再查什么",
+          "工作日、返回时间和回信"
+        ]
+      ],
+      "note": "示例按默认设置演算。保留原本更晚的跟进时间。"
+    },
+    "en": {
+      "headline": "After an absence notice",
+      "rows": [
+        [
+          "Tuesday",
+          "Notice processed"
+        ],
+        [
+          "Saturday",
+          "Earliest review after four days"
+        ],
+        [
+          "Next check",
+          "Office hours and replies"
+        ]
+      ],
+      "note": "Under the defaults, preserve a later scheduled date and check the actual return."
+    }
+  },
+  "buyernova-local-diagnostics-and-privacy": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "怎样安全描述\n一次故障？",
+      "rows": [
+        [
+          "保留",
+          "系统、版本和失败步骤"
+        ],
+        [
+          "替代",
+          "用虚构记录复现"
+        ],
+        [
+          "移除",
+          "邮箱、路径、口令和原信"
+        ]
+      ],
+      "note": "仅在脱敏副本中整理问题，发送前复查每个字段。"
+    },
+    "en": {
+      "headline": "Prepare a support report",
+      "rows": [
+        [
+          "Keep",
+          "System, version and action"
+        ],
+        [
+          "Replace",
+          "Reproduce with test data"
+        ],
+        [
+          "Remove",
+          "Addresses, paths and secrets"
+        ]
+      ],
+      "note": "Review every field in a redacted copy before sharing a report."
+    }
+  },
+  "buyernova-team-edition-features-and-pricing": {
+    "kind": "bar",
+    "context": "example",
+    "bars": [
+      597,
+      499
+    ],
+    "zh": {
+      "headline": "三台电脑\n怎样买年卡？",
+      "rows": [
+        [
+          "三份 Pro",
+          "$597"
+        ],
+        [
+          "一份 Team",
+          "$499"
+        ],
+        [
+          "年费差额",
+          "$98"
+        ]
+      ],
+      "note": "按文中美元标价，仅比较授权费。档案交接还要单独安排。"
+    },
+    "en": {
+      "headline": "Annual licences for three computers",
+      "rows": [
+        [
+          "Three Pro",
+          "$597"
+        ],
+        [
+          "One Team",
+          "$499"
+        ],
+        [
+          "Difference",
+          "$98"
+        ]
+      ],
+      "note": "Listed annual licence fees in USD. Allow separately for moving records."
+    }
+  },
+  "b2b-cold-email-time-zone-send-window": {
+    "kind": "file",
+    "context": "example",
+    "zh": {
+      "headline": "纽约上午\n伦敦几点？",
+      "rows": [
+        [
+          "3 月 12 日",
+          "08:30 → 13:30"
+        ],
+        [
+          "3 月 15 日",
+          "08:30 → 12:30"
+        ],
+        [
+          "3 月 29 日",
+          "08:30 → 13:30"
+        ]
+      ],
+      "note": "以 2027 年春季为例。两地夏令时切换日不同，约会前再核一次。"
+    },
+    "en": {
+      "headline": "New York to London",
+      "rows": [
+        [
+          "12 Mar",
+          "08:30 → 13:30"
+        ],
+        [
+          "15 Mar",
+          "08:30 → 12:30"
+        ],
+        [
+          "29 Mar",
+          "08:30 → 13:30"
+        ]
+      ],
+      "note": "Spring 2027 example. The clocks change on different dates. Recheck before booking."
+    }
+  },
+  "b2b-cold-email-domain-authentication-benchmark-2026": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "核对发件域\n需要哪些证据？",
+      "rows": [
+        [
+          "SPF",
+          "核对嵌套的 DNS 查询项"
+        ],
+        [
+          "DKIM",
+          "查真实邮件的签名域"
+        ],
+        [
+          "DMARC",
+          "核对可见发件域的对齐"
+        ]
+      ],
+      "note": "每个合法发信来源都要单独验证并保留变更前副本。"
+    },
+    "en": {
+      "headline": "Trace the sending identity",
+      "rows": [
+        [
+          "SPF",
+          "Count nested lookup terms"
+        ],
+        [
+          "DKIM",
+          "Read the signing domain"
+        ],
+        [
+          "DMARC",
+          "Check alignment with From"
+        ]
+      ],
+      "note": "Verify each legitimate sender and keep a copy of the original records."
+    }
+  },
+  "win-back-dormant-b2b-export-buyers-follow-up-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "老客户的决定\n怎么记录？",
+      "rows": [
+        [
+          "重新核价",
+          "记录规格和所需版本"
+        ],
+        [
+          "以后再看",
+          "约定日期和重启条件"
+        ],
+        [
+          "关闭项目",
+          "同时检查停止联系要求"
+        ]
+      ],
+      "note": "三个选项代表客户可能给出的决定，已有明确约定时按约定处理。"
+    },
+    "en": {
+      "headline": "What did the buyer decide?",
+      "rows": [
+        [
+          "Requote",
+          "Record the revision needed"
+        ],
+        [
+          "Later",
+          "Agreed date and condition"
+        ],
+        [
+          "Close",
+          "Review any opt-out request"
+        ]
+      ],
+      "note": "These are alternative decisions. Honor the date already agreed with the buyer."
+    }
+  },
+  "null-mx-catch-all-smtp-email-verification-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "没有 MX\n就无法收信吗？",
+      "rows": [
+        [
+          "空 MX",
+          "声明不接收邮件"
+        ],
+        [
+          "没有记录",
+          "另查地址和路由"
+        ],
+        [
+          "查询失败",
+          "结果未知，保留待核"
+        ]
+      ],
+      "note": "不要把全收响应当作某个具体采购邮箱有效的证明。"
+    },
+    "en": {
+      "headline": "Three different MX outcomes",
+      "rows": [
+        [
+          "Null MX",
+          "Mail explicitly declined"
+        ],
+        [
+          "No MX",
+          "Review address records"
+        ],
+        [
+          "Lookup error",
+          "Keep the result unresolved"
+        ]
+      ],
+      "note": "A catch-all response cannot confirm a particular purchasing address."
+    }
+  },
+  "corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "按邮件用途\n逐项核对",
+      "rows": [
+        [
+          "询价回复",
+          "原会话及附件"
+        ],
+        [
+          "买家研究",
+          "企业信息和采购依据"
+        ],
+        [
+          "订阅简报",
+          "订阅来源和退订请求"
+        ]
+      ],
+      "note": "在同一个观察期内，分别统计服务器接受、真人回复和询盘。"
+    },
+    "en": {
+      "headline": "Which mail stream is this?",
+      "rows": [
+        [
+          "Quote reply",
+          "Original thread and file"
+        ],
+        [
+          "Research",
+          "Company and buying evidence"
+        ],
+        [
+          "Newsletter",
+          "Consent and opt-outs"
+        ]
+      ],
+      "note": "Count server acceptance, human replies and inquiries separately in one period."
+    }
+  },
+  "filter-generic-role-inboxes-find-b2b-decision-makers-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "公开邮箱\n可以怎样用？",
+      "rows": [
+        [
+          "客服",
+          "售后问题处理入口"
+        ],
+        [
+          "媒体",
+          "品牌新闻与合作"
+        ],
+        [
+          "供应商",
+          "按说明核对采购范围"
+        ]
+      ],
+      "note": "先记录网站公布的用途，采购职责与具体需求另查。"
+    },
+    "en": {
+      "headline": "Read the contact instructions",
+      "rows": [
+        [
+          "Support",
+          "Customer issues"
+        ],
+        [
+          "Press",
+          "Publicity inquiries"
+        ],
+        [
+          "Suppliers",
+          "Check submission scope"
+        ]
+      ],
+      "note": "Keep the published purpose. Verify authority and actual demand separately."
+    }
+  },
+  "handle-b2b-export-price-objections-without-discounting-guide": {
+    "kind": "calc",
+    "context": "example",
+    "zh": {
+      "headline": "比较礼盒报价\n先算首单总价",
+      "rows": [
+        [
+          "方案 A",
+          "$2,500 + $300 + $150"
+        ],
+        [
+          "方案 B",
+          "$2,720 + $230"
+        ],
+        [
+          "首单各付",
+          "$2,950"
+        ]
+      ],
+      "note": "两千套礼盒。若确认复单不再收开机费，方案 B 少 80 美元。"
+    },
+    "en": {
+      "headline": "Which box quote costs less?",
+      "rows": [
+        [
+          "Offer A",
+          "$2,500 + $300 + $150"
+        ],
+        [
+          "Offer B",
+          "$2,720 + $230"
+        ],
+        [
+          "First run",
+          "$2,950"
+        ]
+      ],
+      "note": "For 2,000 sets, B saves $80 on a repeat only if setup does not recur."
+    }
+  },
+  "multi-brand-sender-isolation-export-crm-letterhead-guide": {
+    "kind": "calc",
+    "context": "example",
+    "zh": {
+      "headline": "更换内托\n保留哪版报价？",
+      "rows": [
+        [
+          "原版",
+          "250 × $4.00 = $1,000"
+        ],
+        [
+          "包绒内托",
+          "250 × $4.20 = $1,050"
+        ],
+        [
+          "本次变化",
+          "+$50"
+        ]
+      ],
+      "note": "数量与交货条件不变，运费和税金另计。改价须核对买家确认。"
+    },
+    "en": {
+      "headline": "Keep both insert revisions",
+      "rows": [
+        [
+          "Original",
+          "250 × $4.00 = $1,000"
+        ],
+        [
+          "Flocked",
+          "250 × $4.20 = $1,050"
+        ],
+        [
+          "Change",
+          "+$50"
+        ]
+      ],
+      "note": "Same quantity and terms, before freight and taxes. Confirm the new revision."
+    }
+  },
+  "local-b2b-crm-install-security-and-sqlite-excel-export-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "从下载页\n到客户表格",
+      "rows": [
+        [
+          "安装包",
+          "核对同版 SHA-256"
+        ],
+        [
+          "系统提示",
+          "暂停安装，核实来源"
+        ],
+        [
+          "表格样例",
+          "邮编 00124 保留开头零"
+        ]
+      ],
+      "note": "用虚构记录试导入，核对分隔符、编码和编号。"
+    },
+    "en": {
+      "headline": "From download to spreadsheet",
+      "rows": [
+        [
+          "Installer",
+          "Check the matching digest"
+        ],
+        [
+          "Warning",
+          "Stop and verify the source"
+        ],
+        [
+          "CSV import",
+          "Keep 00124 as text"
+        ]
+      ],
+      "note": "Import a fictional row first and check delimiters, encoding and identifiers."
+    }
+  },
+  "export-crm-3-year-tco-local-vs-cloud": {
+    "kind": "bar",
+    "context": "example",
+    "bars": [
+      5097,
+      4500
+    ],
+    "zh": {
+      "headline": "维护费会改变\n三年预算吗？",
+      "rows": [
+        [
+          "桌面预算",
+          "$5,097"
+        ],
+        [
+          "云端预算",
+          "$4,500"
+        ],
+        [
+          "差额",
+          "$597"
+        ]
+      ],
+      "note": "五人算例。桌面每年维护 1,200 美元，云端每人每月 25 美元。"
+    },
+    "en": {
+      "headline": "What changes the three-year cost?",
+      "rows": [
+        [
+          "Desktop",
+          "$5,097"
+        ],
+        [
+          "Hosted",
+          "$4,500"
+        ],
+        [
+          "Difference",
+          "$597"
+        ]
+      ],
+      "note": "Five users. Assume $1,200 annual desktop support and $25 per hosted seat per month."
+    }
+  },
+  "b2b-cold-email-real-world-deliverability-reply-benchmark-2026": {
+    "kind": "bar",
+    "context": "study",
+    "bars": [
+      6.2,
+      1.02
+    ],
+    "zh": {
+      "headline": "两组域名的\n硬退信记录",
+      "rows": [
+        [
+          "未标记组",
+          "48 / 774 · 6.20%"
+        ],
+        [
+          "有标签组",
+          "5 / 489 · 1.02%"
+        ],
+        [
+          "统计单位",
+          "首封联系域名"
+        ]
+      ],
+      "note": "2026 年 11 月 30 日至 12 月 13 日。名单和时段不同，无法推断因果。"
+    },
+    "en": {
+      "headline": "Hard bounces by domain",
+      "rows": [
+        [
+          "Untagged",
+          "48 / 774 · 6.20%"
+        ],
+        [
+          "Tagged",
+          "5 / 489 · 1.02%"
+        ],
+        [
+          "Unit",
+          "First-contact domain"
+        ]
+      ],
+      "note": "30 Nov to 13 Dec 2026. Different lists and dates prevent a causal conclusion."
+    }
+  },
+  "byok-serper-api-setup-for-24-language-buyer-research": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "启用自有密钥\n先查什么？",
+      "rows": [
+        [
+          "账户",
+          "预算、余额和使用权限"
+        ],
+        [
+          "保存时",
+          "可能触发计费测试查询"
+        ],
+        [
+          "检索后",
+          "新增匹配公司与证据"
+        ]
+      ],
+      "note": "先准备一组对照查询，按经营主体去重。"
+    },
+    "en": {
+      "headline": "Before saving a search key",
+      "rows": [
+        [
+          "Account",
+          "Budget and account access"
+        ],
+        [
+          "On save",
+          "A test may use credits"
+        ],
+        [
+          "Review",
+          "New companies and evidence"
+        ]
+      ],
+      "note": "Prepare comparison queries first and count distinct operating companies."
+    }
+  },
+  "seo-geo-auditor-chrome-edge-extension-audit-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "怎样复核\n已发布页面？",
+      "rows": [
+        [
+          "抓取",
+          "公开响应与规范网址"
+        ],
+        [
+          "答案",
+          "原文、证据与日期"
+        ],
+        [
+          "结果",
+          "另查收录、展示与引用"
+        ]
+      ],
+      "note": "留存改动前后的相同页面，按实际安装版本复查。"
+    },
+    "en": {
+      "headline": "Check a published page",
+      "rows": [
+        [
+          "Access",
+          "Status and canonical URL"
+        ],
+        [
+          "Answer",
+          "Claim, support and date"
+        ],
+        [
+          "Outcome",
+          "Indexing and citations"
+        ]
+      ],
+      "note": "Keep both page versions and record which extension build you tested."
+    }
+  },
+  "gdpr-compliant-b2b-buyer-research-europe-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "一条公开线索\n三次核对",
+      "rows": [
+        [
+          "来源",
+          "用途与必要字段"
+        ],
+        [
+          "联系",
+          "适用地区、渠道与依据"
+        ],
+        [
+          "反对",
+          "停止有关推广并记录"
+        ]
+      ],
+      "note": "区分研究、回复询价与后续推广，按当地要求复核。"
+    },
+    "en": {
+      "headline": "Review a public lead",
+      "rows": [
+        [
+          "Source",
+          "Purpose and necessary fields"
+        ],
+        [
+          "Contact",
+          "Country, channel and basis"
+        ],
+        [
+          "Objection",
+          "Stop marketing and record it"
+        ]
+      ],
+      "note": "Review research, replies and later marketing separately under local rules."
+    }
+  },
+  "local-sqlite-crm-backup-migration-team-sync-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "恢复演练\n要查哪些文件？",
+      "rows": [
+        [
+          "原始询价",
+          "公司、会话和附件"
+        ],
+        [
+          "报价版本",
+          "原版和改价版"
+        ],
+        [
+          "刀模图",
+          "打开并核对版本"
+        ]
+      ],
+      "note": "在独立目录试恢复。看见客户名称只完成了第一步。"
+    },
+    "en": {
+      "headline": "Test a restored project",
+      "rows": [
+        [
+          "Inquiry",
+          "Company, thread and file"
+        ],
+        [
+          "Quotes",
+          "Original and revised quotes"
+        ],
+        [
+          "Dieline",
+          "Open the correct drawing"
+        ]
+      ],
+      "note": "Restore to an isolated folder. A customer name alone cannot prove recovery."
+    }
+  },
+  "verify-buyernova-local-first-privacy-network-audit": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "本机记录\n还有哪些去向？",
+      "rows": [
+        [
+          "硬盘",
+          "数据库和附件"
+        ],
+        [
+          "同步目录",
+          "备份目标与传输状态"
+        ],
+        [
+          "联网功能",
+          "邮箱、搜索和远程模型"
+        ]
+      ],
+      "note": "短时没有观察到连接，也要列出尚未触发的功能。"
+    },
+    "en": {
+      "headline": "Trace a local record",
+      "rows": [
+        [
+          "Storage",
+          "Database and attachments"
+        ],
+        [
+          "Sync",
+          "Destination and sync status"
+        ],
+        [
+          "Network",
+          "Mail, search and remote AI"
+        ]
+      ],
+      "note": "Record untested features even if the observation captured no traffic."
+    }
+  },
+  "secondary-sending-domain-setup-b2b-export-outreach-guide": {
+    "kind": "file",
+    "context": "check",
+    "zh": {
+      "headline": "切换发件域\n先核对什么？",
+      "rows": [
+        [
+          "负责人",
+          "品牌和业务用途"
+        ],
+        [
+          "原有邮件",
+          "订单、回复和退订"
+        ],
+        [
+          "回退",
+          "原始记录和验证结果"
+        ]
+      ],
+      "note": "维护每条业务邮件的归属和回复入口，单独验证新配置。"
+    },
+    "en": {
+      "headline": "Before changing a mail domain",
+      "rows": [
+        [
+          "Owner",
+          "Brand and purpose"
+        ],
+        [
+          "Existing mail",
+          "Orders, replies and opt-outs"
+        ],
+        [
+          "Rollback",
+          "Original records and tests"
+        ]
+      ],
+      "note": "Preserve reply ownership on each mail stream and verify new settings separately."
+    }
+  }
+}

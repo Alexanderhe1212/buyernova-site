@@ -1,0 +1,5 @@
+label,messages,accounts,share_of_messages_pct
+intent_label,20,9,55.6
+automated_reply,7,7,19.4
+decline_or_opt_out,7,6,19.4
+support_bot,2,2,5.6

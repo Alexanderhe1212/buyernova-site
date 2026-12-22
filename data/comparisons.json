@@ -1,0 +1,738 @@
+[
+  {
+    "published": "2026-12-13",
+    "slug": "/alternatives/apollo",
+    "comp_name": "Apollo.io",
+    "comp_url": "https://www.apollo.io/pricing",
+    "title_en": "Apollo.io Alternative for Europe & Export CRM | {bname}",
+    "title_zh": "Apollo.io 替代方案：欧洲外贸与本地优先 CRM 对比 | {bname}",
+    "crumb_en": "Apollo.io Alternative",
+    "crumb_zh": "Apollo.io 替代方案",
+    "h1_en": "Apollo.io Alternative for European B2B Prospecting &amp; Local Export CRM",
+    "h1_zh": "Apollo.io 替代方案：面向欧洲小语种外贸与本地优先 CRM 的客观对比",
+    "sources": [
+      "https://knowledge.apollo.io/hc/en-us/articles/48632642150285-Estimate-Your-Apollo-Costs-with-the-Pricing-Calculator",
+      "https://knowledge.apollo.io/hc/en-us/articles/4738396786701-Request-Contact-Data-in-Apollo"
+    ],
+    "related": [
+      "/alternatives/hunter",
+      "/alternatives/snov",
+      "/docs/best-apollo-io-alternatives-for-export-factories-local-crm",
+      "/solutions/europe-b2b-importer-discovery"
+    ],
+    "copy": {
+      "desc": [
+        "用相同的欧洲目标公司比较 Apollo 与 BuyerNova，区分团队席位、共享积分、官网证据和真正可采购的渠道。以德国分销商为例，核对两种检索结果的重叠。",
+        "Test Apollo and BuyerNova against the same European accounts. Compare seat costs, pooled credits, source coverage and supplier access."
+      ],
+      "intro": [
+        "如果销售已经按职位和地区分工，先用 Apollo 核对指定账户的联系人覆盖。若客户是当地小型进口商，先用 BuyerNova 读当地语言的产品目录与代理说明。两种结果都要回到公司核对岗位。",
+        "If reps own named accounts and territories, test Apollo for coverage of specific roles. For smaller importers, try BuyerNova on local catalogs and distributor pages. Verify each role with the company."
+      ],
+      "unit": [
+        "按席位、预计用量、附加服务与账期取得估价。",
+        "Request an estimate for seats, usage, add-ons and billing cycle."
+      ],
+      "cost": [
+        "官网计算器按配置估算，最终金额以结账为准。",
+        "The calculator estimates your configuration. Confirm the final price at checkout."
+      ],
+      "ceiling": [
+        "按账期分配团队共享积分。查清多人共用时谁能消耗额度、重复查询如何计费。",
+        "Credits are pooled across the team for the billing cycle. Check allocation controls and the cost of a repeat request."
+      ],
+      "example": [
+        "一家五金厂希望在德国找区域代理。先挑 20 家有明确网站的分销商，各做一次职位搜索和德语目录核查。假设前者找到 11 家相关岗位，后者找到 9 家供应商登记入口，其中重叠 4 家。",
+        "A hardware maker shortlists 20 German distributors. Run a role search and a German catalog review. Suppose 11 accounts have a relevant role and nine have a supplier portal. Four appear in both sets."
+      ],
+      "figure": [
+        "11 + 9 − 4 = 16 家值得复核，剩余 4 家待查。分别记录哪家有岗位、入口或两者。",
+        "11 + 9 − 4 = 16 accounts to review, with four open. Label each result as role, route or both."
+      ],
+      "sample": [
+        "用同一批公司比较职位搜索和当地目录",
+        "Compare role search and local catalogs on one list"
+      ],
+      "decision": [
+        "手上已有目标名单",
+        "Named accounts",
+        "按地区与职位找候选人，抽查任职公司与时间。",
+        "Find roles by territory. Check employer and date.",
+        "逐一核对官网代理地区、产品线和供应商入口。",
+        "Check each company’s territories, product lines and supplier routes."
+      ],
+      "hold": [
+        "线索交接",
+        "Handover",
+        "先演练共享名单的负责人变更与导出。",
+        "Test changes in record ownership and exports.",
+        "把德语目录的原文及查验时间写到公司档案，另存询价原件。",
+        "Log the catalog wording and date. Retain original RFQs separately."
+      ],
+      "move": [
+        "备份有权导出的公司、负责人和停发清单。保留原有联系人来源，不把团队积分余额当作可导出资产。",
+        "Back up permitted company, owner and suppression exports. Preserve each source. Track unused credits separately."
+      ],
+      "verify": [
+        "选一家既有总部又有地方分公司的企业，核实采购权是否落在同一实体。按地区核查联系规则。",
+        "Choose a company with regional branches. Verify which entity buys, then review the contact rules for that market."
+      ],
+      "q1": [
+        "联系人数能直接换算成公司覆盖率吗？",
+        "多名联系人可能属于同一家公司。先按公司去重，确认每家公司至少有一名符合岗位要求的联系人，再除以同批目标公司数。",
+        "Can I use the number of contacts to measure company coverage?",
+        "Several contacts can work for the same company. Count distinct companies with at least one confirmed relevant role, then divide by all companies in the sample."
+      ],
+      "q2": [
+        "三个人能直接用一个席位的价格乘三吗？",
+        "先确认方案、计费周期、共享额度和附加项，再用三人配置取得正式金额。",
+        "Can a three-person team multiply one seat price by three?",
+        "Check the tier, billing cycle, pooled usage and add-ons. Request a price for the actual configuration."
+      ]
+    },
+    "fact": "BN-F-0238"
+  },
+  {
+    "published": "2026-12-13",
+    "slug": "/alternatives/hunter",
+    "comp_name": "Hunter.io",
+    "comp_url": "https://hunter.io/pricing",
+    "title_en": "Hunter.io Alternative: Local CRM & Own SMTP | {bname}",
+    "title_zh": "Hunter.io 替代方案：本地外贸 CRM 与自有邮箱对比 | {bname}",
+    "crumb_en": "Hunter.io Alternative",
+    "crumb_zh": "Hunter.io 替代方案",
+    "h1_en": "Hunter.io Alternative: Local-First Export CRM &amp; Own-SMTP Workflow",
+    "h1_zh": "Hunter.io 替代方案：本地优先外贸 CRM 与自有企业邮工作流对比",
+    "sources": [
+      "https://help.hunter.io/en/articles/1935055-how-many-credits-are-used-to-verify-an-email",
+      "https://help.hunter.io/en/articles/15899247-email-verification-faqs"
+    ],
+    "related": [
+      "/alternatives/apollo",
+      "/alternatives/snov",
+      "/docs/hunter-io-vs-snov-io-vs-buyernova-b2b-buyer-research-comparison",
+      "/tools/domain-health-checker"
+    ],
+    "copy": {
+      "desc": [
+        "用 100 个地址的例子换算 Hunter 验证积分，比较 BuyerNova 的域名研究、地址检查和询价交接。区分有效、无效、全收域和未知地址的计费方式。",
+        "Calculate the cost of 100 email checks under Hunter’s two credit systems. Compare domain research and RFQ handoffs in BuyerNova."
+      ],
+      "intro": [
+        "已有目标域名、需要批量找邮箱或验证地址时，先核算 Hunter 的可计费结果。若还需要核实工厂是否供应某类产品、谁能引荐采购并跟踪询价，先试一遍 BuyerNova 的公司档案流程。",
+        "For a list of known domains, estimate the billable results of Hunter searches or verification. If you also need product research, supplier access and RFQ history, test the company record workflow in BuyerNova."
+      ],
+      "unit": [
+        "统一积分方案每个计费的验证结果用 0.5 积分。",
+        "A billable verification uses 0.5 credit under the unified system."
+      ],
+      "cost": [
+        "Data Platform 和部分旧方案每次使用 1 个独立验证积分。",
+        "Data Platform and some legacy plans use one separate verification credit per billable result."
+      ],
+      "ceiling": [
+        "有效、无效和全收域结果计费。未知或一次性邮箱结果不消耗该项积分。",
+        "Valid, invalid and accept-all outcomes are billable. Unknown and disposable outcomes do not use verification credits."
+      ],
+      "example": [
+        "假设有 100 个首次核验的不同地址，其中 60 个有效、10 个无效、10 个全收域、15 个未知、5 个一次性邮箱。先算 60 + 10 + 10 = 80 个计费结果。",
+        "Suppose 100 distinct first checks give 60 valid addresses, 10 invalid, 10 accept-all, 15 unknown and five disposable. That gives 60 + 10 + 10 = 80 billable outcomes."
+      ],
+      "figure": [
+        "80 × 0.5 = 40 个统一积分，或 80 个独立验证积分。10 个全收域结果仍需复核具体邮箱。",
+        "80 × 0.5 = 40 unified credits, or 80 separate verification credits. The 10 accept-all results still need individual checks."
+      ],
+      "sample": [
+        "核验结果、额度和采购角色分开记",
+        "Track outcomes, credits and buyer roles separately"
+      ],
+      "decision": [
+        "只有公司域名",
+        "Known domain",
+        "检查域名查询能否返回可回查的来源和时间。",
+        "Check whether Domain Search provides usable sources and dates.",
+        "按产品线复核分销、品牌和供应商申请页面。",
+        "Review distribution, brand and supplier pages for the product line."
+      ],
+      "hold": [
+        "已有收件地址",
+        "Existing addresses",
+        "按验证状态和实际扣费导出一份复核表。",
+        "Export statuses and actual credit charges for review.",
+        "在公司档案补充地址用途、授权联系依据和待问规格。",
+        "Record the channel’s purpose, contact basis and missing specifications."
+      ],
+      "move": [
+        "导出获准使用的域名、原始来源网址、验证结果和日期。保留全收域、未知和停发状态。",
+        "Export permitted domains, original URLs, verification status and date. Keep accept-all, unknown and suppressed records distinct."
+      ],
+      "verify": [
+        "用同一公司的采购入口和客服地址各做一条模拟记录。技术状态相同也应保留不同的用途与下一步。",
+        "Use fictional records for procurement and customer support at one company. Even with the same technical result, keep different purposes and next steps."
+      ],
+      "q1": [
+        "验证通过的客服邮箱能算采购联系人吗？",
+        "不能。需要岗位证据或明确引荐。若官网指定供应商登记入口，请走指定渠道。",
+        "Does a valid service mailbox count as a buyer contact?",
+        "No. Look for role evidence or a referral. Use a designated supplier portal if one is provided."
+      ],
+      "q2": [
+        "全收域为什么计费后仍然待核？",
+        "计费按服务商输出的结果计算。全收域会接受多个地址的探测，无法据此确认特定邮箱属于某个人。",
+        "Why review a billed accept-all result?",
+        "The billing unit is the result. A domain that accepts probes for many addresses cannot establish who owns a specific mailbox."
+      ]
+    },
+    "fact": "BN-F-0239"
+  },
+  {
+    "published": "2026-12-13",
+    "slug": "/alternatives/snov",
+    "comp_name": "Snov.io",
+    "comp_url": "https://snov.io/pricing",
+    "title_en": "Snov.io Alternative: Local SQLite Desktop CRM | {bname}",
+    "title_zh": "Snov.io 替代方案：本地 SQLite 桌面 CRM 对比 | {bname}",
+    "crumb_en": "Snov.io Alternative",
+    "crumb_zh": "Snov.io 替代方案",
+    "h1_en": "Snov.io Alternative: Local-First SQLite Desktop CRM vs Cloud Drip Suites",
+    "h1_zh": "Snov.io 替代方案：本地 SQLite 桌面外贸 CRM vs 云端滴灌套件",
+    "sources": [
+      "https://snov.io/knowledgebase/quotas-overview/"
+    ],
+    "related": [
+      "/alternatives/hunter",
+      "/alternatives/apollo",
+      "/docs/hunter-io-vs-snov-io-vs-buyernova-b2b-buyer-research-comparison",
+      "/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule"
+    ],
+    "copy": {
+      "desc": [
+        "比较 Snov.io 的搜索积分、收件人数和 BuyerNova 的本机跟进。用同一批地址试算两类额度与交接风险。查看同一周期内追加跟进如何影响用量。",
+        "Compare Snov.io search credits and recipient counts with BuyerNova. See how repeat emails affect the totals in a sample billing cycle."
+      ],
+      "intro": [
+        "有多个发件箱、需要共享活动的团队，先验证 Snov.io 的收件人数和活动暂停规则。若主要工作是查证官网产品、整理邮件并管理样品版本，可用 BuyerNova 做一笔从研究到交接的模拟。",
+        "For a shared campaign across mailboxes, test Snov.io recipient counting and pause rules. For catalog evidence, mail history and samples, take one simulated project from research to handover in BuyerNova."
+      ],
+      "unit": [
+        "搜索与验证共用积分。收件人数另计。",
+        "Searching and verifying draw on credits. Recipients have their own allowance."
+      ],
+      "cost": [
+        "Pro S 列示每月 5,000 个积分与 25,000 个收件人。用量大的一项先达到上限。",
+        "Pro S lists 5,000 credits and 25,000 recipients per month. Either allowance can be the limiting one."
+      ],
+      "ceiling": [
+        "邮件活动在首次联系某人时计一个收件人。同一额度周期内跟进该人不另计收件人。",
+        "The first email to a lead consumes one recipient. Further emails to that lead in the same allowance period use no additional recipient units."
+      ],
+      "example": [
+        "假设检查 120 个地址，每个核验消耗 1 个积分，另有 30 人首次收到合规的邮件。随后在同一计费周期内给其中 8 人各跟进一次。",
+        "Suppose 120 individual checks consume one credit each. A permitted email campaign first contacts 30 people and follows up once with eight of those people in the same allowance period."
+      ],
+      "figure": [
+        "记录 120 个验证积分、30 个收件人和 38 次发送。任何一项都不能代替送达或回复量。",
+        "Record 120 verification credits, 30 recipients and 38 sends. Confirm delivery and replies separately."
+      ],
+      "sample": [
+        "把三种计数拆开",
+        "Separate the three counters"
+      ],
+      "decision": [
+        "多人协作",
+        "Shared campaigns",
+        "试验一人暂停活动后，其他同事能否立即识别。",
+        "Check how quickly a colleague sees a paused campaign.",
+        "按公司指定负责人，单独核查其他工作区的历史与停发记录。",
+        "Assign company ownership. Review history and holds in other workspaces."
+      ],
+      "hold": [
+        "回复分流",
+        "Reply handling",
+        "分别观察退订、外出通知和真人询价如何影响活动。",
+        "Test objections, absence notices and buyer questions separately.",
+        "对照原始邮件核实状态，只有真人提出规格和数量后才补充询价。",
+        "Check the original thread. Enter RFQ details only when the buyer supplies them."
+      ],
+      "move": [
+        "先暂停计划迁移的序列，导出活动、停发与未决发送结果。保存最后一次同步时间。",
+        "Pause the sequences selected for migration. Export campaign states, suppressions and unresolved outcomes. Note the last sync time."
+      ],
+      "verify": [
+        "在副本里检查退订仍会阻止联系，未知结果没有自动重试，回复不被重复计数。",
+        "In a copy, verify opt-outs still block contact, unresolved sends do not retry and replies are counted once."
+      ],
+      "q1": [
+        "有收件人额度，为什么还要看积分？",
+        "收件人数控制可首次触达的人数，找邮箱和验证地址使用单独的积分池。",
+        "Why can I have recipients left but need credits?",
+        "The recipient allowance covers first contacts. Finding and verifying addresses draws on another balance."
+      ],
+      "q2": [
+        "迁移后能直接接着跑以前的序列吗？",
+        "先对照原会话、原发件箱、暂停和退订记录。已发结果未知时保留待核。",
+        "Should previous sequences restart after migration?",
+        "Reconcile threads, mailboxes, holds and opt-outs first. Keep uncertain sends on hold."
+      ]
+    },
+    "fact": "BN-F-0240"
+  },
+  {
+    "published": "2026-12-13",
+    "slug": "/alternatives/lusha",
+    "comp_name": "Lusha",
+    "comp_url": "https://www.lusha.com/pricing/",
+    "title_en": "Lusha Alternative: Local SQLite Export CRM | {bname}",
+    "title_zh": "Lusha 替代方案：本地 SQLite 桌面外贸 CRM 对比 | {bname}",
+    "crumb_en": "Lusha Alternative",
+    "crumb_zh": "Lusha 替代方案",
+    "h1_en": "Lusha Alternative: Local-First Export CRM vs Credit-Based Contact Reveals",
+    "h1_zh": "Lusha 替代方案：本地 SQLite 桌面外贸 CRM vs 云端积分查号套件",
+    "sources": [],
+    "related": [
+      "/alternatives/apollo",
+      "/alternatives/zoominfo",
+      "/docs/best-lusha-alternatives-for-small-export-sales-teams-2026",
+      "/docs/filter-generic-role-inboxes-find-b2b-decision-makers-guide"
+    ],
+    "copy": {
+      "desc": [
+        "比较 Lusha 邮箱与电话积分、岗位证据和 BuyerNova 的官网研究。用一批经销商示例算清实际成本。分开核算邮箱和电话，复核对方是否接受新供应商。",
+        "Compare Lusha contact credits with supplier research in BuyerNova. Calculate the cost of revealing emails and phone numbers for a distributor list."
+      ],
+      "intro": [
+        "已知目标公司和岗位，只缺有权使用的联系方式时，先按 Lusha 的查邮与查号成本试算。若尚未确认对方销售哪类产品、是否接受新供应商，先查看官网渠道更有帮助。",
+        "When the company and role are already known, estimate Lusha email and phone credits for the contacts you may use. If the product range or supplier policy is unclear, check the company’s site first."
+      ],
+      "unit": [
+        "显示一个已验证邮箱用 1 积分，显示一个电话号码用 5 积分。",
+        "Revealing a verified email costs one credit and a phone number costs five."
+      ],
+      "cost": [
+        "Starter 月付标价 $49.90，方案列示每月 400 积分。年付另有报价。",
+        "Starter lists $49.90 billed monthly and 400 credits per month. Check annual pricing separately."
+      ],
+      "ceiling": [
+        "同一家公司下的不同联系人要分别核算。若只需登记入口，可以先查公司网站。",
+        "Budget for distinct contacts separately. For a supplier application, look at the company site first."
+      ],
+      "example": [
+        "一个经销商名单中，团队经审核需要显示 12 个邮箱和 3 个电话。假设全部成功计费，不含零收费重查或其他操作。",
+        "A team reviewing distributors needs 12 email reveals and three phone reveals. Assume each is billable once and there are no other actions."
+      ],
+      "figure": [
+        "12 × 1 + 3 × 5 = 27 积分。若其中一个公司只接受门户提交，应单列门户，停止补查该公司电话。",
+        "12 × 1 + 3 × 5 = 27 credits. If a company requests portal submissions only, record that route and skip further phone research."
+      ],
+      "sample": [
+        "按渠道核算消耗",
+        "Budget by channel"
+      ],
+      "decision": [
+        "已知岗位",
+        "Named roles",
+        "先核对在职信息，再按允许的联系方式消耗相应积分。",
+        "Verify employment, then budget for the permitted channel.",
+        "查找供应商项目负责人、公开采购通知或登记流程。",
+        "Look for supplier program owners, tenders or registration steps."
+      ],
+      "hold": [
+        "团队归属",
+        "Team ownership",
+        "测试同一公司重复查询的费用和团队用量视图。",
+        "Check repeat charges and shared usage reporting.",
+        "将登记网址、适用范围、日期和负责人连到同一档案。",
+        "Record scope, source URL, review date and owner together."
+      ],
+      "move": [
+        "将允许导出的字段按公司、联系人、来源和用途拆分，区分总机、直线与售后电话。",
+        "Separate permitted exports by company, person, source and purpose. Distinguish main lines, direct lines and service numbers."
+      ],
+      "verify": [
+        "用有同名联系人的两家公司试导入，确认号码、归属和停发记录不串到另一家公司。",
+        "Test two fictional companies with namesakes. Check that numbers, ownership and objections remain with the correct company."
+      ],
+      "q1": [
+        "查到直拨电话代表能联系对方吗？",
+        "号码可见只说明取得了一个字段。仍需确认接收方用途、当地规则和已有拒接记录。",
+        "Does a direct number establish permission to call?",
+        "No. Check intended use, local requirements and prior objections."
+      ],
+      "q2": [
+        "怎样比较每家公司的有效成本？",
+        "把同一周期实际费用除以满足预设标准的去重公司数。没有合格公司时分母为零，暂不计算。",
+        "How do I compare cost per usable account?",
+        "Divide actual cost by distinct accounts meeting a preset test in the same period. Leave it undefined if none qualify."
+      ]
+    },
+    "fact": "BN-F-0241"
+  },
+  {
+    "published": "2026-12-14",
+    "slug": "/alternatives/zoominfo",
+    "comp_name": "ZoomInfo",
+    "comp_url": "https://www.zoominfo.com/pricing",
+    "crumb_en": "ZoomInfo Alternative",
+    "crumb_zh": "ZoomInfo 替代方案",
+    "title_en": "ZoomInfo Alternative for Export Factories | {bname}",
+    "title_zh": "ZoomInfo 替代方案：中小外贸工厂本地 SQLite CRM | {bname}",
+    "h1_en": "ZoomInfo Alternative for Small Export Factories (Local SQLite CRM)",
+    "h1_zh": "ZoomInfo 替代方案：面向中小外贸工厂的本地优先 SQLite CRM",
+    "sources": [],
+    "related": [
+      "/alternatives/apollo",
+      "/alternatives/lusha",
+      "/docs/apollo-vs-zoominfo-vs-buyernova-for-small-export-teams-2026",
+      "/docs/b2b-export-ideal-customer-profile"
+    ],
+    "copy": {
+      "desc": [
+        "从公开起价到可用的企业报价，按覆盖范围、合同配置和实际交接比较 ZoomInfo 与 BuyerNova。把需要的席位、数据接入和培训放在同一份预算里。",
+        "Compare ZoomInfo starting prices with a budget that includes seats, training and data access. Evaluate BuyerNova for a small export team."
+      ],
+      "intro": [
+        "若销售和运营共同维护企业客户库，需要批量补充字段和团队协作，先索取 ZoomInfo 的同口径报价。若业务围绕少量工厂项目和复杂规格，先在 BuyerNova 演练从查证产品到报价归档。",
+        "For shared enterprise data and enrichment, request a ZoomInfo quote for the actual team. For a smaller number of specification-heavy factory projects, test a research-to-quote workflow in BuyerNova."
+      ],
+      "unit": [
+        "按方案取得年约报价，另查用户数、数据范围和用量。",
+        "Price the annual package together with users, data scope and usage."
+      ],
+      "cost": [
+        "定价页列示 Starter 每年 $3,000 起，Pro 每年 $10,000 起。",
+        "The pricing page lists Starter from $3,000 a year and Pro from $10,000 a year."
+      ],
+      "ceiling": [
+        "起价用于初筛预算。具体席位、补充字段、导出、工作流和支持需要书面确认。",
+        "Use starting prices for screening. Confirm seat counts, enrichment, exports, workflows and support in writing."
+      ],
+      "example": [
+        "假设核定年度预算 $4,000。Starter 公开起价与预算相差 $1,000。接下来逐项询价，加入数据接入、所需席位和培训，核对能否覆盖目标国家。",
+        "Assume an annual budget of $4,000. The gap above the public Starter floor is $1,000. Price data access, required seats and training, then test the countries you actually sell into."
+      ],
+      "figure": [
+        "$4,000 − $3,000 = $1,000 的账面余量。未拿到完整报价前，预算能否覆盖仍待确认。",
+        "$4,000 − $3,000 = $1,000 of provisional headroom. A full quote is still needed to confirm affordability."
+      ],
+      "sample": [
+        "从预算边界走到正式报价",
+        "From a budget threshold to a written quote"
+      ],
+      "decision": [
+        "大客户覆盖",
+        "Enterprise coverage",
+        "选一批集团公司，核对总部、子公司和买方部门之间的关系。",
+        "Test parent companies, subsidiaries and buying teams on a fixed sample.",
+        "按工厂或品牌官网核实地区进口商、代理体系和当前产品。",
+        "Review importer territories, distribution and current products."
+      ],
+      "hold": [
+        "项目深度",
+        "Project detail",
+        "检查补充字段写回前后的权限、覆盖冲突和恢复能力。",
+        "Test permissions, conflicting field updates and rollback.",
+        "核对图纸编号、样品版本、运费依据和已发的报价原件。",
+        "Track drawings, sample revisions, freight evidence and sent quotes."
+      ],
+      "move": [
+        "按合同确认哪些字段可以继续保留及什么时间需要清除，另存公司自有的询价和往来证据。",
+        "Check contractual retention rights and expiry for each field. Preserve your own RFQs and correspondence separately."
+      ],
+      "verify": [
+        "抽取公司更名和代理变更各一例，核对相同域名下的签约主体、收款方和项目负责人。",
+        "Test a renamed company and a changed distributor. Verify contracting entity, payee and owner even if the domain stays the same."
+      ],
+      "q1": [
+        "官网起价能直接除以五得到人均费用吗？",
+        "先确认合同允许五人使用。应使用覆盖这五人的实际年费，分摊口径统一后再比较。",
+        "Can I divide the starting price by five?",
+        "First confirm that the quote covers five people. Divide the actual annual charge for that configuration."
+      ],
+      "q2": [
+        "出现意向信号就可以建正式询价了吗？",
+        "先核实信号与本公司的关联。正式询价另需买家提出项目、规格、数量或其他明确要求。",
+        "Does an intent signal count as an RFQ?",
+        "Check the account behind the signal. An RFQ requires an actual buyer request with project, quantity or other requirements."
+      ]
+    },
+    "fact": "BN-F-0242"
+  },
+  {
+    "published": "2026-12-14",
+    "slug": "/alternatives/instantly",
+    "comp_name": "Instantly.ai",
+    "comp_url": "https://instantly.ai/pricing",
+    "crumb_en": "Instantly.ai Alternative",
+    "crumb_zh": "Instantly.ai 替代方案",
+    "title_en": "Instantly.ai Alternative for Export Outreach | {bname}",
+    "title_zh": "Instantly.ai 替代方案：企业邮箱外贸 CRM | {bname}",
+    "h1_en": "Instantly.ai Alternative for Export Outreach (Direct Corporate Mailbox CRM)",
+    "h1_zh": "Instantly.ai 替代方案：自有企业邮直连与本地优先外贸 CRM",
+    "sources": [
+      "https://help.instantly.ai/en/articles/7918680-uploaded-contacts-limits",
+      "https://help.instantly.ai/en/articles/10273259-instantly-plans-overview"
+    ],
+    "related": [
+      "/alternatives/smartlead",
+      "/alternatives/lemlist",
+      "/docs/local-desktop-outreach-vs-cloud-email-blasters",
+      "/tools/ramp-up-calculator"
+    ],
+    "copy": {
+      "desc": [
+        "区分 Instantly 的上传联系人总上限、月发送量和积分，再按团队实际邮箱流程比较 BuyerNova。用一批新名单试算剩余容量，检查退订与暂停权限。",
+        "Separate Instantly uploaded contacts, monthly sends and credits. Compare them against your mailbox workflow in BuyerNova."
+      ],
+      "intro": [
+        "如果同事共同管理云端活动，先确认 Instantly 能同时容纳多少联系人、谁处理退订、谁能暂停。偏好按公司核对资料和手工交接的团队，可以先用 BuyerNova 跟一笔新品打样询价。",
+        "For shared campaigns, check Instantly contact capacity, who handles opt-outs and who can stop a sequence. For company research and hands-on handovers, try tracking a new sample request in BuyerNova."
+      ],
+      "unit": [
+        "联系人容量、每月可发邮件数量和积分是三个维度。",
+        "Uploaded contacts, monthly sending allowance and credits are separate limits."
+      ],
+      "cost": [
+        "Outbound Growth 月付 $47，上传上限 1,000 个联系人。",
+        "Outbound Growth lists $47 per month with a cap of 1,000 uploaded contacts."
+      ],
+      "ceiling": [
+        "上传容量不按月自动清零。另看后台的当前占用量和计费模块。",
+        "Uploaded capacity does not renew every month. Check the current usage screen and active modules."
+      ],
+      "example": [
+        "假设后台显示 1,000 个名额已有 780 个在用。下一批拟加入 300 个去重后的联系人。即使当月只发送过少量邮件，仍然要先检查上传容量。",
+        "Suppose the dashboard shows 780 of 1,000 contact slots in use. A proposed import contains 300 new, distinct contacts. Even with very few sends this month, check upload capacity first."
+      ],
+      "figure": [
+        "1,000 − 780 = 220 个可用名额，距离整批导入还差 80 个。保留停发与历史记录，先缩小样本。",
+        "1,000 − 780 = 220 slots left, 80 short of the proposed batch. Keep history and suppression records and test a smaller sample."
+      ],
+      "sample": [
+        "先算当前剩余席量",
+        "Calculate available contact capacity"
+      ],
+      "decision": [
+        "活动分工",
+        "Campaign owners",
+        "用暂停中的活动测试谁能配置邮箱、修改序列和处理退订。",
+        "Use a paused campaign to test who can edit sequences, connect mailboxes and handle opt-outs.",
+        "为每家公司指定一名负责人，确认联系人用途和发件身份。",
+        "Assign one owner per company. Check the contact route and sender identity."
+      ],
+      "hold": [
+        "发送结果",
+        "Message outcomes",
+        "确认已排队、服务商接收、退回和回复能否分别导出。",
+        "Check exports for queued, accepted, bounced and replied states.",
+        "逐条核对发件原件和回执。发送结果未知时保留待核。",
+        "Reconcile sent messages and receipts. Hold uncertain outcomes."
+      ],
+      "move": [
+        "按活动与发件箱导出有权保留的记录。单列还在队列里的任务、已退订、硬退信和待确认状态。",
+        "Export permitted records by campaign and sender. Separate pending work, opt-outs, hard bounces and unknown results."
+      ],
+      "verify": [
+        "用两个邮箱下同一家公司的模拟记录验证去重。切换前确保原序列不会继续处理这家公司。",
+        "Use one simulated company under two mailboxes to test deduplication. Verify the earlier sequence will not continue after cutover."
+      ],
+      "q1": [
+        "Growth 的联系人上传额度会每月重置吗？",
+        "先查看已用容量和剩余空间。联系人容量限制同时保存的联系人，月度发信量另计。",
+        "Does Growth reset contact capacity each month?",
+        "Check how many contact slots are already occupied. Capacity limits the contacts you can hold at once. Monthly email volume is a separate allowance."
+      ],
+      "q2": [
+        "服务商已接收，能算有效送达吗？",
+        "只能记录接收回执。另查退信、实际回复和买家询问，无法确认入箱时保留未知。",
+        "Does provider acceptance prove delivery?",
+        "Record the receipt separately. Check bounces, replies and buyer requests. Leave inbox placement unknown without evidence."
+      ]
+    },
+    "fact": "BN-F-0243"
+  },
+  {
+    "published": "2026-12-14",
+    "slug": "/alternatives/smartlead",
+    "comp_name": "Smartlead.ai",
+    "comp_url": "https://www.smartlead.ai/pricing",
+    "crumb_en": "Smartlead Alternative",
+    "crumb_zh": "Smartlead 替代方案",
+    "title_en": "Smartlead Alternative: Local-First Safe Ramp | {bname}",
+    "title_zh": "Smartlead 替代方案：本地优先安全养号与外贸 CRM | {bname}",
+    "h1_en": "Smartlead Alternative for Local-First Safe Ramp-Up & Export CRM",
+    "h1_zh": "Smartlead 替代方案：本地优先安全养号与外贸出口 CRM",
+    "sources": [
+      "https://helpcenter.smartlead.ai/en/articles/420-getting-started-with-smartprospect"
+    ],
+    "related": [
+      "/alternatives/instantly",
+      "/alternatives/lemlist",
+      "/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule",
+      "/tools/domain-health-checker"
+    ],
+    "copy": {
+      "desc": [
+        "对照 Smartlead 基础方案和 SmartProspect 附加费，用同一笔预算比较企业邮箱运营与 BuyerNova 本机跟进。逐项计入数据、邮箱和人工复核。",
+        "Separate Smartlead campaign costs from SmartProspect data charges and compare the total with local follow-up in BuyerNova."
+      ],
+      "intro": [
+        "若团队代管多组发件箱，优先验证 Smartlead 的活动权限、共享收件箱和费用明细。若团队只想先确认海外工厂或品牌的供应商入口，再跟进发样和报价，测试 BuyerNova 的本机工作区更直接。",
+        "For several sending teams, verify Smartlead campaign permissions, shared replies and billing. For supplier research, sampling and quotes at one export desk, try the BuyerNova workspace."
+      ],
+      "unit": [
+        "把外联订阅、SmartProspect 数据服务和邮箱成本分开。",
+        "Separate the campaign subscription, SmartProspect service and mailboxes."
+      ],
+      "cost": [
+        "SmartProspect 在 Base、Pro 上列为每月 $59 附加项。Smart 与 Prime 列为已包含。",
+        "SmartProspect is listed as a $59 monthly add-on for Base and Pro. Smart and Prime include it."
+      ],
+      "ceiling": [
+        "Base 与 Pro 对应的每月已验证线索额度分别为 2,000 与 30,000。具体启用情况查账单。",
+        "The listed monthly verified lead allowances are 2,000 on Base and 30,000 on Pro. Check that the service is enabled."
+      ],
+      "example": [
+        "假设团队在 Base 方案上连续 4 个月单独订阅 SmartProspect。按当前展示价格计算这一个附加项，再加入基础订阅、发件箱和人工审阅。",
+        "Assume a Base customer adds SmartProspect for four months. Calculate that item first, then add the campaign subscription, mailboxes and staff time."
+      ],
+      "figure": [
+        "4 × $59 = $236 的附加费用。若合同已经包含这项服务，不要重复加价。",
+        "4 × $59 = $236 for the add-on. Exclude this line when your agreement already includes it."
+      ],
+      "sample": [
+        "查清哪些服务单独收费",
+        "Check which services are billed separately"
+      ],
+      "decision": [
+        "集中看回复",
+        "Shared responses",
+        "按活动抽查一条真实回复、一条退订和一条退信的负责人。",
+        "Check ownership for a reply, an opt-out and a bounce by campaign.",
+        "在本机核对邮箱原件，区分自动通知、实际回复和正式询盘。",
+        "Review original messages. Distinguish automatic notices, replies and RFQs."
+      ],
+      "hold": [
+        "有效线索成本",
+        "Cost per usable record",
+        "从费用和已验证记录追溯到公司去重结果。",
+        "Trace data charges and verified records back to distinct companies.",
+        "把产品匹配、采购入口、采购证据和人工核验时间分别登记。",
+        "Log product fit, buyer access, demand evidence and review time separately."
+      ],
+      "move": [
+        "先列出活动、涉及的团队、账号和仍有效的第三方连接。保存允许导出的拒绝联系与待处理记录。",
+        "List campaigns, teams, accounts and active integrations. Keep permitted exports of objections and unresolved requests."
+      ],
+      "verify": [
+        "在断开发件的测试副本里检查跨账号去重、退订传递及错误账户的拦截。",
+        "Test duplicates, suppression propagation and wrong-account holds in an isolated copy with sending disconnected."
+      ],
+      "q1": [
+        "SmartProspect 的费用包含整套发信平台吗？",
+        "部分方案将 SmartProspect 单独计费。请分别核对数据服务、发信订阅和邮箱账单。",
+        "Does the SmartProspect charge cover the full sending platform?",
+        "SmartProspect carries a separate charge on certain plans. Check data services, campaign subscriptions and mailbox invoices separately."
+      ],
+      "q2": [
+        "已验证线索和适合买家有什么区别？",
+        "验证描述数据状态。是否符合产品、地区、渠道与采购要求，需要单独核对证据。",
+        "Does a verified lead match my market?",
+        "Verification describes a data result. Product fit, territory, access and buying requirements need separate evidence."
+      ]
+    },
+    "fact": "BN-F-0244"
+  },
+  {
+    "published": "2026-12-14",
+    "slug": "/alternatives/lemlist",
+    "comp_name": "Lemlist",
+    "comp_url": "https://www.lemlist.com/pricing",
+    "crumb_en": "Lemlist Alternative",
+    "crumb_zh": "Lemlist 替代方案",
+    "title_en": "Lemlist Alternative for B2B Exporters | {bname}",
+    "title_zh": "Lemlist 替代方案：B2B 制造外贸本地优先 CRM | {bname}",
+    "h1_en": "Lemlist Alternative for B2B Manufacturing Exporters &amp; Europe Buyer Research",
+    "h1_zh": "Lemlist 替代方案：B2B 制造外贸与欧洲买家本地优先 CRM",
+    "sources": [
+      "https://help.lemlist.com/en/articles/6643849-lemlist-plans-how-to-choose-the-right-one",
+      "https://help.lemlist.com/en/articles/4452791-lemlist-plans-and-pricing-overview"
+    ],
+    "related": [
+      "/alternatives/instantly",
+      "/alternatives/smartlead",
+      "/docs/gdpr-compliant-b2b-buyer-research-europe-guide",
+      "/docs/corporate-mailbox-vs-cloud-email-blaster-b2b-export-guide"
+    ],
+    "copy": {
+      "desc": [
+        "区分 lemlist 的发信量套餐与按用户计费的多渠道套餐，对照 BuyerNova 的年度设备授权。以三位同事为例，试算邮件量和多渠道席位的开支。",
+        "Compare lemlist email volume plans, multichannel seats and BuyerNova device licences. Work through an example for a team of three."
+      ],
+      "intro": [
+        "只需要邮件活动时，先按预计月用量核算 lemlist Email。团队还要协调社交渠道或通话时，核对多渠道席位。若主要围绕经销商目录、工厂样品和报价开展工作，给 BuyerNova 留一个相同业务场景的试用任务。",
+        "For email campaigns, start with estimated volume on lemlist Email. For coordinated calls or social outreach, price the required multichannel seats. If distributor catalogs, samples and quotes dominate your day, test the same project in BuyerNova."
+      ],
+      "unit": [
+        "Email 看每月邮件量。Multichannel Expert 看使用人数。",
+        "Email is priced by monthly volume. Multichannel Expert is priced by user."
+      ],
+      "cost": [
+        "按月付，Email 的每月 50,000 封档为 $69。Multichannel Expert 每位每月 $109。",
+        "On monthly billing the 50,000-email tier lists $69 per month. Multichannel Expert lists $109 per user per month."
+      ],
+      "ceiling": [
+        "年度付款的页面折算价分别为每月 $55 与每位每月 $87。旧合同可能不同。",
+        "Displayed annual-plan equivalents are $55 a month and $87 per user a month respectively. Legacy contracts may differ."
+      ],
+      "example": [
+        "假设同事 3 人，只需使用同一档 Email 邮件量。该档标价按量计算。同样 3 人若都需要 Multichannel Expert 席位，按月付单价乘以人数。",
+        "Suppose three colleagues fit within a single Email volume tier. That tier is billed on volume. If all three instead need Multichannel Expert, multiply the monthly seat rate by three."
+      ],
+      "figure": [
+        "月付示例为 Email 每月 $69，或 Multichannel Expert 每月 3 × $109 = $327。两者覆盖的工作不同。",
+        "For monthly billing, Email costs $69 or Multichannel Expert costs 3 × $109 = $327. These plans cover different work."
+      ],
+      "sample": [
+        "先选工作范围，再算人数",
+        "Choose the work first, then count users"
+      ],
+      "decision": [
+        "跨渠道接力",
+        "Channel coordination",
+        "分别确认电话、邮件和社交任务的负责人及停止条件。",
+        "Check owners and stop conditions for calls, email and social tasks.",
+        "把原始会话与样品进度放到同一客户时间线，按现有渠道人工跟进。",
+        "Use the customer timeline for sample milestones and follow the original channel."
+      ],
+      "hold": [
+        "欧洲进口商",
+        "European importers",
+        "检查联系依据、收件人语言和每个渠道的退出方式。",
+        "Review contact basis, language and opt-outs for each channel.",
+        "核实当地产品目录、代理地区、供应商入口和客户原话。",
+        "Review local product catalogs, territories, supplier routes and buyer requests."
+      ],
+      "move": [
+        "将每个渠道的负责人、已完成动作、退出要求与未决任务分开。不要把允许的邮件联系自动扩展到其他渠道。",
+        "Separate owners, completed actions, opt-outs and pending tasks by channel. Permission for email does not extend automatically to other channels."
+      ],
+      "verify": [
+        "用一家提出停止联系的模拟公司测试任务清单和多渠道状态。确认每个相关账号都能看到应当执行的限制。",
+        "Test the task list with a fictional company that objects to contact. Confirm each relevant account can see the applicable hold."
+      ],
+      "q1": [
+        "多人使用 Email 方案要按人收费吗？",
+        "官网当前按发送量列档。先查整个团队需要的档位，再单独加上未包含的服务。",
+        "Is the Email plan billed per person?",
+        "The current page prices Email by volume. Choose the team’s tier and add any separate services."
+      ],
+      "q2": [
+        "能用服务商的月度上限制定每日发送目标吗？",
+        "不能据此推导。结合邮箱规则、买家联系依据、退信和实际处理能力另行判断。",
+        "Should a monthly allowance become a daily send target?",
+        "No. Consider mailbox policies, permission, recent bounces and the capacity to handle replies separately."
+      ]
+    },
+    "fact": "BN-F-0245"
+  }
+]

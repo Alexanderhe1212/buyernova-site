@@ -1,0 +1,3365 @@
+{
+  "sources": {
+    "european-e-justice-business-registers": {
+      "label": [
+        "欧洲司法门户企业登记入口",
+        "European e-Justice business registers"
+      ],
+      "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+    },
+    "eu-data-protection-regulation": {
+      "label": [
+        "欧盟数据保护通用条例",
+        "EU data protection regulation"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"
+    },
+    "france-cnil-email-marketing-guidance": {
+      "label": [
+        "法国 CNIL 电子邮件营销指引",
+        "France CNIL email marketing guidance"
+      ],
+      "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique"
+    },
+    "germany-uwg-contact-restrictions": {
+      "label": [
+        "德国 UWG 联系限制",
+        "Germany UWG contact restrictions"
+      ],
+      "url": "https://www.gesetze-im-internet.de/uwg_2004/__7.html"
+    },
+    "german-company-registers": {
+      "label": [
+        "德国企业登记门户",
+        "German company registers"
+      ],
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml"
+    },
+    "austrian-justice-ministry-company-register": {
+      "label": [
+        "奥地利司法部公司登记查询",
+        "Austrian justice ministry company register"
+      ],
+      "url": "https://www.justiz.gv.at/service/datenbanken/firmenbuch/firmenbuchabfrage.2c9484852308c2a601240b693e1c0860.de.html"
+    },
+    "swiss-federal-office-of-justice-and-zefix": {
+      "label": [
+        "瑞士联邦司法局 Zefix",
+        "Swiss Federal Office of Justice and Zefix"
+      ],
+      "url": "https://www.bj.admin.ch/de/handelsregister-zefix-und-regix"
+    },
+    "germany-ddg-provider-information": {
+      "label": [
+        "德国 DDG 企业信息要求",
+        "Germany DDG provider information"
+      ],
+      "url": "https://www.gesetze-im-internet.de/ddg/__5.html"
+    },
+    "france-company-registration-records": {
+      "label": [
+        "法国企业登记证明指引",
+        "France company registration records"
+      ],
+      "url": "https://entreprendre.service-public.gouv.fr/vosdroits/R60912"
+    },
+    "belgium-cbe-public-search": {
+      "label": [
+        "比利时 CBE 企业公开检索",
+        "Belgium CBE Public Search"
+      ],
+      "url": "https://economie.fgov.be/en/themes/enterprises/crossroads-bank-enterprises/services-everyone/consultation-and-research-data/cbe-public-search"
+    },
+    "netherlands-kvk-business-checks": {
+      "label": [
+        "荷兰 KVK 企业核验",
+        "Netherlands KVK business checks"
+      ],
+      "url": "https://www.kvk.nl/en/check-a-business/"
+    },
+    "netherlands-acm-spam-guidance": {
+      "label": [
+        "荷兰 ACM 反垃圾邮件指引",
+        "Netherlands ACM spam guidance"
+      ],
+      "url": "https://www.acm.nl/nl/verkoop-aan-consumenten/reclame-en-verleiden/spam-voorkomen-uw-reclame"
+    },
+    "uk-companies-house-search": {
+      "label": [
+        "英国 Companies House 检索指引",
+        "UK Companies House search"
+      ],
+      "url": "https://www.gov.uk/guidance/searching-the-companies-house-register"
+    },
+    "uk-ico-business-marketing-guidance": {
+      "label": [
+        "英国 ICO 企业直销指南",
+        "UK ICO business marketing guidance"
+      ],
+      "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/"
+    },
+    "us-ftc-commercial-email-guidance": {
+      "label": [
+        "美国 FTC 商业邮件指南",
+        "US FTC commercial email guidance"
+      ],
+      "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+    },
+    "google-email-sender-guidelines": {
+      "label": [
+        "Google 邮件发件人指南",
+        "Google email sender guidelines"
+      ],
+      "url": "https://support.google.com/a/answer/81126"
+    },
+    "iana-enhanced-mail-status-codes": {
+      "label": [
+        "IANA 邮箱增强状态码",
+        "IANA enhanced mail status codes"
+      ],
+      "url": "https://www.iana.org/assignments/smtp-enhanced-status-codes/smtp-enhanced-status-codes.xhtml"
+    },
+    "uae-business-licence-lookup": {
+      "label": [
+        "阿联酋营业许可查询指引",
+        "UAE business licence lookup"
+      ],
+      "url": "https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities"
+    },
+    "saudi-commercial-registration-inquiry": {
+      "label": [
+        "沙特商务部商业登记查询",
+        "Saudi commercial registration inquiry"
+      ],
+      "url": "https://mc.gov.sa/EN/ESERVICES/pages/ServiceDetails.aspx?sID=91"
+    },
+    "un-global-marketplace-notices": {
+      "label": [
+        "联合国全球市场采购公告",
+        "UN Global Marketplace notices"
+      ],
+      "url": "https://www.ungm.org/Public/Notice"
+    },
+    "japan-nta-corporate-numbers": {
+      "label": [
+        "日本国税厅法人编号公表网站",
+        "Japan NTA corporate numbers"
+      ],
+      "url": "https://www.houjin-bangou.nta.go.jp/en"
+    },
+    "korea-fss-open-dart": {
+      "label": [
+        "韩国金融监督院 Open DART",
+        "Korea FSS Open DART"
+      ],
+      "url": "https://engopendart.fss.or.kr/disclosureinfo/biz/main.do"
+    },
+    "brazil-cnpj-lookup": {
+      "label": [
+        "巴西 CNPJ 企业登记查询",
+        "Brazil CNPJ lookup"
+      ],
+      "url": "https://www.gov.br/pt-br/servicos/consultar-cadastro-nacional-de-pessoas-juridicas"
+    },
+    "mexico-inegi-establishment-directory": {
+      "label": [
+        "墨西哥 INEGI 营业场所目录",
+        "Mexico INEGI establishment directory"
+      ],
+      "url": "https://www.inegi.org.mx/app/mapa/denue"
+    },
+    "eu-procurement-notices-on-ted": {
+      "label": [
+        "欧盟公共采购 TED 概览",
+        "EU procurement notices on TED"
+      ],
+      "url": "https://ted.europa.eu/en/about-ted"
+    },
+    "ted-search-and-browse": {
+      "label": [
+        "TED 检索与浏览",
+        "TED search and browse"
+      ],
+      "url": "https://ted.europa.eu/en/help/search-browse"
+    },
+    "icc-on-fca-and-fob": {
+      "label": [
+        "ICC 对 FCA 与 FOB 的说明",
+        "ICC on FCA and FOB"
+      ],
+      "url": "https://academy.iccwbo.org/incoterms/article/incoterms-2020-fca-or-fob"
+    },
+    "icc-on-cip-and-cif": {
+      "label": [
+        "ICC 对 CIP 与 CIF 的说明",
+        "ICC on CIP and CIF"
+      ],
+      "url": "https://academy.iccwbo.org/incoterms/article/incoterms-2020-cip-or-cif"
+    },
+    "us-fda-registration-and-listing-reminders": {
+      "label": [
+        "美国 FDA 注册与列名说明",
+        "US FDA registration and listing reminders"
+      ],
+      "url": "https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/medical-device-establishment-registration-important-reminders-about-registration-and-listing"
+    },
+    "european-commission-eudamed-overview": {
+      "label": [
+        "欧盟 EUDAMED 概览",
+        "European Commission EUDAMED overview"
+      ],
+      "url": "https://health.ec.europa.eu/medical-devices-eudamed/overview_en"
+    },
+    "buyernova-desktop-release": {
+      "label": [
+        "BuyerNova 桌面发布说明",
+        "BuyerNova desktop release"
+      ],
+      "url": "https://github.com/Alexanderhe1212/buyer-radar-releases/releases/tag/v5.1.0"
+    },
+    "sqlite-online-backup-api": {
+      "label": [
+        "SQLite 在线备份",
+        "SQLite Online Backup API"
+      ],
+      "url": "https://www.sqlite.org/backup.html"
+    },
+    "sqlite-write-ahead-logging": {
+      "label": [
+        "SQLite 预写式日志",
+        "SQLite write-ahead logging"
+      ],
+      "url": "https://sqlite.org/wal.html"
+    },
+    "apple-icloud-drive-settings": {
+      "label": [
+        "Apple 云盘设置",
+        "Apple iCloud Drive settings"
+      ],
+      "url": "https://support.apple.com/guide/icloud/set-up-icloud-drive-mm203b05aec8/icloud"
+    },
+    "microsoft-sync-indicators": {
+      "label": [
+        "Microsoft 同步图标说明",
+        "Microsoft sync indicators"
+      ],
+      "url": "https://support.microsoft.com/en-us/office/what-do-the-onedrive-icons-mean-11143026-8000-44f8-aaa9-67c985aa49b3"
+    },
+    "open-backlink-kit-source-revision": {
+      "label": [
+        "open-backlink-kit 源码版本",
+        "open-backlink-kit source revision"
+      ],
+      "url": "https://github.com/Alexanderhe1212/open-backlink-kit/tree/a7146c7ef9d7ad22986c49ebc410857e92efc111"
+    },
+    "google-search-and-ai-features": {
+      "label": [
+        "Google 搜索中的 AI 功能",
+        "Google Search and AI features"
+      ],
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    "google-search-spam-policies": {
+      "label": [
+        "Google 搜索垃圾内容政策",
+        "Google Search spam policies"
+      ],
+      "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+    },
+    "search-console-queries": {
+      "label": [
+        "Search Console 报表查询",
+        "Search Console queries"
+      ],
+      "url": "https://developers.google.com/webmaster-tools/v1/searchanalytics/query"
+    },
+    "google-ai-search-reporting-scope": {
+      "label": [
+        "Google 生成式搜索报表范围",
+        "Google AI search reporting scope"
+      ],
+      "url": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms"
+    }
+  },
+  "routes": [
+    {
+      "slug": "europe-b2b-importer-discovery",
+      "group": "market",
+      "docs": [
+        "minor-language-b2b-buyer-discovery",
+        "gdpr-compliant-b2b-buyer-research-europe-guide"
+      ],
+      "refs": [
+        "european-e-justice-business-registers",
+        "eu-data-protection-regulation",
+        "france-cnil-email-marketing-guidance",
+        "germany-uwg-contact-restrictions"
+      ],
+      "correct": 1,
+      "title": [
+        "欧洲小语种外贸客户开发：本土进口商与批发商研究 | BuyerNova",
+        "Europe B2B Importer Discovery: Native Search | BuyerNova"
+      ],
+      "heading": [
+        "欧洲小语种外贸客户开发：直连本土进口商与区域批发商",
+        "Europe B2B Importer Discovery in Native Languages"
+      ],
+      "ids": [
+        "eu-keyword-table",
+        "workflow",
+        "fit-check",
+        "start-now",
+        "faq"
+      ],
+      "marker": [
+        "BN-F-0221",
+        "BN-F-0228",
+        "BN-F-0249"
+      ],
+      "short": [
+        "欧洲进口商",
+        "European importers"
+      ],
+      "meta": [
+        "用当地语言检索欧洲进口商和区域批发商。通过企业登记、网站条款、产品目录和供应商申请入口核对公司主体，区分进口、转售和包装决策权，再决定是否转入跟进。",
+        "Research European importers in local languages. Check legal entities, catalogue ownership and supplier intake before treating a wholesaler as a buyer."
+      ],
+      "intro": [
+        "从一件具体产品开始。在当地语言的目录里查谁进口、分销或拥有品牌，再核对网站条款里的公司名与登记主体。批发账户申请通常是给想进货的客户，先读清申请对象。找到对外采购说明后，还要确认由谁决定包装。",
+        "Start with a specific product and find the business that imports, distributes or owns it. Match the trading terms to a registered entity. A wholesale account form may serve shops placing orders. Look for a supplier intake page and check who actually approves packaging before treating a listing as an opportunity."
+      ],
+      "table": [
+        "按当地用词判断交易方向",
+        "Read the trading relationship behind the search term"
+      ],
+      "rows": [
+        [
+          [
+            "德语",
+            "German"
+          ],
+          [
+            "Importeur Duftkerzen Eigenmarke",
+            "Importeur Duftkerzen Eigenmarke"
+          ],
+          [
+            "找自有品牌蜡烛的进口声明，核对包装说明由谁发布。",
+            "Look for an own-label candle range and a named importer. Check who publishes packaging requirements."
+          ]
+        ],
+        [
+          [
+            "法语",
+            "French"
+          ],
+          [
+            "grossiste coffrets cadeaux",
+            "grossiste coffrets cadeaux"
+          ],
+          [
+            "从批发条款判断企业向零售商卖礼盒，还是向生产商采购。",
+            "Read trade terms to see whether the firm sells gift sets to stores or buys them from producers."
+          ]
+        ],
+        [
+          [
+            "意大利语",
+            "Italian"
+          ],
+          [
+            "distributore profumeria marchi",
+            "distributore profumeria marchi"
+          ],
+          [
+            "查品牌代理区域，区分在地经销与品牌方统采。",
+            "Compare the distributor territory with the brand owner’s sourcing remit."
+          ]
+        ],
+        [
+          [
+            "波兰语",
+            "Polish"
+          ],
+          [
+            "importer kosmetyków marka własna",
+            "importer kosmetyków marka własna"
+          ],
+          [
+            "先找自有系列，再对照条款里的公司全名与地址。",
+            "Find an own-label range. Compare the full entity and address in the terms."
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "谁负责礼盒采购？",
+        "Who commissions the gift box?"
+      ],
+      "example": [
+        "某目录列出香水礼盒。下方有经销商登录、开设批发账户和供应商手册，但手册没有指定包装采购方。",
+        "A catalogue lists a fragrance set. It links to a distributor login, a wholesale account form and a supplier manual. The manual names no packaging buyer."
+      ],
+      "choices": [
+        [
+          [
+            "开批发账户",
+            "Open a wholesale account"
+          ],
+          [
+            "这是下游进货入口，不能证明接受包装供应商。",
+            "That route appears to serve retailers ordering stock."
+          ]
+        ],
+        [
+          [
+            "先核对手册范围",
+            "Check the supplier manual"
+          ],
+          [
+            "查供应类别和申请主体，确认是否包含包装采购。",
+            "Identify covered categories and the receiving entity. Packaging may be sourced separately."
+          ]
+        ],
+        [
+          [
+            "记为待报价",
+            "Start a quotation"
+          ],
+          [
+            "产品上架不足以证明询价、数量或采购时间。",
+            "Listing a set does not establish a request, quantity or buying date."
+          ]
+        ]
+      ],
+      "handoff": [
+        "记录商品页面、法定主体、供应商指南和仍未知的采购职责。缺少采购入口时保持研究状态。",
+        "Save the catalogue, legal entity, supplier guide and unanswered ownership question. Keep the account in research until a supplier route is verified."
+      ],
+      "faq": [
+        [
+          [
+            "企业登记能证明哪些信息？",
+            "What can a register establish?"
+          ],
+          [
+            "用登记信息交叉核对主体和登记地址。另查品牌归属、业务往来和采购权限。",
+            "Compare the entity and registered address. Check brand ownership, trading activity and purchasing authority separately."
+          ]
+        ],
+        [
+          [
+            "同一品牌有多个国家站怎么办？",
+            "What if a brand operates several country sites?"
+          ],
+          [
+            "按条款里的运营主体归组。只有在确认共同采购后才合并采购任务。",
+            "Group by the legal operator in the terms. Combine sourcing tasks only after confirming a shared buying function."
+          ]
+        ],
+        [
+          [
+            "有公开邮箱就能开发吗？",
+            "Can I use a public email?"
+          ],
+          [
+            "按地区、渠道、收件主体和用途核实联络条件。保留异议记录，条件不清时不发。",
+            "Check the recipient, country, channel and purpose first. Keep objections recorded and hold outreach if permission is unclear."
+          ]
+        ]
+      ],
+      "go": [
+        "复核当地工作时间",
+        "Check local business hours"
+      ],
+      "related": [
+        "比较欧洲检索词与跨境联系规则",
+        "Compare local search terms and contact rules"
+      ],
+      "route": "/tools/send-time-window-planner",
+      "worked": {
+        "title": [
+          "两份批发商名单能交给销售几家？",
+          "Which wholesalers should reach the sales desk?"
+        ],
+        "context": [
+          "假设英文搜索找到 18 家企业，德语搜索找到 14 家。核对法定名称与登记编号后发现 6 家重合。下面用一家香氛礼盒厂的筛选条件，比较每一步保留的企业。",
+          "Suppose an English search returns 18 firms and a German search returns 14. Six appear in both lists after matching legal names and registration numbers. A fragrance box supplier needs to know which firms control packaging. Follow the records through each review."
+        ],
+        "labels": [
+          [
+            "核查阶段",
+            "Review"
+          ],
+          [
+            "保留数量",
+            "Remaining"
+          ],
+          [
+            "证据边界",
+            "What the evidence supports"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "主体去重",
+              "Legal entities"
+            ],
+            [
+              "18 + 14 − 6 = 26 家",
+              "18 + 14 − 6 = 26 firms"
+            ],
+            [
+              "保留两条检索记录和各自的产品网址。每家企业只入库一次。",
+              "Keep both search terms and product URLs. Use one account per confirmed entity."
+            ]
+          ],
+          [
+            [
+              "产品相关",
+              "Product fit"
+            ],
+            [
+              "26 家中有 11 家",
+              "11 of 26 firms"
+            ],
+            [
+              "目录列出自有系列，其余企业只有代销或资料不全。",
+              "Eleven catalogues show an own-label range. The rest describe resale or leave ownership open."
+            ]
+          ],
+          [
+            [
+              "供应商入口",
+              "Supplier routes"
+            ],
+            [
+              "11 家中有 4 家",
+              "4 of 11 firms"
+            ],
+            [
+              "四家有公开的供应商申请说明，包装负责人仍待确认。",
+              "Four publish supplier intake instructions. The person who specifies the box remains unknown."
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "把品牌名和开票主体并排列出。同名企业的登记编号不同时，保留两档待核。",
+            "Put the brand beside the invoicing entity. Keep separate records when two firms share a name but have different registration numbers."
+          ],
+          [
+            "逐页读申请对象。要求填写门店数量、转售证明或首单金额的表格，要先判断是否供零售商开户。",
+            "Read who can apply. A form requesting shop locations, a resale certificate or an opening order may be for retail customers."
+          ],
+          [
+            "在四条入口旁记下接受的供应类别、核对日期和需补证的角色。申请范围不含包装就停在研究阶段。",
+            "For each of the four routes, record eligible categories, review date and the missing role. Hold any application that excludes packaging."
+          ]
+        ],
+        "takeaway": [
+          "交接示例可写“主体 26 家，品类匹配 11 家，具备申请说明 4 家。采购联系人和当前需求待核。”",
+          "A useful handover reads “26 companies reviewed, 11 relevant ranges, four published supplier routes. Purchasing contacts and current demand are unverified.”"
+        ]
+      }
+    },
+    {
+      "slug": "dach-b2b-distributor-outreach",
+      "group": "market",
+      "docs": [
+        "gdpr-compliant-b2b-buyer-research-europe-guide",
+        "filter-generic-role-inboxes-find-b2b-decision-makers-guide"
+      ],
+      "refs": [
+        "german-company-registers",
+        "austrian-justice-ministry-company-register",
+        "swiss-federal-office-of-justice-and-zefix",
+        "germany-ddg-provider-information",
+        "germany-uwg-contact-restrictions"
+      ],
+      "correct": 2,
+      "title": [
+        "德语区 DACH 经销商开发与 Impressum 合规指南 | BuyerNova",
+        "DACH B2B Distributor Outreach & Impressum Guide | BuyerNova"
+      ],
+      "heading": [
+        "德语区 DACH 经销商与 Impressum 信息核验",
+        "DACH distributor research and Impressum checks"
+      ],
+      "ids": [
+        "dach-architecture",
+        "dach-impressum-flow",
+        "dach-workflow",
+        "dach-fit",
+        "dach-faq"
+      ],
+      "marker": [
+        "BN-F-0221",
+        "BN-F-0228",
+        "BN-F-0216"
+      ],
+      "short": [
+        "德国、奥地利与瑞士",
+        "Germany, Austria and Switzerland"
+      ],
+      "meta": [
+        "从德语区企业公示页核对公司全称、登记地与网站运营方。用德国、奥地利、瑞士各自的企业登记入口检查主体，辨别经销关系、真实的采购渠道与联系限制。",
+        "Use an Impressum to identify the operator of a DACH distributor website. Compare registry entries, supplier routes and evidence of a buying request."
+      ],
+      "intro": [
+        "先读网站的 Impressum 和交易条款，记录运营方全名与所在地，再到对应国家的登记入口核对。把售后、数据保护和采购部门分开。网站使用德语或德国域名，都不能证明公司所在地、采购人身份或允许发送推销邮件。",
+        "Read the Impressum and trading terms together. Match the operator’s full name and seat to a national register, then look for a page addressed to suppliers. A language preference or domain suffix cannot establish who buys, where they are located or whether you may contact them."
+      ],
+      "table": [
+        "核对名称、辖区和渠道",
+        "Check the name, jurisdiction and channel"
+      ],
+      "rows": [
+        [
+          [
+            "德国",
+            "Germany"
+          ],
+          [
+            "Handelsregister",
+            "Handelsregister"
+          ],
+          [
+            "核对登记名称、所在地和登记法院。把网站品牌另存为别名。",
+            "Compare the legal name, registered seat and court. Keep the storefront name as an alias."
+          ]
+        ],
+        [
+          [
+            "奥地利",
+            "Austria"
+          ],
+          [
+            "Firmenbuch",
+            "Firmenbuch"
+          ],
+          [
+            "先核对主体与登记号。调取付费摘录前确认需要和费用。",
+            "Cross-check the entity and register number. Confirm cost and need before ordering an extract."
+          ]
+        ],
+        [
+          [
+            "瑞士",
+            "Switzerland"
+          ],
+          [
+            "Zefix",
+            "Zefix"
+          ],
+          [
+            "对照所在地、主体名称和页面语言。业务团队使用的语言可能不同。",
+            "Match the location and name. Check the team’s working language independently."
+          ]
+        ],
+        [
+          [
+            "供应商入口",
+            "Supplier route"
+          ],
+          [
+            "Lieferantenbewerbung",
+            "Lieferantenbewerbung"
+          ],
+          [
+            "阅读品类要求和投递说明，查明是否接受零部件或包装申请。",
+            "Read category and submission instructions to see if components or packaging qualify."
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "名称一致就能归并吗？",
+        "Is a similar trading name enough?"
+      ],
+      "example": [
+        "某德国域名的礼品站使用德语。公示页列出瑞士公司，退货地址在德国，隐私页提供数据保护邮箱。",
+        "A German-language gift site uses a German domain. Its notice names a Swiss company, its return address is in Germany and the privacy page lists a data protection address."
+      ],
+      "choices": [
+        [
+          [
+            "按退货仓建德国买家",
+            "Assign it to the German warehouse"
+          ],
+          [
+            "仓库处理退货，采购归属需要另查。",
+            "A returns location does not identify the buyer."
+          ]
+        ],
+        [
+          [
+            "用隐私邮箱联系采购",
+            "Use the privacy mailbox"
+          ],
+          [
+            "保留该地址原用途，别把法务渠道转为商务名单。",
+            "Keep that address for its stated purpose."
+          ]
+        ],
+        [
+          [
+            "核实瑞士主体与供应流程",
+            "Check the Swiss operator and intake process"
+          ],
+          [
+            "从公示名称回查主体，再找面向供应商的文件。",
+            "Use the registered name, then locate a supplier-facing document."
+          ]
+        ]
+      ],
+      "handoff": [
+        "把运营方、退货仓和品牌写入不同字段。联系资格未确认时保留暂停。",
+        "Keep the operator, warehouse and brand in separate fields. Hold contact until the channel is cleared."
+      ],
+      "faq": [
+        [
+          [
+            "德国公示义务等于营销许可吗？",
+            "Does an Impressum authorize marketing?"
+          ],
+          [
+            "两者需要分别审查。可先查下方德国企业公示与反不正当竞争法规，再按场景咨询专业人员。",
+            "Treat publication and outreach separately. Check the German disclosure and unfair competition provisions below and seek advice for the actual case."
+          ]
+        ],
+        [
+          [
+            "怎样判断称呼？",
+            "How should a contact be addressed?"
+          ],
+          [
+            "仅在企业明确列出对应职责和姓名时使用人名。通用邮箱保留团队称呼。",
+            "Use a name only after confirming the person and function. Keep a team greeting for a shared address."
+          ]
+        ],
+        [
+          [
+            "域名后缀能预测回复吗？",
+            "Can a suffix predict replies?"
+          ],
+          [
+            "后缀只是分组线索。比较结果还需同一观察期、客户类型、名单条件与真实回复记录。",
+            "A suffix is a grouping clue. Compare like periods, account types, selection rules and verified human responses."
+          ]
+        ]
+      ],
+      "go": [
+        "检查自己的发件域名",
+        "Review your sending domain"
+      ],
+      "related": [
+        "地区要求与角色邮箱",
+        "Country rules and role addresses"
+      ],
+      "route": "/tools/domain-health-checker",
+      "worked": {
+        "title": [
+          "同一个德语站，谁经营、谁收货、谁定规格？",
+          "Who operates the shop, receives deliveries and sets specifications?"
+        ],
+        "context": [
+          "假设一个线上商店有 3 个地址。瑞士公司经营网站，德国仓库处理退货，奥地利门店展示套装。你要判断一份精装盒样品应寄给谁。",
+          "A German-language shop lists three addresses. A Swiss company operates the site, a German warehouse receives returns and an Austrian showroom displays the set. The sample team needs a named recipient and a reliable destination."
+        ],
+        "labels": [
+          [
+            "资料",
+            "Record"
+          ],
+          [
+            "能够填写",
+            "Field to fill"
+          ],
+          [
+            "不能据此决定",
+            "Still open"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "Impressum",
+              "Legal notice"
+            ],
+            [
+              "1 家网站运营公司",
+              "One website operator"
+            ],
+            [
+              "核对完整法定名称、登记地和编号。经营网站的公司也可能只负责零售。",
+              "Verify the full legal name, register and number. The operator may be responsible only for retail."
+            ]
+          ],
+          [
+            [
+              "退货政策",
+              "Returns policy"
+            ],
+            [
+              "1 个德国退货点",
+              "One German returns depot"
+            ],
+            [
+              "用途限于处理退货。未经确认，寄样单上的地址应留空。",
+              "This address handles returns. Keep the sample destination blank until a recipient confirms it."
+            ]
+          ],
+          [
+            [
+              "展示门店",
+              "Showroom listing"
+            ],
+            [
+              "1 个奥地利展示点",
+              "One Austrian showroom"
+            ],
+            [
+              "样品陈列可以说明销售范围，采购和签样要另找依据。",
+              "The display shows where customers can see the range. Sourcing and sign-off still need evidence."
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "抄录公示页的法定名称与登记信息，保留原文。用登记地对应的官方入口复核。",
+            "Transcribe the legal notice in its original language. Cross-check the name in the register for the stated jurisdiction."
+          ],
+          [
+            "在商品说明、品牌手册或供应商页面找谁决定盒型、材料和标志位置。隐私请求邮箱仅用于其声明用途。",
+            "Look for a packaging specification owner in product sheets, the brand manual or supplier instructions. Reserve privacy contacts for their stated purpose."
+          ],
+          [
+            "如对方已提出寄样，沿原询价线程核对签收人、收货时间和签样人。没有约定时不安排快递。",
+            "For an existing sample request, confirm the recipient, receiving hours and approval contact in the original thread before booking a courier."
+          ]
+        ],
+        "takeaway": [
+          "三个地址对应三项职能。销售记录保留一个已核实的网站主体，收样与签样信息分别待定。",
+          "The three addresses describe different jobs. Record one verified operator, with separate open fields for sample delivery and approval."
+        ]
+      }
+    },
+    {
+      "slug": "france-benelux-b2b-distributor-research",
+      "group": "market",
+      "docs": [
+        "filter-generic-role-inboxes-find-b2b-decision-makers-guide",
+        "minor-language-b2b-buyer-discovery"
+      ],
+      "refs": [
+        "france-company-registration-records",
+        "belgium-cbe-public-search",
+        "netherlands-kvk-business-checks",
+        "european-e-justice-business-registers",
+        "france-cnil-email-marketing-guidance",
+        "netherlands-acm-spam-guidance"
+      ],
+      "correct": 0,
+      "title": [
+        "法国比利时荷兰 B2B 经销商开发与本地 CRM 方案 | BuyerNova",
+        "France & Benelux B2B Distributor Outreach | BuyerNova"
+      ],
+      "heading": [
+        "法国、比利时与荷兰 B2B 经销商开发与本地出口 CRM 方案",
+        "France, Belgium & Netherlands B2B Distributor Outreach & Local Export CRM"
+      ],
+      "ids": [
+        "frnl-market-matrix",
+        "frnl-workflow-diagram",
+        "frnl-faq"
+      ],
+      "marker": [
+        "BN-F-0221",
+        "BN-F-0228",
+        "BN-F-0249"
+      ],
+      "short": [
+        "法国与比荷卢",
+        "France and Benelux"
+      ],
+      "meta": [
+        "沿法国、比利时、荷兰和卢森堡的登记线索复核分销商。区分品牌、营业场所和开票主体，查找法语或荷兰语供应商入口，记录采购归属与已确认的沟通语言。",
+        "Trace French and Benelux distributors across company registers. Distinguish brand, branch and invoice entity, then find the relevant supplier channel."
+      ],
+      "intro": [
+        "从开票方和销售条款开始核对，保留原语言的公司名称。比利时同一品牌可能有多种语言页面，法国同一企业也可能有不同营业场所。先查登记信息，再用采购指南判断哪个团队选择包装供应商。",
+        "Start with the invoicing party and sales terms. Keep the registered name in its original spelling. A multilingual shop may have a single operator, while a business can have several establishments. Compare identifiers first and use supplier guidance to determine who selects packaging partners."
+      ],
+      "table": [
+        "按企业主体交叉核对",
+        "Cross-check the operating entity"
+      ],
+      "rows": [
+        [
+          [
+            "法国",
+            "France"
+          ],
+          [
+            "SIREN 与 SIRET",
+            "SIREN and SIRET"
+          ],
+          [
+            "区分公司和营业场所，再看批发条款由谁签署。",
+            "Distinguish the enterprise from an establishment and read the party named in wholesale terms."
+          ]
+        ],
+        [
+          [
+            "比利时",
+            "Belgium"
+          ],
+          [
+            "BCE 或 KBO",
+            "BCE or KBO"
+          ],
+          [
+            "对照法语和荷兰语页面的企业编号与名称，避免重复建档。",
+            "Compare enterprise numbers and names across French and Dutch pages before merging."
+          ]
+        ],
+        [
+          [
+            "荷兰",
+            "Netherlands"
+          ],
+          [
+            "KVK",
+            "KVK"
+          ],
+          [
+            "用登记名或 KVK 编号查业务主体，再查 leveranciers 页面。",
+            "Search the legal name or KVK number and then read the leveranciers page."
+          ]
+        ],
+        [
+          [
+            "卢森堡",
+            "Luxembourg"
+          ],
+          [
+            "欧洲企业登记查询",
+            "European business registers"
+          ],
+          [
+            "先查主体和所在地，无法确认则保留待核实。",
+            "Start with the name and registered location. Leave gaps unresolved."
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "多语站点算几个客户？",
+        "How many accounts are on a multilingual site?"
+      ],
+      "example": [
+        "同一化妆品目录有法语和荷兰语页面，企业编号相同，供应商指南只指向一个申请入口。",
+        "A cosmetics catalogue appears in French and Dutch. Both pages show the same enterprise number and point to a common supplier portal."
+      ],
+      "choices": [
+        [
+          [
+            "保留同一主体的两条来源",
+            "Keep both sources on the same account"
+          ],
+          [
+            "归入同一档案，保留原始页面和唯一申请入口，核对品类后再行动。",
+            "Preserve both pages and one portal. Verify category coverage before acting."
+          ]
+        ],
+        [
+          [
+            "按语言各建一条发信任务",
+            "Create a campaign per language"
+          ],
+          [
+            "语言版本不能代表不同采购部门。",
+            "The translation does not establish separate purchasing departments."
+          ]
+        ],
+        [
+          [
+            "认定进口商已询价",
+            "Log an RFQ"
+          ],
+          [
+            "公开指南说明申请路径，无法证明当前订单。",
+            "A public onboarding guide does not establish a current order."
+          ]
+        ]
+      ],
+      "handoff": [
+        "记录主体编号、页面语言、实际申请入口和重复项合并理由。",
+        "Record the entity number, page languages, application route and the reason for merging."
+      ],
+      "faq": [
+        [
+          [
+            "先用哪种语言？",
+            "Which language should I choose?"
+          ],
+          [
+            "查看供应商表单及业务沟通使用的语言。无法判断时先留空。",
+            "Follow the supplier form or an explicit working-language preference. Leave it open if unclear."
+          ]
+        ],
+        [
+          [
+            "同一地址有两家企业怎么办？",
+            "What if firms share an address?"
+          ],
+          [
+            "分别核对编号和合同主体。共享办公地点不足以合并档案。",
+            "Compare registration numbers and contracting parties. An address alone is insufficient to merge."
+          ]
+        ],
+        [
+          [
+            "查到业务邮箱后呢？",
+            "What follows a published email?"
+          ],
+          [
+            "核实渠道用途与当地联络要求，保留拒收与异议记录。",
+            "Check its purpose and local contact rules, then preserve objections and opt-outs."
+          ]
+        ]
+      ],
+      "go": [
+        "比较当地工作时间",
+        "Compare local hours"
+      ],
+      "related": [
+        "联系渠道与语言选择",
+        "Contact routes and language choice"
+      ],
+      "route": "/tools/send-time-window-planner",
+      "worked": {
+        "title": [
+          "法语和荷兰语入口怎样合并？",
+          "When do two language pages belong to one account?"
+        ],
+        "context": [
+          "假设法语目录收集了 9 条公司记录，荷兰语目录有 8 条。五对记录的登记国家、企业编号和官方名称一致，另有一对品牌名称相同但登记主体不同。",
+          "A French catalogue yields nine records and a Dutch catalogue yields eight. Five pairs share the same jurisdiction, company number and official name. Another pair uses the same retail brand under two legal entities."
+        ],
+        "labels": [
+          [
+            "比对结果",
+            "Match"
+          ],
+          [
+            "处理后数量",
+            "Count after review"
+          ],
+          [
+            "保留依据",
+            "What to retain"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "原始记录",
+              "Raw records"
+            ],
+            [
+              "9 + 8 = 17 条",
+              "9 + 8 = 17 records"
+            ],
+            [
+              "原始网址和语种都要留存，便于复查供应商条款。",
+              "Retain the URL and language of each page so the next reviewer can check supplier terms."
+            ]
+          ],
+          [
+            [
+              "同一主体",
+              "Same entity"
+            ],
+            [
+              "17 − 5 = 12 家",
+              "17 − 5 = 12 firms"
+            ],
+            [
+              "五对各合并一次。不同语种的产品范围与联系人来源继续分栏。",
+              "Merge each confirmed pair once. Keep product coverage and contact sources by language."
+            ]
+          ],
+          [
+            [
+              "同名异主体",
+              "Shared brand"
+            ],
+            [
+              "仍为 12 家",
+              "Still 12 firms"
+            ],
+            [
+              "品牌相同但主体不同的两家继续分开，采购是否集中需要证据。",
+              "Keep both entities. Central buying needs separate evidence even if the two sites share a logo."
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "先确认登记国家与编号的类型。把分支机构、公示的税务编号和法人编号放在不同字段。",
+            "Identify the jurisdiction and identifier type. Store branch references, tax identifiers and entity numbers in separate fields."
+          ],
+          [
+            "切换页面语言，记录是否跳转到同一供应商门户、是否面向同一品类、是否有地区限制。",
+            "Switch languages and compare the destination of each supplier link, covered categories and any territory restrictions."
+          ],
+          [
+            "把两种语言中不同的要求摘录到同一企业档案。已有联系人、暂停记录和退订范围需随合并保留。",
+            "Attach differences in the two sets of terms to the account. Keep the original contact history, holds and opt-out scope intact."
+          ]
+        ],
+        "takeaway": [
+          "若合并后的两条路径都指向同一申请表，指定一名跟进人，避免重复提交。",
+          "When both pages lead to the same application form, assign one owner and keep a single application history."
+        ]
+      }
+    },
+    {
+      "slug": "uk-us-wholesale-buyer-discovery",
+      "group": "market",
+      "docs": [
+        "safe-cold-email-warmup-5-gate-verification",
+        "hard-bounce-vs-soft-bounce-cold-email-5-percent-rule"
+      ],
+      "refs": [
+        "uk-companies-house-search",
+        "uk-ico-business-marketing-guidance",
+        "us-ftc-commercial-email-guidance",
+        "google-email-sender-guidelines",
+        "iana-enhanced-mail-status-codes"
+      ],
+      "correct": 1,
+      "title": [
+        "英美批发商与进口商开发及企业邮安全养号方案 | BuyerNova",
+        "UK & US Wholesale Buyer Discovery & SMTP Ramp | BuyerNova"
+      ],
+      "heading": [
+        "英国与美国 B2B 批发商开发与企业邮安全养号工作流",
+        "UK & US Wholesale Buyer Discovery & Direct SMTP Ramp-Up"
+      ],
+      "ids": [
+        "ukus-ramp-visual",
+        "ukus-smtp-ramp",
+        "ukus-workflow",
+        "ukus-fit",
+        "ukus-faq"
+      ],
+      "marker": [
+        "BN-F-0213",
+        "BN-F-0214",
+        "BN-F-0225",
+        "BN-F-0226",
+        "BN-F-0247"
+      ],
+      "short": [
+        "英国与美国批发商",
+        "UK and US wholesalers"
+      ],
+      "meta": [
+        "从批发账户、供应商入口与采购公告识别英国和美国批发商的交易方向。核实企业主体、申请范围与发件人身份，区分 SMTP 接受、邮件送达、真人回复和有效询价。",
+        "Distinguish UK and US wholesale customers from suppliers. Check the company, vendor route, sender identity and what an SMTP response actually proves."
+      ],
+      "intro": [
+        "读清表单在招哪一方。要求提交转售证明和进货信息的批发账户，多半服务下单的零售商。找接受供应商申请的页面，再确认实际品类、地区和投递条件。计划发送前还需检查当地规则、停联记录、邮箱身份和风险限制。",
+        "Read who the form is for. A wholesale account that asks for a resale certificate may serve retail buyers placing orders. Find the supplier application and check territory, product scope and submission rules. Review the applicable contact rules, sender and suppression status before planning any message."
+      ],
+      "table": [
+        "从表单判断下一步",
+        "What a trade page tells you"
+      ],
+      "rows": [
+        [
+          [
+            "开设批发账户",
+            "Open a trade account"
+          ],
+          [
+            "Wholesale account",
+            "Wholesale account"
+          ],
+          [
+            "查看申请人是否要从该企业进货。保留为销售渠道线索。",
+            "Check whether applicants buy goods from the firm. Record the route as a sales channel."
+          ]
+        ],
+        [
+          [
+            "申请成为供应商",
+            "Apply as a supplier"
+          ],
+          [
+            "Become a vendor",
+            "Become a vendor"
+          ],
+          [
+            "阅读品类、交样和文件要求。核对页面是否仍有效。",
+            "Check accepted categories, samples, documents and whether applications are open."
+          ]
+        ],
+        [
+          [
+            "企业身份",
+            "Corporate identity"
+          ],
+          [
+            "交易条款与登记主体",
+            "Contracting party"
+          ],
+          [
+            "英国可查 Companies House，美国另查对应州的企业登记入口。",
+            "Check Companies House in the UK. In the US look for the appropriate state registry."
+          ]
+        ],
+        [
+          [
+            "邮件结果",
+            "Email status"
+          ],
+          [
+            "原始发送和回执",
+            "Original message and receipt"
+          ],
+          [
+            "记录已提交、已接受、退回、真人回复或未知状态。勿把邮箱日限当作任务量。",
+            "Distinguish submission, acceptance, bounce, human reply and unknown outcome. A daily cap is a ceiling."
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "什么时候可以继续跟进？",
+        "Is another message appropriate?"
+      ],
+      "example": [
+        "已核实的一家批发商开放了供应商入口。历史记录中一封开发信获 SMTP 接受，随后同一公司提出暂停联系。",
+        "A verified wholesaler has a vendor page. The sending server accepted an earlier message and the company subsequently requested no further contact."
+      ],
+      "choices": [
+        [
+          [
+            "按新邮箱重新发信",
+            "Try another mailbox"
+          ],
+          [
+            "更换账号不会解除停联请求。",
+            "A different sender does not cancel an objection."
+          ]
+        ],
+        [
+          [
+            "保留停联并核对关联任务",
+            "Keep the suppression in place"
+          ],
+          [
+            "停止有关渠道的跟进，检查重复档案和排队任务，记录处理依据。",
+            "Check duplicates and queued work across accounts. Record how the request was handled."
+          ]
+        ],
+        [
+          [
+            "改记为真人采购回复",
+            "Mark a buyer response"
+          ],
+          [
+            "对方要求停联，不应计入采购意向。",
+            "An opt-out is not a commercial request."
+          ]
+        ]
+      ],
+      "handoff": [
+        "记录门户的用途与有效期，分开保存邮件状态和停联范围。",
+        "Save the portal purpose and dates. Record message status separately from the scope of the objection."
+      ],
+      "faq": [
+        [
+          [
+            "英美联络条件相同吗？",
+            "Do both markets use identical contact rules?"
+          ],
+          [
+            "分别查看对应地区的官方说明。收件主体、适用法律、消息内容和联系目的都应单独核实。",
+            "Check each authority’s guidance for the actual recipient, jurisdiction, message and purpose."
+          ]
+        ],
+        [
+          [
+            "怎么理解每日计划？",
+            "What does a daily plan mean?"
+          ],
+          [
+            "先按发件邮箱和人工审核能力设上限。出现拒收、身份不明或暂停时，先复核，不能用其他邮箱补量。",
+            "Set a ceiling by mailbox and review capacity. Investigate blocks and pauses without shifting the shortfall to another account."
+          ]
+        ],
+        [
+          [
+            "SMTP 接受后还查什么？",
+            "What follows SMTP acceptance?"
+          ],
+          [
+            "检查后续退信和对应原邮件。实际阅读、采购回复和订单都需要额外证据。",
+            "Check later delivery reports against the original message. Reading, buying interest and orders need separate evidence."
+          ]
+        ]
+      ],
+      "go": [
+        "测算人工审核工作量",
+        "Estimate review workload"
+      ],
+      "related": [
+        "发信节奏与退信排查",
+        "Sending limits and delivery reports"
+      ],
+      "route": "/tools/ramp-up-calculator",
+      "worked": {
+        "title": [
+          "回执、真人回复和暂停如何对账？",
+          "How to reconcile receipts, replies and holds"
+        ],
+        "context": [
+          "假设英国和美国两个区域的业务员共同复核同一周的 20 家批发商。每个主体只有一次首封尝试，统计截止时有两件事要分开核对，分别是邮件系统的处理结果和收件人的回应。",
+          "Two sales teams review 20 UK and US wholesalers from the same week. Each account has one first-contact attempt. At the reporting cutoff, the reviewer needs a transport record and a separate account of how recipients responded."
+        ],
+        "labels": [
+          [
+            "环节",
+            "Stage"
+          ],
+          [
+            "同批记录",
+            "Same cohort"
+          ],
+          [
+            "解释",
+            "How to read it"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "首次尝试",
+              "First attempts"
+            ],
+            [
+              "18 次接受、1 次拒绝、1 次未知",
+              "18 accepted, 1 rejected, 1 unknown"
+            ],
+            [
+              "合计 20 次。SMTP 接受只能证明服务器接单，结果未知的记录先冻结。",
+              "The 20 outcomes reconcile. Acceptance confirms a server response. Hold the unresolved attempt while checking the provider log."
+            ]
+          ],
+          [
+            [
+              "收件箱",
+              "Inbox review"
+            ],
+            [
+              "3 封自动回复，2 封人工回复",
+              "3 automatic replies, 2 human replies"
+            ],
+            [
+              "逐条匹配原始消息。自动回复单列，人工回复还要看内容。",
+              "Match each reply to its original message. Classify automated mail separately and read the human replies before assigning an outcome."
+            ]
+          ],
+          [
+            [
+              "人工判断",
+              "Human review"
+            ],
+            [
+              "1 家询价，1 家要求停联",
+              "1 request for a quote, 1 stop request"
+            ],
+            [
+              "两家都回复过，只有前者提出业务需求。后者的暂停继续有效。",
+              "Both companies replied. Only one requested pricing. Keep the other account on hold."
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "按企业主体和首封时间固定同一批次。跨时区复核时，记录当地日期和统一的统计截止时间。",
+            "Freeze the cohort by legal entity and first attempt. Retain local dates and use a single reporting cutoff across time zones."
+          ],
+          [
+            "按原消息标识核对服务器回执与后续通知。遇到结果未知时先查原发件箱，不自动补发。",
+            "Use the original message identifier to reconcile server responses and later notices. Inspect the original mailbox before deciding how to handle an unknown result."
+          ],
+          [
+            "把停联要求写入对应主体和适用账号的排除记录。即使另一个邮箱可用，仍按原要求执行。",
+            "Apply the stop request to the relevant company and accounts. Preserve the original scope when another mailbox becomes available."
+          ]
+        ],
+        "takeaway": [
+          "这批记录最多支持“2 家人工回复，其中 1 家询价”。实际进箱数需要独立证据，新的申请门户也不会解除暂停。",
+          "This cohort supports two human responses, including one pricing request. Inbox placement remains unknown. A newly discovered portal leaves the existing hold in force."
+        ]
+      }
+    },
+    {
+      "slug": "middle-east-uae-saudi-b2b-buyer-discovery",
+      "group": "market",
+      "docs": [
+        "minor-language-b2b-buyer-discovery",
+        "b2b-export-ideal-customer-profile"
+      ],
+      "refs": [
+        "uae-business-licence-lookup",
+        "saudi-commercial-registration-inquiry",
+        "un-global-marketplace-notices"
+      ],
+      "correct": 2,
+      "title": [
+        "中东阿联酋与沙特 B2B 进口商开发方案 | BuyerNova",
+        "Middle East UAE Saudi B2B Importer Research | BuyerNova"
+      ],
+      "heading": [
+        "中东阿联酋与沙特 B2B 进口商开发方案：阿英双轨与本地 CRM",
+        "Middle East (UAE & Saudi) B2B Importer Research & Local CRM"
+      ],
+      "ids": [
+        "me-market-matrix",
+        "me-workflow-diagram",
+        "me-workflow",
+        "me-fit",
+        "me-faq"
+      ],
+      "marker": [
+        "BN-F-0228",
+        "BN-F-0249",
+        "BN-F-0250"
+      ],
+      "short": [
+        "阿联酋与沙特",
+        "UAE and Saudi Arabia"
+      ],
+      "meta": [
+        "用英语和阿拉伯语交叉核对海湾地区的进口商、分销商和项目方。根据公司登记、授权区域与采购公告识别法律主体，区分品牌代理、在地仓库和实际投标方。",
+        "Cross-check UAE and Saudi importer names in Arabic and English. Verify business identity, distributor territory and the party named on a procurement notice."
+      ],
+      "intro": [
+        "保留阿拉伯语原名和英语商号，按企业所在辖区核对登记信息。网站列出迪拜仓库，不代表该企业也负责沙特采购。先核对品牌授权区域、项目文件和实际签约方，再判断应走注册门户还是采购公告指定渠道。",
+        "Keep both the Arabic legal name and the English trading name. Check the issuing authority and business record for the relevant jurisdiction. A Dubai warehouse does not establish purchasing rights in Saudi Arabia. Compare territories and the contracting entity before selecting a vendor portal or tender route."
+      ],
+      "table": [
+        "核对地区和签约主体",
+        "Match territory to contracting party"
+      ],
+      "rows": [
+        [
+          [
+            "阿联酋",
+            "UAE"
+          ],
+          [
+            "موزع عطور",
+            "موزع عطور"
+          ],
+          [
+            "比对香水分销商列出的品牌、业务地点与发证机构。",
+            "Compare the fragrance distributor’s brand list, place of business and licensing authority."
+          ]
+        ],
+        [
+          [
+            "沙特",
+            "Saudi Arabia"
+          ],
+          [
+            "مستورد مستحضرات التجميل",
+            "مستورد مستحضرات التجميل"
+          ],
+          [
+            "将美妆进口商的正式名称与登记资料交叉核对。",
+            "Compare the cosmetics importer’s legal name against commercial registration data."
+          ]
+        ],
+        [
+          [
+            "区域代理",
+            "Regional agent"
+          ],
+          [
+            "Authorized distributor",
+            "Authorized distributor"
+          ],
+          [
+            "查看授权范围、代理期限和品牌方自己的经销网络。",
+            "Check coverage, dates and the brand owner’s own distributor list."
+          ]
+        ],
+        [
+          [
+            "项目供应",
+            "Project supply"
+          ],
+          [
+            "Vendor registration",
+            "Vendor registration"
+          ],
+          [
+            "分清长期供应商入库、在招项目和历史公告。",
+            "Distinguish standing supplier registration, active opportunities and closed notices."
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "同一商号能否共用报价？",
+        "Can the same trading name use one quote?"
+      ],
+      "example": [
+        "节日礼盒目录列出迪拜和利雅得展厅。招标文件只写了沙特签约主体，付款方和收货方待确认。",
+        "A seasonal gift catalogue lists Dubai and Riyadh showrooms. The tender names a Saudi contracting entity. Payer and consignee are unconfirmed."
+      ],
+      "choices": [
+        [
+          [
+            "默认迪拜仓付款",
+            "Assume Dubai pays"
+          ],
+          [
+            "设施地址没有说明付款关系。",
+            "A warehouse address gives no evidence of the paying party."
+          ]
+        ],
+        [
+          [
+            "分别向展厅发相同报价",
+            "Send the same quote to both showrooms"
+          ],
+          [
+            "可能重复联系，且投标文件另有提交要求。",
+            "This risks duplication and misses the specified submission process."
+          ]
+        ],
+        [
+          [
+            "按项目核对签约方与提交说明",
+            "Follow the named tender process"
+          ],
+          [
+            "建立项目记录，待付款、收货和提交要求明确后再报价。",
+            "Keep the project tied to the contracting entity and clarify payment and delivery roles before quoting."
+          ]
+        ]
+      ],
+      "handoff": [
+        "保留原文名称、公告编号、截止时间及时区。签约方、付款方、收货方各自留证。",
+        "Keep the original name, notice reference, deadline and time zone. Record evidence for the contractor, payer and consignee separately."
+      ],
+      "faq": [
+        [
+          [
+            "英文商号怎么匹配？",
+            "How do I match transliterations?"
+          ],
+          [
+            "保存原文和音译，比较登记信息、官网及业务地点，不能只按拼写合并。",
+            "Retain the original spelling and transliteration. Compare registry evidence, website and location before merging."
+          ]
+        ],
+        [
+          [
+            "供应商门户能证明正在采购吗？",
+            "Does vendor registration establish an open purchase?"
+          ],
+          [
+            "长期入库页面只表示存在申请路径。核对具体公告与截止时间。",
+            "Standing registration supplies a route. Check a specific notice and deadline."
+          ]
+        ],
+        [
+          [
+            "时段工具能决定投标时间吗？",
+            "Can a time planner set a bid deadline?"
+          ],
+          [
+            "以正式公告及其更正通知的时区和时间为准。工具只辅助对照。",
+            "Follow the notice and any amendments, including the stated time zone. A planner is only a cross-check."
+          ]
+        ]
+      ],
+      "go": [
+        "比较城市时间",
+        "Compare local time"
+      ],
+      "related": [
+        "双语检索与公司筛选",
+        "Bilingual research and company fit"
+      ],
+      "route": "/tools/send-time-window-planner",
+      "worked": {
+        "title": [
+          "两个展厅、一份公告，报价按哪个数量？",
+          "Two showrooms and one tender. Which volume belongs on the quote?"
+        ],
+        "context": [
+          "假设一份节日礼盒采购公告要求 1,200 套，另列可选追加 300 套。品牌在迪拜和利雅得均有展厅。文件只列一家签约主体，交付批次和到货地点还未确定。",
+          "A festive gift box tender requests 1,200 sets with an option for another 300. The brand has showrooms in Dubai and Riyadh. The notice names one contracting party and leaves the shipment split and delivery point open."
+        ],
+        "labels": [
+          [
+            "记录",
+            "Line"
+          ],
+          [
+            "数量",
+            "Quantity"
+          ],
+          [
+            "处理方式",
+            "How to price it"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "基本需求",
+              "Base scope"
+            ],
+            [
+              "1,200 套",
+              "1,200 sets"
+            ],
+            [
+              "按公告要求核对每套盒体、内托和外套。先核实是否统一设计。",
+              "Check the box, insert and sleeve per set. Establish how many designs share the run."
+            ]
+          ],
+          [
+            [
+              "可选追加",
+              "Optional batch"
+            ],
+            [
+              "300 套",
+              "300 sets"
+            ],
+            [
+              "另列追加条件、纸张批次和有效期，明确能否同批生产。",
+              "Show the option separately with stock assumptions, validity and whether it can run with the base order."
+            ]
+          ],
+          [
+            [
+              "情景测算",
+              "Combined scenario"
+            ],
+            [
+              "1,200 + 300 = 1,500 套",
+              "1,200 + 300 = 1,500 sets"
+            ],
+            [
+              "仅供比较产能与成本。未确认追加前，保留基本需求数量。",
+              "Use this total for capacity and cost comparisons. Keep the base quantity on the main line unless the option is exercised."
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "把阿文原名、英文名称和公告编号并列，核对采购文件里的签约主体。",
+            "Match the Arabic legal name, English rendering and notice number against the contracting party in the tender."
+          ],
+          [
+            "标出问题提交截止、正式报价截止和文件写明的时区。若有修订公告，保留原版和替代关系。",
+            "Separate the clarification deadline from the bid deadline and retain the time zone printed in the notice. Keep the amendment history."
+          ],
+          [
+            "逐项向采购方核实付款方、交付地点和是否拆批。展厅地址不可直接作为到门运费目的地。",
+            "Use the permitted clarification route to establish payer, named destination and split shipments. Leave freight open until delivery is specified."
+          ]
+        ],
+        "takeaway": [
+          "两地设有展厅不足以将基础数量翻倍。没有目的地与交期时，运费栏应标为待核。",
+          "A second showroom does not double the required quantity. Mark freight as pending until the delivery point and schedule are confirmed."
+        ]
+      }
+    },
+    {
+      "slug": "japan-korea-b2b-importer-research",
+      "group": "market",
+      "docs": [
+        "minor-language-b2b-buyer-discovery",
+        "packaging-printing-export-buyer-discovery-guide"
+      ],
+      "refs": [
+        "japan-nta-corporate-numbers",
+        "korea-fss-open-dart",
+        "un-global-marketplace-notices"
+      ],
+      "correct": 0,
+      "title": [
+        "日本与韩国 B2B 贸易商与进口商开发方案 | BuyerNova",
+        "Japan and Korea B2B Importer Research | BuyerNova"
+      ],
+      "heading": [
+        "日本与韩国 B2B 贸易商与进口商开发方案：日韩母语检索与本地 CRM",
+        "Japan and Korea B2B Importer Research & Local Export CRM"
+      ],
+      "ids": [
+        "jk-market-matrix",
+        "jk-workflow-diagram",
+        "jk-workflow",
+        "jk-fit",
+        "jk-faq"
+      ],
+      "marker": [
+        "BN-F-0228",
+        "BN-F-0249",
+        "BN-F-0252"
+      ],
+      "short": [
+        "日本与韩国",
+        "Japan and South Korea"
+      ],
+      "meta": [
+        "用日语、韩语和企业原名核对日本及韩国贸易公司。复核法人编号、企业披露、进口角色和供应商入口，从包装案例区分经销商、品牌运营方与产品开发团队。",
+        "Identify Japanese and Korean trading companies. Match local names to corporate records, find a supplier route and check who specifies a retail package."
+      ],
+      "intro": [
+        "先用公司原名核对企业身份。日本可参照法人编号公表网站，韩国有公开披露的公司可查 DART 材料。企业名称一致后，再从产品页、供应商说明和业务范围判断谁能决定包装结构与材料。",
+        "Begin with the company’s name in its original script. Check Japan’s corporate number publication service or a relevant filing for a Korean reporting company. Then compare product ownership, distribution role and supplier instructions. A verified entity still needs a contact route for the particular purchase."
+      ],
+      "table": [
+        "从产品线索追到责任部门",
+        "Trace a product to the responsible team"
+      ],
+      "rows": [
+        [
+          [
+            "日本进口商",
+            "Japanese importer"
+          ],
+          [
+            "輸入販売元",
+            "輸入販売元"
+          ],
+          [
+            "核对包装上列明的进口销售方，查其是否负责本地套装。",
+            "Check the importer shown on the product and its role in local gift sets."
+          ]
+        ],
+        [
+          [
+            "日本供应申请",
+            "Japanese intake"
+          ],
+          [
+            "新規お取引先募集",
+            "新規お取引先募集"
+          ],
+          [
+            "阅读招募对象和品类，确认是寻找供货商还是零售伙伴。",
+            "Check whether the invitation addresses vendors or retail partners."
+          ]
+        ],
+        [
+          [
+            "韩国渠道",
+            "Korean channel"
+          ],
+          [
+            "수입판매원",
+            "수입판매원"
+          ],
+          [
+            "区分进口销售企业、代工厂和品牌运营公司。",
+            "Distinguish importer, contract manufacturer and brand operator."
+          ]
+        ],
+        [
+          [
+            "韩国提案",
+            "Korean intake"
+          ],
+          [
+            "협력업체 등록",
+            "협력업체 등록"
+          ],
+          [
+            "查申请范围和所需资料，确认包材是否在范围内。",
+            "Read required documents and confirm whether packaging suppliers qualify."
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "礼盒版面由谁批准？",
+        "Who approves gift set artwork?"
+      ],
+      "example": [
+        "一款香氛系列在日本商店销售，韩文页面列出品牌方。日本渠道只确认负责仓储和销售。",
+        "A fragrance line is sold in Japan. Its Korean site identifies the brand owner. The Japanese channel confirms responsibility only for storage and sales."
+      ],
+      "choices": [
+        [
+          [
+            "另查礼盒开发责任",
+            "Verify development responsibility"
+          ],
+          [
+            "在品牌或本地套装文件中找负责设计、打样和签样的团队。",
+            "Look for the team responsible for design, samples and approval in brand or local set documentation."
+          ]
+        ],
+        [
+          [
+            "认定门店可批准包装",
+            "Assume the store approves packaging"
+          ],
+          [
+            "销售产品并不代表有权更改规格。",
+            "A seller may have no authority to change specifications."
+          ]
+        ],
+        [
+          [
+            "把两个主体合并",
+            "Merge both entities"
+          ],
+          [
+            "贸易往来不足以证明是一家公司。",
+            "A commercial relationship is insufficient evidence for a merge."
+          ]
+        ]
+      ],
+      "handoff": [
+        "保留日文、韩文原名及对应网址。单独记录材料、结构、签样人和采购渠道的证据。",
+        "Save original names and URLs. Record evidence for material choice, structure, sample approval and procurement separately."
+      ],
+      "faq": [
+        [
+          [
+            "英文名称搜不到怎么办？",
+            "What if an English name returns no result?"
+          ],
+          [
+            "保留原文和登记编号，通过企业公开页面交叉核对。没有英文结果不能推断企业不存在。",
+            "Try the original script and published identifiers. An English search can miss a registered entity."
+          ]
+        ],
+        [
+          [
+            "DART 能覆盖所有经销商吗？",
+            "Does DART cover every distributor?"
+          ],
+          [
+            "仅根据能核对的具体披露作判断，不能把无匹配当作企业不存在。",
+            "Use matching disclosures as evidence for what they contain. Missing filings are inconclusive."
+          ]
+        ],
+        [
+          [
+            "怎么处理共用客服电话？",
+            "How do I record a shared support number?"
+          ],
+          [
+            "标记为客服渠道。只有企业明确说明接受供应商咨询时，才作为相应入口。",
+            "Mark its stated function. A support line becomes a supplier route only with explicit instructions."
+          ]
+        ]
+      ],
+      "go": [
+        "核对东京和首尔的时间",
+        "Check Tokyo and Seoul times"
+      ],
+      "related": [
+        "多语言检索与包装线索",
+        "Language search and packaging evidence"
+      ],
+      "route": "/tools/send-time-window-planner",
+      "worked": {
+        "title": [
+          "日本渠道和韩国品牌各确认了什么？",
+          "What have the Japanese distributor and Korean brand approved?"
+        ],
+        "context": [
+          "假设香氛套装要先做 2 套结构白样，再做 1 套带印刷和烫金的样品。日本渠道愿意收件，韩国品牌发来颜色参考，但还没有人书面确认量产。",
+          "A fragrance set needs two unprinted fit samples and one decorated sample with foil. The Japanese distributor can receive the parcel. The Korean brand has sent a colour reference, with production approval still open."
+        ],
+        "labels": [
+          [
+            "样品阶段",
+            "Sample stage"
+          ],
+          [
+            "数量与用途",
+            "Quantity and use"
+          ],
+          [
+            "放行条件",
+            "Release condition"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "结构白样",
+              "Fit samples"
+            ],
+            [
+              "2 套，分别试装与留样",
+              "2 sets for fit and retention"
+            ],
+            [
+              "将实物装入内托，核对关盖间隙和取放手感。留样注明结构版本。",
+              "Fit the products in the insert, check lid clearance and test removal. Label the retained sample with its structural revision."
+            ]
+          ],
+          [
+            [
+              "工艺样",
+              "Decorated sample"
+            ],
+            [
+              "1 套，核对裱纸与烫金",
+              "1 set for the wrap and foil"
+            ],
+            [
+              "照片可记录工艺位置。颜色和触感按双方确认的样品或标准复核。",
+              "Photographs can document foil position. Compare colour and feel with the agreed physical reference."
+            ]
+          ],
+          [
+            [
+              "量产",
+              "Production"
+            ],
+            [
+              "已批准数量待定",
+              "Approved quantity open"
+            ],
+            [
+              "收件签字只证明签收。记录品牌批准的版本和授权人后再准备放行。",
+              "A courier signature records receipt. Identify the approved revision and authorized signatory before release."
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "给两套白样使用同一个结构版本，另加样品编号，便于区分试装样和留存样。",
+            "Assign both white samples the same structural revision and distinct sample IDs so the retained piece can be traced."
+          ],
+          [
+            "把日本收件方的配送确认和韩国品牌的工艺反馈分别保存，保留原语种与译文。",
+            "File delivery instructions from Japan separately from the Korean brand’s finish comments. Keep the original language beside the translation."
+          ],
+          [
+            "若工艺样以后又改了内托，重新核对试装版本。把待确认的差异列给签样人。",
+            "If the insert changes after decoration approval, revisit the fit sample. Give the approver a short list of differences."
+          ]
+        ],
+        "takeaway": [
+          "样品总数为 3 套。收件、试装通过、工艺确认和量产授权分别留证，任何一项缺失都应明确标出。",
+          "The total is three sample sets. Keep separate evidence for delivery, fit, decoration and production authorization. Mark any missing decision as open."
+        ]
+      }
+    },
+    {
+      "slug": "latin-america-spanish-portuguese-buyer-discovery",
+      "group": "market",
+      "docs": [
+        "minor-language-b2b-buyer-discovery",
+        "null-mx-catch-all-smtp-email-verification-guide"
+      ],
+      "refs": [
+        "brazil-cnpj-lookup",
+        "mexico-inegi-establishment-directory",
+        "un-global-marketplace-notices"
+      ],
+      "correct": 1,
+      "title": [
+        "拉美西语与葡语 B2B 买家研究与经销商开发方案 | BuyerNova",
+        "Latin America Spanish Portuguese Buyer Research | BuyerNova"
+      ],
+      "heading": [
+        "拉美西语与葡语 B2B 买家研究与经销商开发方案",
+        "Latin America Spanish Portuguese B2B Buyer Research & Local Export CRM"
+      ],
+      "ids": [
+        "latam-market-matrix",
+        "latam-workflow-diagram",
+        "latam-workflow",
+        "latam-fit",
+        "latam-faq"
+      ],
+      "marker": [
+        "BN-F-0228",
+        "BN-F-0249",
+        "BN-F-0253",
+        "BN-F-0254"
+      ],
+      "short": [
+        "拉丁美洲",
+        "Latin America"
+      ],
+      "meta": [
+        "用西班牙语和葡萄牙语核对墨西哥与巴西企业。区分营业场所、公司登记和供应商申请，用礼品套装询价案例确认交货地点、包装规格、计价单位和真实采购范围。",
+        "Research Mexican and Brazilian buyers in Spanish and Portuguese. Check establishment records, the contracting entity and quote scope for a retail gift set."
+      ],
+      "intro": [
+        "西语搜索可从墨西哥营业场所线索开始，葡语搜索可从巴西企业登记信息开始。对照企业原名、税务或登记标识和销售条款，把分店与总部的职责分开。收到询价后复核报价单位、币种和交货点。",
+        "Use Spanish for a Mexican establishment search and Portuguese for a Brazilian registration check. Compare legal names and public identifiers with the contracting details in the sales terms. Distinguish branches from head office before assigning ownership, then confirm currency, unit of sale and delivery point."
+      ],
+      "table": [
+        "同一个词可能指不同业务",
+        "Check the business behind the term"
+      ],
+      "rows": [
+        [
+          [
+            "墨西哥",
+            "Mexico"
+          ],
+          [
+            "distribuidor de regalos corporativos",
+            "distribuidor de regalos corporativos"
+          ],
+          [
+            "在 DENUE 查营业场所线索，另查公司条款和业务范围。",
+            "Use DENUE for establishment clues. Verify the contracting party separately."
+          ]
+        ],
+        [
+          [
+            "西语入口",
+            "Spanish intake"
+          ],
+          [
+            "registro de proveedores",
+            "registro de proveedores"
+          ],
+          [
+            "核对类别与申请主体，查是否接受境外供应商。",
+            "Check categories and whether the intake welcomes overseas suppliers."
+          ]
+        ],
+        [
+          [
+            "巴西",
+            "Brazil"
+          ],
+          [
+            "atacadista de embalagens",
+            "atacadista de embalagens"
+          ],
+          [
+            "用 CNPJ 对照主体，区分包材批发商和自用包装的品牌。",
+            "Compare the CNPJ record. Distinguish a packaging reseller from a brand sourcing its own boxes."
+          ]
+        ],
+        [
+          [
+            "葡语入口",
+            "Portuguese intake"
+          ],
+          [
+            "cadastro de fornecedores",
+            "cadastro de fornecedores"
+          ],
+          [
+            "确认申请地区、品类和所需文件，再决定是否具备提交条件。",
+            "Check territory, product class and required documents before considering a submission."
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "“套”包括哪些部件？",
+        "What does a set include?"
+      ],
+      "example": [
+        "墨西哥客户询问礼盒套装，附件里既有成品礼盒也有替换内托。交货地只写了城市。",
+        "A Mexican inquiry requests a presentation set. Its attachment shows a finished box and spare inserts. The destination is only a city."
+      ],
+      "choices": [
+        [
+          [
+            "按内托数量给整套报价",
+            "Use insert quantity as set quantity"
+          ],
+          [
+            "组件数量可能不同，先确认每套包含什么。",
+            "Each set may use a different number of components."
+          ]
+        ],
+        [
+          [
+            "拆分套装与备件",
+            "Separate complete sets from spares"
+          ],
+          [
+            "先确认部件、数量、计价单位、交货条款与具体地点。",
+            "Confirm the bill of materials, quantities, pricing units and exact handover point."
+          ]
+        ],
+        [
+          [
+            "直接把城市当港口",
+            "Treat the city as a port"
+          ],
+          [
+            "目的城市不足以确定运输方式与港口费用。",
+            "A city name does not fix the mode or port costs."
+          ]
+        ]
+      ],
+      "handoff": [
+        "保存客户原文和译文。将每套部件、备件、币种、交货点和有效期分栏。",
+        "Keep the original request and translation. Separate set contents, spares, currency, named place and validity."
+      ],
+      "faq": [
+        [
+          [
+            "如何避免把门店当总部？",
+            "How do I avoid treating a shop as headquarters?"
+          ],
+          [
+            "用营业地点、开票主体和采购文件分别核实，不以目录地址单独判断。",
+            "Check establishment, billing entity and procurement documents independently."
+          ]
+        ],
+        [
+          [
+            "域名能确定沟通语言吗？",
+            "Does a domain establish language?"
+          ],
+          [
+            "看供应商入口或历史沟通，并记录依据，不能只靠域名后缀。",
+            "Check the supplier page or prior correspondence and save the basis for the choice."
+          ]
+        ],
+        [
+          [
+            "可以按目录估算运费吗？",
+            "Can a catalogue determine freight?"
+          ],
+          [
+            "先确认外箱尺寸、毛重、路线与承运报价。缺少时把费用列为待核。",
+            "Obtain master carton dimensions, gross weight, route and carrier quote. Keep any missing cost open."
+          ]
+        ]
+      ],
+      "go": [
+        "试算出口报价",
+        "Estimate an export quote"
+      ],
+      "related": [
+        "多语言搜索与邮箱核验",
+        "Local searches and email checks"
+      ],
+      "route": "/tools/export-quote-fob-cif-calculator",
+      "worked": {
+        "title": [
+          "一千套礼盒需要多少个内托？",
+          "How many inserts belong in a 1,000-set request?"
+        ],
+        "context": [
+          "假设墨西哥客户要 1,000 套礼盒，每套含 1 个盒体和 2 个内托，另购 50 个同规格备用内托。暂用美元作算例，实际币种与交付条款待确认。",
+          "A Mexican customer asks for 1,000 gift sets with one box and two inserts per set, plus 50 identical spare inserts. The arithmetic uses hypothetical US dollar amounts. The customer still needs to confirm currency and delivery terms."
+        ],
+        "labels": [
+          [
+            "项目",
+            "Item"
+          ],
+          [
+            "计算",
+            "Calculation"
+          ],
+          [
+            "报价解释",
+            "Quotation scope"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "盒体",
+              "Empty boxes"
+            ],
+            [
+              "1,000 × $2.40 = $2,400",
+              "1,000 × $2.40 = $2,400"
+            ],
+            [
+              "假设单价仅含盒体，内托另计。",
+              "This example prices the empty box separately from its inserts."
+            ]
+          ],
+          [
+            [
+              "内托",
+              "Inserts"
+            ],
+            [
+              "(1,000 × 2 + 50) × $0.30 = $615",
+              "(1,000 × 2 + 50) × $0.30 = $615"
+            ],
+            [
+              "生产 2,050 个，其中 2,000 个装入套装，50 个单独包装。",
+              "Make 2,050 pieces. Pack 2,000 into sets and label the 50 spares separately."
+            ]
+          ],
+          [
+            [
+              "货值",
+              "Goods subtotal"
+            ],
+            [
+              "$2,400 + $615 = $3,015",
+              "$2,400 + $615 = $3,015"
+            ],
+            [
+              "完整套装每套 $3.00，另加备件 $15。此处尚未计入运输与其他费用。",
+              "Each complete set costs $3.00 in this example, with $15 in spares. Freight and other charges remain open."
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "在询价原文中圈出表示套装、单件和备件的词。若两个内托版型不同，分别建行确认备件配比。",
+            "Mark the terms for sets, pieces and spares in the original request. If the inserts use different dies, split them into separate lines and confirm the spare mix."
+          ],
+          [
+            "请复核人从组件数量反算套数。备用件单独计价，并核对客户是否要求单独装箱。",
+            "Ask a reviewer to reconstruct the number of complete sets from the component counts. Check how spares should ship."
+          ],
+          [
+            "在客户批准的渠道确认币种、完整交付地点、运费范围和有效期，保留西班牙语原文。",
+            "Use the established customer channel to confirm currency, the full delivery point, freight scope and validity. Keep the original Spanish wording."
+          ]
+        ],
+        "takeaway": [
+          "单价为每套 $3.00，另列 50 个备用内托。若把货值除以套数再加备件费，就会重复计费。",
+          "Use $3.00 per complete set and a separate line for 50 spare inserts. Dividing the entire subtotal by the set count and then adding spares would charge for them twice."
+        ]
+      }
+    },
+    {
+      "slug": "industrial-machinery-oem-buyer-discovery",
+      "group": "sector",
+      "docs": [
+        "hardware-tools-b2b-distributor-outreach-guide",
+        "handle-b2b-export-price-objections-without-discounting-guide"
+      ],
+      "refs": [
+        "eu-procurement-notices-on-ted",
+        "ted-search-and-browse",
+        "un-global-marketplace-notices",
+        "icc-on-fca-and-fob",
+        "icc-on-cip-and-cif"
+      ],
+      "correct": 2,
+      "title": [
+        "工业机械与 OEM 买家开发及本地出口 CRM 方案 | BuyerNova",
+        "Industrial Machinery OEM Buyer Discovery | BuyerNova"
+      ],
+      "heading": [
+        "工业机械与 OEM 买家开发及本地出口 CRM 方案",
+        "Industrial Machinery OEM Buyer Discovery for Factories"
+      ],
+      "ids": [
+        "machinery-oem-matrix",
+        "machinery-workflow-diagram",
+        "machinery-faq"
+      ],
+      "marker": [
+        "BN-F-0228",
+        "BN-F-0231",
+        "BN-F-0253",
+        "BN-F-0254"
+      ],
+      "short": [
+        "机械与零部件",
+        "Machinery and components"
+      ],
+      "meta": [
+        "从设备型号和公开招标公告判断工业采购角色。分清原厂、集成商和维保分销商，核对公告状态、图纸修订号和交货责任，明确何时需要补充技术资料再报价。",
+        "Trace a machinery requirement from a public notice to a drawing revision. Verify the sourcing role, deadline and handover point before quoting."
+      ],
+      "intro": [
+        "先查设备由谁设计、谁维护，再看谁有权采购零件。用公告编号和项目阶段排除已结束的采购，逐项核对图纸版本、材料、关键公差、验收依据和交货地点。对不上版本时，只记录待确认项。",
+        "Identify who designs the equipment, who maintains it and who can buy replacement parts. Match the notice to the project stage. Cross-check the drawing revision, material, critical tolerance, inspection method and delivery point. Keep conflicting specifications open until the named technical contact resolves them."
+      ],
+      "table": [
+        "沿零件号核对采购链",
+        "Follow the part number"
+      ],
+      "rows": [
+        [
+          [
+            "设备原厂",
+            "Manufacturer"
+          ],
+          [
+            "parts catalogue",
+            "parts catalogue"
+          ],
+          [
+            "对照制造商、适配机型和原厂零件号，注明可否替代仍待确认。",
+            "Match the maker, model and part number. Record whether substitutes are expressly allowed."
+          ]
+        ],
+        [
+          [
+            "系统集成商",
+            "Integrator"
+          ],
+          [
+            "project specification",
+            "project specification"
+          ],
+          [
+            "核对集成商是负责选型、安装，还是同时有采购权。",
+            "Separate component selection and installation from authority to purchase."
+          ]
+        ],
+        [
+          [
+            "维保分销商",
+            "Service distributor"
+          ],
+          [
+            "spare parts service",
+            "spare parts service"
+          ],
+          [
+            "核对服务区域、现有备件目录和供应商申请办法。",
+            "Verify territory, spares coverage and instructions for new suppliers."
+          ]
+        ],
+        [
+          [
+            "公共采购",
+            "Public buyer"
+          ],
+          [
+            "notice reference",
+            "notice reference"
+          ],
+          [
+            "核对公告类别、投标截止时间、勘误和受理入口。中标公告只作为历史线索。",
+            "Check the notice type, deadline, corrections and submission channel. Treat award notices as history."
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "哪一份图纸可以核价？",
+        "Which drawing can you price?"
+      ],
+      "example": [
+        "集成商发来的询价单指定新版轴套图纸。附件仍为旧版，公开页面只列出上个项目的中标结果。",
+        "An integrator asks for a revised bushing. The attached drawing shows an earlier revision. A public search returns a contract award for a previous project."
+      ],
+      "choices": [
+        [
+          [
+            "按旧图直接报最终价",
+            "Price the earlier drawing as final"
+          ],
+          [
+            "新版公差可能改变加工和检验成本。",
+            "Revised tolerances may change machining and inspection costs."
+          ]
+        ],
+        [
+          [
+            "将中标记录当成当前招标",
+            "Use the award as an open call"
+          ],
+          [
+            "这条公告对应旧项目，无法证明本次受理条件。",
+            "That notice refers to an earlier project and cannot establish current submission terms."
+          ]
+        ],
+        [
+          [
+            "向指定技术窗口核对版本",
+            "Resolve the revision with the technical contact"
+          ],
+          [
+            "记录缺口并请求有效图纸、验收文件和交付条件，再按同一范围核价。",
+            "Request the applicable drawing, acceptance criteria and delivery terms. Price only the agreed scope."
+          ]
+        ]
+      ],
+      "handoff": [
+        "保留项目编号、图纸版次、单位、批量、验收方式和交货地。保密图纸存放在获准的项目目录，交接时只传索引。",
+        "Keep the project reference, revision, units, batch, inspection method and delivery point. Reference restricted drawings in their approved location."
+      ],
+      "faq": [
+        [
+          [
+            "能把合同授予金额当作预算吗？",
+            "Is an award value a current budget?"
+          ],
+          [
+            "历史合同的范围、税费和备件周期可能不同。当前预算要有本项目的明确依据。",
+            "Earlier scope, tax treatment and service terms may differ. Look for a budget specific to this request."
+          ]
+        ],
+        [
+          [
+            "怎么找欧洲公开项目？",
+            "Where can I find European notices?"
+          ],
+          [
+            "在 TED 查公告号、采购单位和项目类别。以公告正文和后续更正为准。",
+            "Search TED by reference, contracting authority and category. Read the full notice and subsequent corrections."
+          ]
+        ],
+        [
+          [
+            "整机与备件可以共用贸易术语吗？",
+            "Can equipment and spares use the same trade term?"
+          ],
+          [
+            "逐项核实运输方式和指定地点。采用 FOB 或 CIF 时要确认是海运或内河运输，写明约定港口。",
+            "Check transport and the named point for each. FOB and CIF apply to sea or inland waterway transport and require a named port."
+          ]
+        ]
+      ],
+      "go": [
+        "检查出口报价计算",
+        "Check an export price"
+      ],
+      "related": [
+        "经销商核验与可比报价",
+        "Checking distributors and comparing quotes"
+      ],
+      "route": "/tools/export-quote-fob-cif-calculator",
+      "worked": {
+        "title": [
+          "图纸与询价单的版本对不上，如何保护报价？",
+          "Which revision is the buyer asking you to price?"
+        ],
+        "context": [
+          "假设某轴套询价列出 3 批，每批 400 件。询价正文写 C 版，收到的图纸却是 B 版。示例只演示文件核对，不涉及任何真实零件参数。",
+          "A request for bushings calls for three lots of 400 units. The cover note specifies revision C. The attached drawing still shows revision B. This exercise concerns document control and uses no production dimensions."
+        ],
+        "labels": [
+          [
+            "资料",
+            "Document"
+          ],
+          [
+            "核对结果",
+            "Finding"
+          ],
+          [
+            "处理动作",
+            "Disposition"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "询价正文",
+              "RFQ cover"
+            ],
+            [
+              "3 × 400 = 1,200 件",
+              "3 × 400 = 1,200 pieces"
+            ],
+            [
+              "合并批量仅用于估算产能，确认每批交货时间和验收要求。",
+              "Use the total for a capacity check. Confirm release dates and inspection requirements per lot."
+            ]
+          ],
+          [
+            [
+              "图纸附件",
+              "Drawing attached"
+            ],
+            [
+              "B 版与要求的 C 版不符",
+              "Revision B versus requested C"
+            ],
+            [
+              "保留附件原件和时间戳。先核对变更说明，再由工程人员判断对工艺的影响。",
+              "Keep the attachment and receipt time. Engineering needs the change record to assess its effect on the process."
+            ]
+          ],
+          [
+            [
+              "报价放行",
+              "Quote release"
+            ],
+            [
+              "可放行批次暂为 0",
+              "No lots released yet"
+            ],
+            [
+              "待客户明确适用版本、计量单位和验收依据，再锁定价格与生产条件。",
+              "Hold price approval until the buyer confirms the controlling revision, units and acceptance criteria."
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "用项目编号、零件号、图纸版次和询价日期匹配文件。文件名相同也要核对标题栏。",
+            "Match the project, part number, revision and request date. Read the drawing title block even when two filenames are identical."
+          ],
+          [
+            "沿授权的项目渠道索取适用版本与变更范围。保密附件使用已批准的文档目录，CRM 只放索引。",
+            "Obtain the controlling revision and change scope through the approved project channel. Keep confidential drawings in the designated repository and link by reference."
+          ],
+          [
+            "请工程、质量和商务分别确认可制造性、检验范围与分批费用。用新版本替代旧报价，保留两者关系。",
+            "Have engineering, quality and sales review feasibility, inspection and lot-related charges separately. Record which quote supersedes the previous version."
+          ]
+        ],
+        "takeaway": [
+          "1,200 件是示例询价量。只有补齐图纸依据，才能判断是否沿用旧工艺和单价。",
+          "The 1,200 units represent requested volume. A confirmed drawing is needed to decide whether the earlier process and price still apply."
+        ]
+      }
+    },
+    {
+      "slug": "medical-device-distributor-research",
+      "group": "sector",
+      "docs": [
+        "b2b-export-ideal-customer-profile",
+        "filter-generic-role-inboxes-find-b2b-decision-makers-guide"
+      ],
+      "refs": [
+        "us-fda-registration-and-listing-reminders",
+        "european-commission-eudamed-overview",
+        "european-e-justice-business-registers"
+      ],
+      "correct": 1,
+      "title": [
+        "医疗器械与实验室设备经销商开发及本地 CRM 方案 | BuyerNova",
+        "Medical Device Distributor Research & Local CRM | BuyerNova"
+      ],
+      "heading": [
+        "医疗器械与实验室设备经销商开发及本地 CRM 方案",
+        "Medical Device & Lab Equipment Distributor Research"
+      ],
+      "ids": [
+        "medical-distributor-matrix",
+        "medical-workflow-diagram",
+        "medical-faq"
+      ],
+      "marker": [
+        "BN-F-0228"
+      ],
+      "short": [
+        "医疗器械与实验室设备",
+        "Medical and laboratory equipment"
+      ],
+      "meta": [
+        "筛选医疗器械和实验室设备经销商时，分别记录企业登记、产品范围、经营区域与供应商入口。用美国 FDA 与欧盟 EUDAMED 的公开记录练习区分企业身份、监管信息和采购权限。",
+        "Check a medical distributor’s legal name, product line and territory. Distinguish an FDA or EUDAMED record from a current sourcing request."
+      ],
+      "intro": [
+        "从经销商官网列出的产品系列和服务区域开始。查登记记录时，注明主体、标识、记录类别和查询日期。将产品适配、监管状态与采购授权分开核对。只在对方明确接受相应供应商申请时记录业务入口。",
+        "Start with the distributor’s stated product lines and territory. When consulting a registry, note the entity, identifier, record type and date. Verify product scope, regulatory status and purchasing authority separately. Record a supplier channel only when the company describes its purpose and eligible categories."
+      ],
+      "table": [
+        "经销资质和采购责任分别查",
+        "Check distribution and procurement separately"
+      ],
+      "rows": [
+        [
+          [
+            "公司主体",
+            "Entity"
+          ],
+          [
+            "legal manufacturer",
+            "legal manufacturer"
+          ],
+          [
+            "核对法定制造商、进口商和经销商各自的名称，保留原文。",
+            "Keep original names for the manufacturer, importer and distributor in separate fields."
+          ]
+        ],
+        [
+          [
+            "产品范围",
+            "Portfolio"
+          ],
+          [
+            "product portfolio",
+            "product portfolio"
+          ],
+          [
+            "对照型号与服务区域，区分设备、试剂、配件和外包装。",
+            "Match model and territory. Distinguish equipment, reagents, accessories and outer packaging."
+          ]
+        ],
+        [
+          [
+            "登记线索",
+            "Register"
+          ],
+          [
+            "registration and listing",
+            "registration and listing"
+          ],
+          [
+            "注明登记主体和记录类别。美国 FDA 明确提示，注册和列名本身并不表示批准。",
+            "Record the entity and record type. FDA cautions that registration and listing do not imply approval."
+          ]
+        ],
+        [
+          [
+            "供应商入口",
+            "Supplier route"
+          ],
+          [
+            "vendor qualification",
+            "vendor qualification"
+          ],
+          [
+            "核对企业是否接受该类供应商，技术支持和不良事件报告渠道只用于其指定用途。",
+            "Check eligible categories. Keep support and adverse event channels for their stated purposes."
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "标签上出现经销商名称能说明什么？",
+        "What does a distributor label establish?"
+      ],
+      "example": [
+        "一家实验室设备商的网页列出离心机。查到同名企业有登记记录，页面只提供设备维修表单。你想供应运输外箱。",
+        "A laboratory distributor lists centrifuges. A search returns a registration under a similar name. The only form on the product page is for repairs. You supply transit cartons."
+      ],
+      "choices": [
+        [
+          [
+            "通过维修表单投递报价",
+            "Quote through the repair form"
+          ],
+          [
+            "表单服务于维修申请，没有供应商受理说明。",
+            "The form handles service requests and gives no vendor instructions."
+          ]
+        ],
+        [
+          [
+            "核对主体，再找外箱采购责任人",
+            "Match the entity and find carton responsibility"
+          ],
+          [
+            "先查产品包装归制造商还是经销商管理。未查到受理渠道时保留待核状态。",
+            "Establish whether packaging sits with the manufacturer or distributor. Leave the route open if evidence is missing."
+          ]
+        ],
+        [
+          [
+            "以登记记录推断产品获批",
+            "Treat registration as product approval"
+          ],
+          [
+            "登记主体可能不匹配，登记也不足以说明具体批准状态或采购需求。",
+            "The entity may differ. A listing alone establishes neither approval nor purchasing demand."
+          ]
+        ]
+      ],
+      "handoff": [
+        "只交接公开的企业信息、关联产品、区域、来源日期和待核问题。不要在销售线索中保留患者、样本或投诉资料。",
+        "Hand over public company details, products, territory, dated sources and unresolved questions. Keep patient, specimen and complaint data out of the sales record."
+      ],
+      "faq": [
+        [
+          [
+            "经销商一定能更改包装吗？",
+            "Can a distributor change the packaging?"
+          ],
+          [
+            "查合同责任或供应商说明。只有地区销售资格时，包装决定权仍待确认。",
+            "Check contractual responsibility or supplier instructions. A sales territory alone leaves packaging authority unresolved."
+          ]
+        ],
+        [
+          [
+            "在 EUDAMED 没搜到怎么办？",
+            "What if EUDAMED returns no result?"
+          ],
+          [
+            "确认检索模块、标识、可见范围和查询日期。无匹配不能单独支持合规结论。",
+            "Check the module, identifier, public coverage and date. An empty result cannot establish a compliance conclusion."
+          ]
+        ],
+        [
+          [
+            "何时需要专业复核？",
+            "When is specialist review necessary?"
+          ],
+          [
+            "涉及具体产品上市许可、标签或包装性能要求时，交由负责该市场的合规与技术人员核定。",
+            "Route product authorization, labeling and packaging performance questions to the qualified regulatory and technical teams for that market."
+          ]
+        ]
+      ],
+      "go": [
+        "安排跨区资料复核",
+        "Plan a review across time zones"
+      ],
+      "related": [
+        "明确采购范围和联系渠道",
+        "Define category and contact responsibilities"
+      ],
+      "route": "/tools/send-time-window-planner",
+      "worked": {
+        "title": [
+          "怎样从产品目录找到运输外箱的核查线索？",
+          "How much does a distributor catalogue tell a shipping carton supplier?"
+        ],
+        "context": [
+          "假设实验室设备经销商列出 6 款设备，3 款有公开运输说明，其中 2 款注明由品牌方负责原厂包装。你的目标是找外箱采购入口。",
+          "A laboratory distributor lists six equipment models. Three have public shipping notes. Two of those notes identify the manufacturer as the party responsible for original packaging. A carton supplier is looking for an appropriate vendor channel."
+        ],
+        "labels": [
+          [
+            "来源",
+            "Source"
+          ],
+          [
+            "能确认的范围",
+            "Coverage"
+          ],
+          [
+            "下一步",
+            "Next check"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "产品目录",
+              "Product catalogue"
+            ],
+            [
+              "6 款设备",
+              "6 models"
+            ],
+            [
+              "核对地区、型号和经销关系。产品数量无法换算为外箱采购量。",
+              "Verify territory, model identifiers and the distribution relationship. A model count cannot establish carton demand."
+            ]
+          ],
+          [
+            [
+              "运输说明",
+              "Shipping notes"
+            ],
+            [
+              "3 款有资料",
+              "3 models documented"
+            ],
+            [
+              "按型号保存公开的装运责任说明。暂不推测其余三款的包装形式。",
+              "Save the shipping responsibility statement per model. Keep the other three packaging arrangements open."
+            ]
+          ],
+          [
+            [
+              "责任归属",
+              "Packaging owner"
+            ],
+            [
+              "2 款指向品牌方，另 4 款待核",
+              "2 assigned to the manufacturer, 4 unresolved"
+            ],
+            [
+              "原厂包装由品牌决定时，另查经销商是否承担当地二次包装。",
+              "Where the brand controls original packaging, check separately whether the distributor handles local repacking."
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "核实经营主体和经销区域，检查官网列出的供应商或物流合作入口。登记同名只是一条查证线索。",
+            "Verify the legal entity and territory. Look for vendor or logistics partnership instructions. A matching register name is a lead for further checks."
+          ],
+          [
+            "保留公开型号、装运说明与日期。销售档案只记录商业核查所需内容，跳过维修工单和任何个人资料。",
+            "Keep public model identifiers, dated shipping notes and business references. Leave service tickets and personal records out of the sales file."
+          ],
+          [
+            "采购方提出包装需求后，再索取其批准的外形尺寸、重量、物流条件与验收依据。",
+            "If the buyer requests packaging, obtain its approved dimensions, weight, distribution conditions and acceptance requirements."
+          ]
+        ],
+        "takeaway": [
+          "六款产品只构成一条经销商研究记录。没有识别出采购入口前，保留为待核，不向设备售后表单提交推销信息。",
+          "The six products belong to a single distributor record. Keep supplier access unverified and leave the equipment service form for its intended users."
+        ]
+      }
+    },
+    {
+      "slug": "export-factory-local-crm",
+      "group": "work",
+      "docs": [
+        "multi-brand-sender-isolation-export-crm-letterhead-guide",
+        "local-sqlite-crm-backup-migration-team-sync-guide"
+      ],
+      "refs": [
+        "buyernova-desktop-release",
+        "sqlite-online-backup-api",
+        "sqlite-write-ahead-logging",
+        "apple-icloud-drive-settings",
+        "microsoft-sync-indicators"
+      ],
+      "correct": 0,
+      "title": [
+        "外贸工厂本地化 CRM 与客户开发方案 | BuyerNova",
+        "Local-First Export Factory CRM & Buyer Research | BuyerNova"
+      ],
+      "heading": [
+        "外贸工厂与工贸一体本地化 CRM 与客户开发方案",
+        "Local-First Export Factory CRM & Buyer Research"
+      ],
+      "ids": [
+        "factory-crm-comparison",
+        "factory-workflow",
+        "factory-fit-check",
+        "factory-start-now",
+        "faq"
+      ],
+      "marker": [
+        "BN-F-0209",
+        "BN-F-0210",
+        "BN-F-0217",
+        "BN-F-0231",
+        "BN-F-0247",
+        "BN-F-0257"
+      ],
+      "short": [
+        "工厂本地 CRM",
+        "Factory CRM"
+      ],
+      "meta": [
+        "梳理外贸工厂交接时要核对的工作区、发件账号、报价原件和数据库备份。用发件邮箱停用案例检查跨品牌风险，确认云端同步范围与隔离恢复结果后再接手。",
+        "Hand off a factory CRM without mixing brands. Check the active sender, original quote and local snapshot. Rehearse recovery in an isolated workspace."
+      ],
+      "intro": [
+        "把客户归属、发件身份和报价主体分开核对。先暂停待交接队列，核对最后一封信和原始报价。检查本机快照目录、实际云同步范围和恢复结果。只有责任人、发件账号、退订状态和报价版本全部明确时，才交接后续工作。",
+        "Check the account owner, sender identity and quoting entity separately. Pause pending items for the handover. Compare the last correspondence and original offer with the active workspace. Verify snapshot destinations and test a restore before transferring responsibility for follow-ups, opt-outs and open quotes."
+      ],
+      "table": [
+        "接手机器前要核对的内容",
+        "Before handing over a workstation"
+      ],
+      "rows": [
+        [
+          [
+            "工作区",
+            "Workspace"
+          ],
+          [
+            "品牌与主体",
+            "Brand and entity"
+          ],
+          [
+            "对照企业归属、历史信头、共享地址与停联记录。存在归属冲突时保持暂停。",
+            "Compare ownership, earlier letterheads, shared addresses and suppression records. Hold conflicts for review."
+          ]
+        ],
+        [
+          [
+            "发件账号",
+            "Sender"
+          ],
+          [
+            "跟进队列",
+            "Follow-up queue"
+          ],
+          [
+            "已发布版的跟进逻辑可能在原账号不可用时另选可用账号。逐项检查实际发件地址和签名。",
+            "The released follow-up flow can select a different enabled mailbox when the original is unavailable. Inspect the actual address and signature."
+          ]
+        ],
+        [
+          [
+            "历史报价",
+            "Quotation"
+          ],
+          [
+            "原始附件",
+            "Original attachment"
+          ],
+          [
+            "查找当时的文件、版次、币种和签发主体，缺原件时注明重建件。",
+            "Match the issued file, revision, currency and issuer. Clearly label a reconstruction when the original is missing."
+          ]
+        ],
+        [
+          [
+            "备份",
+            "Backup"
+          ],
+          [
+            "本机与云目录",
+            "Local and cloud folders"
+          ],
+          [
+            "未设置偏好时，已发布版可能写入检测到的 iCloud 云盘位置。核实实际路径和同步状态。",
+            "With no preference set, the released worker can write to a detected iCloud Drive location. Verify the path and sync state."
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "原来的发件邮箱停用了，如何接手？",
+        "The original sender is disabled. What now?"
+      ],
+      "example": [
+        "工厂的礼盒业务和软件业务共用电脑。礼盒报价有待跟进，原邮箱已停用，另一个品牌的邮箱还在运行。",
+        "The packaging and software teams share a computer. A box quote has a pending follow-up. Its original mailbox is disabled and another brand’s mailbox is still active."
+      ],
+      "choices": [
+        [
+          [
+            "保留暂停并核对同品牌交接",
+            "Hold the item for a same-brand review"
+          ],
+          [
+            "确认授权账号、历史线程、原报价和停联状态，另行记录复核决定。",
+            "Verify the authorized mailbox, thread, original quote and suppression status. Record the decision separately."
+          ]
+        ],
+        [
+          [
+            "用可用账号继续",
+            "Continue with any active account"
+          ],
+          [
+            "可用的邮箱可能属于另一品牌，信头和报价主体会冲突。",
+            "The available mailbox may belong to another brand and conflict with the quote."
+          ]
+        ],
+        [
+          [
+            "把历史报价重新打印再发送",
+            "Reprint the earlier quote and send"
+          ],
+          [
+            "重新生成的内容可能使用当前联系人和抬头，无法证明当初实际签发的内容。",
+            "Regeneration can use current contact and header details. It cannot establish what was issued."
+          ]
+        ]
+      ],
+      "handoff": [
+        "记录暂停原因、负责品牌、授权账号、原件位置和恢复测试结果。对发送结果不明的记录，先核对服务商日志与已发件箱，避免重复发送。",
+        "Record the reason for the hold, brand, authorized account, location of the original and restore result. Reconcile unknown outcomes against provider logs and Sent mail before any retry."
+      ],
+      "faq": [
+        [
+          [
+            "可以只复制运行中的数据库文件吗？",
+            "Can I copy just the live database file?"
+          ],
+          [
+            "未合并的更改可能仍在 WAL。优先使用一致性备份机制，并在隔离目录验证副本。",
+            "Recent changes can remain in the WAL. Use a consistent backup mechanism and validate a separate restore."
+          ]
+        ],
+        [
+          [
+            "同步图标能证明可恢复吗？",
+            "Does a sync icon prove recoverability?"
+          ],
+          [
+            "在隔离目录检查文件能否打开、业务记录是否完整、队列是否保持停用。单靠同步图标无法验证这些结果。",
+            "Open a separate restore and check record completeness with all sending disabled. A sync indicator cannot validate those results."
+          ]
+        ],
+        [
+          [
+            "本地 CRM 会联网吗？",
+            "Does a local CRM connect to the internet?"
+          ],
+          [
+            "检索、模型、邮箱和可选同步各有网络边界。核对实际配置与权限后再处理业务资料。",
+            "Search, models, email and optional sync have different network paths. Review the configured services and permissions before handling business records."
+          ]
+        ]
+      ],
+      "go": [
+        "查阅桌面版和校验信息",
+        "Review desktop builds and checksums"
+      ],
+      "related": [
+        "发件责任与恢复方法",
+        "Sender ownership and recovery"
+      ],
+      "route": "/download",
+      "worked": {
+        "title": [
+          "共用电脑上，哪些项目能进入下一步？",
+          "Which projects can move forward on a shared computer?"
+        ],
+        "context": [
+          "假设交接清单共有 12 个项目。5 个属于礼盒业务，原邮箱已停用。其余 7 个属于软件业务，其中 2 个存在停联记录，1 个发送结果未知，三类情况互不重叠。",
+          "A handover contains 12 projects. Five belong to a packaging account with a disabled mailbox. Of seven software projects, two have contact restrictions and one has an unknown send outcome. These groups do not overlap."
+        ],
+        "labels": [
+          [
+            "处理队列",
+            "Queue"
+          ],
+          [
+            "项目数",
+            "Projects"
+          ],
+          [
+            "允许的操作",
+            "Permitted next action"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "原邮箱停用",
+              "Original mailbox disabled"
+            ],
+            [
+              "5 个礼盒项目",
+              "5 packaging projects"
+            ],
+            [
+              "内部核价和核对报价原件可以继续。对外发送保持暂停。",
+              "Continue internal pricing checks and locate the original quotations. Keep external sends on hold."
+            ]
+          ],
+          [
+            [
+              "停联或结果未知",
+              "Restricted or unresolved"
+            ],
+            [
+              "2 + 1 = 3 个软件项目",
+              "2 + 1 = 3 software projects"
+            ],
+            [
+              "两项执行原停联要求。另一项先核对服务商记录，避免重复发送。",
+              "Respect the two restrictions. Reconcile the third outcome against provider records to prevent a duplicate send."
+            ]
+          ],
+          [
+            [
+              "人工复核",
+              "Manual review"
+            ],
+            [
+              "12 − 5 − 3 = 4 个项目",
+              "12 − 5 − 3 = 4 projects"
+            ],
+            [
+              "四个项目仅进入复核，还要确认客户归属、账号状态和联系依据。",
+              "Four remain for review. Check company ownership, account state and the basis for contact in each case."
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "按企业主体、品牌和原发件账号核对每个项目。一个品牌的可用邮箱不能接管另一个品牌的任务。",
+            "Match every project to the company, brand and original sender. Keep the packaging queue separate from any available software mailbox."
+          ],
+          [
+            "从备份中抽取一个测试项目，在隔离目录核验报价版本、附件与时间。不要用真实客户做试发。",
+            "Restore a test project into an isolated folder. Compare quote revision, attachments and timestamps without sending a message to a customer."
+          ],
+          [
+            "将每个暂停原因交给对应负责人。只有完成核验并取得适用授权，才在原有规则内处理下一步。",
+            "Assign each hold to the appropriate owner. Resolve it under the existing controls only after verification and authorization."
+          ]
+        ],
+        "takeaway": [
+          "清单可记为“8 个项目保持暂停，4 个待人工复核”。复核队列长度不能作为实际发件量。",
+          "Record eight held projects and four pending review. The review count says nothing about how many messages were sent."
+        ]
+      }
+    },
+    {
+      "slug": "factory-direct-seo-geo-workflow",
+      "group": "work",
+      "docs": [
+        "seo-geo-auditor-chrome-edge-extension-audit-guide",
+        "packaging-printing-export-buyer-discovery-guide"
+      ],
+      "refs": [
+        "open-backlink-kit-source-revision",
+        "google-search-and-ai-features",
+        "google-search-spam-policies",
+        "search-console-queries",
+        "google-ai-search-reporting-scope"
+      ],
+      "correct": 1,
+      "title": [
+        "外贸网站 SEO 与 GEO 审计及本地 CRM 获客工作流 | BuyerNova",
+        "B2B Export Website SEO and GEO Audit Workflow | BuyerNova"
+      ],
+      "heading": [
+        "外贸网站 SEO 与 GEO 审计及本地 CRM 获客工作流",
+        "B2B Export Website SEO and GEO Audit Workflow"
+      ],
+      "ids": [
+        "seo-geo-workflow-matrix",
+        "seogeo-workflow-diagram",
+        "seogeo-faq"
+      ],
+      "marker": [
+        "BN-F-0220",
+        "BN-F-0234"
+      ],
+      "short": [
+        "独立站 SEO、GEO 与 AEO",
+        "Website SEO, GEO and AEO"
+      ],
+      "meta": [
+        "从采购问题出发核对产品页、外链和询盘。给页面留存技术审计证据，区分已提交与已收录，按同一时间段核对自然搜索、生成式搜索和实际报价，避免重复计算。",
+        "Trace a buyer question to page evidence, earned links and inquiries. Separate index requests, search appearances, AI citations and quoted projects."
+      ],
+      "intro": [
+        "先记录买家在比较什么，再查看页面能否被抓取、是否给出有依据的答案。给每次修改保存网址、版本和日期。分别核实链接、搜索数据和真实询盘，只把能核对到同一项目的报价记入该页。",
+        "Start with the question a buyer needs answered. Check access, the visible answer and its supporting evidence. Save the URL, revision and date. Verify links, search activity and inquiries independently. Credit a quotation to a page only when the project can be matched."
+      ],
+      "table": [
+        "从搜索问题追到真实项目",
+        "Trace a search question to a project"
+      ],
+      "rows": [
+        [
+          [
+            "SEO",
+            "SEO"
+          ],
+          [
+            "网址检查",
+            "URL inspection"
+          ],
+          [
+            "核对最终网址、规范页、抓取状态与实际收录结果。另存收录请求和回执。",
+            "Check the final URL, canonical, crawl status and observed indexing. Record requests and receipts separately."
+          ]
+        ],
+        [
+          [
+            "AEO",
+            "AEO"
+          ],
+          [
+            "可验证的简答",
+            "A verifiable answer"
+          ],
+          [
+            "对磁吸盒询价先说明内尺寸、数量、内托和打样依据。把限制条件紧挨答案放置。",
+            "For a magnetic box quote, state inside dimensions, quantity, insert and proofing requirements beside the answer."
+          ]
+        ],
+        [
+          [
+            "GEO",
+            "GEO"
+          ],
+          [
+            "生成式搜索证据",
+            "Evidence of a citation"
+          ],
+          [
+            "保存查询、地区、日期和实际被引用的网址。汇总展示数据单列，避免据此推定某个回答引用了页面。",
+            "Save the question, market, date and cited URL. Aggregate impressions alone cannot identify a citation in a particular answer."
+          ]
+        ],
+        [
+          [
+            "外链与询盘",
+            "Links and leads"
+          ],
+          [
+            "来源页与项目号",
+            "Referring page and project"
+          ],
+          [
+            "打开来源页核对链接目标、属性和编辑语境。需可核对的项目关联，才能把询盘和报价归到同一线索。",
+            "Verify the target, link attributes and editorial context. Match inquiries and quotes using an approved project reference."
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "这次改版带来了多少新询盘？",
+        "Which inquiries came from the revision?"
+      ],
+      "example": [
+        "产品页改版后，搜索展示增加。生成式搜索报表也有记录。网站显示表单点击，CRM 收到一封未注明来源的询价。",
+        "Search impressions rise after a product page revision. A generative search report also shows activity. Analytics records a form click and the CRM receives an inquiry with no source."
+      ],
+      "choices": [
+        [
+          [
+            "把生成式展示加到总展示里",
+            "Add generative appearances to the total"
+          ],
+          [
+            "总报表可能已经覆盖该部分流量。先核对报表范围和筛选条件。",
+            "The overall report may already include that traffic. Check scope and filters first."
+          ]
+        ],
+        [
+          [
+            "各项单列，询盘来源记为未知",
+            "Keep the inquiry unattributed"
+          ],
+          [
+            "先排查表单成功记录与同一项目的关联，再比较同周期数据和未改版页。",
+            "Match confirmed submissions to the project first. Compare equivalent periods and unchanged pages."
+          ]
+        ],
+        [
+          [
+            "把点击直接算成有效询盘",
+            "Count the click as a qualified lead"
+          ],
+          [
+            "点击无法证明提交成功，更无法确认采购范围或采购意向。",
+            "A click cannot confirm submission, project scope or buying intent."
+          ]
+        ]
+      ],
+      "handoff": [
+        "交接页面版本、检测记录、实际链接、报表范围和项目关联证据。对照未改版页面观察后续变化，单次前后对比只能说明时间上的变化。",
+        "Share the page revision, audit evidence, live links, reporting scope and project match. Compare with unchanged pages. A before and after comparison alone cannot establish causation."
+      ],
+      "faq": [
+        [
+          [
+            "工具评分高就一定会被引用吗？",
+            "Does a high audit score guarantee a citation?"
+          ],
+          [
+            "评分只说明检测项目的表现。实际引用要留存回答中可见的网址和查询条件。",
+            "A score describes the checks performed. Verify a citation by capturing the visible source URL and query context."
+          ]
+        ],
+        [
+          [
+            "怎样挑选外链机会？",
+            "How do I prioritize link prospects?"
+          ],
+          [
+            "优先找采购人员会用到的技术资料、协会目录和有编辑审核的案例。核实读者与页面主题，保留被拒和已失效记录。",
+            "Look for technical resources, relevant associations and edited case studies used by buyers. Check the audience and topic. Retain rejection and removal records."
+          ]
+        ],
+        [
+          [
+            "开源版与商店版功能一致吗？",
+            "Does the store build match the source?"
+          ],
+          [
+            "先核对安装版本与对应的源码标签。浏览器商店、软件包和源码的更新时间可能不同。",
+            "Match the installed version to its source revision. Browser stores, packages and the repository can update at different times."
+          ]
+        ]
+      ],
+      "go": [
+        "查看开源工具和版本",
+        "Inspect the tools and versions"
+      ],
+      "related": [
+        "网站审计与包装采购问题",
+        "Website audits and packaging questions"
+      ],
+      "route": "/open-source",
+      "worked": {
+        "title": [
+          "多了多少点击，能确认几笔询价？",
+          "What changed in search, and which inquiries can you trace?"
+        ],
+        "context": [
+          "假设同一产品页在相邻两个等长周期内，搜索点击从 20 次增至 30 次。后期的 30 次已包含 6 次生成式搜索点击。分析工具还记录了 4 次表单按钮点击。",
+          "One product page received 20 search clicks in the first period and 30 in the next period of equal length. The later total already includes six clicks from generative search. Analytics also counted four form button clicks."
+        ],
+        "labels": [
+          [
+            "统计范围",
+            "Measurement"
+          ],
+          [
+            "同口径计算",
+            "Calculation"
+          ],
+          [
+            "业务判断",
+            "What it tells you"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "搜索点击",
+              "Search clicks"
+            ],
+            [
+              "30 − 20 = 10，增加 50%",
+              "30 − 20 = 10, up 50%"
+            ],
+            [
+              "比较相同页面、地区、日期口径和搜索类型。同期未改版页面可作为参照。",
+              "Compare the same URL, country, date convention and search type. Include an unchanged page as a reference."
+            ]
+          ],
+          [
+            [
+              "生成式搜索",
+              "Generative search"
+            ],
+            [
+              "6 ÷ 30 = 20%",
+              "6 ÷ 30 = 20%"
+            ],
+            [
+              "示例中六次已包含在总数内，合计仍为 30 次。",
+              "The six clicks are a subset of the total in this example. The page still received 30 clicks."
+            ]
+          ],
+          [
+            [
+              "询价归属",
+              "Inquiry attribution"
+            ],
+            [
+              "4 次点击，1 封询价，已关联 0 笔",
+              "4 form clicks, 1 inquiry, 0 linked"
+            ],
+            [
+              "没有共同的询价编号，无法确认来信源自这个页面。",
+              "The message lacks a matching inquiry reference. Its landing page remains unknown."
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "保留改版前后的页面版本、同批网址、报表过滤条件与时区。检查是否有重定向或规范网址变化。",
+            "Save both page versions, the URL cohort, report filters and time zone. Check for redirects or canonical changes before interpreting the difference."
+          ],
+          [
+            "将提交请求、搜索引擎回执和逐条网址的索引状态分别记录。外链另核对来源页、真实目标与链接属性。",
+            "Record submission attempts, search engine responses and the inspected index state of each URL separately. For backlinks, verify the source page, destination and link attributes."
+          ],
+          [
+            "按询价编号匹配表单成功记录与 CRM 项目。统计时使用不含个人信息的内部标识，未匹配项保留在未归因栏。",
+            "Match successful form receipts to CRM projects by an internal inquiry reference. Keep personal data out of analytics and leave unmatched items unattributed."
+          ]
+        ],
+        "takeaway": [
+          "本例可确认搜索点击增加了 10 次。还不能确定改版带来了询价，也无法单凭一次前后对比判断原因。",
+          "The measured increase is ten search clicks. The inquiry remains unattributed, and the comparison alone cannot establish the cause of the change."
+        ]
+      }
+    }
+  ]
+}

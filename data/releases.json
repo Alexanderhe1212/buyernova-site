@@ -1,0 +1,188 @@
+[
+  {
+    "tag": "v5.1.0",
+    "date": "2026-12-19",
+    "zh": "按起订量分组安排队列，可从收件箱新建一版报价。",
+    "en": "Group the queue by order quantity and start a quote revision from the inbox."
+  },
+  {
+    "tag": "v5.0.0",
+    "date": "2026-12-11",
+    "zh": "调整 Windows 后台进程的窗口显示和开发信草稿流程。",
+    "en": "Updated how background windows appear on Windows and revised the outreach drafting flow."
+  },
+  {
+    "tag": "v4.17.0",
+    "date": "2026-12-11",
+    "zh": "调整重点商机视图，并加入已发送邮件核对。",
+    "en": "Updated the priority deals view and added reconciliation against sent mail."
+  },
+  {
+    "tag": "v4.16.1",
+    "date": "2026-12-10",
+    "zh": "地图检索接入官方 Places 分页结果。",
+    "en": "Map search can page through Google Places results."
+  },
+  {
+    "tag": "v4.16.0",
+    "date": "2026-12-10",
+    "zh": "在地图检索中轮换城市，调整官网邮箱的核验流程。",
+    "en": "Added city rotation for map search and revised checks for public website addresses."
+  },
+  {
+    "tag": "v4.15.0",
+    "date": "2026-12-10",
+    "zh": "精简安装包，加入可选的 Vertex AI 与 Places 接入。",
+    "en": "Reduced the installer footprint and added optional Vertex AI and Places integrations."
+  },
+  {
+    "tag": "v4.14.1",
+    "date": "2026-12-09",
+    "zh": "新增邮箱应用专用密码的分步配置说明。",
+    "en": "Added a step-by-step mailbox app password guide."
+  },
+  {
+    "tag": "v4.14.0",
+    "date": "2026-12-09",
+    "zh": "加入购买后绑定设备的 BNO 口令、换机和团队授权。",
+    "en": "Added BNO passes for binding after purchase, device transfers and Team licences."
+  },
+  {
+    "tag": "v4.13.1",
+    "date": "2026-12-09",
+    "zh": "补充多语言界面中的短语和按钮翻译。",
+    "en": "Expanded translations for controls and short interface labels."
+  },
+  {
+    "tag": "v4.13.0",
+    "date": "2026-12-09",
+    "zh": "工作台可以直接切换界面语言。",
+    "en": "Added an interface language switcher in the workspace."
+  },
+  {
+    "tag": "v4.12.2",
+    "date": "2026-12-08",
+    "zh": "调整工作区轮询顺序和 Windows 数据库连接测试。",
+    "en": "Reordered workspace checks and updated Windows database connection tests."
+  },
+  {
+    "tag": "v4.12.1",
+    "date": "2026-12-08",
+    "zh": "调整漏斗计数、发件记录滚动和跨工作区配额显示。",
+    "en": "Updated funnel counts, scrolling in sent mail and quota checks across workspaces."
+  },
+  {
+    "tag": "v4.12.0",
+    "date": "2026-12-08",
+    "zh": "优先队列区分退信、休假回复和工单自动应答。",
+    "en": "Separated bounces, out-of-office replies and ticket acknowledgements in the focus queue."
+  },
+  {
+    "tag": "v4.11.1",
+    "date": "2026-12-07",
+    "zh": "保留自定义行业设置，并更新名片识别组件。",
+    "en": "Improved retention of custom industry settings and updated business card recognition."
+  },
+  {
+    "tag": "v4.11.0",
+    "date": "2026-12-07",
+    "zh": "调整分邮箱退信恢复与客户研究视图。",
+    "en": "Updated per-mailbox bounce recovery and the customer research view."
+  },
+  {
+    "tag": "v4.10.2",
+    "date": "2026-12-06",
+    "zh": "调整发布流程，将安装包附在版本条目中。",
+    "en": "Changed how the release process attaches installers to a release."
+  },
+  {
+    "tag": "v4.10.0",
+    "date": "2026-12-04",
+    "zh": "新增“今天”入口，按公司、产品和买家整理初始设置。",
+    "en": "Added the Today view with company, product and buyer setup."
+  },
+  {
+    "tag": "v4.9.0",
+    "date": "2026-12-04",
+    "zh": "调整企业检索时的邮箱检查和跟进队列。",
+    "en": "Revised email checks during company searches and the follow-up queue."
+  },
+  {
+    "tag": "v4.8.0",
+    "date": "2026-12-04",
+    "zh": "更新 Windows 升级流程和更新检查的错误提示。",
+    "en": "Updated the Windows upgrade flow and messages for failed update checks."
+  },
+  {
+    "tag": "v4.7.0",
+    "date": "2026-12-03",
+    "zh": "随 macOS 安装包提供 Python 运行环境。",
+    "en": "Bundled a Python runtime with the macOS app."
+  },
+  {
+    "tag": "v4.6.1",
+    "date": "2026-11-30",
+    "zh": "统一桌面端的购买与产品网站入口。",
+    "en": "Updated links from the desktop app to the product site and checkout."
+  },
+  {
+    "tag": "v4.6.0",
+    "date": "2026-11-30",
+    "zh": "增加已发邮件全文记录视图。",
+    "en": "Added a full-text view of sent messages."
+  },
+  {
+    "tag": "v4.5.7",
+    "date": "2026-11-30",
+    "zh": "调整 Windows 代理识别和搜索服务的备用路径。",
+    "en": "Updated Windows proxy detection and search provider fallback."
+  },
+  {
+    "tag": "v4.5.6",
+    "date": "2026-11-30",
+    "zh": "修复阻断发送的变量错误，并调整数据库并发写入。",
+    "en": "Fixed a variable error in the sending path and revised concurrent database writes."
+  },
+  {
+    "tag": "v4.5.5",
+    "date": "2026-11-30",
+    "zh": "加入客户看板、邮箱同步和本机文件夹监控。",
+    "en": "Added a customer board, mailbox sync and watched local folders."
+  },
+  {
+    "tag": "v4.5.4",
+    "date": "2026-11-30",
+    "zh": "简化设备激活页，移除多余绑定字段。",
+    "en": "Removed unused binding fields from device activation."
+  },
+  {
+    "tag": "v4.5.3",
+    "date": "2026-11-30",
+    "zh": "分开会话锁与网址记录，处理 Windows 启动权限错误。",
+    "en": "Separated the session lock from the URL record to address Windows launch errors."
+  },
+  {
+    "tag": "v4.5.2",
+    "date": "2026-11-30",
+    "zh": "简化界面导航，并调整跟进提醒。",
+    "en": "Simplified navigation and changed follow-up reminders."
+  },
+  {
+    "tag": "v4.5.1",
+    "date": "2026-11-29",
+    "zh": "增加公司研究和分场景销售草稿。",
+    "en": "Added company research and scenario-based sales drafts."
+  },
+  {
+    "tag": "v4.5.0",
+    "date": "2026-11-29",
+    "zh": "加入发件账号轮换、报价与形式发票入口。",
+    "en": "Added sender rotation and shortcuts to quotes and pro forma invoices."
+  },
+  {
+    "tag": "v4.4.0",
+    "date": "2026-11-29",
+    "zh": "更新试用限制，并修正 Windows 数据库连接清理。",
+    "en": "Changed trial controls and fixed database handle cleanup on Windows."
+  }
+]

@@ -1,0 +1,70 @@
+#cost-estimate {
+  --cost-green: #06564e;
+  --cost-ink: #132f30;
+  border: 1px solid #a8c9c3;
+  border-radius: 18px;
+  background: #f4faf8;
+  color: var(--cost-ink);
+  padding: clamp(16px, 3.5vw, 32px);
+  margin: 1.4rem 0 1.9rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  scroll-margin-top: 90px;
+}
+#cost-estimate[hidden], #cost-estimate [hidden] { display: none !important; }
+#cost-estimate p { font-size: .94rem; color: #394f50; line-height: 1.55; margin: .65rem 0; }
+#cost-estimate .cost-title, #cost-estimate .cost-side > div:first-child {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; justify-content: space-between;
+}
+#cost-estimate h3 { margin: 0; font-size: clamp(20px, 3vw, 26px); color: var(--cost-ink); letter-spacing: -.025em; }
+.cost-title span { font: 650 13px ui-monospace, monospace; color: var(--cost-green); }
+.cost-fields {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; margin: 20px 0 12px;
+}
+#cost-estimate label { display: block; min-width: 0; font-weight: 630; font-size: .94rem; color: var(--cost-ink); }
+.cost-fields small { font-size: .85em; font-family: ui-monospace, monospace; color: var(--cost-green); }
+#cost-estimate :is(input,select,textarea) {
+  box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; margin-top: 6px;
+  display: block; padding: 10px 12px; min-height: 46px; border: 1px solid #718f8a; border-radius: 8px;
+  background: #fff; color: #153e39; font: 500 16px/1.45 system-ui, sans-serif;
+}
+#cost-estimate [aria-invalid=true] { border: 2px solid #a13423; }
+#cost-estimate :focus-visible { outline: 3px solid #986112; outline-offset: 3px; }
+#cost-estimate .cost-rate { color: var(--cost-green); font-size: .9rem; font-weight: 620; }
+#cost-estimate details { margin: 1rem 0; border-block: 1px solid #b7d1cb; }
+#cost-estimate summary { padding: 14px 0; color: var(--cost-green); font-weight: 650; cursor: pointer; line-height: 1.5; }
+#cost-estimate fieldset { border: 0; margin: 0 0 12px; min-width: 0; padding: 0; }
+#cost-estimate legend { font-weight: 700; padding: 0; }
+#cost-estimate fieldset .cost-fields { margin-top: .45rem; }
+.cost-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+#cost-estimate button {
+  padding: 10px 16px; border: 1px solid #3f736a; border-radius: 9px; font-weight: 650;
+  background: white; color: var(--cost-green); font-size: .93rem; cursor: pointer; min-height: 44px;
+}
+#cost-estimate button:hover { background: #e4f1ee; }
+#cost-estimate [data-cost=copy] { background: var(--cost-green); color: white; }
+#cost-estimate [data-cost=copy]:hover { background: #043e38; }
+#cost-estimate [data-cost=copied] { display: inline-block; font-size: .9rem; }
+#cost-estimate [data-cost=waiting] { font-weight: 630; margin: 1.3rem 0; color: var(--cost-ink); }
+#cost-estimate:has([aria-invalid=true]) [data-cost=waiting] { color: #8d2c1e; }
+#cost-estimate [data-cost=results] { margin-top: 20px; padding-top: 6px; border-top: 1px solid #b7d1cb; }
+#cost-estimate [data-cost=capacity] { font-weight: 650; color: var(--cost-green); }
+#cost-estimate .cost-side {
+  margin: 12px 0; background: #fff; border: 1px solid #d0e1dd; padding: 16px; border-radius: 12px;
+}
+#cost-estimate .cost-side p, #cost-estimate .cost-note { margin: 6px 0 0; font-size: .87rem; }
+#cost-estimate .cost-note { margin-top: 1rem; }
+.cost-side bdi { font-weight: 730; color: var(--cost-ink); font-size: clamp(18px,2.8vw,22px); }
+.cost-track { margin: 9px 0 12px; background: #eaf0f0; overflow: hidden; border-radius: 20px; }
+.cost-track span { display: block; height: 10px; border-radius: inherit; background: var(--cost-green); }
+.cost-track [data-cost=cloudBar] { background: #4d5c88; }
+#cost-estimate [data-cost=difference] { color: var(--cost-ink); font-weight: 730; font-size: 1.16rem; }
+@media (max-width: 540px) {
+  .cost-fields { grid-template-columns: 1fr; gap: 12px; }
+  #cost-estimate button { width: 100%; }
+  #cost-estimate .cost-side { padding: 12px; }
+}
+@media print {
+  #cost-estimate .cost-actions, #cost-estimate button, #cost-estimate details, #cost-estimate [data-cost=manual] { display: none; }
+  #cost-estimate .cost-side { break-inside: avoid; }
+}

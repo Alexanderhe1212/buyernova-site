@@ -70,7 +70,7 @@ export async function onRequestPost({ request, env }) {
     out = await res.json();
   } catch {}
   if (!res.ok || !out.checkout_url) {
-    console.log('[CREEM_CHECKOUT_ERROR]', res.status, JSON.stringify(out).slice(0, 500));
+    console.log('[CREEM_CHECKOUT_ERROR]', res.status);
     return json({ ok: false, error: 'Payment provider error, please try again or contact support' }, 502);
   }
   if (env.BUYERNOVA_LEADS) {

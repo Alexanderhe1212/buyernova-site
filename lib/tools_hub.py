@@ -128,7 +128,7 @@ def build_tools(zh, site, version, date_token, copy_checker):
             <figcaption>{t('外箱模型 · 测量合箱后最外侧的长、宽、高。','Outer carton · Measure the closed box at its widest points.')}</figcaption>
           </figure>
           <div>
-          <h3>{t('算例 · 外箱和内盒不能混用','Example · Use the shipping carton')}</h3>
+          <h3>{t('算例 · 外箱和内盒不能混用','Worked example · Use the shipping carton')}</h3>
           <p>{t('假设 20 个相同的外箱，每个 50 × 40 × 30 cm。先把每条边从厘米换成米，再乘箱数。','Assume 20 identical cartons measuring 50 × 40 × 30 cm. Divide each length in centimetres by 100 to convert it to metres, then multiply by the carton count.')}</p>
           <p>{t('按','Using the')} <a href="https://www.nist.gov/pml/owm/si-units-volume">{t('NIST 体积单位说明','SI volume unit described by NIST')}</a>{t('，本例总体积为',' the total in this example is')} <strong>0.50 × 0.40 × 0.30 × 20 = 1.20 m³</strong>{t('。','.')}</p>
           <p>{t('箱门、可否翻转、托盘和毛重仍可能限制装载。','Door clearance, orientation, pallets and gross weight can still limit a load.')}</p>
@@ -165,7 +165,7 @@ def build_tools(zh, site, version, date_token, copy_checker):
           </tbody>
         </table>
         <h3>{t('离线测试如何复查？','How can you reproduce the classification?')}</h3>
-        <p>{t('我们用模拟响应检查了 10 个查询位。核心三项是 MX、根域 TXT 和 DMARC 策略 TXT，另外七项用于抽查选择器。依次模拟不可用、响应截断和拒绝，其他查询都返回成功但无记录。每类都覆盖全部组合。','We tested ten lookup positions. The core set covers MX, root TXT and DMARC policy TXT. Seven other positions test common selectors. We separately modelled unavailability, a truncated reply and a refusal. For every remaining position the simulated response succeeded with no records.')}</p>
+        <p>{t('我们用模拟响应检查了 10 个查询位 [2]。核心三项是 MX、根域 TXT 和 DMARC 策略 TXT，另外七项用于抽查选择器。依次模拟不可用、响应截断和拒绝，其他查询都返回成功但无记录。每类都覆盖全部组合。','We tested ten lookup positions [2]. The core set covers MX, root TXT and DMARC policy TXT. Seven other positions test common selectors. We separately modelled unavailability, a truncated reply and a refusal. For every remaining position the simulated response succeeded with no records.')}</p>
         <p><a href="/assets/dns-synthetic-20261221.csv" download>{t('[2] 下载 3,072 行模拟结果 CSV','[2] Download 3,072 simulated results as CSV')}</a> · {t('2026 年 12 月 21 日离线复核，无真实域名。','Offline review on 21 December 2026. No real domains were queried.')}</p>
         <table>
           <caption>{t('模拟对照 [2] 中，每种故障都有 1,024 个组合。计数为离线模拟，不能推算线上故障率。','Each failure family covers 1,024 combinations in the simulation [2]. Counts describe simulation coverage only.')}</caption>

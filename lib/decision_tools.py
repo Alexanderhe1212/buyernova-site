@@ -148,18 +148,38 @@ def cbm_content(zh, pfx, lastmod):
     return title, description, faq, body
 
 
+RESOURCES = {
+    # code, plan, event, receipt context, page, labels (ZH, EN)
+    "cbm": ("container-packing-template", "container_cbm_template", "Container packing template",
+            "container-cbm-load-calculator", "申请装箱单模板", "Request a packing list template"),
+    "dhc": ("dns-fix-checklist", "dns_checklist", "DNS checklist",
+            "domain-health-checker", "申请域名检查清单", "Request the DNS checklist"),
+    "ecc": ("cold-email-templates", "cold_email_templates", "Email template pack",
+            "cold-email-deliverability-checker", "申请纯文本开发信模板", "Request plain-text email templates"),
+    "dg":  ("spf-dmarc-records", "spf_dmarc_records", "SPF and DMARC setup checklist",
+            "spf-dmarc-record-generator", "申请 SPF 与 DMARC 配置清单", "Request an SPF and DMARC setup checklist"),
+    "ru":  ("ramp-up-schedule-checklist", "ramp_up_schedule", "Six-week planning checklist",
+            "ramp-up-calculator", "申请六周排期复核清单", "Request a six-week review checklist"),
+    "fq":  ("fob-cif-quote-template", "fob_cif_template", "FOB and CIF quote template",
+            "export-quote-fob-cif-calculator", "申请 FOB 与 CIF 报价模板", "Request an FOB and CIF quote template"),
+}
+
+
 def request_form(zh, code):
-    assert code in ("cbm", "dhc")
-    item = {"cbm": ("申请装箱单模板", "Request a packing list template"),
-            "dhc": ("申请域名检查清单", "Request the DNS checklist")}[code][not zh]
+    plan, event, topic, slug, cn, en = RESOURCES[code]
+    path = ('/zh' if zh else '') + '/tools/' + slug
     return f"""
-    <form id="{code}LeadForm" data-resource="{code}" class="dt-form" method="post" action="/api/contact">
-      <label for="{code}LeadEmail">{item}</label>
+    <form id="{code}LeadForm" data-resource="{code}" data-event="{event}" class="dt-form" method="post" action="/api/contact">
+      <label for="{code}LeadEmail">{cn if zh else en}</label>
       <input type="text" name="_gotcha" tabindex="-1" hidden autocomplete="off">
+      <input type="hidden" name="plan" value="{plan}">
+      <input type="hidden" name="page_lang" value="{'zh' if zh else 'en'}">
+      <input type="hidden" name="message" value="{topic} requested from {path}">
       <input required name="email" autocomplete="email" type="email" maxlength="200" id="{code}LeadEmail"
-        placeholder="name@company.com" aria-label="{'工作邮箱' if zh else 'Work email'}">
+        placeholder="name@company.com" aria-describedby="{code}LeadNote">
       <button type="submit" class="btn btn-secondary" id="{code}LeadSubmit">{'提交申请' if zh else 'Submit request'}</button>
-      <small id="{code}LeadStatus" role="status">{'选填。提交只会登记申请和邮箱，请保留工单编号。' if zh else 'Optional. Submitting records your request and email. Keep the ticket ID for reference.'}</small>
+      <small id="{code}LeadNote">{'选填。提交会登记工作邮箱和申请项目，不含计算器输入。收到工单号只表示申请已保存，无法确认邮件已送达。' if zh else 'Optional. We record the work email and request, excluding tool inputs. A ticket ID confirms storage only. It does not confirm email delivery.'} <a href="{'/zh/privacy' if zh else '/privacy'}">{'隐私说明' if zh else 'Privacy'}</a></small>
+      <small id="{code}LeadStatus" role="status"></small>
     </form>"""
 
 

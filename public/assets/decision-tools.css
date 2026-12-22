@@ -70,3 +70,50 @@
   .tool-switch-tab { font-size: .8rem; }
   #licenseOrderForm input, #orderPlan, .dt-fields input, .dt-form input { font-size: 1rem; }
 }
+
+/* Resource tickets and review plans */
+.dt-form small a { text-decoration: underline; text-underline-offset: 3px; color: #164677; }
+.dt-form [role=status]:empty { display: none; }
+.dt-form [role=status]:not(:empty) { color: #132b3b; font-weight: 650; }
+:is(#bnReviewPreview, #bnRampCalc) { font-variant-numeric: tabular-nums; }
+:is(#bnReviewPreview, #bnRampCalc) :is(input,select,textarea) { font-size: 16px; }
+:is(#bnReviewPreview, #bnRampCalc) [aria-invalid=true] { border: 2px solid #ad321d; }
+:is(#bnReviewPreview, #bnRampCalc) :is(input,select,button,textarea,[tabindex]):focus-visible {
+  outline: 3px solid #3864a4; outline-offset: 3px;
+}
+#bnRampCalc [data-ru-preset] { min-height: 40px; }
+#bnRampCalc [aria-pressed=true] { background: #14283c; border-color: #14283c; color: white; }
+#bnRampCalc .btn:disabled { opacity: .62; cursor: default; }
+#bnRampCalc .card { min-width: 0; }
+#bnRampCalc .bento-grid, #bnRampCalc .card { overflow-wrap: anywhere; }
+#ruTextCopy { max-width: 100%; line-height: 1.4; padding: 10px; margin-bottom: 12px; }
+:is(#bnReviewPreview, #bnRampCalc) table { display: table; overflow: visible; }
+:is(#bnReviewPreview, #bnRampCalc) tbody td { text-align: right; color:#122434; }
+#bnRampCalc :is(td,th):nth-child(6) { background: #fff8ea; color: #704210; }
+#bnRampCalc :is(td,th):nth-child(7) { background: #fdf0ef; color: #862d22; }
+@media (max-width: 840px) {
+  :is(#bnReviewPreview,#bnRampCalc) :is(.table-scroll,.dhc-table-wrap) {
+    overflow: visible; box-shadow: none; border: 0; background: transparent;
+  }
+  :is(#bnReviewPreview,#bnRampCalc) :is(table,tbody) { display: block; min-width: 0; }
+  :is(#bnReviewPreview,#bnRampCalc) thead {
+    position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;
+  }
+  :is(#bnReviewPreview,#bnRampCalc) tbody tr {
+    display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin: 12px 0;
+    border: 1px solid #d7e0e6; border-radius: 12px; overflow: hidden; background: white;
+  }
+  :is(#bnReviewPreview,#bnRampCalc) tbody tr > :first-child {
+    grid-column: 1/-1; background: #f3f6f9; color: #152c43;
+    padding: 9px 12px; text-align: left; font-size: 14px; font-weight: 700;
+  }
+  :is(#bnReviewPreview,#bnRampCalc) tbody td:not(:first-child) {
+    padding: 9px 12px; text-align: left; white-space: normal; font-size: 16px; font-weight: 650;
+  }
+  :is(#bnReviewPreview,#bnRampCalc) tbody td:not(:first-child)::before {
+    content: attr(data-label); content: attr(data-label) / ""; display: block;
+    margin-bottom: 4px; font-size: 12px; font-weight: 500; color: #3c5264; overflow-wrap: anywhere;
+  }
+  #bnRampCalc .bento-grid .card { box-shadow: none; }
+  #bnRampCalc .ecc-presets { gap: 7px; }
+}

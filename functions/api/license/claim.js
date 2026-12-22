@@ -25,7 +25,8 @@ export async function onRequestPost({ request, env }) {
   }
   const passCode = normalizePassCode(data.pass_code || data.code || '');
   const mid = String(data.mid || '').trim().toUpperCase();
-  const wantTransfer = Boolean(data.transfer);
+  // A transfer retires an active device. Only the desktop confirmation boolean authorizes it.
+  const wantTransfer = data.transfer === true;
 
   if (!PASS_RE.test(passCode)) {
     return json({ ok: false, error_code: 'INVALID_PASS', error: '激活口令格式无效（应为 BNO-XXXX-XXXX-XXXX）' }, 400);
@@ -121,7 +122,8 @@ export async function onRequestPost({ request, env }) {
   if (activeBindings.length >= seatsMax) {
     const transfersLeft = Math.max(0, transfersMax - transfersUsed);
     if (!wantTransfer) {
-      const masked = activeBindings.map((b) => `${b.mid.slice(0, 8)}****${b.mid.slice(-4)}`).join(', ');
+      const devices = activeBindings.map((b) => `${b.mid.slice(0, 8)}****${b.mid.slice(-4)}`);
+      const masked = devices.join(', ');
       return json({
         ok: false,
         error_code: 'SEAT_FULL',
@@ -130,7 +132,7 @@ export async function onRequestPost({ request, env }) {
         transfers_left: transfersLeft,
         bound_machines: masked,
         error: transfersLeft > 0
-          ? `该激活口令已绑定满 ${seatsMax} 台设备（${masked}）。您还剩 ${transfersLeft} 次免费换机额度，点击「确认换机到此电脑」即可自动解绑旧设备并激活本机。`
+          ? `席位已满（${seatsMax} 台）。确认换机会解绑首个仍在使用的席位 ${devices[0]}，并消耗 1 次额度（当前剩余 ${transfersLeft} 次）。客户档案需另行迁移。设备不符或无法辨认时，请停止操作并联系支持。`
           : `该激活口令已达到最大设备席位数（${seatsMax} 台：${masked}），且年度免费换机次数已用完。如需扩容或协助请联系客服。`,
       }, 409);
     }

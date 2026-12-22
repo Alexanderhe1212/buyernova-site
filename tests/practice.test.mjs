@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import { reviewState,reviewCard,SAMPLE_PRESETS } from '../lib/email-checker.js';
 
 class Element {
   constructor(tag){ this.tag=tag; this.kids=[]; this.dataset={}; this.events={}; this.attrs={}; this.text=''; }
@@ -95,8 +96,8 @@ for(const [code,saved,id,ok] of [
 
 // Regression: a missing status argument used to make classList.add receive a phrase with spaces.
 for (const lang of ['zh','en']) test('copy checker renders length and links, '+lang,()=>{
-  const app=readFileSync(new URL('../public/assets/app.js',import.meta.url),'utf8');
-  const script=app.slice(app.indexOf('  const qecRoot ='),app.indexOf('  const dlHub ='));
+  const app=readFileSync(new URL('../lib/email-quick.js',import.meta.url),'utf8');
+  const script=app.slice(app.indexOf('const qecRoot ='));
   function element(){
     const classes=new Set(), elements=new Map(), events=new Map();
     return {
@@ -112,7 +113,7 @@ for (const lang of ['zh','en']) test('copy checker renders length and links, '+l
   }
   const nodes=element(),get=id=>nodes.querySelector(id);
   const document={getElementById:get};
-  vm.runInNewContext(script,{document, window:{}, escapeHtml:String},{timeout:1000});
+  vm.runInNewContext(script,{document, window:{addEventListener(){}}, reviewState,reviewCard,SAMPLE_PRESETS,clearTimeout},{timeout:1000});
   const badge=id=>get('qecMetric'+id),value=id=>badge(id).querySelector('.qec-metric-val').textContent;
   for(const n of [80,40,158]){
     get('qecSubject').value='Mock';
@@ -122,6 +123,9 @@ for (const lang of ['zh','en']) test('copy checker renders length and links, '+l
     assert(badge('Words').classes.has(n===80?'is-pass':n===40?'is-warn':'is-fail'));
     assert(badge('Links').classes.has('is-warn'));
     assert.equal(badge('Words').classes.size,1);
+    const state=reviewState({subject:'Mock',body:get('qecBody').value},lang==='zh');
+    assert.equal(get('qecGradePill').textContent,state.label);
+    assert.equal(get('qecScoreNum').textContent,String(state.res.score));
   }
   get('qecSampleBtn').events.get('click')();
   assert(value('Words')&&value('Links'));

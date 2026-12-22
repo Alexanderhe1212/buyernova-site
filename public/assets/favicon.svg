@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#06b6d4"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#060913"/>
-  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#g)"/>
-  <text x="32" y="43" text-anchor="middle" font-family="-apple-system,Inter,Arial,sans-serif" font-size="32" font-weight="900" fill="#031510">R</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="wordmark">
+  <title id="wordmark">BuyerNova</title>
+  <rect width="64" height="64" rx="16" fill="#14b8a6"/>
+  <path fill="#042f2e" fill-rule="evenodd" d="M18 13h15c9 0 14 3.7 14 10 0 4.4-2.3 7.6-6.2 8.7C46 32.6 49 36 49 40.2 49 47 44 51 34 51H18zm10 8v7.5h5c3 0 4.5-1.4 4.5-3.9 0-2.4-1.6-3.6-5-3.6zm0 14.5V43h6c3.4 0 5-1.4 5-3.8 0-2.5-1.8-3.7-5.3-3.7z"/>
 </svg>

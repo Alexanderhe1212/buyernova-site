@@ -58,3 +58,39 @@
   .prose .guide-scroll :is(th,td) { font-size: 10pt; }
   .prose :is(figure,tr) { break-inside: avoid; }
 }
+.prose .guide-path {
+  margin-block: 1.5em; padding: clamp(15px, 3vw, 26px); background: #f1f7f5;
+  border: 1px solid #c3d8d3; border-radius: 14px;
+}
+.prose .guide-path figcaption { margin: 0 0 1em; text-align: left; font-size: 17px; color: #143836; font-weight: 710; }
+.prose .guide-path ol {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.1em 2em;
+  margin: 0; padding: 0; list-style-position: inside; color: #135a50;
+}
+.prose .guide-path li { margin: 0; line-height: 1.55; font-size: 16px; }
+.prose .guide-path li::marker { font-weight: 700; }
+.prose .guide-path span { display: block; color: #344b4d; margin-top: .2em; font-size: 15px; }
+.prose .guide-scroll caption { text-align: left; font-weight: 710; padding: 12px 15px; color: #183e3b; }
+.prose .bn-check-guide aside {
+  border-inline-start: 3px solid #567970; padding: 14px 17px;
+  background: #f1f7f5; color: #1d3c39; margin: 1.2em 0;
+}
+@media(max-width:540px) { .prose .guide-path ol { grid-template-columns: 1fr; } }
+.prose .guide-scroll table { display: table; overflow: visible; }
+.prose .bn-check-guide pre {
+  margin: 1em 0; padding: 16px; border-radius: 8px; background: #163137;
+  color: #f6fbf9; font-size: .94rem; line-height: 1.65; tab-size: 2;
+}
+.prose .bn-check-guide pre, .prose .bn-check-guide pre code {
+  white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; box-sizing: border-box;
+}
+.prose .bn-check-guide pre code { background: transparent; color: inherit; padding: 0; }
+.prose .guide-visual { margin:2.2rem auto; max-width:720px; }
+.guide-visual-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 24px; }
+.prose .guide-visual h2 { margin:0; font-size:1.25rem; }
+.prose .guide-visual a { text-decoration:underline; color:#075b51; text-underline-offset:.17em; }
+.prose .guide-visual a:focus-visible { outline:3px solid #205789; outline-offset:3px; }
+.prose .guide-visual figure { margin:1em 0; }
+.prose .guide-visual figure > a { display:block; }
+.prose .guide-visual figcaption { font-size:1rem; line-height:1.55; color:#304a50; margin-top:.7em; }
+@media print { .prose .guide-visual { break-inside:avoid; } .guide-visual-head a { display:none; } }

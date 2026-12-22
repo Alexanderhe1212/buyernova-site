@@ -1,0 +1,34 @@
+.bn-observation { --rule:#cddbe1; color:#192d3b; font-variant-numeric: tabular-nums; overflow-wrap:anywhere; }
+.bn-observation h2 { scroll-margin-top:95px; }
+.bn-observation a { color:#144c72; text-decoration:underline; text-underline-offset:3px; }
+.bn-observation .obs-downloads { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); margin:1.5rem 0; }
+.bn-observation .obs-download {
+  display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.85rem;
+  background:#f1f6f7; color:#15334a; border:1px solid var(--rule); border-radius:10px;
+  font-size:15px; line-height:1.35; font-weight:600; text-decoration:none;
+}
+.bn-observation .obs-download span { color:#16634f; font-weight:700; white-space:nowrap; }
+.bn-observation .obs-download:hover { border-color:#16634f; background:#e9f4ed; }
+.bn-observation :is(a,.obs-scroll):focus-visible { outline:3px solid #135f96; outline-offset:3px; }
+.bn-observation .obs-compare { background:#f5f8fb; border:1px solid var(--rule); border-radius:12px; margin:1.3rem 0; padding:1rem; }
+.obs-band { display:grid; grid-template-columns:1fr auto; align-items:center; gap:.45rem .75rem; margin-bottom:.9rem; }
+.obs-band strong { font-size:1.18rem; }
+.obs-track { grid-column:1/-1; background:#dfe7ee; border-radius:4px; overflow:hidden; }
+.bn-observation .obs-track svg { min-width:0; width:100%; fill:#27536b; display:block; height:.8rem; }
+.obs-band+.obs-band .obs-track svg { fill:#177065; }
+.bn-observation figcaption { font-size:14px; color:#465666; }
+.obs-scroll { overflow:auto; margin-block:1rem; border:1px solid var(--rule); border-radius:12px; }
+.bn-observation .obs-scroll table { display:table; width:100%; margin:0; color:#173248; line-height:1.42; }
+.obs-scroll caption { text-align:left; padding:.8rem; font-weight:700; font-size:15px; }
+.obs-scroll :is(th,td) { padding:11px; font-size:14px; color:inherit; text-align:right; background:#fff; }
+.obs-scroll thead th { background:#eff4f7; }
+.obs-scroll tr>:first-child { text-align:left; }
+.obs-scroll tbody tr:last-child>* { border-bottom:0; }
+.obs-scroll tbody tr:hover>* { background:#f0f7f4; }
+@media(max-width:600px) {
+  .bn-observation .obs-scroll :is(th,td) { padding:9px 6px; font-size:13px; overflow-wrap:normal; }
+  .bn-observation .obs-scroll td { white-space:nowrap; }
+  .bn-observation .obs-scroll tr>:nth-child(4) { white-space:normal; }
+  .obs-band { font-size:14px; }
+  .obs-band strong { font-size:1rem; }
+}

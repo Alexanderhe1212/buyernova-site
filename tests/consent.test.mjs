@@ -16,6 +16,8 @@ function visit({ query = '', consent, gpc = false, old = false } = {}) {
     location: new URL('https://buyernova.com/contact'+query),
     localStorage: {getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)},
   };
+  context.listeners={};
+  context.addEventListener=(name,fn)=>{context.listeners[name]=fn;};
   context.window=context;
   for (const block of code.filter(x=>x.includes('bn_first_touch')||x.includes('ga-disable-'))) {
     if (!block.includes('bnCookieBanner')) runInNewContext(block, context);
@@ -59,4 +61,62 @@ test('only a canonical path and referring origin can enter configuration',()=>{
   const cfg=w.dataLayer.find(t=>t[0]==='config')[2];
   assert.equal(cfg.page_location,'https://buyernova.com/contact');
   assert.equal(cfg.page_referrer,'https://perplexity.ai/');
+});
+
+test('withdrawing a choice stops GA, events and future form attribution', () => {
+  const {context:w,tags,data}=visit({consent:'granted'});
+  assert.ok(w.bnAttribution());
+  const ga=Object.keys(w).find(k=>k.startsWith('ga-disable-'));
+  assert.equal(w[ga],false);
+  assert.equal(w.bnSetAnalytics(false),true);
+  assert.equal(data.get('bn_cookie_consent_v1'),'denied');
+  assert.equal(data.has('bn_first_touch'),false);
+  assert.equal(w.bnAttribution(),'');
+  assert.equal(w[ga],true);
+  w.gtag('event','after_revocation');
+  assert.doesNotMatch(JSON.stringify(w.dataLayer),/after_revocation/);
+  assert.equal(w.dataLayer.at(-1)[2].analytics_storage,'denied');
+  w.bnSetAnalytics(true);
+  assert.equal(w[ga],false);
+  assert.equal(tags.length,1);
+  assert.equal(w.dataLayer.filter(v=>v[0]==='config').length,1);
+});
+
+test('a user cannot override Global Privacy Control from the dialog', () => {
+  const {context:w,tags}=visit({gpc:true});
+  assert.equal(w.bnSetAnalytics(true),false);
+  assert.equal(tags.length,0);
+  assert.equal(w.bnAttribution(),'');
+});
+
+test('a failed preference write still blocks this page', () => {
+  const {context:w}=visit({consent:'granted'});
+  w.localStorage.setItem=()=>{throw Error('read-only')};
+  assert.equal(w.bnSetAnalytics(false),false);
+  w.bnLoadAnalytics();
+  assert.equal(w.bnAttribution(),'');
+  assert.equal(w[Object.keys(w).find(k=>k.startsWith('ga-disable-'))],true);
+});
+
+test('another tab and back-forward restoration enforce withdrawal', () => {
+  for (const event of ['storage','pageshow']) {
+    const {context:w,data}=visit({consent:'granted'});
+    data.set('bn_cookie_consent_v1','denied');
+    w.listeners[event]?.({key:'bn_cookie_consent_v1'});
+    const ga=Object.keys(w).find(k=>k.startsWith('ga-disable-'));
+    assert.equal(w[ga],true);
+    assert.equal(data.has('bn_first_touch'),false);
+    assert.equal(w.bnAnalyticsStatus(),'denied');
+    data.clear();
+    w.listeners.storage?.({key:null});
+    assert.equal(w.bnAnalyticsStatus(),'ask');
+  }
+});
+test('a failed acceptance cannot queue a script or record first touch', () => {
+  const {context:w,tags,data}=visit();
+  w.localStorage.setItem=()=>{throw Error('disabled')};
+  assert.equal(w.bnSetAnalytics(true),false);
+  assert.equal(w.bnAnalyticsStatus(),'blocked');
+  assert.equal(tags.length,0);
+  assert.equal(data.has('bn_first_touch'),false);
 });

@@ -1,0 +1,62 @@
+[
+  {
+    "start": 0,
+    "end": 4.799,
+    "en": "A sample buyer asks for a quote on 1,000 gift boxes.",
+    "zh": "示例买家来信询价，想了解 1,000 套礼盒的价格。"
+  },
+  {
+    "start": 4.8,
+    "end": 9.599,
+    "en": "Check the company in the German website’s legal notice.",
+    "zh": "先从德文网站的 Impressum 核对公司主体。"
+  },
+  {
+    "start": 9.6,
+    "end": 14.399,
+    "en": "Check who buys packaging before you contact the company.",
+    "zh": "先确认谁负责包装采购，再决定是否联系。"
+  },
+  {
+    "start": 14.4,
+    "end": 19.199,
+    "en": "Week two raises the sample daily limit from 30 to 40.",
+    "zh": "在这个示例里，第二周的日上限从 30 封调到 40 封。"
+  },
+  {
+    "start": 19.2,
+    "end": 23.999,
+    "en": "One hard bounce in 125 first contacts gives a rate of 0.8%.",
+    "zh": "近七天，这个邮箱首次发信 125 封，硬退信 1 封，占 0.8%。"
+  },
+  {
+    "start": 24,
+    "end": 28.799,
+    "en": "Follow-ups are paused. Check the original thread and sender.",
+    "zh": "示例跟进已暂停。先核对原始对话和发件邮箱。"
+  },
+  {
+    "start": 28.8,
+    "end": 33.599,
+    "en": "FOB Ningbo is $4.80 per set, excluding ocean freight.",
+    "zh": "FOB 宁波每套 4.80 美元，未计海运费。"
+  },
+  {
+    "start": 33.6,
+    "end": 38.399,
+    "en": "CIF Hamburg costs $5.35 with ocean freight and insurance.",
+    "zh": "切到 CIF 汉堡，每套 5.35 美元，含海运费和货运保险。"
+  },
+  {
+    "start": 38.4,
+    "end": 43.199,
+    "en": "At 1,000 sets, a $0.55 difference adds up to $550.",
+    "zh": "每套相差 0.55 美元，按 1,000 套算，两份报价相差 550 美元。"
+  },
+  {
+    "start": 43.2,
+    "end": 48,
+    "en": "Try the interactive preview.",
+    "zh": "打开交互示例，试着切换报价条款。"
+  }
+]

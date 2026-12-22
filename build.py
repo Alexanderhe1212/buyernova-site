@@ -111,7 +111,7 @@ def build_site() -> None:
         name: hashlib.sha256((ROOT / "public/assets" / name).read_bytes()).hexdigest()[:10]
         for name in ("styles.css", "app.js", "lead-practice.js", "lead-practice.css", "tools-hub.js", "tools-hub.css",
                      "review-plan.mjs", "time-window.mjs", "time-window.css", "guide-index.css", "guide-pages.css", "guide-copy.js", "field-report.css",
-                     "crm-cost.mjs", "crm-cost.css", "quote-compare.mjs", "quote-compare.css", "export-quote.mjs", "export-quote.css", "integrations.css", "research-routes.mjs", "spf-review.mjs", "research-routes.css",
+                     "crm-cost.mjs", "crm-cost.css", "quote-compare.mjs", "quote-compare.css", "export-quote.mjs", "export-quote.css", "integrations.css", "research-routes.mjs", "spf-review.mjs", "header-review.mjs", "research-routes.css",
                      "favicon.svg", "og-cover.png", "buyernova-demo.mp4", "buyernova-demo-poster.jpg")
     }
     css_href = f"/assets/styles.css?v={asset_v['styles.css']}"
@@ -4942,6 +4942,7 @@ def build_site() -> None:
             <div class="ecc-checklist">
               <h3 class="dhc-check-title">✅ {'实时优化清单（Pass / Warn / Fix）' if zh else 'Live Pass / Warn / Fix Checklist'}</h3>
               <ul id="eccChecklist" class="ecc-check-items"></ul>
+              <p style="margin:14px 0 0"><a class="tool-inline-cta-link" id="eccResultDownload" href="{pfx}/download" style="display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px">{'下载 BuyerNova 桌面版' if zh else 'Download BuyerNova'}</a></p>
             </div>
 
           </div>
@@ -4958,14 +4959,28 @@ def build_site() -> None:
               <p id="eccSpfResult" style="margin:8px 0 0;font-size:13px;color:var(--ink-2)" aria-live="polite"></p>
               <noscript><p>{'请启用 JavaScript 进行本地文本检查，或参照上方标准核对。' if zh else 'Enable JavaScript for the local check or consult the standard above.'}</p></noscript>
               <script type="module" src="/assets/spf-review.mjs?v={asset_v['spf-review.mjs']}"></script>
-              <details class="ecc-headers" style="overflow-wrap:anywhere;font-size:15px;margin-top:16px">
-                <summary style="cursor:pointer;padding:10px 0;font-weight:650">{'另查一键退订邮件头' if zh else 'Check one-click unsubscribe headers separately'}</summary>
+              <details id="eccHeaders" class="ecc-headers" style="overflow-wrap:anywhere;font-size:15px;margin-top:16px">
+                <summary style="cursor:pointer;padding:10px 0;font-weight:650">{'用脱敏样例检查一键退订邮件头' if zh else 'Check one-click headers on a redacted sample'}</summary>
                 <p>{'SPF 不包含退订设置。对于要支持一键退订的邮件，请在本机打开已收到的测试邮件原文，核对以下内容。不要粘贴收件人专属链接。' if zh else 'SPF contains no unsubscribe settings. When one-click unsubscribe applies, open a received test message locally and inspect the original headers. Keep recipient-specific URLs private.'}</p>
                 <ul style="padding-inline-start:1.25em;margin-block:12px;display:grid;gap:8px">
                   <li><code>List-Unsubscribe</code>{' 含一个 HTTPS 退订地址。' if zh else ' contains one HTTPS unsubscribe URL.'}</li>
                   <li><code>List-Unsubscribe-Post</code>{' 的值为 ' if zh else ' has the value '}<code>List-Unsubscribe=One-Click</code>{'。' if zh else '.'}</li>
                   <li>{'一份有效的 DKIM 签名同时覆盖这两个邮件头。还需分别核对退订处理、停联记录和邮箱服务商要求。' if zh else 'A valid DKIM signature covers both headers. Review the handling of requests, suppression list and mailbox provider requirements separately.'}</li>
                 </ul>
+                <section aria-labelledby="eccHeaderLabel" style="margin:14px 0;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px">
+                  <label id="eccHeaderLabel" for="eccHeaderText" style="font-weight:650">{'脱敏测试邮件头' if zh else 'Redacted test headers'}</label>
+                  <p id="eccHeaderHelp" style="font-size:14px;line-height:1.55;margin:6px 0 12px">{'只留上面两个退订字段。可附 DKIM-Signature 行，仅保留 h= 清单。用 example.org 和 REDACTED 替换真实地址与参数。请勿粘贴整封邮件。本页不保存输入，也不会访问链接或执行退订。' if zh else 'Keep only the two list fields above. An optional DKIM-Signature line can contain just the h= list. Replace real addresses and tokens with example.org and REDACTED. Leave out the message body. This page does not save the input, follow the link or unsubscribe anyone.'}</p>
+                  <textarea id="eccHeaderText" aria-describedby="eccHeaderHelp" class="ecc-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none" dir="ltr" rows="5" disabled style="width:100%;box-sizing:border-box;height:auto;line-height:1.55;font-family:monospace;font-size:16px;resize:vertical;overflow-wrap:anywhere"></textarea>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;max-width:460px;margin:10px 0">
+                    <button class="btn btn-primary btn-sm" type="button" id="eccHeaderCheck" disabled style="flex:1 1 180px;padding-inline:10px;white-space:normal;min-height:44px;justify-content:center">{'检查邮件头' if zh else 'Check'}</button>
+                    <button class="btn btn-secondary btn-sm" type="button" id="eccHeaderDemo" disabled style="flex:1 1 95px;padding-inline:10px;white-space:normal;min-height:44px;justify-content:center">{'查看示例' if zh else 'Example'}</button>
+                    <button class="btn btn-secondary btn-sm" type="button" id="eccHeaderClear" disabled style="flex:1 1 74px;padding-inline:10px;white-space:normal;min-height:44px;justify-content:center">{'清空' if zh else 'Clear'}</button>
+                  </div>
+                  <div id="eccHeaderReport" hidden style="padding:12px 0 2px;border-top:1px solid var(--line)">
+                    <ul id="eccHeaderOutput" aria-live="polite" aria-atomic="true" style="padding-inline-start:1.3em;line-height:1.55;margin:14px 0"></ul>
+                  </div>
+                </section>
+                <script type="module" src="/assets/header-review.mjs?v={asset_v['header-review.mjs']}"></script>
                 <a href="https://www.rfc-editor.org/rfc/rfc8058" style="color:#076550;text-decoration:underline">RFC 8058</a>
                 · <a href="https://support.google.com/a/answer/81126" style="color:#076550;text-decoration:underline">{'Google 发件人指南' if zh else 'Google sender guidelines'}</a>
               </details>
@@ -4973,7 +4988,7 @@ def build_site() -> None:
           <div class="tool-inline-cta">
             <span>{'核对公司、实际发件账号和停联记录。地址验证和文案检查都无法预测邮件是否进箱。' if zh else 'Check the company, sender and suppression list. Address and copy reviews cannot predict inbox placement.'}</span>
             <span style="display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center">
-              <a class="tool-inline-cta-link" href="{pfx}/download">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
+              <a class="tool-inline-cta-link" id="eccHeaderDownload" href="{pfx}/download">{'下载 BuyerNova 桌面版 →' if zh else 'Download BuyerNova →'}</a>
               <a class="tool-inline-cta-link" style="color:var(--ink-2)" href="{pfx}/activate?plan=trial">{'¥39 试用 24h 体验卡 →' if zh else 'Try 24h Pass ($9) →'}</a>
             </span>
           </div>

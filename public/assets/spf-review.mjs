@@ -85,6 +85,7 @@ export function inspectRecord(text,domain='') {
   }
   if(!redirects && !all)flags.add('neutral');
   if(direct>10)flags.add('over');
+  if(direct===10)flags.add('boundary');
   return result();
 }
 
@@ -98,6 +99,7 @@ const messages={
   neutral:['检查未匹配的邮件如何处理。','Check how unmatched senders are treated.'],
   ptr:['请向管理员确认 ptr 是否仍然需要。','Review the use of ptr with your administrator.'],
   self:['检查自引用的目标。','Check the self-reference.'],
+  boundary:['直接项正好十项。若求值走完这些项，嵌套记录再触发查询就可能超限。','This record lists all ten potential terms. A path that reaches them all can exceed the limit if it also evaluates nested terms.'],
   over:['直接项超过十项。实际求值路径若超过上限会返回 PermError。','More than ten direct terms. Exceeding the limit during evaluation returns PermError.']
 };
 

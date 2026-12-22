@@ -66,3 +66,70 @@ test('pasted records stay local and unsupported conditions remain explicit',asyn
   const moduleText=readFileSync(new URL('../public/assets/spf-review.mjs',import.meta.url),'utf8');
   assert.doesNotMatch(moduleText,/\b(?:fetch|XMLHttpRequest|sendBeacon|sessionStorage|localStorage|indexedDB|innerHTML)\b/);
 });
+
+test('ten potential terms get a boundary warning without asserting a DNS outcome',async()=>{
+  const {reviewText}=await import('../public/assets/spf-review.mjs');
+  const ten='v=spf1 '+'mx '.repeat(9)+'include:_spf.example.org -all';
+  assert.match(reviewText(ten,false),/all ten/i);
+  assert.match(reviewText(ten,true),/正好十项/);
+  assert.ok((await review(ten)).flags.includes('boundary'));
+  assert.equal((await review('v=spf1 a mx -all')).flags.includes('boundary'),false);
+});
+
+const stop='List-Unsubscribe: <https://example.org/leave/REDACTED>';
+const post='List-Unsubscribe-Post: List-Unsubscribe=One-Click';
+const signed='DKIM-Signature: h=From:List-Unsubscribe:List-Unsubscribe-Post';
+const summary=async(...lines)=>{
+  const {inspectHeaders}=await import('../public/assets/header-review.mjs');
+  return inspectHeaders(lines.join('\r\n'));
+};
+test('one-click review reads only the structure and accepts folded field names in one h list',async()=>{
+  const got=await summary(stop+',',' <mailto:leave@example.org>',post,'dkim-signature: h=from:list-unsubscribe:', '  list-unsubscribe-post;');
+  assert.deepEqual(got,{address:'one',post:'one',coverage:'both'});
+  assert.equal((await summary(stop,post)).coverage,'missing');
+  assert.equal((await summary(stop,post,signed,'DKIM-Signature: h=subject:from')).coverage,'both');
+  assert.equal((await summary(stop,post,'DKIM-Signature: h=list-unsubscribe','DKIM-Signature: h=list-unsubscribe-post')).coverage,'incomplete');
+  assert.equal((await summary(stop,post,'DKIM-Signature: h=list-unsubscribe; h=list-unsubscribe-post')).coverage,'incomplete');
+  assert.equal((await summary(stop,post,signed+'-fake')).coverage,'incomplete');
+});
+test('conflicting headers and bare unsubscribe links are held for review',async()=>{
+  assert.equal((await summary(stop,stop,post)).address,'multiple');
+  assert.equal((await summary(post)).address,'missing');
+  for(const sample of ['<mailto:leave@example.org>', '<http://example.org/x>', '<https://user@example.org/x>', '<https://example.org>, <https://example.org/again>', 'https://example.org/x', '<https://>', '<https://example.org> trailing', '<https://example.org>, <http://example.org>', '<https://ex ample.org/leave>', '<https://example.org/join\\test>']){
+    const got=await summary('List-Unsubscribe: '+sample,post,signed);
+    assert.equal(got.address,'review',sample);
+  }
+  assert.equal((await summary(stop,post,post,signed)).post,'multiple');
+  assert.equal((await summary(stop,post+'; other=1',signed)).post,'review');
+  assert.equal((await summary(stop,'List-Unsubscribe-Post: List-Unsubscribe=Yes')).post,'review');
+  assert.equal((await summary(stop)).post,'missing');
+});
+test('redaction, no raw message input or reflection and no external actions',async()=>{
+  const {describeHeaders,inspectHeaders}=await import('../public/assets/header-review.mjs');
+  for (const sample of ['', ' ', 'abc', 'h=from', 'From: buyer@example.org\n'+stop,
+      stop+'\n\nbody',stop+'\r'+post,' '+stop, 'x'.repeat(8193),stop+'\0', 'Subject: <script>']){
+    const got=inspectHeaders(sample);
+    assert.ok(got.issue,sample.slice(0,20));
+    assert.doesNotMatch(JSON.stringify(got),/script|example\.org|REDACTED/);
+  }
+  const result=await summary(stop,post,signed);
+  for(const zh of [false,true]){
+    const lines=describeHeaders(result,zh);
+    assert.equal(lines.length,4);
+    assert.doesNotMatch(JSON.stringify(lines),/REDACTED|example\.org|guaranteed|verified delivery|验证通过|退订成功/i);
+    assert.match(lines.at(-1),zh?/未验证.*DKIM/:/does not verify.*DKIM/i);
+  }
+  const src=readFileSync(new URL('../public/assets/header-review.mjs',import.meta.url),'utf8');
+  assert.doesNotMatch(src,/\b(?:fetch|XMLHttpRequest|sendBeacon|sessionStorage|localStorage|indexedDB|innerHTML|console|gtag|location|eval|document\.cookie)\b/);
+});
+test('both languages include the optional, local header checker and localized path to the desktop download',()=>{
+  for (const prefix of ['', '/zh']) {
+    const html=readFileSync(new URL('../dist'+prefix+'/tools/cold-email-deliverability-checker.html',import.meta.url),'utf8');
+    assert.match(html,/id="eccHeaderCheck"/);
+    assert.match(html,/for="eccHeaderText"/);
+    assert.match(html,/id="eccHeaderOutput"[^>]*aria-live="polite"/);
+    assert.match(html,/\/assets\/header-review\.mjs\?v=[\da-f]{10}/);
+    assert.ok(html.includes('id="eccHeaderDownload" href="'+prefix+'/download"'));
+    assert.ok(html.includes('id="eccResultDownload" href="'+prefix+'/download"'));
+  }
+});

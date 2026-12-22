@@ -1598,9 +1598,10 @@ def build_site() -> None:
 
     {faq_section_html(zh, faqs)}"""
 
+        film_anchor = (pfx or "/") + "#product-film"
         video_schema = {
             "@type": "VideoObject",
-            "@id": f"{site_url}{'/zh' if zh else ''}/#product-film",
+            "@id": site_url + film_anchor,
             "name": (
                 "BuyerNova 礼盒询价示例，从核对买家到比较报价"
                 if zh
@@ -1645,7 +1646,7 @@ def build_site() -> None:
         <div class="hero-ctas">
           <a class="btn btn-primary" href="{esc(dl['windowsZipUrl'])}" target="_blank" rel="noopener">⬇️ {'免费下载 Windows 10/11 (.zip)' if zh else 'Free Download Windows x64 (.zip)'}</a>
           <a class="btn btn-secondary" href="{esc(dl['macosDmgUrl'])}" target="_blank" rel="noopener">🍎 {'免费下载 macOS (.dmg)' if zh else 'Free Download macOS (.dmg)'}</a>
-          <a class="btn btn-secondary" href="{pfx}/#product-film">🎬 {'观看礼盒询价演示' if zh else 'Watch the gift box walkthrough'}</a>
+          <a class="btn btn-secondary" href="{film_anchor}">🎬 {'观看礼盒询价演示' if zh else 'Watch the gift box walkthrough'}</a>
           <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 开通 24h 体验卡' if zh else '24-Hour Pass ($9)'}</a>
           <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'查看价格方案 →' if zh else 'Compare Pricing →'}</a>
         </div>
@@ -1858,7 +1859,7 @@ def build_site() -> None:
           <p style="margin:0 0 12px;color:var(--muted);font-size:14px">{'用虚构内容试查称呼、占位符与提问。请另向邮件服务商核实 SPF、DKIM 和 DMARC 设置，文案检查无法预测投递结果。' if zh else 'Try a fictional message to review greetings, placeholders and questions. Check SPF, DKIM and DMARC with the mail provider. Copy checks cannot predict delivery.'}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
             <a class="btn btn-primary btn-sm" href="{pfx}/tools#email-copy-checker">⚡ {'检查开发信草稿中的占位符和提问 →' if zh else 'Check placeholders and questions in a draft →'}</a>
-            <a class="btn btn-secondary btn-sm" href="{pfx}/#product-film">🎬 {'观看礼盒询价演示' if zh else 'Watch the gift box walkthrough'}</a>
+            <a class="btn btn-secondary btn-sm" href="{film_anchor}">🎬 {'观看礼盒询价演示' if zh else 'Watch the gift box walkthrough'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/tools">🧰 {'打开免费工具箱 →' if zh else 'Open the free tools →'}</a>
             <a class="btn btn-secondary btn-sm" href="{pfx}/activate">🔐 {'在线购买与 BRM 机器码激活中心 →' if zh else 'License Checkout & BRM Activation →'}</a>
           </div>

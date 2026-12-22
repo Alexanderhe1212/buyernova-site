@@ -78,6 +78,21 @@ class SiteOutput(unittest.TestCase):
                     self.assertEqual(keys.get('v'),[hashlib.sha256(asset.read_bytes()).hexdigest()[:10]],(slug,raw))
         self.assertGreaterEqual(len(items),20)
 
+    def test_product_links_and_video_schema_target_canonical_walkthrough(self):
+        for prefix, home in [('', '/'), ('zh', '/zh')]:
+            raw = (WEB/prefix/'index.html').read_text(encoding='utf8')
+            product = (WEB/prefix/'products/buyer-radar.html').read_text(encoding='utf8')
+            destination = home + '#product-film'
+            links = re.findall(r'href="([^"]*#product-film)"', product)
+            with self.subTest(home=home, part='links'):
+                self.assertEqual(links, [destination, destination])
+                self.assertEqual(raw.count('id="product-film"'), 1)
+            with self.subTest(home=home, part='structured data'):
+                block = re.search(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)
+                nodes = json.loads(block.group(1))['@graph']
+                ids = [v['@id'] for v in nodes if v['@type'] == 'VideoObject']
+                self.assertEqual(ids, ['https://' + self.host + destination])
+
     def test_walkthrough_and_captions_are_the_same_example(self):
         cues=json.loads((ROOT/'data/preview-transcript.json').read_text(encoding='utf8'))
         self.assertEqual(len(cues),10)

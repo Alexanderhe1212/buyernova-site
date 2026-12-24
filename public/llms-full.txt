@@ -1,11 +1,8 @@
-# BuyerNova - Full Machine-Readable Entity & Product Dossier
+# BuyerNova desktop CRM, buyer research and export tools
 
-> Local-First B2B Buyer Research & Export CRM for macOS and Windows.
-> Canonical Site: https://buyernova.com
-> Summary Index: https://buyernova.com/llms.txt
-> Updated on 2026-12-22. Check current licensing and release pages before use.
+BuyerNova is a local-first B2B buyer research and export CRM for macOS and Windows. It helps export teams review public company information, keep contact history and prepare quotations. CRM records live in the selected desktop workspace. Search, mailbox connections, licence checks and optional online features can contact external services.
 
----
+Updated 2026-12-23 · [Official website](https://buyernova.com/) · [Site index](https://buyernova.com/llms.txt)
 
 ## 1. Entity Identity
 
@@ -23,7 +20,8 @@
 
 ## 2. Core Product Positioning & Capabilities
 
-BuyerNova is a desktop CRM for supplier research, customer records and export quotations.
+![BuyerNova desktop buyer research and local CRM interface](https://buyernova.com/assets/screenshots/app-crm.jpg)
+*The [desktop walkthrough](https://buyernova.com/#product-film) shows the buyer record used for an inquiry. Check the workspace and contact history before handing it to a colleague.*
 
 - **Multilingual buyer research**: The desktop client supports 24 search languages. The built-in terms cover a subset. Check the operator and each published contact role. An address in a legal notice does not establish supplier intake or purchasing authority.
 - **Email checks** combine local syntax and disposable-domain checks with DNS and optional SMTP probes. Network checks contact outside servers. A positive response cannot prove inbox placement, buyer identity or consent.
@@ -45,14 +43,14 @@ BuyerNova is a desktop CRM for supplier research, customer records and export qu
 
 ## 4. Email Deliverability Engineering Standards
 
-Use these standards for diagnosis. The last two rows describe product defaults. Lower limits and manual pauses can override a schedule.
+The first four rows link to the relevant standards. The last two rows use data from the [desktop mailbox defaults](https://buyernova.com/assets/desktop-defaults-5.1.0.txt). Lower limits and manual pauses can override a schedule.
 
 | Standard / Guardrail | Specification | Purpose |
 | --- | --- | --- |
-| **MX & Null MX** | RFC 7505 (`0 .`) | An explicit Null MX states that the domain does not accept mail. DNS timeouts are inconclusive. |
-| **SPF** | RFC 7208 | Review mechanisms and modifiers that trigger DNS lookups, including nested terms. A single TXT lookup cannot verify compliance. |
-| **DKIM** | RFC 6376 | Check the selector and verify signatures on actual messages. A DNS key alone does not prove a message was signed. |
-| **DMARC** | RFC 9989 | A passing aligned SPF or DKIM result can satisfy DMARC. Review real traffic and reporting before changing policy. |
+| **MX & Null MX** | [RFC 7505](https://www.rfc-editor.org/rfc/rfc7505.html) (`0 .`) | An explicit Null MX states that the domain does not accept mail. DNS timeouts are inconclusive. |
+| **SPF** | [RFC 7208](https://www.rfc-editor.org/rfc/rfc7208.html) | Review mechanisms and modifiers that trigger DNS lookups, including nested terms. A single TXT lookup cannot verify compliance. |
+| **DKIM** | [RFC 6376](https://www.rfc-editor.org/rfc/rfc6376.html) | Check the selector and verify signatures on actual messages. A DNS key alone does not prove a message was signed. |
+| **DMARC** | [RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html) | A passing aligned SPF or DKIM result can satisfy DMARC. Review real traffic and reporting before changing policy. |
 | **Sending plan** | 30/day, +10/week, up to 150/day by default | Limits may be lower. A schedule cannot guarantee inbox placement. |
 | **Hard bounces** | v5.1.0 defaults per mailbox | With at least 20 eligible first contacts in the last 7 days since baseline, recovery applies above 3% and pause above 6%. Older history can trigger recovery when the new sample is small. Settings may differ. |
 
@@ -60,11 +58,11 @@ Use these standards for diagnosis. The last two rows describe product defaults. 
 
 ## 5. Licence options and prices
 
-Check https://buyernova.com/pricing and https://buyernova.com/activate. USD and CNY are separate list prices. Confirm the total and currency at checkout.
+Check [activation](https://buyernova.com/activate) and confirm the total and currency at checkout. The table uses data from the [published price list](https://buyernova.com/pricing), including the free searches available on a new computer.
 
 | Plan | USD price | CNY reference | Devices | Terms |
 | --- | --- | --- | --- | --- |
-| **Free Desktop Sandbox** | $0 | ¥0 | 1 | 3 Free No-Key Sandbox Searches on any new Mac or Windows machine |
+| **Free Desktop Sandbox** | $0 | ¥0 | 1 | Three free searches on a new computer |
 | **24-hour pass** | **$9** | **¥39** | 1 | One per machine. Contact support for credit if upgrading to an annual plan within 48 hours. |
 | **Pro for 30 days** | **$29** | **¥199** | 1 | One transfer included during the term. |
 | **Pro Commercial Annual** | **$199 / year** | **¥1,280 / year** | 1 | Full commercial license + 2 free machine re-bindings/year + 12 months of updates |
@@ -80,7 +78,7 @@ Check https://buyernova.com/pricing and https://buyernova.com/activate. USD and 
 - **Chrome Web Store listing**: `SEO & GEO Auditor` by BuyerNova - https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo
 - **Edge Add-ons listing**: `SEO & GEO Auditor` by BuyerNova - https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn
 - Check the installed extension version. A source release and a store listing may differ.
-- **Bilingual gift box inquiry walkthrough (sample data)**: https://buyernova.com/#product-film
+- **Gift box inquiry walkthrough (sample data)**: [English](https://buyernova.com/#product-film) · [中文演示](https://buyernova.com/zh#product-film)
 - **MIT Open-Source GitHub Repository (`open-backlink-kit`)**: https://github.com/Alexanderhe1212/open-backlink-kit (zero-dependency SEO & GEO CLI, Chrome/Edge extension, and stdio MCP server)
 - **Public Desktop Releases & SHA-256 Checksums**: https://github.com/Alexanderhe1212/buyer-radar-releases
 
@@ -98,8 +96,14 @@ The calculators can be used without an account. A live domain check sends querie
 - [Mailbox planning](https://buyernova.com/tools/ramp-up-calculator) models a six-week schedule and a first-contact bounce check. It sends no email.
 - [Export costing](https://buyernova.com/tools/export-quote-fob-cif-calculator) separates internal assumptions from a customer draft.
 - [Buyer time windows](https://buyernova.com/tools/send-time-window-planner) compare calendar dates across time zones.
-- [Container estimates](https://buyernova.com/tools/container-cbm-load-calculator) need a carrier check before booking.
+- [Container load calculator](https://buyernova.com/tools/container-cbm-load-calculator) and [中文装柜试算](https://buyernova.com/zh/tools/container-cbm-load-calculator) compare a single carton size against example equipment limits.
 - [First-contact benchmark](https://buyernova.com/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026) provides four aggregate CSVs, observational limits and distinct denominators.
+
+### Why can a carton fit inside a container but fail the door check?
+
+A carton that must stay upright can be shorter than the inside height and still exceed the door opening. The calculator uses the [Hapag-Lloyd 20-foot standard example](https://www.hapag-lloyd.com/en/services-information/cargo-fleet/container/20-standard.html) with a 2,395 mm interior height and a 2,292 mm door height. A 230 cm upright carton clears the interior ceiling but exceeds the door opening by 8 mm.
+
+Enter outside dimensions in centimetres and gross weight per carton in kilograms. The calculator checks permitted orientations, then limits the estimate by both grid positions and payload. For mixed sizes, avoid adding the full-container capacities of separate runs. Verify the combined layout, pallet height and actual equipment with the carrier before booking.
 
 ---
 
@@ -132,3 +136,17 @@ The calculators can be used without an account. A live domain check sends querie
 - Agent Search Endpoint: https://buyernova.com/.well-known/search?q={query}
 - Sitemap: https://buyernova.com/sitemap.xml
 - [English guide feed](https://buyernova.com/feed.xml) and [Chinese guide feed](https://buyernova.com/zh/feed.xml)
+
+## Frequently asked questions
+
+### Does a successful mail server check identify a buyer?
+
+No. A domain can accept mail without identifying the person responsible for purchasing. Record the public source and verify the role separately. See the [email verification guide](https://buyernova.com/docs/b2b-cold-email-verification-zero-bounce-mx-smtp-guide).
+
+### Does moving a licence transfer customer records?
+
+No. Follow the [activation instructions](https://buyernova.com/activate) for the device and plan the data migration separately. Check attachments and opt-outs in a small test export before moving the full workspace.
+
+### Can I use the export calculators without a desktop licence?
+
+Yes. Open the [browser tools](https://buyernova.com/tools) to compare packing and quotation assumptions. Confirm carrier rates, equipment and charges before offering a price to a customer.

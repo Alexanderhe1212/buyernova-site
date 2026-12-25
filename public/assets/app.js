@@ -581,6 +581,7 @@
           ? '工单已保存，编号 ' + receipt.id + '。请保留编号，方便查询。'
           : 'Request saved. Keep ticket ' + receipt.id + ' for reference.';
         supportForm.reset();
+        try { if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_id: 'contact', page_lang: isZh ? 'zh' : 'en' }); } catch {}
       } catch {
         status.textContent = isZh
           ? '未能确认保存，表单内容已保留。请通过下方支持邮箱核对，避免重复提交。'

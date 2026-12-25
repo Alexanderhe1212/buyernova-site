@@ -31,7 +31,8 @@
 .guide-scroll tbody tr:nth-child(even) { background: #f7faf9; }
 .guide-scroll tr:last-child td { border-bottom: 0; }
 .prose figure { margin: 1.6em 0; }
-.prose figure svg { display: block; height: auto; min-width: 600px; margin: 0 auto; }
+.prose figure svg { display: block; width: 100%; max-width: 100%; height: auto; min-width: 0; margin: 0 auto; }
+.prose .guide-scroll svg { min-width: 600px; }
 .prose .guide-shot a { display: block; }
 .prose figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #c2d3d1; }
 .prose figure .guide-scroll { margin-bottom: 0; }

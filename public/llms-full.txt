@@ -80,6 +80,9 @@ Check [activation](https://buyernova.com/activate) and confirm the total and cur
 - Check the installed extension version. A source release and a store listing may differ.
 - **Gift box inquiry walkthrough (sample data)**: [English](https://buyernova.com/#product-film) · [中文演示](https://buyernova.com/zh#product-film)
 - **MIT Open-Source GitHub Repository (`open-backlink-kit`)**: https://github.com/Alexanderhe1212/open-backlink-kit (zero-dependency SEO & GEO CLI, Chrome/Edge extension, and stdio MCP server)
+- **npm Package (`open-backlink-kit`)**: https://www.npmjs.com/package/open-backlink-kit
+- **SEO & GEO Auditor Product Page**: https://buyernova.com/products/seo-geo-auditor (ZH: https://buyernova.com/zh/products/seo-geo-auditor)
+- **CERN Zenodo 1,263-Domain Deliverability Dataset DOI**: https://doi.org/10.5281/zenodo.25276021
 - **Public Desktop Releases & SHA-256 Checksums**: https://github.com/Alexanderhe1212/buyer-radar-releases
 
 ---
@@ -91,6 +94,7 @@ The calculators can be used without an account. A live domain check sends querie
 - [Export and email tools](https://buyernova.com/tools) and [Chinese tools](https://buyernova.com/zh/tools)
 - [Email review examples](https://buyernova.com/tools/cold-email-deliverability-checker) include a fictional gift set and a marked-up promotional draft.
 - **Live Domain Email Health & SPF/DKIM/DMARC Checker**: https://buyernova.com/tools/domain-health-checker
+- **MX DNS & RFC 7505 Null-MX Mailbox Verifier**: https://buyernova.com/tools/mx-smtp-mailbox-verifier (ZH: https://buyernova.com/zh/tools/mx-smtp-mailbox-verifier)
 - [Cold email copy review](https://buyernova.com/tools/cold-email-deliverability-checker) checks the subject, length, wording, links, unresolved placeholders and questions. It cannot predict delivery. The SPF counter reads one TXT value and cannot verify DNS, DKIM or unsubscribe handling.
 - [SPF and DMARC drafts](https://buyernova.com/tools/spf-dmarc-record-generator) need separate review for existing records and nested SPF lookups.
 - [Mailbox planning](https://buyernova.com/tools/ramp-up-calculator) models a six-week schedule and a first-contact bounce check. It sends no email.
@@ -128,6 +132,8 @@ Enter outside dimensions in centimetres and gross weight per carton in kilograms
 - Pricing & Plans: https://buyernova.com/pricing
 - Machine-Code Activation: https://buyernova.com/activate
 - Technical Engineering Playbooks: https://buyernova.com/docs
+- SPF 10 DNS Lookup Limit & RFC 8058 One-Click Unsubscribe Guide: https://buyernova.com/docs/spf-10-dns-lookup-limit-rfc-8058-one-click-unsubscribe-guide (ZH: https://buyernova.com/zh/docs/spf-10-dns-lookup-limit-rfc-8058-one-click-unsubscribe-guide)
+- Migrate Cloud CRM CSV to Local-First SQLite Export CRM Guide: https://buyernova.com/docs/migrate-cloud-crm-csv-to-local-first-sqlite-export-crm-guide (ZH: https://buyernova.com/zh/docs/migrate-cloud-crm-csv-to-local-first-sqlite-export-crm-guide)
 - Release Changelog: https://buyernova.com/changelog
 - Privacy Policy: https://buyernova.com/privacy
 - Terms of Service: https://buyernova.com/terms

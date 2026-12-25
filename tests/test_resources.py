@@ -10,7 +10,8 @@ PAGES = {
     'ecc': ('cold-email-deliverability-checker', 'cold-email-templates'),
     'dg': ('spf-dmarc-record-generator', 'spf-dmarc-records'),
     'ru': ('ramp-up-calculator', 'ramp-up-schedule-checklist'),
-    'fq': ('export-quote-fob-cif-calculator', 'fob-cif-quote-template')
+    'fq': ('export-quote-fob-cif-calculator', 'fob-cif-quote-template'),
+    'mxv': ('mx-smtp-mailbox-verifier', 'mx-null-mx-triage-checklist')
 }
 
 

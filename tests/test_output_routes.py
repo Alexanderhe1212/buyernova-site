@@ -10,6 +10,16 @@ import hashlib,json,re
 ROOT=Path(__file__).resolve().parents[1]
 WEB=ROOT/'dist'
 
+EXPECTED_ORG_SAME_AS = [
+    "https://github.com/Alexanderhe1212/buyer-radar-releases",
+    "https://github.com/Alexanderhe1212/open-backlink-kit",
+    "https://www.npmjs.com/package/open-backlink-kit",
+    "https://chromewebstore.google.com/detail/cjihiidjikglbemcjnkmfgnmgihmkcfo",
+    "https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn",
+    "https://doi.org/10.5281/zenodo.25276021",
+]
+
+
 class SiteOutput(unittest.TestCase):
     def setUp(self):
         self.pages=[e.text for e in ET.parse(WEB/'sitemap.xml').iterfind('.//{*}loc')]
@@ -60,7 +70,7 @@ class SiteOutput(unittest.TestCase):
                 tree=json.loads(raw)
                 for node in tree.get('@graph',[tree]):
                     if node.get('@type')=='Organization':
-                        self.assertNotIn('sameAs',node)
+                        self.assertEqual(node.get('sameAs'),EXPECTED_ORG_SAME_AS)
                         self.assertEqual(node['logo']['width'],node['logo']['height'])
                     if node.get('@type') in ('Article','TechArticle') and '/docs/' in url:
                         self.assertTrue(node.get('image'),url)
@@ -161,7 +171,7 @@ class SiteOutput(unittest.TestCase):
                 self.assertEqual(len(desktop),1)
                 self.assertEqual(desktop[0].get('sameAs'),[expected])
                 for n in nodes:
-                    if n['@type']=='Organization':self.assertNotIn('sameAs',n)
+                    if n['@type']=='Organization':self.assertEqual(n.get('sameAs'),EXPECTED_ORG_SAME_AS)
 
     def test_faq_scopes_and_visible_questions(self):
         for locale in ('','zh'):

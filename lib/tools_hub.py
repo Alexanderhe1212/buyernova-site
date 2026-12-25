@@ -6,6 +6,9 @@ TOOLS = [
     ("domain-health-checker", "域名邮箱体检", "Domain health checker",
      "查看域名的邮件记录和未完成的检测。查询超时的项目保留为未知。",
      "See which mail records responded and which checks are incomplete. A timeout leaves the result open."),
+    ("mx-smtp-mailbox-verifier", "买家域名 MX 与 Null-MX 核验", "MX and Null-MX mailbox verifier",
+     "通过公开 DoH 实时检查买家域名 MX、RFC 7505 空 MX、SPF 查询项与客服工单前缀。",
+     "Inspect live MX exchangers, RFC 7505 Null-MX dead-mail records, SPF lookup counts and support-ticket prefixes."),
     ("spf-dmarc-record-generator", "SPF 与 DMARC 草稿", "SPF and DMARC drafts",
      "对照正在使用的发件服务整理记录草稿。请域名管理员核对已有记录。",
      "Prepare a draft for the services you use. Ask your domain administrator to compare it with the current records."),
@@ -218,6 +221,7 @@ def build_tools(zh, site, version, date_token, copy_checker):
         <h2 id="ecosystemBridgeTitle">{t('核对买家将看到的页面','Check the page a buyer will see')}</h2>
         <p>{t('打开公开产品页，核对规范网址、标题与可见内容，再用实际询问检查产品规格是否容易找到。SEO 与 GEO 检查结果只描述所检查的页面。收录和引用另行核实。','Open a public product page and check the canonical URL, title and visible content. Then look for the specification the buyer asked about. An SEO or GEO check describes the page. Indexing and actual citations need separate evidence.')}</p>
         <div class="bh-links">
+          <a href="{prefix}/products/seo-geo-auditor">{t('SEO & GEO 审计工具页','SEO & GEO Auditor page')}</a>
           <a href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo">{t('Chrome 商店','Chrome Web Store')}</a>
           <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn">{t('Edge 商店','Edge Add-ons')}</a>
           <a href="https://github.com/Alexanderhe1212/open-backlink-kit">{t('源码与 CLI 文档','Source and CLI guide')}</a>

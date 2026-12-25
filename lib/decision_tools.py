@@ -162,6 +162,8 @@ RESOURCES = {
             "ramp-up-calculator", "申请六周排期复核清单", "Request a six-week review checklist"),
     "fq":  ("fob-cif-quote-template", "fob_cif_template", "FOB and CIF quote template",
             "export-quote-fob-cif-calculator", "申请 FOB 与 CIF 报价模板", "Request an FOB and CIF quote template"),
+    "mxv": ("mx-null-mx-triage-checklist", "mx_verifier_checklist", "MX and Null-MX verification checklist",
+            "mx-smtp-mailbox-verifier", "申请买家域名发信前核验清单", "Request the pre-send MX triage checklist"),
 }
 
 
@@ -234,6 +236,11 @@ def dns_content(zh, pfx, lastmod):
           </div>
           <figure><img src="/assets/authentication-evidence.svg" loading="lazy" width="660" height="330" alt="{t('左边为公开 DNS 记录，右边为收件时产生的认证结果，需分别核对','DNS records on the left and received message evidence on the right')}">
             <figcaption>{t('左侧查记录，右侧查实际邮件。示意图不代表任何域名的检测结果。','Read DNS on the left and the received message on the right. Illustrative fields only.')}</figcaption></figure>
+        </section>
+        <section class="dt-guide">
+          <h2>{t('SPF 十次 DNS 查询上限（RFC 7208 §4.6.4）与 RFC 8058 一键退订自查','SPF 10-Lookup Limit (RFC 7208 Section 4.6.4) & RFC 8058 One-Click Unsubscribe Readiness')}</h2>
+          <p>{t('除了上面四项公开 DNS 记录，Gmail 与 Yahoo 批量发件规则还重点核查两项极易被忽略的工程门槛：一是 ','Beyond the four DNS cards above, Gmail and Yahoo sender rules enforce two technical gates that DNS presence alone cannot establish: first, ')}<a href="https://www.rfc-editor.org/rfc/rfc7208.html#section-4.6.4">RFC 7208 §4.6.4</a>{t(' 规定一次 SPF 评估过程中触发 DNS 查询的机制（含嵌套 include、a、mx、ptr、exists、redirect）总计不得超过 10 次，超限直接返回 PermError；二是 ',' caps DNS-querying SPF mechanisms (including nested include, a, mx, ptr, exists, and redirect terms) at 10 total lookups before returning PermError; second, ')}<a href="https://www.rfc-editor.org/rfc/rfc8058">RFC 8058</a>{t(' 要求营销与开发外联邮件头同时包含 HTTPS 退订链接的 List-Unsubscribe 与 List-Unsubscribe-Post: List-Unsubscribe=One-Click，且两者必须被同一条有效 DKIM-Signature 的 h= 字段签名覆盖。',' requires outbound marketing headers to include an HTTPS List-Unsubscribe URI plus List-Unsubscribe-Post: List-Unsubscribe=One-Click, with both headers covered inside the message DKIM-Signature h= tag.')}</p>
+          <p class="dt-small">{t('下一步配套自查：','Next verification steps: ')}<a href="{pfx}/docs/spf-10-dns-lookup-limit-rfc-8058-one-click-unsubscribe-guide">{t('SPF 十次查询上限与 RFC 8058 配置实操指南','SPF 10-Lookup Limit & RFC 8058 Setup Playbook')}</a> · <a href="{pfx}/tools/cold-email-deliverability-checker#eccHeaders">{t('粘贴脱敏邮件头核对一键退订格式','Test Redacted One-Click Unsubscribe Headers')}</a> · <a href="{pfx}/tools/mx-smtp-mailbox-verifier">{t('检测买家域名 MX 与 Null-MX','Verify Buyer Domain MX & Null-MX')}</a>。</p>
         </section>
         <section class="dt-guide dt-next">
           <h2>{t('怎样留给同事复查？','How do I hand this off to a colleague?')}</h2>

@@ -889,9 +889,15 @@
         if (chk.historicalPct) return isZh ? '包含旧版 pct 字段。RFC 9989 已移除此项，需核对执行范围。' : 'Historical pct found. RFC 9989 removed this tag. Review the intended scope.';
       }
       if (key === 'spf') {
-        if (['+all','wide_network'].includes(chk.qualifier)) return isZh ? '存在无限制发件来源，请管理员核对全部来源。' : 'Unrestricted source detected. Review the entire SPF path.';
-        if (chk.qualifier === 'review') return isZh ? '查询项、限定符或语法需要复核。' : 'Review the terms, qualifiers and SPF lookup path.';
-        if (chk.qualifier === 'redirect') return isZh ? '包含重定向，尚未核实目标策略。' : 'Redirect found. The target policy was not evaluated.';
+        const lk = typeof chk.directLookups === 'number'
+          ? (isZh ? `（顶层直接查询项 ${chk.directLookups}/10，RFC 7208 §4.6.4 上限 10 次）` : ` (${chk.directLookups}/10 direct DNS-querying terms; RFC 7208 §4.6.4 max 10)`)
+          : '';
+        if (['+all','wide_network'].includes(chk.qualifier)) return (isZh ? '存在无限制发件来源，请管理员核对全部来源。' : 'Unrestricted source detected. Review the entire SPF path.') + lk;
+        if (chk.qualifier === 'review') return (isZh ? '查询项（警惕超 10 次 PermError）、限定符或语法需要复核。' : 'Review lookup budget (RFC 7208 10-lookup PermError risk), qualifiers and SPF path.') + lk;
+        if (chk.qualifier === 'redirect') return (isZh ? '包含重定向，尚未核实目标策略。' : 'Redirect found. The target policy was not evaluated.') + lk;
+        if (chk.records && chk.records.length === 1 && chk.qualifier && chk.qualifier !== 'multiple') {
+          return (isZh ? '检测到的 SPF 限定符为 ' : 'Observed SPF qualifier is ') + chk.qualifier + lk;
+        }
       }
       if (key === 'dkim') return chk.records.length
         ? (isZh ? '常见选择器下发现公钥记录，仍需核对实际签名。' : 'A published key was found. Check an actual signature.')

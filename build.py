@@ -114,6 +114,19 @@ def build_site() -> None:
                      "crm-cost.mjs", "crm-cost.css", "quote-compare.mjs", "quote-compare.css", "export-quote.mjs", "export-quote.css", "integrations.css", "research-routes.mjs", "spf-review.mjs", "header-review.mjs", "research-routes.css",
                      "favicon.svg", "og-cover.png", "buyernova-demo.mp4", "buyernova-demo-poster.jpg")
     }
+    mx_core_src = (ROOT / "lib/mx-verifier.js").read_text(encoding="utf-8").replace(
+        "from '../public/assets/spf-review.mjs'",
+        f"from './spf-review.mjs?v={asset_v['spf-review.mjs']}'",
+    )
+    (DIST / "assets/mx-verifier.js").write_text(mx_core_src, encoding="utf-8")
+    mx_core_v = hashlib.sha256(mx_core_src.encode("utf-8")).hexdigest()[:10]
+    mx_ui_src = (ROOT / "lib/mx-verifier-ui.js").read_text(encoding="utf-8").replace(
+        "from './mx-verifier.js'",
+        f"from './mx-verifier.js?v={mx_core_v}'",
+    )
+    (DIST / "assets/mx-verifier.mjs").write_text(mx_ui_src, encoding="utf-8")
+    mx_ui_v = hashlib.sha256(mx_ui_src.encode("utf-8")).hexdigest()[:10]
+    mx_bundle_href = f"/assets/mx-verifier.mjs?v={mx_ui_v}"
     css_href = f"/assets/styles.css?v={asset_v['styles.css']}"
     def versioned_public_asset(url):
         # Only rewrite the site's own asset files. A change to the bytes
@@ -196,6 +209,14 @@ def build_site() -> None:
             "height": 512,
         },
         "contactPoint": contact_pt,
+        "sameAs": [
+            "https://github.com/Alexanderhe1212/buyer-radar-releases",
+            "https://github.com/Alexanderhe1212/open-backlink-kit",
+            "https://www.npmjs.com/package/open-backlink-kit",
+            "https://chromewebstore.google.com/detail/cjihiidjikglbemcjnkmfgnmgihmkcfo",
+            "https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn",
+            "https://doi.org/10.5281/zenodo.25276021",
+        ],
     }
     if brand.get("supportEmail"):
         org_schema["email"] = brand["supportEmail"]
@@ -349,6 +370,7 @@ def build_site() -> None:
           <ul>
             <li><a href="{'/zh/download' if zh else '/download'}">{'下载与安装指南 (macOS / Win)' if zh else 'Download &amp; Install Guide'}</a></li>
             <li><a href="{'/zh/products/buyer-radar' if zh else '/products/buyer-radar'}">{'BuyerNova 核心功能页' if zh else 'BuyerNova Desktop Features'}</a></li>
+            <li><a href="{'/zh/products/seo-geo-auditor' if zh else '/products/seo-geo-auditor'}">{'SEO & GEO 网站审计插件与 MCP' if zh else 'SEO &amp; GEO Website Auditor &amp; MCP'}</a></li>
             <li><a href="{'/zh/products' if zh else '/products'}">{'产品总览' if zh else 'Product Overview'}</a></li>
             <li><a href="{'/zh/security' if zh else '/security'}">{'本地优先数据与安全架构' if zh else 'Local-First Data &amp; Security'}</a></li>
             <li><a href="{'/zh/integrations' if zh else '/integrations'}">{'企业邮箱、WhatsApp 与 MCP 集成中心' if zh else 'Mailbox, WhatsApp &amp; MCP Integrations'}</a></li>
@@ -387,6 +409,7 @@ def build_site() -> None:
             <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费工具箱与 Chrome/Edge 插件（8 款）' if zh else 'Free Tools &amp; Chrome/Edge Extension (8)'}</a></li>
             <li><a href="{'/zh/glossary' if zh else '/glossary'}">{'外贸开发信送达率与本地 CRM 术语表（32 项）' if zh else 'B2B Deliverability &amp; Local CRM Glossary (32)'}</a></li>
             <li><a href="{'/zh/tools/domain-health-checker' if zh else '/tools/domain-health-checker'}">{'免费域名邮箱 SPF/DKIM/DMARC 体检' if zh else 'Free Domain Email Health Checker'}</a></li>
+            <li><a href="{'/zh/tools/mx-smtp-mailbox-verifier' if zh else '/tools/mx-smtp-mailbox-verifier'}">{'免费买家域名 MX 与 Null-MX 核验' if zh else 'Free MX &amp; Null-MX Mailbox Verifier'}</a></li>
             <li><a href="{'/zh/tools/cold-email-deliverability-checker' if zh else '/tools/cold-email-deliverability-checker'}">{'免费开发信送达率与垃圾词检测' if zh else 'Free Cold Email Spam-Trigger Checker'}</a></li>
             <li><a href="{'/zh/tools/spf-dmarc-record-generator' if zh else '/tools/spf-dmarc-record-generator'}">{'免费 SPF & DMARC DNS 记录生成器' if zh else 'Free SPF & DMARC Record Generator'}</a></li>
             <li><a href="{'/zh/tools/ramp-up-calculator' if zh else '/tools/ramp-up-calculator'}">{'免费 B2B 开发信安全养号排期计算器' if zh else 'Free Cold Email Safe Ramp-Up Calculator'}</a></li>
@@ -934,7 +957,7 @@ def build_site() -> None:
             <a style="font-weight:600;font-size:14px" href="{pfx}/pricing">{esc(p['priceFromZh'] if zh else p['priceFromEn'])}</a>
             <a class="btn btn-secondary btn-sm" href="{esc(p['urlZh'] if zh else p['urlEn'])}">{esc(p['ctaPrimaryZh'] if zh else p['ctaPrimaryEn'])}</a>
           </div>
-          <p style="margin:.9rem 0 0;font-size:14px"><a href="{esc(brand['buyerRadarRepoUrl'])}/releases">{"核对桌面版本与安装包" if zh else "Check desktop releases and installers"} ↗</a></p>
+          <p style="margin:.9rem 0 0;font-size:14px"><a href="{esc(p.get('repoUrl', brand['buyerRadarRepoUrl'] + '/releases'))}">{esc(p.get('repoLabelZh' if zh else 'repoLabelEn', '核对桌面版本与安装包' if zh else 'Check desktop releases and installers'))} ↗</a></p>
         </div>"""
             for p in products
         )
@@ -1000,6 +1023,39 @@ def build_site() -> None:
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
             <a class="btn btn-secondary btn-sm" href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">📑 {'查看两组明细、分母与统计限制 →' if zh else 'See cohort counts, denominators and limits →'}</a>
             <a class="btn btn-primary btn-sm" href="{pfx}/download">⬇️ {'免费下载桌面端（免码试搜 3 次）→' if zh else 'Free Download Desktop App (3 Sandbox Searches) →'}</a>
+          </div>
+        </div>
+      </div>
+    </section>"""
+        open_ecosystem_section = f"""
+    <section class="section" style="padding:10px 0 8px" id="open-ecosystem-benchmarks">
+      <!-- kb:BN-F-0205 BN-F-0220 BN-F-0234 -->
+      <div class="container">
+        <div class="card" style="padding:20px;border:1px solid var(--border);background:var(--surface)">
+          <div class="eyebrow" style="margin-bottom:6px">{'开源生态与可复核工程基准 · 零虚构客户证言' if zh else 'OPEN ECOSYSTEM &amp; REPRODUCIBLE ENGINEERING BENCHMARKS'}</div>
+          <h2 style="margin:0 0 8px;font-size:21px">{'公开上架的浏览器扩展、MIT 开源包与 CERN Zenodo 可引用数据集' if zh else 'Inspect Our Live Extensions, MIT npm/MCP Package, and CERN Zenodo Dataset'}</h2>
+          <p style="margin:0 0 14px;font-size:14px;color:var(--muted)">{'我们不放无法查证的匿名好评，只提供可直接核对版本号、权限、源码提交与原始 CSV 分母的公开资产。' if zh else 'Instead of unverifiable testimonials, every core engineering claim links to a public store listing, MIT repository, or peer-citable research dataset.'}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,95%),1fr));gap:12px">
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">
+              <strong style="display:block;font-size:14.5px;margin-bottom:4px">{'Chrome 与 Edge 官方扩展' if zh else 'Chrome &amp; Edge Extensions'}</strong>
+              <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{'SEO &amp; GEO Auditor 上架双浏览器商店，本地核对 13 项原始 HTML 与 DOM 页面证据。' if zh else 'SEO &amp; GEO Auditor runs 13 raw HTML vs DOM and AI crawler readiness checks in your browser.'}</p>
+              <p style="margin:0;font-size:13px"><a href="https://chromewebstore.google.com/detail/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">Chrome ↗</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">Edge ↗</a> · <a href="{pfx}/products/seo-geo-auditor">{'产品说明 →' if zh else 'Overview →'}</a></p>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">
+              <strong style="display:block;font-size:14.5px;margin-bottom:4px">{'MIT 开源 npm CLI 与 MCP' if zh else 'MIT npm CLI &amp; Local MCP'}</strong>
+              <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{'open-backlink-kit 在 npm 与 GitHub 公开维护，3.4.0 源码内置 8 项本地 stdio MCP 工具。' if zh else 'open-backlink-kit ships under MIT on npm and GitHub with eight local stdio MCP tools in 3.4.0.'}</p>
+              <p style="margin:0;font-size:13px"><a href="https://www.npmjs.com/package/open-backlink-kit" target="_blank" rel="noopener">npm ↗</a> · <a href="https://github.com/Alexanderhe1212/open-backlink-kit" target="_blank" rel="noopener">GitHub ↗</a> · <a href="{pfx}/integrations#mcp-server">MCP →</a></p>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">
+              <strong style="display:block;font-size:14.5px;margin-bottom:4px">{'CERN Zenodo 1,263 域名样本' if zh else 'CERN Zenodo 1,263-Domain DOI'}</strong>
+              <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{'公开归档 1,263 个外联域名的硬退信与回复分类汇总 CSV，保留完整分母与观测边界。' if zh else 'Peer-citable aggregate CSV dataset covering 1,263 contacted domains with explicit cohort limits.'}</p>
+              <p style="margin:0;font-size:13px"><a href="https://doi.org/10.5281/zenodo.25276021" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25276021 ↗</a></p>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">
+              <strong style="display:block;font-size:14.5px;margin-bottom:4px">{'公开桌面端构建与 SHA-256' if zh else 'Public Releases &amp; SHA-256'}</strong>
+              <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{'macOS 与 Windows 安装包托管于公开 GitHub Releases，附版本日志与 SHA256SUMS 校验单。' if zh else 'Official macOS and Windows installers are hosted on GitHub Releases with SHA256SUMS manifests.'}</p>
+              <p style="margin:0;font-size:13px"><a href="https://github.com/Alexanderhe1212/buyer-radar-releases" target="_blank" rel="noopener">Releases ↗</a> · <a href="{pfx}/tools/mx-smtp-mailbox-verifier">{'在线 MX 核验 →' if zh else 'MX Verifier →'}</a></p>
+            </div>
           </div>
         </div>
       </div>
@@ -1281,6 +1337,7 @@ def build_site() -> None:
 {verified_trust_bar_html(zh)}
 
       {study_summary}
+      {open_ecosystem_section}
 
 
 
@@ -1658,6 +1715,7 @@ def build_site() -> None:
 {verified_trust_bar_html(zh)}
 
       {study_summary}
+      {open_ecosystem_section}
 
 
 
@@ -1891,6 +1949,21 @@ def build_site() -> None:
             radar_body,
             [software_schema, radar_breadcrumb],
             active_nav="radar",
+        )
+
+        # 2B. OPEN-SOURCE PRODUCT PAGE: /products/seo-geo-auditor
+        from lib.seo_geo_auditor_page import build_seo_geo_auditor_page
+        sga_title, sga_desc, sga_body, sga_schemas = build_seo_geo_auditor_page(
+            zh, site_url, dl["latestVersion"], LASTMOD_TOKEN
+        )
+        write_page(
+            "/products/seo-geo-auditor",
+            zh,
+            sga_title,
+            sga_desc,
+            sga_body,
+            sga_schemas,
+            active_nav="oss",
         )
 
         # 3. SOFTWARE MATRIX HUB: /products
@@ -2828,6 +2901,7 @@ def build_site() -> None:
             <li><a href="{pfx}/docs/apollo-vs-zoominfo-vs-buyernova-for-small-export-teams-2026">{'Apollo vs ZoomInfo vs BuyerNova：小团队外贸获客预算对比' if zh else 'Apollo vs ZoomInfo vs BuyerNova for Small Export Teams (2026)'}</a></li>
             <li><a href="{pfx}/docs/best-7-local-first-b2b-crm-tools-for-export-sales-teams-2026">{'外贸团队使用本机 CRM 的选型清单' if zh else 'A local CRM checklist for export teams'}</a></li>
             <li><a href="{pfx}/docs/export-crm-3-year-tco-local-vs-cloud">{'如何比较本机和云端 CRM 的三年总支出' if zh else 'Compare desktop and cloud CRM costs over three years'}</a></li>
+            <li><a href="{pfx}/docs/migrate-cloud-crm-csv-to-local-first-sqlite-export-crm-guide">{'云端 CRM 客户 CSV 导出与迁移至本地 SQLite 实操指南' if zh else 'Export and migrate cloud CRM CSV tables to local SQLite'}</a></li>
             <li><a href="{pfx}/docs/local-desktop-outreach-vs-cloud-email-blasters">{'自有企业邮与云端外联的记录与核验方法' if zh else 'Checking results for corporate email and cloud outreach'}</a></li>
           </ul>
           <p style="margin:0 0 8px;line-height:1.7;font-size:14px"><strong>{'相关资料' if zh else 'Further reading'}</strong> <a href="{pfx}/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026">{'退信和回复样本说明' if zh else 'Bounce and reply sample'}</a> · <a href="{pfx}/security">{'本机数据和备份' if zh else 'Records and backups'}</a> · <a href="{pfx}/solutions">{'采购渠道核查表' if zh else 'Buyer research checklists'}</a></p>
@@ -3920,7 +3994,8 @@ def build_site() -> None:
             <li>{'工具自定义的 13 项检查用于定位问题。收录、搜索展示、AI 引用和有效询价单独验证。' if zh else 'Use the 13 project checks to investigate issues. Verify indexing, search impressions, AI citations and qualified enquiries separately.'} <a class="bn-cite" href="https://github.com/Alexanderhe1212/open-backlink-kit/blob/a7146c7ef9d7ad22986c49ebc410857e92efc111/test/review-language.test.mjs#L14">[1] {'检查项目测试' if zh else 'Check suite test'}</a></li>
           </ul>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-            <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'核对 Chrome 商店版本 ↗' if zh else 'Check Chrome listing ↗'}</a>
+            <a class="btn btn-primary btn-sm" href="{pfx}/products/seo-geo-auditor">{'SEO & GEO 审计工具详情 →' if zh else 'SEO &amp; GEO Auditor Overview →'}</a>
+            <a class="btn btn-secondary btn-sm" href="https://chromewebstore.google.com/detail/seo-geo-auditor/cjihiidjikglbemcjnkmfgnmgihmkcfo" target="_blank" rel="noopener">{'核对 Chrome 商店版本 ↗' if zh else 'Check Chrome listing ↗'}</a>
             <a class="btn btn-secondary btn-sm" href="https://microsoftedge.microsoft.com/addons/detail/oieodonoblikabakfalmghlnjcinohnn" target="_blank" rel="noopener">{'核对 Edge 商店版本 ↗' if zh else 'Check Edge listing ↗'}</a>
             <a class="btn btn-secondary btn-sm" href="https://github.com/Alexanderhe1212/open-backlink-kit/tree/a7146c7ef9d7ad22986c49ebc410857e92efc111" target="_blank" rel="noopener">{'核对 3.4.0 源码 ↗' if zh else 'Review 3.4.0 source ↗'}</a>
           </div>
@@ -4679,12 +4754,13 @@ def build_site() -> None:
         <div class="tool-switcher" role="navigation" aria-label="{'免费外贸送达率工具切换' if zh else 'Free deliverability tools'}">
           <a class="tool-switch-tab" href="{pfx}/tools">🧰 {'全部工具' if zh else 'All Tools'}</a>
           <a class="tool-switch-tab active" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/send-time-window-planner">🌍 {'6. 跨时区发信排期' if zh else '6. Send-Time Planner'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/container-cbm-load-calculator">📦 {'7. 集装箱 CBM 测算' if zh else '7. Container CBM Calc'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/mx-smtp-mailbox-verifier">📬 {'2. 买家 MX/Null-MX' if zh else '2. MX & Null-MX Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'3. 开发信文案体检' if zh else '3. Email Copy Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'4. SPF/DMARC 生成器' if zh else '4. SPF/DMARC Generator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'5. 安全养号计算器' if zh else '5. Ramp-Up Calculator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'6. FOB/CIF 报价计算器' if zh else '6. FOB/CIF Quote Calc'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/send-time-window-planner">🌍 {'7. 跨时区发信排期' if zh else '7. Send-Time Planner'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/container-cbm-load-calculator">📦 {'8. 集装箱 CBM 测算' if zh else '8. Container CBM Calc'}</a>
         </div>
         {tool_intro}
         <div class="dhc-shell" id="bnDomainChecker" data-zh="{'1' if zh else '0'}">
@@ -4713,6 +4789,13 @@ def build_site() -> None:
               <button type="button" id="dhcCopyReport" class="btn btn-secondary btn-sm">📋 {'复制体检摘要' if zh else 'Copy Score Summary'}</button>
             </div>
             <div id="dhcCards" class="dhc-grid"></div>
+            <div class="tool-inline-cta" style="margin-top:16px">
+              <span>{'需要在本机批量核验 500 至 5,000 个候选买家域名、无需将客户名单导入第三方托管 SaaS 数据库？可在 BuyerNova 桌面端本地运行 MX/SPF/DMARC 批量检查，并按 60 秒网络审计自查指南核实外发请求。' if zh else 'Need to audit 500 to 5,000 prospect domains locally without uploading your buyer CSV to a hosted SaaS database? Run batch MX, SPF, and DMARC checks in BuyerNova Desktop and inspect outbound network traffic in 60 seconds.'}</span>
+              <span style="display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center">
+                <a class="tool-inline-cta-link" href="{pfx}/download">{'下载 BuyerNova 桌面版 →' if zh else 'Download BuyerNova Desktop →'}</a>
+                <a class="tool-inline-cta-link" style="color:var(--ink-2)" href="{pfx}/docs/verify-buyernova-local-first-privacy-network-audit">{'60 秒本地网络请求审计 →' if zh else '60-Second Network Audit Guide →'}</a>
+              </span>
+            </div>
           </div>
           <p class="dt-small">{'只输入您管理的公开域名。本站通过 Cloudflare 查询域名，不需要邮箱密码或邮件原文。' if zh else 'Enter a public domain you manage. The site queries Cloudflare for the domain. No password or message content is required.'}</p>
         </div>
@@ -4770,6 +4853,21 @@ def build_site() -> None:
     </section>"""
         write_page("/tools/domain-health-checker",zh,
                    (f"{tool_title} | {bname}" if zh else f"Domain Email Health Checker for MX, SPF, DKIM and DMARC | {bname}"),tool_desc,tool_body,tool_schemas,active_nav="tools")
+
+        # 8C-2. FREE INTERACTIVE TOOL: /tools/mx-smtp-mailbox-verifier
+        from lib.mx_verifier_page import build_mx_verifier_page
+        mxv_title, mxv_desc, mxv_body, mxv_schemas = build_mx_verifier_page(
+            zh, site_url, mx_bundle_href, request_form(zh, "mxv"), LASTMOD_TOKEN
+        )
+        write_page(
+            "/tools/mx-smtp-mailbox-verifier",
+            zh,
+            mxv_title,
+            mxv_desc,
+            mxv_body,
+            mxv_schemas,
+            active_nav="tools",
+        )
 
         # 8D. FREE INTERACTIVE TOOL #2: /tools/cold-email-deliverability-checker
         ecc_url = f"{site_url}{pfx}/tools/cold-email-deliverability-checker"
@@ -4869,12 +4967,13 @@ def build_site() -> None:
         <div class="tool-switcher" role="navigation" aria-label="{'免费外贸送达率工具切换' if zh else 'Free deliverability tools'}">
           <a class="tool-switch-tab" href="{pfx}/tools">🧰 {'全部工具' if zh else 'All Tools'}</a>
           <a class="tool-switch-tab" href="{pfx}/tools/domain-health-checker">🛡️ {'1. 域名 DNS 体检' if zh else '1. DNS Health Check'}</a>
-          <a class="tool-switch-tab active" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'2. 开发信文案体检' if zh else '2. Email Copy Check'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'3. SPF/DMARC 生成器' if zh else '3. SPF/DMARC Generator'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'4. 安全养号计算器' if zh else '4. Ramp-Up Calculator'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'5. FOB/CIF 报价计算器' if zh else '5. FOB/CIF Quote Calc'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/send-time-window-planner">🌍 {'6. 跨时区发信排期' if zh else '6. Send-Time Planner'}</a>
-          <a class="tool-switch-tab" href="{pfx}/tools/container-cbm-load-calculator">📦 {'7. 集装箱 CBM 测算' if zh else '7. Container CBM Calc'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/mx-smtp-mailbox-verifier">📬 {'2. 买家 MX/Null-MX' if zh else '2. MX & Null-MX Check'}</a>
+          <a class="tool-switch-tab active" href="{pfx}/tools/cold-email-deliverability-checker">✍️ {'3. 开发信文案体检' if zh else '3. Email Copy Check'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/spf-dmarc-record-generator">⚙️ {'4. SPF/DMARC 生成器' if zh else '4. SPF/DMARC Generator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/ramp-up-calculator">📈 {'5. 安全养号计算器' if zh else '5. Ramp-Up Calculator'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/export-quote-fob-cif-calculator">🚢 {'6. FOB/CIF 报价计算器' if zh else '6. FOB/CIF Quote Calc'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/send-time-window-planner">🌍 {'7. 跨时区发信排期' if zh else '7. Send-Time Planner'}</a>
+          <a class="tool-switch-tab" href="{pfx}/tools/container-cbm-load-calculator">📦 {'8. 集装箱 CBM 测算' if zh else '8. Container CBM Calc'}</a>
         </div>
         <div class="section-head" style="text-align:left;max-width:880px;margin:0 0 26px">
           <div class="eyebrow"><span class="pulse-ring"></span> {'浏览器工具 · 检查英文初次联系邮件' if zh else 'Browser tool · First-contact drafts'}</div>
@@ -4943,7 +5042,13 @@ def build_site() -> None:
             <div class="ecc-checklist">
               <h3 class="dhc-check-title">✅ {'实时优化清单（Pass / Warn / Fix）' if zh else 'Live Pass / Warn / Fix Checklist'}</h3>
               <ul id="eccChecklist" class="ecc-check-items"></ul>
-              <p style="margin:14px 0 0"><a class="tool-inline-cta-link" id="eccResultDownload" href="{pfx}/download" style="display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px">{'下载 BuyerNova 桌面版' if zh else 'Download BuyerNova'}</a></p>
+              <div class="tool-inline-cta" style="margin-top:14px">
+                <span>{'需要在本机批量核验 500 至 5,000 个候选买家域名、无需将客户名单导入第三方托管 SaaS 数据库？在 BuyerNova 桌面端本地运行 MX/SPF/DMARC 批量检查，并按 60 秒本地网络请求审计指南自查。' if zh else 'Need to audit 500 to 5,000 prospect domains locally without uploading your buyer CSV to a hosted SaaS database? Run batch MX, SPF, and DMARC checks in BuyerNova Desktop and inspect outbound traffic in 60 seconds.'}</span>
+                <span style="display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center">
+                  <a class="tool-inline-cta-link" id="eccResultDownload" href="{pfx}/download" style="display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px">{'下载 BuyerNova 桌面版 →' if zh else 'Download BuyerNova Desktop →'}</a>
+                  <a class="tool-inline-cta-link" style="color:var(--ink-2)" href="{pfx}/docs/verify-buyernova-local-first-privacy-network-audit">{'60 秒网络审计自查 →' if zh else '60-Second Network Audit →'}</a>
+                </span>
+              </div>
             </div>
 
           </div>
@@ -4984,6 +5089,7 @@ def build_site() -> None:
                 <script type="module" src="/assets/header-review.mjs?v={asset_v['header-review.mjs']}"></script>
                 <a href="https://www.rfc-editor.org/rfc/rfc8058" style="color:#076550;text-decoration:underline">RFC 8058</a>
                 · <a href="https://support.google.com/a/answer/81126" style="color:#076550;text-decoration:underline">{'Google 发件人指南' if zh else 'Google sender guidelines'}</a>
+                · <a href="{pfx}/docs/spf-10-dns-lookup-limit-rfc-8058-one-click-unsubscribe-guide" style="color:#076550;text-decoration:underline">{'SPF 10 次上限与一键退订配置手册' if zh else 'SPF 10-lookup & RFC 8058 setup guide'}</a>
               </details>
             </div>
           <div class="tool-inline-cta">
@@ -5013,7 +5119,7 @@ def build_site() -> None:
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'价格与开通方式 →' if zh else 'Pricing &amp; activation →'}</a>
             <a class="btn btn-secondary" href="{pfx}/tools/domain-health-checker">🛡️ {'免费检测域名 DNS →' if zh else 'Check Domain DNS Health →'}</a>
           </div>
-          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套实战教程：' if zh else 'Related technical playbooks: '}<a href="{pfx}/docs/handle-b2b-export-price-objections-without-discounting-guide">{'海外买家嫌报价太高不降价回复指南' if zh else 'Handle B2B Export Price Objections Without Discounting'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 选择题跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/filter-generic-role-inboxes-find-b2b-decision-makers-guide">{'过滤泛用客服信箱与定位 B2B 决策人指南' if zh else 'Filter Generic Role Inboxes & Find B2B Decision-Makers'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信、软退信与暂停条件' if zh else 'Hard and soft bounces and when to pause'}</a> · <a href="{pfx}/docs/cold-email-out-of-office-reply-handling">{'开发信遇到自动回复（OOO）如何专业跟进' if zh else 'Cold Email Out-of-Office (OOO) Reply Handling'}</a></p>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套实战教程：' if zh else 'Related technical playbooks: '}<a href="{pfx}/docs/spf-10-dns-lookup-limit-rfc-8058-one-click-unsubscribe-guide">{'SPF 十次查询上限与 RFC 8058 一键退订配置指南' if zh else 'SPF 10 DNS Lookup Limit & RFC 8058 Setup Guide'}</a> · <a href="{pfx}/tools/mx-smtp-mailbox-verifier">{'买家域名 MX 与 Null-MX 在线检测' if zh else 'MX & Null-MX Domain Verifier'}</a> · <a href="{pfx}/docs/handle-b2b-export-price-objections-without-discounting-guide">{'海外买家嫌报价太高不降价回复指南' if zh else 'Handle B2B Export Price Objections Without Discounting'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 选择题跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/filter-generic-role-inboxes-find-b2b-decision-makers-guide">{'过滤泛用客服信箱与定位 B2B 决策人指南' if zh else 'Filter Generic Role Inboxes & Find B2B Decision-Makers'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信、软退信与暂停条件' if zh else 'Hard and soft bounces and when to pause'}</a> · <a href="{pfx}/docs/cold-email-out-of-office-reply-handling">{'开发信遇到自动回复（OOO）如何专业跟进' if zh else 'Cold Email Out-of-Office (OOO) Reply Handling'}</a></p>
         </div>
 
         <div style="margin-top:42px;max-width:860px">
@@ -5370,7 +5476,7 @@ def build_site() -> None:
             <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡 →' if zh else 'Try 24-Hour Pass ($9) →'}</a>
             <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'价格与开通方式 →' if zh else 'Pricing &amp; activation →'}</a>
           </div>
-          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套教程：' if zh else 'Step-by-step playbook: '}<a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里企业邮 SPF·DKIM·DMARC 完整配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/tools">{'查看全部免费工具' if zh else 'Browse all free tools'}</a></p>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套教程：' if zh else 'Step-by-step playbook: '}<a href="{pfx}/docs/tencent-exmail-alibaba-mail-spf-dkim-dmarc-setup-guide">{'腾讯企业邮 / 阿里企业邮 SPF·DKIM·DMARC 完整配置指南' if zh else 'Tencent Exmail & Alibaba Mail SPF/DKIM/DMARC Setup Guide'}</a> · <a href="{pfx}/docs/spf-10-dns-lookup-limit-rfc-8058-one-click-unsubscribe-guide">{'SPF 十次查询上限与 RFC 8058 一键退订指南' if zh else 'SPF 10-Lookup Limit & RFC 8058 Guide'}</a> · <a href="{pfx}/tools/mx-smtp-mailbox-verifier">{'检测买家域名 MX 与 Null-MX' if zh else 'Verify Buyer MX & Null-MX'}</a> · <a href="{pfx}/tools">{'查看全部免费工具' if zh else 'Browse all free tools'}</a></p>
         </div>
 
         <div style="margin-top:42px;max-width:860px">
@@ -6182,7 +6288,7 @@ def build_site() -> None:
           </div>
           <div style="font-size:12px;color:var(--muted)">{'客户记录存本机 SQLite · 邮件、远程模型与检索需要联网' if zh else 'Local SQLite records · Mail, remote models and research use network services'}</div>
         </div>"""
-            answer_refs = {"safe-cold-email-warmup-5-gate-verification":["/assets/desktop-defaults-5.1.0.txt","下载版设置 A–B","Release defaults A–B"],"hard-bounce-vs-soft-bounce-cold-email-5-percent-rule":["/assets/desktop-defaults-5.1.0.txt","邮箱设置 B、D","Mailbox defaults B and D"],"b2b-cold-email-domain-authentication-benchmark-2026":["https://www.rfc-editor.org/rfc/rfc7208.html#section-4.6.4","查 SPF 规范","SPF lookup limit"],"verify-buyernova-local-first-privacy-network-audit":["/assets/desktop-defaults-5.1.0.txt","查备份规则 E","Backup settings E"]}
+            answer_refs = {"safe-cold-email-warmup-5-gate-verification":["/assets/desktop-defaults-5.1.0.txt","下载版设置 A–B","Release defaults A–B"],"hard-bounce-vs-soft-bounce-cold-email-5-percent-rule":["/assets/desktop-defaults-5.1.0.txt","邮箱设置 B、D","Mailbox defaults B and D"],"b2b-cold-email-domain-authentication-benchmark-2026":["https://www.rfc-editor.org/rfc/rfc7208.html#section-4.6.4","查 SPF 规范","SPF lookup limit"],"spf-10-dns-lookup-limit-rfc-8058-one-click-unsubscribe-guide":["https://www.rfc-editor.org/rfc/rfc7208.html#section-4.6.4","查 RFC 7208 §4.6.4","RFC 7208 §4.6.4"],"migrate-cloud-crm-csv-to-local-first-sqlite-export-crm-guide":["https://www.sqlite.org/backup.html","查 SQLite 备份规范","SQLite Backup API"],"verify-buyernova-local-first-privacy-network-audit":["/assets/desktop-defaults-5.1.0.txt","查备份规则 E","Backup settings E"]}
             answer_source = ""
             if a["slug"] in answer_refs:
                 ref_url, ref_cn, ref_en = answer_refs[a["slug"]]
@@ -6537,6 +6643,8 @@ def build_site() -> None:
         "",
         "## Flagship Commercial Software",
         f"- [BuyerNova {dl['latestVersion']}]({site_url}/products/buyer-radar): Desktop buyer research and export CRM. Verify sender identity, public contact roles and mailbox status separately.",
+        f"- [SEO and GEO Website Auditor Chrome Extension & MCP (EN)]({site_url}/products/seo-geo-auditor): MIT open-source 13-check HTML vs DOM auditor, AI crawler readiness check, and eight-tool local stdio MCP server.",
+        f"- [SEO 与 GEO 网站审计 Chrome 插件与本地 MCP 工具 (ZH)]({site_url}/zh/products/seo-geo-auditor): MIT 开源 13 项原始 HTML 与 DOM 双轨对比、AI 爬虫策略核查与 8 项本地 stdio MCP 工具。",
         f"- [Official Download & Install Guide (v{dl['latestVersion']})]({site_url}/download): OS auto-detection, direct macOS (.dmg) and Windows x64 (.zip) GitHub Releases installers, SHA-256 checksums, system requirements, and Gatekeeper / SmartScreen first-launch steps.",
         f"- [Local-First Data & Security Architecture]({site_url}/security): Local SQLite, separate attachments, iCloud Drive or OneDrive backup paths, remote services, the Mac Keychain fallback and Windows DPAPI.",
         f"- [About BuyerNova (EN)]({site_url}/about): Why BuyerNova is built as a Local-First B2B Buyer Research & Export CRM with local SQLite ownership, direct SMTP/IMAP sending, transparent one-time pricing, and the MIT open-source open-backlink-kit companion toolkit.",
@@ -6558,6 +6666,8 @@ def build_site() -> None:
         f"- [外贸与邮箱工具]({site_url}/zh/tools): 检查开发信草稿、查询域名记录、核对买家当地时间、比较出口成本和装柜方案。",
         f"- [Free Domain Email Health & SPF/DKIM/DMARC Checker (EN)]({site_url}/tools/domain-health-checker): A user-initiated DNS check for MX, SPF, DMARC and common DKIM selectors. Review results with your provider before changing records.",
         f"- [免费外贸域名邮箱健康体检工具 (ZH)]({site_url}/zh/tools/domain-health-checker): 点击后查询 MX、SPF、DMARC 和常见 DKIM 选择器。修改记录前请向邮件服务商核对。",
+        f"- [MX DNS and Null-MX Domain Email Verification Checker (EN)]({site_url}/tools/mx-smtp-mailbox-verifier): Live public DNS-over-HTTPS checker for MX hosts, RFC 7505 0 . Null-MX dead-mail records, SPF lookup budgets, DMARC, and support-ticket prefix traps.",
+        f"- [外贸买家域名 MX 记录与 Null-MX 邮箱有效性在线检测工具 (ZH)]({site_url}/zh/tools/mx-smtp-mailbox-verifier): 通过公开 DoH 实时检查买家域名 MX、RFC 7505 空 MX、SPF 查询上限与售后工单前缀。",
         f"- [Cold email copy review]({site_url}/tools/cold-email-deliverability-checker): Draft feedback, placeholder checks and a separate SPF text review. Scores cannot predict delivery.",
         f"- [开发信文案检查]({site_url}/zh/tools/cold-email-deliverability-checker): 复核称呼、占位符和问题。SPF 文本检查不展开嵌套记录。",
         f"- [SPF and DMARC drafts]({site_url}/tools/spf-dmarc-record-generator): Draft TXT records and review visible SPF terms. Check nested lookups and existing DNS records with the provider before applying changes.",
@@ -6573,6 +6683,7 @@ def build_site() -> None:
         "",
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],
+        *[f"- [{a['titleZh']}]({site_url}/zh/docs/{a['slug']}): {a['summaryZh']}" for a in articles[-2:]],
         "",
         "## Agent Search API (Search for Agents)",
         f"- Endpoint: `{site_url}/.well-known/search?q={{query}}` (supports `GET` and HTTP `QUERY` with `text/plain` or `application/json`; returns ranked Markdown passages).",

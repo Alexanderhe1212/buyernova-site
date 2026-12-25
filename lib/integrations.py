@@ -40,6 +40,7 @@ def integrations(zh, prefix, modified):
         'kit': ref('https://github.com/Alexanderhe1212/open-backlink-kit/tree/a7146c7ef9d7ad22986c49ebc410857e92efc111', t('核对 3.4.0 源码', 'Review the 3.4.0 source')),
         'release': ref('https://github.com/Alexanderhe1212/buyer-radar-releases/releases/tag/v5.1.0', t('对照桌面版 v5.1.0', 'Desktop release v5.1.0')),
         'plugin': ref(prefix+site, t('核对浏览器插件版本', 'Check the browser extension')),
+        'auditor': ref(prefix+'/products/seo-geo-auditor', t('SEO & GEO 审计工具概览', 'SEO & GEO Auditor overview')),
         'backup': ref(prefix+backup, t('核对数据同步和备份', 'Review sync and backup')),
     }
     checkpoints = (
@@ -131,7 +132,7 @@ def integrations(zh, prefix, modified):
           <pre><code>node ./bin/open-seo-mcp --help</code></pre>
           <p>{t('在客户端配置本地 stdio 服务时，用本机已审核的可执行文件路径并指定私有工作目录。不同品牌分别保管记录。页面检查可能访问网址或保存结果，只使用获准检查的公开页面。','For a local stdio client, point to the reviewed executable and set a private working directory. Keep brand records separate. Page checks can fetch URLs and save results. Use only public pages you are authorized to review.')}</p>
           <ul class="ix-list">{functions}</ul>
-          <p class="ix-refs">{links['kit']} · {links['plugin']}</p>
+          <p class="ix-refs">{links['kit']} · {links['auditor']} · {links['plugin']}</p>
         </div>
         <div class="ix-section ix-faq">
           <h2>{t('常见问题','Frequently asked questions')}</h2>

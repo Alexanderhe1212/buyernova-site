@@ -31,6 +31,46 @@
     "urlEn": "/products/buyer-radar",
     "urlZh": "/zh/products/buyer-radar",
     "priceFromEn": "Compare all four plans →",
-    "priceFromZh": "比较四档价格和期限 →"
+    "priceFromZh": "比较四档价格和期限 →",
+    "repoUrl": "https://github.com/Alexanderhe1212/buyer-radar-releases/releases",
+    "repoLabelEn": "Check desktop releases and installers",
+    "repoLabelZh": "核对桌面版本与安装包"
+  },
+  {
+    "id": "seo-geo-auditor",
+    "slug": "seo-geo-auditor",
+    "status": "open-source",
+    "version": "3.4.0",
+    "platforms": [
+      "Chrome & Microsoft Edge Extensions",
+      "Node.js 18+ CLI & Local Stdio MCP"
+    ],
+    "badgeEn": "FREE · MIT OPEN SOURCE",
+    "badgeZh": "免费开源 · MIT 协议",
+    "nameEn": "SEO & GEO Auditor (Open Backlink Kit)",
+    "nameZh": "SEO 与 GEO 网站审计插件与本地 MCP 工具",
+    "pitchEn": "Audit raw server HTML versus hydrated browser DOM, check AI crawler directives (GPTBot, ClaudeBot, PerplexityBot), validate JSON-LD, and run an eight-tool local stdio MCP server.",
+    "pitchZh": "本地对比原始服务端 HTML 与渲染后 DOM 差异，检查 GPTBot/ClaudeBot/PerplexityBot 访问策略与 Schema JSON-LD，提供 CLI 与 8 项本地 stdio MCP 工具。",
+    "highlightsEn": [
+      "13 technical and answer-readiness checks comparing raw HTTP responses against client-rendered DOM.",
+      "Inspects robots.txt and llms.txt rules for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended.",
+      "Validates Organization, Product, Article, and FAQPage JSON-LD structure before publishing.",
+      "Published openly on Chrome Web Store, Microsoft Edge Add-ons, npm (open-backlink-kit), and GitHub under MIT."
+    ],
+    "highlightsZh": [
+      "内置 13 项页面技术与答案可读性检查，即时发现客户端渲染导致的无 JS 抓取空白。",
+      "逐项核查 robots.txt 与 llms.txt 对 GPTBot、ClaudeBot、PerplexityBot 等 AI 检索爬虫的访问规则。",
+      "校验 Organization、Product、Article 与 FAQPage JSON-LD 结构化数据语法。",
+      "MIT 开源免费分发，已上架 Chrome Web Store、Microsoft Edge 商店、npm 与 GitHub。"
+    ],
+    "ctaPrimaryEn": "Explore SEO & GEO Auditor →",
+    "ctaPrimaryZh": "查看审计工具详情 →",
+    "urlEn": "/products/seo-geo-auditor",
+    "urlZh": "/zh/products/seo-geo-auditor",
+    "priceFromEn": "Free (MIT Open Source) · See Pro Desktop →",
+    "priceFromZh": "免费开源（MIT） · 查看桌面商业版 →",
+    "repoUrl": "https://github.com/Alexanderhe1212/open-backlink-kit",
+    "repoLabelEn": "Inspect MIT source repository",
+    "repoLabelZh": "查看 GitHub MIT 开源仓库"
   }
 ]

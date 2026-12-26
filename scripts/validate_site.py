@@ -28,6 +28,7 @@ class PageInspector(HTMLParser):
         self.in_ld = False
         self.cur_ld = ""
         self.img_missing_alt: list[str] = []
+        self.img_missing_perf: list[str] = []
         self.feed(html_text)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -50,8 +51,11 @@ class PageInspector(HTMLParser):
                 self.hreflangs[a["hreflang"]] = a.get("href", "")
         elif tag == "a" and a.get("href"):
             self.links.append(a["href"])
-        elif tag == "img" and not a.get("alt", "").strip():
-            self.img_missing_alt.append(a.get("src", ""))
+        elif tag == "img":
+            if not a.get("alt", "").strip():
+                self.img_missing_alt.append(a.get("src", ""))
+            if not a.get("width", "").strip() or not a.get("height", "").strip() or a.get("decoding", "").strip() != "async":
+                self.img_missing_perf.append(a.get("src", ""))
         elif tag == "script" and a.get("type") == "application/ld+json":
             self.in_ld = True
             self.cur_ld = ""
@@ -79,8 +83,8 @@ def main() -> int:
     lastmods = [n.findtext("s:lastmod", "", ns) for n in sm_root.findall("s:url", ns)]
     url_lastmod = dict(zip(urls, lastmods))
     articles = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
-    # 48 bilingual static route pairs (payment success page is noindex and excluded) + articles
-    expected_urls = 96 + 2 * len(articles)
+    # 54 bilingual static route pairs (payment success page is noindex and excluded) + articles
+    expected_urls = 108 + 2 * len(articles)
     assert len(urls) == expected_urls and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm) for lm in lastmods), (
         f"Expected {expected_urls} YYYY-MM-DD sitemap URLs, got {len(urls)}"
     )
@@ -122,6 +126,7 @@ def main() -> int:
         assert not any("noindex" in r for r in p.robots), f"{u}: unexpected noindex"
         assert {"en", "zh-Hans", "x-default"} <= set(p.hreflangs.keys()), f"{u}: missing hreflang {p.hreflangs}"
         assert not p.img_missing_alt, f"{u}: images missing alt {p.img_missing_alt}"
+        assert not p.img_missing_perf, f"{u}: images missing width/height/decoding=async {p.img_missing_perf}"
         assert p.ld_blocks, f"{u}: missing Schema.org JSON-LD"
         for blk in p.ld_blocks:
             parsed_ld = json.loads(blk)

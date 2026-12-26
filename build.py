@@ -127,6 +127,16 @@ def build_site() -> None:
     (DIST / "assets/mx-verifier.mjs").write_text(mx_ui_src, encoding="utf-8")
     mx_ui_v = hashlib.sha256(mx_ui_src.encode("utf-8")).hexdigest()[:10]
     mx_bundle_href = f"/assets/mx-verifier.mjs?v={mx_ui_v}"
+    w5_core_src = (ROOT / "lib/wave5-tools-core.js").read_text(encoding="utf-8")
+    (DIST / "assets/wave5-tools-core.js").write_text(w5_core_src, encoding="utf-8")
+    w5_core_v = hashlib.sha256(w5_core_src.encode("utf-8")).hexdigest()[:10]
+    w5_ui_src = (ROOT / "lib/wave5-tools-ui.js").read_text(encoding="utf-8").replace(
+        "from './wave5-tools-core.js'",
+        f"from './wave5-tools-core.js?v={w5_core_v}'",
+    )
+    (DIST / "assets/wave5-tools.mjs").write_text(w5_ui_src, encoding="utf-8")
+    w5_ui_v = hashlib.sha256(w5_ui_src.encode("utf-8")).hexdigest()[:10]
+    w5_bundle_href = f"/assets/wave5-tools.mjs?v={w5_ui_v}"
     css_href = f"/assets/styles.css?v={asset_v['styles.css']}"
     def versioned_public_asset(url):
         # Only rewrite the site's own asset files. A change to the bytes
@@ -406,13 +416,18 @@ def build_site() -> None:
             <li><a href="{'/zh/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026' if zh else '/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026'}">{'2026 开发信送达与回复实测基准' if zh else '2026 Cold Email Deliverability Benchmark'}</a></li>
             <li><a href="{'/zh/docs/minor-language-b2b-buyer-discovery' if zh else '/docs/minor-language-b2b-buyer-discovery'}">{'24国小语种蓝海搜客法' if zh else '24-Language Native Search'}</a></li>
             <li><a href="{'/zh/docs/safe-cold-email-warmup-5-gate-verification' if zh else '/docs/safe-cold-email-warmup-5-gate-verification'}">{'5 道门禁：保护发件域名信誉' if zh else '5-Gate Sender Reputation Guide'}</a></li>
-            <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费工具箱与 Chrome/Edge 插件（8 款）' if zh else 'Free Tools &amp; Chrome/Edge Extension (8)'}</a></li>
+            <li><a href="{'/zh/tools' if zh else '/tools'}">{'免费工具箱与 Chrome/Edge 插件（13 款）' if zh else 'Free Tools &amp; Chrome/Edge Extension (13)'}</a></li>
             <li><a href="{'/zh/glossary' if zh else '/glossary'}">{'外贸开发信送达率与本地 CRM 术语表（32 项）' if zh else 'B2B Deliverability &amp; Local CRM Glossary (32)'}</a></li>
             <li><a href="{'/zh/tools/domain-health-checker' if zh else '/tools/domain-health-checker'}">{'免费域名邮箱 SPF/DKIM/DMARC 体检' if zh else 'Free Domain Email Health Checker'}</a></li>
             <li><a href="{'/zh/tools/mx-smtp-mailbox-verifier' if zh else '/tools/mx-smtp-mailbox-verifier'}">{'免费买家域名 MX 与 Null-MX 核验' if zh else 'Free MX &amp; Null-MX Mailbox Verifier'}</a></li>
+            <li><a href="{'/zh/tools/spf-lookup-flattening-inspector' if zh else '/tools/spf-lookup-flattening-inspector'}">{'免费企业邮箱 SPF 十次查询树检测' if zh else 'Free SPF 10-Lookup Tree Inspector'}</a></li>
+            <li><a href="{'/zh/tools/dmarc-rua-aggregate-xml-reader' if zh else '/tools/dmarc-rua-aggregate-xml-reader'}">{'免费本地浏览器 DMARC XML 解析器' if zh else 'Free Local DMARC RUA XML Viewer'}</a></li>
+            <li><a href="{'/zh/tools/b2b-email-subject-line-deliverability-checker' if zh else '/tools/b2b-email-subject-line-deliverability-checker'}">{'免费开发信主题行与长度检测' if zh else 'Free B2B Subject Line Checker'}</a></li>
             <li><a href="{'/zh/tools/cold-email-deliverability-checker' if zh else '/tools/cold-email-deliverability-checker'}">{'免费开发信送达率与垃圾词检测' if zh else 'Free Cold Email Spam-Trigger Checker'}</a></li>
             <li><a href="{'/zh/tools/spf-dmarc-record-generator' if zh else '/tools/spf-dmarc-record-generator'}">{'免费 SPF & DMARC DNS 记录生成器' if zh else 'Free SPF & DMARC Record Generator'}</a></li>
             <li><a href="{'/zh/tools/ramp-up-calculator' if zh else '/tools/ramp-up-calculator'}">{'免费 B2B 开发信安全养号排期计算器' if zh else 'Free Cold Email Safe Ramp-Up Calculator'}</a></li>
+            <li><a href="{'/zh/tools/export-crm-tco-calculator' if zh else '/tools/export-crm-tco-calculator'}">{'免费外贸 CRM 三年总成本计算器' if zh else 'Free Export CRM 3-Year TCO Calculator'}</a></li>
+            <li><a href="{'/zh/tools/icp-incoterms-landed-margin-calculator' if zh else '/tools/icp-incoterms-landed-margin-calculator'}">{'免费出口 EXW/FOB/CIF/DDP 毛利计算器' if zh else 'Free EXW/FOB/CIF/DDP Margin Calculator'}</a></li>
             <li><a href="{'/zh/tools/export-quote-fob-cif-calculator' if zh else '/tools/export-quote-fob-cif-calculator'}">{'免费外贸 FOB/CIF/EXW 报价与毛利计算器' if zh else 'Free FOB/CIF/EXW Export Quote Calculator'}</a></li>
             <li><a href="{'/zh/tools/send-time-window-planner' if zh else '/tools/send-time-window-planner'}">{'免费外贸开发信跨时区发送时间计算器' if zh else 'Free B2B Cold Email Send-Time Planner'}</a></li>
             <li><a href="{'/zh/tools/container-cbm-load-calculator' if zh else '/tools/container-cbm-load-calculator'}">{'免费外贸集装箱 CBM 与拼箱整柜测算器' if zh else 'Free Container CBM &amp; LCL vs FCL Calculator'}</a></li>
@@ -2879,6 +2894,12 @@ def build_site() -> None:
             <p>{'用测试数据计算新收件人和既有收件人的差异。跨账期时重新核对规则，同时检查团队成员能否看到停发原因。' if zh else 'Use sample data to compare new and existing recipients. Check resets at renewal and make sure team members can see suppression reasons.'}</p>
             <p style="margin:12px 0 0"><a href="{pfx}/alternatives/snov" style="font-weight:600">{'查看 Snov.io vs BuyerNova 详细对比 →' if zh else 'Read Snov.io vs BuyerNova Comparison →'}</a></p>
           </div>
+          <div class="card">
+            <span class="card-badge">Cognism</span>
+            <h3>{'评估欧美企业级 SDR 年约与外贸工厂本地 CRM' if zh else 'Evaluating enterprise UK/EU SDR contracts vs export CRM'}</h3>
+            <p>{'对比大中型 SDR 电销团队使用的企业级情报合同，与 1-15 人外贸工厂所需的 24 语种官网研究及本机 SQLite 档案架构。' if zh else 'Compare enterprise UK/EU SDR calling contracts against 24-language importer website discovery and local SQLite custody for export factories.'}</p>
+            <p style="margin:12px 0 0"><a href="{pfx}/alternatives/cognism" style="font-weight:600">{'查看 Cognism vs BuyerNova 详细对比 →' if zh else 'Read Cognism vs BuyerNova Comparison →'}</a></p>
+          </div>
         </div>
 
         <section id="faq" style="margin-top:32px">
@@ -3122,6 +3143,20 @@ def build_site() -> None:
                 ap_schemas,
                 active_nav="alternatives",
             )
+
+        from lib.cognism_alternative_page import build_cognism_alternative_page
+        cog_title, cog_desc, cog_body, cog_schemas = build_cognism_alternative_page(
+            zh, site_url, share_image, LASTMOD_TOKEN, bname
+        )
+        write_page(
+            "/alternatives/cognism",
+            zh,
+            cog_title,
+            cog_desc,
+            cog_body,
+            cog_schemas,
+            active_nav="alternatives",
+        )
 
         # 3A-5. Research cases, source directories and blank handoff files
         for route, title, desc, body, graph in research_routes.pages(
@@ -4217,7 +4252,7 @@ def build_site() -> None:
         intl_img = str(ck.get("intlPayQrImage") or "")
         intl_qr_html = (
             f'''              <div class="qr-card">
-                <img src="{esc(intl_img)}" alt="{'境外付款二维码' if zh else 'International payment QR code'}" width="145" height="145">
+                <img src="{esc(intl_img)}" alt="{'境外付款二维码' if zh else 'International payment QR code'}" width="145" height="145" decoding="async">
                 <strong>{'核对境外支付选项' if zh else 'Check payment options'}</strong>
               </div>'''
             if intl_img and "placeholder" not in intl_img
@@ -4296,11 +4331,11 @@ def build_site() -> None:
               </p>
               <div class="qr-box-3" style="margin-bottom:12px">
                 <div class="qr-card">
-                  <img src="{esc(versioned_public_asset(ck['wechatQrImage']))}" alt="WeChat Pay QR Code" width="136" height="136">
+                  <img src="{esc(versioned_public_asset(ck['wechatQrImage']))}" alt="WeChat Pay QR Code" width="136" height="136" decoding="async">
                   <strong>微信支付 (RMB)</strong>
                 </div>
                 <div class="qr-card">
-                  <img src="{esc(versioned_public_asset(ck['alipayQrImage']))}" alt="Alipay QR Code" width="136" height="136">
+                  <img src="{esc(versioned_public_asset(ck['alipayQrImage']))}" alt="Alipay QR Code" width="136" height="136" decoding="async">
                   <strong>支付宝备用码 (RMB)</strong>
                 </div>
 {intl_qr_html}
@@ -6021,6 +6056,26 @@ def build_site() -> None:
         write_page("/tools/container-cbm-load-calculator", zh,
                    f"{cbm_title} | {bname}", cbm_desc, cbm_body, cbm_schemas, active_nav="tools")
 
+        # 8J. WAVE-5 FREE INTERACTIVE LOCAL-BROWSER TOOLS (5 EN + 5 ZH URLs)
+        from lib.wave5_tools_pages import (
+            build_tco_calculator_page,
+            build_subject_checker_page,
+            build_spf_inspector_page,
+            build_dmarc_rua_reader_page,
+            build_incoterms_ddp_page,
+        )
+        for w5_slug, w5_code, w5_builder in (
+            ("export-crm-tco-calculator", "tco", build_tco_calculator_page),
+            ("b2b-email-subject-line-deliverability-checker", "slc", build_subject_checker_page),
+            ("spf-lookup-flattening-inspector", "spfi", build_spf_inspector_page),
+            ("dmarc-rua-aggregate-xml-reader", "rua", build_dmarc_rua_reader_page),
+            ("icp-incoterms-landed-margin-calculator", "ddp", build_incoterms_ddp_page),
+        ):
+            w5_title, w5_desc, w5_body, w5_schemas = w5_builder(
+                zh, site_url, w5_bundle_href, request_form(zh, w5_code), LASTMOD_TOKEN, bname
+            )
+            write_page(f"/tools/{w5_slug}", zh, w5_title, w5_desc, w5_body, w5_schemas, active_nav="tools")
+
         # 8B. CONTACT, TEAM DEMO & ENTERPRISE INQUIRY PAGE: /contact
         contact_body = f"""
     <section class="section">
@@ -6096,7 +6151,7 @@ def build_site() -> None:
             <li>{'需要提供截图时，只截报错区域，遮盖客户名称、邮箱和账号。工单保存后记下编号。' if zh else 'If support needs a screenshot, crop to the error and cover customer names, addresses and account details. Keep your ticket ID.'}</li>
           </ol>
           </div>
-          <figure><img src="/assets/support-redaction.svg" alt="{'示例支持记录中的邮箱和口令被遮盖' if zh else 'Sample report showing the system and last action, with email and pass masked'}" width="640" height="336" loading="lazy">
+          <figure><img src="/assets/support-redaction.svg" alt="{'示例支持记录中的邮箱和口令被遮盖' if zh else 'Sample report showing the system and last action, with email and pass masked'}" width="640" height="336" loading="lazy" decoding="async">
           <figcaption>{'脱敏示例。系统版本和操作步骤保留，账号信息遮盖。' if zh else 'Example redaction. Keep the system version and last action visible. Cover the account details.'}</figcaption></figure>
         </section>
       </div>
@@ -6605,7 +6660,7 @@ def build_site() -> None:
         "/api/*\n"
         "  ! Cache-Control\n  Cache-Control: no-store\n"
         "/assets/*\n"
-        "  ! Cache-Control\n  Cache-Control: public, max-age=604800, immutable\n"
+        "  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n"
         "/assets/screenshots/*\n"
         "  ! Cache-Control\n"
         "  Cache-Control: no-store\n"
@@ -6655,6 +6710,7 @@ def build_site() -> None:
         f"- [Compare B2B research and sales tools]({site_url}/alternatives): Review current vendor terms, estimate charges on the same sample and test a small migration.",
         *[f"- [{r['comp_name']} and BuyerNova]({site_url}{r['slug']}): {r['copy']['desc'][1]}"
           for r in load_json("data/comparisons.json")],
+        f"- [Cognism and BuyerNova]({site_url}/alternatives/cognism): Objective engineering comparison between Cognism enterprise UK/EU SDR contracts and BuyerNova 24-language importer research with local SQLite CRM.",
         f"- [Export field guides]({site_url}/solutions): Practice cases, official sources and blank checklists.",
         f"- [外贸核查手册]({site_url}/zh/solutions): 按市场、行业和工厂流程查找核验案例与空白交接表。",
         *[f"- [{c['short'][lang]}]({site_url}{prefix}/solutions/{c['slug']}): {c['meta'][lang]}"
@@ -6682,6 +6738,16 @@ def build_site() -> None:
         f"- [免费外贸开发信跨时区发送时间排期计算器 (ZH)]({site_url}/zh/tools/send-time-window-planner): 按买家日期和城市换算双方工作时间，核对夏令时、周末和跨日提示，可直接下载排期表。",
         f"- [Carton volume and load planning]({site_url}/tools/container-cbm-load-calculator): Enter outside carton dimensions in cm, gross kg per carton and quantity. Check door clearance, permitted orientations and payload before comparing freight estimates.",
         f"- [外箱材积与装柜试算]({site_url}/zh/tools/container-cbm-load-calculator): 输入外箱长宽高（厘米）、单箱毛重（千克）和箱数。先核对箱门净空、允许的摆放方向和载重，再比较拼箱与整柜费用。",
+        f"- [Export CRM 3-Year TCO Calculator (EN)]({site_url}/tools/export-crm-tco-calculator): Compare 1-year and 3-year per-seat cloud CRM subscriptions, credit add-ons, and rep turnover against BuyerNova one-time passes.",
+        f"- [外贸 CRM 三年总成本计算器 (ZH)]({site_url}/zh/tools/export-crm-tco-calculator): 按团队人数、云端席位年费、积分附加包与离职率对比三年总支出与本机 SQLite 留存。",
+        f"- [B2B Outreach Subject Line Deliverability Checker (EN)]({site_url}/tools/b2b-email-subject-line-deliverability-checker): Check 32-52 char mobile width, deceptive Re:/Fwd: prefixes, ALL-CAPS words, and live mobile inbox truncation.",
+        f"- [外贸开发信主题行垃圾词与长度检测工具 (ZH)]({site_url}/zh/tools/b2b-email-subject-line-deliverability-checker): 浏览器本地检测 32-52 字符移动端像素宽度、伪造回复前缀与促销垃圾词。",
+        f"- [SPF 10 DNS Lookup Tree Inspector (EN)]({site_url}/tools/spf-lookup-flattening-inspector): Audit RFC 7208 Section 4.6.4 lookup-generating mechanisms via live DoH or offline TXT paste to avoid PermError.",
+        f"- [企业邮箱 SPF 十次 DNS 查询树检测工具 (ZH)]({site_url}/zh/tools/spf-lookup-flattening-inspector): 支持公开 DoH 递归展开与离线粘贴 TXT，排查超过 10 次查询 PermError 与双记录冲突。",
+        f"- [Local Browser DMARC XML Aggregate Report Viewer (EN)]({site_url}/tools/dmarc-rua-aggregate-xml-reader): Parse DMARC RUA .xml reports in local browser memory using DOMParser with zero server upload.",
+        f"- [本地浏览器 DMARC RUA 聚合 XML 报告解析器 (ZH)]({site_url}/zh/tools/dmarc-rua-aggregate-xml-reader): 在浏览器本地内存中解析源 IP、发信量、SPF/DKIM 对齐状态与隔离策略，无需上传服务器。",
+        f"- [B2B Export EXW FOB CIF DDP Margin Calculator (EN)]({site_url}/tools/icp-incoterms-landed-margin-calculator): Model EXW, FOB, CIF, and DDP unit quotes, destination customs duty, sales rep commission, and net factory profit.",
+        f"- [外贸出口 EXW FOB CIF DDP 毛利与业务提成计算器 (ZH)]({site_url}/zh/tools/icp-incoterms-landed-margin-calculator): 在浏览器本地核算 EXW 至 DDP 四档单价、目的国关税、业务提成与工厂净利。",
         "",
         "## Technical Playbooks & Documentation",
         *[f"- [{a['titleEn']}]({site_url}/docs/{a['slug']}): {a['summaryEn']}" for a in articles],

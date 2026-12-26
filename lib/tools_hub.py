@@ -27,6 +27,21 @@ TOOLS = [
     ("export-quote-fob-cif-calculator", "出口报价试算", "Export quote calculator",
      "比较不同成本输入下的估算。以双方确认的费用、保险和运价为准。",
      "Compare the estimate as cost inputs change. Confirm charges, cover and freight with the people quoting them."),
+    ("export-crm-tco-calculator", "外贸 CRM 三年总成本计算器", "Export CRM 3-year TCO calculator",
+     "按席位、积分包与业务员流动率对比云端按席位订阅与 BuyerNova 一次性本机授权。",
+     "Compare 1-year and 3-year per-seat cloud subscriptions and rep turnover against one-time BuyerNova passes."),
+    ("b2b-email-subject-line-deliverability-checker", "开发信主题行与长度检测", "B2B subject line deliverability checker",
+     "在浏览器内检测 32-52 字符移动端宽度、伪造 Re:/Fwd: 前缀与促销敏感词。",
+     "Evaluate 32-52 character mobile width, deceptive Re:/Fwd: prefixes, ALL-CAPS words, and inbox preview truncation."),
+    ("spf-lookup-flattening-inspector", "企业邮箱 SPF 十次查询树检测", "SPF 10 DNS lookup tree inspector",
+     "支持公开 DoH 递归展开或离线粘贴 TXT，按 RFC 7208 核查 10 次查询上限与双记录冲突。",
+     "Inspect RFC 7208 lookup-generating SPF mechanisms via live DoH or offline TXT paste to avoid PermError."),
+    ("dmarc-rua-aggregate-xml-reader", "本地浏览器 DMARC XML 报告解析", "Local DMARC RUA XML report viewer",
+     "在浏览器本地内存中将 RUA .xml 报告解析为可排序的源 IP 与 SPF/DKIM 对齐表格。",
+     "Parse DMARC RUA aggregate .xml files in local browser memory with zero server upload and sort alignment rows."),
+    ("icp-incoterms-landed-margin-calculator", "出口 EXW-DDP 到岸毛利与提成计算器", "B2B export EXW-DDP margin calculator",
+     "核算 EXW、FOB、CIF、DDP 四档报价、目的国预估关税、业务提成与工厂净利。",
+     "Model EXW, FOB, CIF, and DDP quotes, destination customs duty, sales commission, and net factory profit."),
 ]
 
 QA = [

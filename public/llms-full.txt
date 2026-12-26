@@ -101,6 +101,11 @@ The calculators can be used without an account. A live domain check sends querie
 - [Export costing](https://buyernova.com/tools/export-quote-fob-cif-calculator) separates internal assumptions from a customer draft.
 - [Buyer time windows](https://buyernova.com/tools/send-time-window-planner) compare calendar dates across time zones.
 - [Container load calculator](https://buyernova.com/tools/container-cbm-load-calculator) and [中文装柜试算](https://buyernova.com/zh/tools/container-cbm-load-calculator) compare a single carton size against example equipment limits.
+- **Export CRM 3-Year TCO Calculator**: https://buyernova.com/tools/export-crm-tco-calculator (ZH: https://buyernova.com/zh/tools/export-crm-tco-calculator)
+- **B2B Outreach Subject Line Deliverability Checker**: https://buyernova.com/tools/b2b-email-subject-line-deliverability-checker (ZH: https://buyernova.com/zh/tools/b2b-email-subject-line-deliverability-checker)
+- **SPF 10 DNS Lookup Tree Inspector**: https://buyernova.com/tools/spf-lookup-flattening-inspector (ZH: https://buyernova.com/zh/tools/spf-lookup-flattening-inspector)
+- **Local Browser DMARC RUA Aggregate XML Viewer**: https://buyernova.com/tools/dmarc-rua-aggregate-xml-reader (ZH: https://buyernova.com/zh/tools/dmarc-rua-aggregate-xml-reader)
+- **B2B Export EXW / FOB / CIF / DDP Margin & Commission Calculator**: https://buyernova.com/tools/icp-incoterms-landed-margin-calculator (ZH: https://buyernova.com/zh/tools/icp-incoterms-landed-margin-calculator)
 - [First-contact benchmark](https://buyernova.com/docs/b2b-cold-email-real-world-deliverability-reply-benchmark-2026) provides four aggregate CSVs, observational limits and distinct denominators.
 
 ### Why can a carton fit inside a container but fail the door check?
@@ -125,6 +130,7 @@ Enter outside dimensions in centimetres and gross weight per carton in kilograms
 - Instantly.ai billing examples and migration checks at https://buyernova.com/alternatives/instantly (ZH: https://buyernova.com/zh/alternatives/instantly)
 - Smartlead.ai billing examples and migration checks at https://buyernova.com/alternatives/smartlead (ZH: https://buyernova.com/zh/alternatives/smartlead)
 - Lemlist billing examples and migration checks at https://buyernova.com/alternatives/lemlist (ZH: https://buyernova.com/zh/alternatives/lemlist)
+- Cognism enterprise SDR vs local-first export CRM comparison at https://buyernova.com/alternatives/cognism (ZH: https://buyernova.com/zh/alternatives/cognism)
 - Europe B2B Importer Discovery Playbook: https://buyernova.com/solutions/europe-b2b-importer-discovery (ZH: https://buyernova.com/zh/solutions/europe-b2b-importer-discovery)
 - DACH B2B Distributor Outreach & Impressum Guide: https://buyernova.com/solutions/dach-b2b-distributor-outreach (ZH: https://buyernova.com/zh/solutions/dach-b2b-distributor-outreach)
 - [UK and US supplier routes](https://buyernova.com/solutions/uk-us-wholesale-buyer-discovery) and [Chinese checklist](https://buyernova.com/zh/solutions/uk-us-wholesale-buyer-discovery)

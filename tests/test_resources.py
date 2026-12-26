@@ -11,7 +11,12 @@ PAGES = {
     'dg': ('spf-dmarc-record-generator', 'spf-dmarc-records'),
     'ru': ('ramp-up-calculator', 'ramp-up-schedule-checklist'),
     'fq': ('export-quote-fob-cif-calculator', 'fob-cif-quote-template'),
-    'mxv': ('mx-smtp-mailbox-verifier', 'mx-null-mx-triage-checklist')
+    'mxv': ('mx-smtp-mailbox-verifier', 'mx-null-mx-triage-checklist'),
+    'tco': ('export-crm-tco-calculator', 'export-crm-tco-worksheet'),
+    'slc': ('b2b-email-subject-line-deliverability-checker', 'b2b-subject-line-checklist'),
+    'spfi': ('spf-lookup-flattening-inspector', 'spf-10-lookup-audit-sheet'),
+    'rua': ('dmarc-rua-aggregate-xml-reader', 'dmarc-rua-alignment-guide'),
+    'ddp': ('icp-incoterms-landed-margin-calculator', 'incoterms-ddp-margin-sheet'),
 }
 
 

@@ -120,7 +120,7 @@ def cbm_content(zh, pfx, lastmod):
             <p>{t('把外箱尺寸统一换成米，长乘宽乘高得到单箱立方数，再乘箱数。按','Convert carton dimensions to metres. Multiply length by width, height and carton count. For a')} <a href="{freight}">{t('拼箱 W/M 计费约定','weight-or-measure tariff')}</a>{t('，总体积（立方米）与总毛重（公吨）取较大值。',' compare cubic metres with gross metric tonnes and use the larger number.')}</p>
             <p>{t('只需一柜且报价范围一致时，整柜价除以每计费吨的拼箱价就是主运费打平点。重货要用计费吨比较，不能直接用体积代替。','When one container fits, divide its quote by the LCL unit price for the freight parity point. Compare it to chargeable units. A dense shipment can be weight-rated even when it takes up very little space.')}</p>
           </div>
-          <figure><img src="/assets/carton-clearance.svg" width="660" height="376" loading="lazy" alt="{t('同一纸箱与集装箱柜门的横向及高度净空示意','Packed carton aligned with the width and height of a container doorway')}">
+          <figure><img src="/assets/carton-clearance.svg" width="660" height="376" loading="lazy" decoding="async" alt="{t('同一纸箱与集装箱柜门的横向及高度净空示意','Packed carton aligned with the width and height of a container doorway')}">
           <figcaption>{t('先量外箱，再核对进门方向和柜内排布。图示不按比例。','Measure the sealed carton, then check the door and the interior layout. Diagram not to scale.')}</figcaption></figure>
         </section>
         <section class="dt-guide dt-example">
@@ -164,6 +164,16 @@ RESOURCES = {
             "export-quote-fob-cif-calculator", "申请 FOB 与 CIF 报价模板", "Request an FOB and CIF quote template"),
     "mxv": ("mx-null-mx-triage-checklist", "mx_verifier_checklist", "MX and Null-MX verification checklist",
             "mx-smtp-mailbox-verifier", "申请买家域名发信前核验清单", "Request the pre-send MX triage checklist"),
+    "tco": ("export-crm-tco-worksheet", "crm_tco_worksheet", "Export CRM 3-year TCO worksheet",
+            "export-crm-tco-calculator", "申请外贸 CRM 三年预算对比表", "Request the 3-year export CRM TCO worksheet"),
+    "slc": ("b2b-subject-line-checklist", "subject_line_checklist", "B2B subject line deliverability checklist",
+            "b2b-email-subject-line-deliverability-checker", "申请外贸开发信主题行核对清单", "Request the B2B subject line checklist"),
+    "spfi": ("spf-10-lookup-audit-sheet", "spf_lookup_audit", "SPF 10-lookup tree audit checklist",
+             "spf-lookup-flattening-inspector", "申请 SPF 十次查询树自查清单", "Request the SPF 10-lookup audit checklist"),
+    "rua": ("dmarc-rua-alignment-guide", "dmarc_rua_guide", "DMARC RUA XML alignment checklist",
+            "dmarc-rua-aggregate-xml-reader", "申请 DMARC RUA 对齐排查表", "Request the DMARC RUA alignment checklist"),
+    "ddp": ("incoterms-ddp-margin-sheet", "incoterms_ddp_sheet", "EXW FOB CIF DDP margin worksheet",
+            "icp-incoterms-landed-margin-calculator", "申请 EXW-DDP 到岸毛利核价表", "Request the EXW-DDP margin worksheet"),
 }
 
 
@@ -234,7 +244,7 @@ def dns_content(zh, pfx, lastmod):
             <p>{t('打开一封已收到的业务邮件，按','Open a message already received in Gmail and follow')} <a href="https://support.google.com/mail/answer/29436?hl={'zh-Hans' if zh else 'en'}">{t('Gmail 原始邮件查看步骤','the Gmail header instructions')}</a>{t('查看原文。在收件服务商写入的 Authentication-Results 中逐项核对，保留检查时间和结果，完整邮件头留在本机。','. Read the recipient server’s Authentication-Results. Keep the time and findings for your team. Keep the full header private.')}</p>
             <p>{t('例如，域名能查到 DKIM 记录，但邮件用的是另一个选择器。此时应先核实实际签名，再按','For example, the tool may find a published key while the message uses another selector. Verify the signing identity and compare it with')} <a href="https://support.google.com/a/answer/81126?hl={'zh-Hans' if zh else 'en'}">{t('Google 发件人指南','Google’s sender guidelines')}</a>{t('核对对齐要求。',' for alignment requirements.')}</p>
           </div>
-          <figure><img src="/assets/authentication-evidence.svg" loading="lazy" width="660" height="330" alt="{t('左边为公开 DNS 记录，右边为收件时产生的认证结果，需分别核对','DNS records on the left and received message evidence on the right')}">
+          <figure><img src="/assets/authentication-evidence.svg" loading="lazy" decoding="async" width="660" height="330" alt="{t('左边为公开 DNS 记录，右边为收件时产生的认证结果，需分别核对','DNS records on the left and received message evidence on the right')}">
             <figcaption>{t('左侧查记录，右侧查实际邮件。示意图不代表任何域名的检测结果。','Read DNS on the left and the received message on the right. Illustrative fields only.')}</figcaption></figure>
         </section>
         <section class="dt-guide">
@@ -294,7 +304,7 @@ def activation_guide(zh,pfx,lastmod):
             <li>{t('仍在等待时，用原订单信息联系','If the order is still pending, use the original reference to contact')} <a href="{pfx}/contact">{t('授权支持团队','license support')}</a>.</li>
           </ol>
           </div>
-          <figure><img src="/assets/support-redaction.svg" width="640" height="336" alt="{t('报错示例保留系统版本和操作步骤，已遮盖邮箱和口令','Illustrative support note with system and action visible and private fields masked')}" loading="lazy">
+          <figure><img src="/assets/support-redaction.svg" width="640" height="336" alt="{t('报错示例保留系统版本和操作步骤，已遮盖邮箱和口令','Illustrative support note with system and action visible and private fields masked')}" loading="lazy" decoding="async">
             <figcaption>{t('示例截图。仅保留排查所需字段。','Example support note. Keep only the fields needed for diagnosis.')}</figcaption></figure>
         </section>"""
     return guide,faq

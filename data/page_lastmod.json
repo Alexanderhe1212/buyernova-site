@@ -1,7 +1,7 @@
 {
   "/": {
-    "fp": "58a64a4fde649553",
-    "lastmod": "2026-12-25"
+    "fp": "91111cb7c2abcc62",
+    "lastmod": "2026-12-26"
   },
   "/about": {
     "fp": "b4ea38b95e9027fd",
@@ -61,7 +61,7 @@
   },
   "/docs": {
     "fp": "f3eb0158ac361d00",
-    "lastmod": "2026-12-25"
+    "lastmod": "2026-12-26"
   },
   "/download": {
     "fp": "fe7017a977a5a9cc",
@@ -80,8 +80,8 @@
     "lastmod": "2026-12-25"
   },
   "/pricing": {
-    "fp": "fde46ff9d5b3ecd0",
-    "lastmod": "2026-12-22"
+    "fp": "2175f35ed01b3693",
+    "lastmod": "2026-12-26"
   },
   "/privacy": {
     "fp": "06443d27d205fd96",
@@ -176,8 +176,8 @@
     "lastmod": "2026-12-25"
   },
   "/tools/export-quote-fob-cif-calculator": {
-    "fp": "f74bff7a02d0dfe2",
-    "lastmod": "2026-12-22"
+    "fp": "c1e0478219136f76",
+    "lastmod": "2026-12-26"
   },
   "/tools/mx-smtp-mailbox-verifier": {
     "fp": "366bb3644a2889ec",
@@ -196,8 +196,8 @@
     "lastmod": "2026-12-25"
   },
   "/zh": {
-    "fp": "df70a25a2ebccd7c",
-    "lastmod": "2026-12-25"
+    "fp": "b8b9af9b337ffcd8",
+    "lastmod": "2026-12-26"
   },
   "/zh/about": {
     "fp": "17104292c993986a",
@@ -257,7 +257,7 @@
   },
   "/zh/docs": {
     "fp": "a022b08f1ead8ff2",
-    "lastmod": "2026-12-25"
+    "lastmod": "2026-12-26"
   },
   "/zh/download": {
     "fp": "7c89bb4c65284b93",
@@ -276,8 +276,8 @@
     "lastmod": "2026-12-25"
   },
   "/zh/pricing": {
-    "fp": "74ae660de8d6cdaf",
-    "lastmod": "2026-12-22"
+    "fp": "621d79a4ccf50907",
+    "lastmod": "2026-12-26"
   },
   "/zh/privacy": {
     "fp": "c976857f867d2610",
@@ -372,8 +372,8 @@
     "lastmod": "2026-12-25"
   },
   "/zh/tools/export-quote-fob-cif-calculator": {
-    "fp": "fe0194357bc0aab6",
-    "lastmod": "2026-12-22"
+    "fp": "00c89aa91943bd52",
+    "lastmod": "2026-12-26"
   },
   "/zh/tools/mx-smtp-mailbox-verifier": {
     "fp": "5fdd70c1e1ec7926",

@@ -842,6 +842,71 @@
     const copyReportBtn = document.getElementById('dhcCopyReport');
     const copyLabel = copyReportBtn?.textContent;
     let lastReportText = '', currentLookup = 0, pending = null, restoreLabel;
+    function renderDomainResultCta(state) {
+      let slot = resultsBox.querySelector('[data-bn-result-cta]');
+      if (!state) {
+        if (slot) slot.remove();
+        return;
+      }
+      const isRed = state === 'red';
+      if (!slot) {
+        slot = document.createElement('aside');
+        slot.setAttribute('data-bn-result-cta', 'domain_health_checker');
+        slot.setAttribute('aria-live', 'polite');
+        resultsBox.appendChild(slot);
+      }
+      slot.className = 'bn-result-cta ' + (isRed ? 'is-red' : 'is-green');
+      slot.setAttribute('data-result-state', isRed ? 'red' : 'green');
+      slot.replaceChildren();
+
+      const main = document.createElement('div');
+      main.className = 'bn-result-cta-main';
+      const head = document.createElement('div');
+      head.className = 'bn-result-cta-head';
+      const dot = document.createElement('span');
+      dot.className = 'bn-result-cta-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      const badge = document.createElement('span');
+      badge.className = 'bn-result-cta-badge';
+      badge.textContent = isRed ? (isZh ? '域名风险' : 'DOMAIN RISK') : (isZh ? '检测通过' : 'DOMAIN PASSED');
+      const title = document.createElement('strong');
+      title.className = 'bn-result-cta-title';
+      title.textContent = isRed
+        ? (isZh ? '检测到该域名存在投递或退信风险' : 'Detected deliverability or bounce risk on this domain')
+        : (isZh ? '域名体检通过' : 'Domain check passed');
+      head.append(dot, badge, title);
+
+      const body = document.createElement('p');
+      body.className = 'bn-result-cta-body';
+      body.textContent = isRed
+        ? (isZh
+            ? '检测到该域名存在投递或退信风险。发信前在 macOS/Windows 本机批量核验 1,000+ 买家域名。'
+            : 'Detected deliverability/bounce risk on this domain. Verify 1,000+ buyer domains locally on macOS/Windows before sending.')
+        : (isZh
+            ? '域名检测通过。需要批量核验 1,000+ 海外买家域名且不付云端席位租金？在 BuyerNova 本机运行批量核验。'
+            : 'Domain check passed. Need to verify 1,000+ overseas buyer domains without per-seat SaaS rent? Run local batch verification in BuyerNova.');
+      main.append(head, body);
+
+      const actions = document.createElement('div');
+      actions.className = 'bn-result-cta-actions';
+      const link = document.createElement('a');
+      link.className = 'btn btn-sm btn-primary bn-result-cta-btn';
+      link.href = isZh ? '/zh/download' : '/download';
+      link.textContent = isRed ? (isZh ? '本机批量核验' : 'Verify Domains') : (isZh ? '本机批量核验' : 'Batch Verify Free');
+      link.addEventListener('click', () => {
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'tool_cta_click', {
+              tool_name: 'domain_health_checker',
+              result_state: isRed ? 'red' : 'green',
+            });
+          }
+        } catch {}
+      });
+      actions.appendChild(link);
+      slot.append(main, actions);
+    }
+
     function resetLookup() {
       currentLookup++;
       pending?.abort();
@@ -854,6 +919,7 @@
       statusBox.className = 'dhc-status';
       statusBox.textContent = scoreTitle.textContent = scoreRing.textContent = scoreSub.textContent = '';
       cardsGrid.replaceChildren();
+      renderDomainResultCta(null);
     }
     input.addEventListener('input',resetLookup);
 
@@ -991,6 +1057,9 @@
           ([key,value]) => key.toUpperCase() + ' · ' + statusLabel(value.status) + ' · ' + localizedSummary(key,value)
         )].join('\n');
         resultsBox.classList.add('show');
+        const coreChecks = [data.checks?.mx, data.checks?.spf, data.checks?.dmarc];
+        const hasCoreRisk = data.grade !== 'ready' || coreChecks.some((c) => c && c.status !== 'pass');
+        renderDomainResultCta(hasCoreRisk ? 'red' : 'green');
         track('domain_health_check', { grade:data.grade });
       } catch {
         if (version!==currentLookup) return;

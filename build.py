@@ -88,16 +88,22 @@ def build_site() -> None:
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
     shutil.copytree(ROOT / "public/assets", DIST / "assets")
+    # Shared Result-Aware Dynamic CTA helper used by ES module browser tools.
+    result_cta_src = (ROOT / "lib/result-cta.js").read_text(encoding="utf-8")
+    (DIST / "assets/result-cta.js").write_text(result_cta_src, encoding="utf-8")
+    result_cta_v = hashlib.sha256(result_cta_src.encode("utf-8")).hexdigest()[:10]
     # Both mail editors import one version of the scorer exercised by Node tests.
     core = (ROOT / "lib/email-checker.js").read_bytes()
     core_version = hashlib.sha256(core).hexdigest()[:10]
     (DIST / "assets/email-checker.js").write_bytes(core)
     form = (ROOT / "lib/email-review.js").read_text(encoding="utf-8")
     form = form.replace("from './email-checker.js'", f"from './email-checker.js?v={core_version}'")
+    form = form.replace("from './result-cta.js'", f"from './result-cta.js?v={result_cta_v}'")
     (DIST / "assets/email-review.mjs").write_text(form, encoding="utf-8")
     mail_version = hashlib.sha256(form.encode()).hexdigest()[:10]
     quick = (ROOT / "lib/email-quick.js").read_text(encoding="utf-8")
     quick = quick.replace("from './email-checker.js'", f"from './email-checker.js?v={core_version}'")
+    quick = quick.replace("from './result-cta.js'", f"from './result-cta.js?v={result_cta_v}'")
     (DIST / "assets/email-quick.mjs").write_text(quick, encoding="utf-8")
     quick_version = hashlib.sha256(quick.encode()).hexdigest()[:10]
     if (ROOT / "public/llms-full.txt").is_file():
@@ -123,6 +129,9 @@ def build_site() -> None:
     mx_ui_src = (ROOT / "lib/mx-verifier-ui.js").read_text(encoding="utf-8").replace(
         "from './mx-verifier.js'",
         f"from './mx-verifier.js?v={mx_core_v}'",
+    ).replace(
+        "from './result-cta.js'",
+        f"from './result-cta.js?v={result_cta_v}'",
     )
     (DIST / "assets/mx-verifier.mjs").write_text(mx_ui_src, encoding="utf-8")
     mx_ui_v = hashlib.sha256(mx_ui_src.encode("utf-8")).hexdigest()[:10]
@@ -133,6 +142,9 @@ def build_site() -> None:
     w5_ui_src = (ROOT / "lib/wave5-tools-ui.js").read_text(encoding="utf-8").replace(
         "from './wave5-tools-core.js'",
         f"from './wave5-tools-core.js?v={w5_core_v}'",
+    ).replace(
+        "from './result-cta.js'",
+        f"from './result-cta.js?v={result_cta_v}'",
     )
     (DIST / "assets/wave5-tools.mjs").write_text(w5_ui_src, encoding="utf-8")
     w5_ui_v = hashlib.sha256(w5_ui_src.encode("utf-8")).hexdigest()[:10]

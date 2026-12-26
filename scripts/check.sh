@@ -16,7 +16,7 @@ python3 tests/test_customer_evidence.py
 python3 tests/test_markets.py
 python3 tests/test_output_routes.py
 node tests/replay-tools.mjs
-node --test tests/offer.test.mjs tests/draft-review.test.mjs tests/spf-review.test.mjs tests/checkout-view.test.mjs tests/export-quote.test.mjs tests/quote-compare.test.mjs tests/crm-cost.test.mjs tests/home-preview.test.mjs tests/review-plan.test.mjs tests/time-window.test.mjs tests/practice.test.mjs tests/consent.test.mjs tests/load-estimate.test.mjs tests/contact-receipts.test.mjs tests/license.test.mjs tests/canonical-host.test.mjs tests/payment-flow.test.mjs tests/domain-check.test.mjs tests/email-checker.test.mjs tests/dns-record-generator.test.mjs tests/mx-verifier.test.mjs tests/wave5-tools.test.mjs
+node --test tests/offer.test.mjs tests/draft-review.test.mjs tests/spf-review.test.mjs tests/checkout-view.test.mjs tests/export-quote.test.mjs tests/quote-compare.test.mjs tests/crm-cost.test.mjs tests/home-preview.test.mjs tests/review-plan.test.mjs tests/time-window.test.mjs tests/practice.test.mjs tests/consent.test.mjs tests/load-estimate.test.mjs tests/contact-receipts.test.mjs tests/license.test.mjs tests/canonical-host.test.mjs tests/payment-flow.test.mjs tests/domain-check.test.mjs tests/email-checker.test.mjs tests/dns-record-generator.test.mjs tests/mx-verifier.test.mjs tests/wave5-tools.test.mjs tests/result-cta.test.mjs
 find functions lib -name "*.js" -print0 | xargs -0 -n1 node --check
 node --check public/assets/app.js
 node --check public/assets/tools-hub.js

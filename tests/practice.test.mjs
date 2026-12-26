@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import { reviewState,reviewCard,SAMPLE_PRESETS } from '../lib/email-checker.js';
+import { renderResultCta } from '../lib/result-cta.js';
 
 class Element {
   constructor(tag){ this.tag=tag; this.kids=[]; this.dataset={}; this.events={}; this.attrs={}; this.text=''; }
@@ -113,7 +114,7 @@ for (const lang of ['zh','en']) test('copy checker renders length and links, '+l
   }
   const nodes=element(),get=id=>nodes.querySelector(id);
   const document={getElementById:get};
-  vm.runInNewContext(script,{document, window:{addEventListener(){}}, reviewState,reviewCard,SAMPLE_PRESETS,clearTimeout},{timeout:1000});
+  vm.runInNewContext(script,{document, window:{addEventListener(){}}, reviewState,reviewCard,SAMPLE_PRESETS,renderResultCta,clearTimeout},{timeout:1000});
   const badge=id=>get('qecMetric'+id),value=id=>badge(id).querySelector('.qec-metric-val').textContent;
   for(const n of [80,40,158]){
     get('qecSubject').value='Mock';

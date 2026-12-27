@@ -1,7 +1,7 @@
 {
   "/": {
-    "fp": "cc9d7595722bf293",
-    "lastmod": "2026-12-26"
+    "fp": "4837bb5d3a1d4fbf",
+    "lastmod": "2026-12-27"
   },
   "/about": {
     "fp": "b4ea38b95e9027fd",
@@ -64,8 +64,8 @@
     "lastmod": "2026-12-26"
   },
   "/docs": {
-    "fp": "e60d649eb58a2a9e",
-    "lastmod": "2026-12-26"
+    "fp": "1fbb4f65d9e3c838",
+    "lastmod": "2026-12-27"
   },
   "/download": {
     "fp": "fe7017a977a5a9cc",
@@ -112,12 +112,40 @@
     "lastmod": "2026-12-22"
   },
   "/solutions": {
-    "fp": "85cb28286575a799",
-    "lastmod": "2026-12-22"
+    "fp": "211c9f817ad8db59",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/agricultural-irrigation-valve-distributor-lookup": {
+    "fp": "2888de35dadd71a1",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/bakery-foodservice-machinery-importer-spare-parts-check": {
+    "fp": "3e524dd990eca9a8",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/ceramic-sanitary-ware-tile-wholesaler-showroom-lookup": {
+    "fp": "6cd6c7fe4a02241d",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/cold-chain-insulated-display-refrigerator-importer-check": {
+    "fp": "5d64b43e33fe18d8",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/commercial-fitness-gym-equipment-regional-dealer-check": {
+    "fp": "3b368a08c38b04c8",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/commercial-hvac-refrigeration-parts-wholesaler-check": {
+    "fp": "f46f389db60c7062",
+    "lastmod": "2026-12-27"
   },
   "/solutions/dach-b2b-distributor-outreach": {
     "fp": "3ba86ff4a76c1c3a",
     "lastmod": "2026-12-22"
+  },
+  "/solutions/dental-clinic-consumables-importer-license-check": {
+    "fp": "ac85031ca433a777",
+    "lastmod": "2026-12-27"
   },
   "/solutions/europe-b2b-importer-discovery": {
     "fp": "e0c26d1fd074e11d",
@@ -131,9 +159,17 @@
     "fp": "7699e13568b878bd",
     "lastmod": "2026-12-22"
   },
+  "/solutions/fastener-din-iso-hardware-stockist-verification": {
+    "fp": "d2905835c47e1f63",
+    "lastmod": "2026-12-27"
+  },
   "/solutions/france-benelux-b2b-distributor-research": {
     "fp": "0744e5450176dae4",
     "lastmod": "2026-12-22"
+  },
+  "/solutions/industrial-filtration-valve-pump-stocking-distributor-audit": {
+    "fp": "4bd7c9b14c97ffa1",
+    "lastmod": "2026-12-27"
   },
   "/solutions/industrial-machinery-oem-buyer-discovery": {
     "fp": "35281ba7f673a21e",
@@ -143,9 +179,17 @@
     "fp": "7df17fb8d2a88bc4",
     "lastmod": "2026-12-22"
   },
+  "/solutions/laboratory-instrument-regional-dealer-discovery": {
+    "fp": "bdb2071d5ec7d79b",
+    "lastmod": "2026-12-27"
+  },
   "/solutions/latin-america-spanish-portuguese-buyer-discovery": {
     "fp": "cf17d0eb9efc2583",
     "lastmod": "2026-12-22"
+  },
+  "/solutions/marine-chandlery-boating-hardware-dealer-audit": {
+    "fp": "1684cc60f128dee5",
+    "lastmod": "2026-12-27"
   },
   "/solutions/medical-device-distributor-research": {
     "fp": "cf010472b46b27a0",
@@ -155,9 +199,45 @@
     "fp": "f242afe6483dd6b3",
     "lastmod": "2026-12-22"
   },
+  "/solutions/optical-eyewear-frame-independent-distributor-discovery": {
+    "fp": "b390e2fa8d9df140",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/outbound-domain-spf-dmarc-pre-launch-handover": {
+    "fp": "14827720029f6fa9",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/packaging-printing-machinery-regional-agent-discovery": {
+    "fp": "217742c68ba7e53e",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/precision-cnc-machining-casting-european-oem-buyer-lookup": {
+    "fp": "a072b74ae5c341ee",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/professional-stage-audio-truss-rental-wholesaler-discovery": {
+    "fp": "4325c8da15323d1c",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/safety-ppe-workwear-distributor-compliance-handover": {
+    "fp": "87394d8329c10e56",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/trade-show-badge-list-entity-deduplication": {
+    "fp": "169591bf4477a2a2",
+    "lastmod": "2026-12-27"
+  },
   "/solutions/uk-us-wholesale-buyer-discovery": {
     "fp": "c06ad4e93791c12e",
     "lastmod": "2026-12-22"
+  },
+  "/solutions/veterinary-livestock-equipment-dealer-register-check": {
+    "fp": "ff021a379de7b7bd",
+    "lastmod": "2026-12-27"
+  },
+  "/solutions/warehouse-racking-forklift-material-handling-dealer-lookup": {
+    "fp": "84ecf262f6aa09b0",
+    "lastmod": "2026-12-27"
   },
   "/terms": {
     "fp": "ccfdf0c1c710cdd6",
@@ -220,8 +300,8 @@
     "lastmod": "2026-12-26"
   },
   "/zh": {
-    "fp": "a098afe61694fce0",
-    "lastmod": "2026-12-26"
+    "fp": "48024e4669a3d6ca",
+    "lastmod": "2026-12-27"
   },
   "/zh/about": {
     "fp": "17104292c993986a",
@@ -284,8 +364,8 @@
     "lastmod": "2026-12-26"
   },
   "/zh/docs": {
-    "fp": "18bda1cf7538990d",
-    "lastmod": "2026-12-26"
+    "fp": "07c54513fe838d42",
+    "lastmod": "2026-12-27"
   },
   "/zh/download": {
     "fp": "7c89bb4c65284b93",
@@ -332,12 +412,40 @@
     "lastmod": "2026-12-22"
   },
   "/zh/solutions": {
-    "fp": "2f5b9b6a6c4b9f1c",
-    "lastmod": "2026-12-22"
+    "fp": "d15f6337e98e51cf",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/agricultural-irrigation-valve-distributor-lookup": {
+    "fp": "374fdcd6c303e854",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/bakery-foodservice-machinery-importer-spare-parts-check": {
+    "fp": "42a0840e14937040",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/ceramic-sanitary-ware-tile-wholesaler-showroom-lookup": {
+    "fp": "5088f940d39e2139",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/cold-chain-insulated-display-refrigerator-importer-check": {
+    "fp": "c2d1a9f0945a00de",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/commercial-fitness-gym-equipment-regional-dealer-check": {
+    "fp": "350e1ecae92a0cfc",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/commercial-hvac-refrigeration-parts-wholesaler-check": {
+    "fp": "0ddc18f02b8fbbf7",
+    "lastmod": "2026-12-27"
   },
   "/zh/solutions/dach-b2b-distributor-outreach": {
     "fp": "e789881aa24a9b3e",
     "lastmod": "2026-12-22"
+  },
+  "/zh/solutions/dental-clinic-consumables-importer-license-check": {
+    "fp": "f1b04c7709a207d0",
+    "lastmod": "2026-12-27"
   },
   "/zh/solutions/europe-b2b-importer-discovery": {
     "fp": "9811d4507cceadf8",
@@ -351,9 +459,17 @@
     "fp": "9a98f391e05976a2",
     "lastmod": "2026-12-22"
   },
+  "/zh/solutions/fastener-din-iso-hardware-stockist-verification": {
+    "fp": "7d069e865400e1bb",
+    "lastmod": "2026-12-27"
+  },
   "/zh/solutions/france-benelux-b2b-distributor-research": {
     "fp": "888784bd4b936a4c",
     "lastmod": "2026-12-22"
+  },
+  "/zh/solutions/industrial-filtration-valve-pump-stocking-distributor-audit": {
+    "fp": "1a6b7d95e8e7f0eb",
+    "lastmod": "2026-12-27"
   },
   "/zh/solutions/industrial-machinery-oem-buyer-discovery": {
     "fp": "4987422cd5dca915",
@@ -363,9 +479,17 @@
     "fp": "ca8f6189d7a058f6",
     "lastmod": "2026-12-22"
   },
+  "/zh/solutions/laboratory-instrument-regional-dealer-discovery": {
+    "fp": "eaf214cdaba31dc3",
+    "lastmod": "2026-12-27"
+  },
   "/zh/solutions/latin-america-spanish-portuguese-buyer-discovery": {
     "fp": "a6697900e0bc1fbb",
     "lastmod": "2026-12-22"
+  },
+  "/zh/solutions/marine-chandlery-boating-hardware-dealer-audit": {
+    "fp": "81418731e0b7be51",
+    "lastmod": "2026-12-27"
   },
   "/zh/solutions/medical-device-distributor-research": {
     "fp": "6bca325f20e1a879",
@@ -375,9 +499,45 @@
     "fp": "352c19f814ef2a21",
     "lastmod": "2026-12-22"
   },
+  "/zh/solutions/optical-eyewear-frame-independent-distributor-discovery": {
+    "fp": "801a9bd358a4abe9",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/outbound-domain-spf-dmarc-pre-launch-handover": {
+    "fp": "688f6e6227f6282d",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/packaging-printing-machinery-regional-agent-discovery": {
+    "fp": "471561900944bfef",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/precision-cnc-machining-casting-european-oem-buyer-lookup": {
+    "fp": "60d98168bc182432",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/professional-stage-audio-truss-rental-wholesaler-discovery": {
+    "fp": "7f5babf79bf05a18",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/safety-ppe-workwear-distributor-compliance-handover": {
+    "fp": "7a4fc83c454df4d5",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/trade-show-badge-list-entity-deduplication": {
+    "fp": "bf74dc16c5456e19",
+    "lastmod": "2026-12-27"
+  },
   "/zh/solutions/uk-us-wholesale-buyer-discovery": {
     "fp": "c3dd766efe15e8c1",
     "lastmod": "2026-12-22"
+  },
+  "/zh/solutions/veterinary-livestock-equipment-dealer-register-check": {
+    "fp": "25cd85a42c227e5a",
+    "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/warehouse-racking-forklift-material-handling-dealer-lookup": {
+    "fp": "7ab24cd5314d8577",
+    "lastmod": "2026-12-27"
   },
   "/zh/terms": {
     "fp": "ff406a14daac76a0",

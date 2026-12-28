@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "09e14eda52b3c649",
+    "fp": "d8abc6c84fd0cf14",
     "lastmod": "2026-12-28"
   },
   "/about": {
@@ -64,7 +64,7 @@
     "lastmod": "2026-12-26"
   },
   "/docs": {
-    "fp": "1fbb4f65d9e3c838",
+    "fp": "5248ecfa5760b677",
     "lastmod": "2026-12-28"
   },
   "/download": {
@@ -112,7 +112,7 @@
     "lastmod": "2026-12-22"
   },
   "/solutions": {
-    "fp": "211c9f817ad8db59",
+    "fp": "ee6e0771845d7567",
     "lastmod": "2026-12-28"
   },
   "/solutions/agricultural-irrigation-valve-distributor-lookup": {
@@ -138,6 +138,10 @@
   "/solutions/commercial-hvac-refrigeration-parts-wholesaler-check": {
     "fp": "f46f389db60c7062",
     "lastmod": "2026-12-27"
+  },
+  "/solutions/commercial-laundry-equipment-regional-dealer-check": {
+    "fp": "cc3e84d231175dd5",
+    "lastmod": "2026-12-28"
   },
   "/solutions/dach-b2b-distributor-outreach": {
     "fp": "3ba86ff4a76c1c3a",
@@ -166,6 +170,14 @@
   "/solutions/france-benelux-b2b-distributor-research": {
     "fp": "0744e5450176dae4",
     "lastmod": "2026-12-22"
+  },
+  "/solutions/glasshouse-horticulture-grow-system-wholesaler-audit": {
+    "fp": "dff352ab5cc2aa6d",
+    "lastmod": "2026-12-28"
+  },
+  "/solutions/horeca-tableware-kitchenware-importer-role-audit": {
+    "fp": "928a8d6687faed67",
+    "lastmod": "2026-12-28"
   },
   "/solutions/industrial-filtration-valve-pump-stocking-distributor-audit": {
     "fp": "4bd7c9b14c97ffa1",
@@ -222,6 +234,10 @@
   "/solutions/safety-ppe-workwear-distributor-compliance-handover": {
     "fp": "87394d8329c10e56",
     "lastmod": "2026-12-27"
+  },
+  "/solutions/stage-lighting-pro-audio-rental-integrator-audit": {
+    "fp": "441707e4b878c9c4",
+    "lastmod": "2026-12-28"
   },
   "/solutions/trade-show-badge-list-entity-deduplication": {
     "fp": "169591bf4477a2a2",
@@ -300,7 +316,7 @@
     "lastmod": "2026-12-26"
   },
   "/zh": {
-    "fp": "99a58b47112763c7",
+    "fp": "990a6419206294a6",
     "lastmod": "2026-12-28"
   },
   "/zh/about": {
@@ -364,7 +380,7 @@
     "lastmod": "2026-12-26"
   },
   "/zh/docs": {
-    "fp": "07c54513fe838d42",
+    "fp": "94ea7071743fadcd",
     "lastmod": "2026-12-28"
   },
   "/zh/download": {
@@ -412,7 +428,7 @@
     "lastmod": "2026-12-22"
   },
   "/zh/solutions": {
-    "fp": "d15f6337e98e51cf",
+    "fp": "c586a4a6524a775d",
     "lastmod": "2026-12-28"
   },
   "/zh/solutions/agricultural-irrigation-valve-distributor-lookup": {
@@ -438,6 +454,10 @@
   "/zh/solutions/commercial-hvac-refrigeration-parts-wholesaler-check": {
     "fp": "0ddc18f02b8fbbf7",
     "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/commercial-laundry-equipment-regional-dealer-check": {
+    "fp": "32c0bbf56df3cf64",
+    "lastmod": "2026-12-28"
   },
   "/zh/solutions/dach-b2b-distributor-outreach": {
     "fp": "e789881aa24a9b3e",
@@ -466,6 +486,14 @@
   "/zh/solutions/france-benelux-b2b-distributor-research": {
     "fp": "888784bd4b936a4c",
     "lastmod": "2026-12-22"
+  },
+  "/zh/solutions/glasshouse-horticulture-grow-system-wholesaler-audit": {
+    "fp": "e01bb344236644ea",
+    "lastmod": "2026-12-28"
+  },
+  "/zh/solutions/horeca-tableware-kitchenware-importer-role-audit": {
+    "fp": "ddc710bec6a3549d",
+    "lastmod": "2026-12-28"
   },
   "/zh/solutions/industrial-filtration-valve-pump-stocking-distributor-audit": {
     "fp": "1a6b7d95e8e7f0eb",
@@ -522,6 +550,10 @@
   "/zh/solutions/safety-ppe-workwear-distributor-compliance-handover": {
     "fp": "7a4fc83c454df4d5",
     "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/stage-lighting-pro-audio-rental-integrator-audit": {
+    "fp": "0f5b32f206d28c35",
+    "lastmod": "2026-12-28"
   },
   "/zh/solutions/trade-show-badge-list-entity-deduplication": {
     "fp": "bf74dc16c5456e19",

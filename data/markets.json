@@ -8718,6 +8718,1078 @@
         "Inspect SPF nested DNS lookup tree"
       ],
       "source": "autopilot"
+    },
+    {
+      "slug": "horeca-tableware-kitchenware-importer-role-audit",
+      "group": "market",
+      "docs": [
+        "filter-generic-role-inboxes-find-b2b-decision-makers-guide",
+        "austrian-firmenbuch-fn-and-swiss-uid-che-machinery-importer-check"
+      ],
+      "refs": [
+        "netherlands-kvk-business-checks",
+        "iana-enhanced-mail-status-codes",
+        "european-e-justice-business-registers",
+        "uk-companies-house-search"
+      ],
+      "correct": 1,
+      "title": [
+        "餐饮酒店HoReCa餐厨具进口商采购职能核验方案 | BuyerNova",
+        "HoReCa Tableware Importer Role Check Guide | BuyerNova"
+      ],
+      "heading": [
+        "餐饮酒店HoReCa餐厨具进口商采购职能核验方案",
+        "Hospitality HoReCa Tableware Importer Role Check & Sourcing Audit"
+      ],
+      "ids": [
+        "checklist-table",
+        "practice-case",
+        "handover-notes",
+        "official-sources",
+        "faq"
+      ],
+      "marker": [
+        "BN-F-0042",
+        "BN-F-0041",
+        "BN-F-0225",
+        "BN-F-0070"
+      ],
+      "short": [
+        "餐饮酒店HoReCa餐厨",
+        "Horeca Tableware Importer "
+      ],
+      "meta": [
+        "在本地电脑完成酒店餐饮HoReCa商用餐厨具进口批发商主体登记核对、采购入口甄别以及收发件域名 MX、SPF、DMARC 预检，保护企业邮声誉并沉淀本地 SQLite 客户资产。",
+        "Run horeca tableware importer role check locally on macOS and Windows. Check official corporate registers, procurement intake channels, and MX and SPF."
+      ],
+      "intro": [
+        "围绕餐饮酒店HoReCa餐厨具进口商采购职能核验方案，开展酒店餐饮HoReCa商用餐厨具进口批发商开发前，应先核对目标企业官方工商登记主体、在售批发产品线及官网公布的供应商接洽入口。BuyerNova 将核验记录保存在本机 SQLite 数据库，并在发信前完成收件域 MX/Null-MX 与发件域 SPF、DKIM、DMARC 对齐检查。",
+        "Running horeca tableware importer role check requires cross-checking official business register disclosures, active wholesale product lines, and designated supplier intake channels before initiating contact. BuyerNova stores these entity checks in a local."
+      ],
+      "table": [
+        "如何核实酒店餐饮HoReCa商用餐厨具进口批发商的真实进口与批发",
+        "How do you confirm real wholesale distribution scope for HoReCa "
+      ],
+      "rows": [
+        [
+          [
+            "如何核实酒店餐饮HoReCa商用餐厨具进口批发商",
+            "Legal entity & trade scope"
+          ],
+          [
+            "food-contact import registration disclosures and",
+            "food-contact import registration disclosures and"
+          ],
+          [
+            "公开名录常将终端零售门店、维修服务点与真实酒店餐饮HoReCa商用餐厨具进口批发商混在一起。外贸团队在建档前应核对官网法务披露、食品接触用品进口商登记披露与商用酒店展厅目录以及在售品牌目录。",
+            "Proceed only when wholesale or importer scope matches your catalog"
+          ]
+        ],
+        [
+          [
+            "如何区分采购接洽入口与售后、隐私保护邮箱？",
+            "Procurement channel Separation"
+          ],
+          [
+            "Official website vendor or buyer contact page",
+            "Official website vendor or buyer contact page"
+          ],
+          [
+            "向终端售后、法务或隐私合规邮箱投递开发资料不仅无效，还会损伤企业域名信誉。建联前必须将供应商申报入口与普通消费者客服渠道严格分开。",
+            "Exclude privacy, legal, and retail consumer support addresses"
+          ]
+        ],
+        [
+          [
+            "长周期寄样与报价交接如何在本机闭环管理？",
+            "Mail routing & sender readiness"
+          ],
+          [
+            "Recipient MX / Null-MX + sender SPF, DKIM, DMARC",
+            "Recipient MX / Null-MX + sender SPF, DKIM, DMARC"
+          ],
+          [
+            "专业渠道买家通常需要跨季度评估样品与认证资料。将主体核验结论、往来邮件与报价单版本统一保存在本地 SQLite 档案中，可避免人员交接时重复打扰客户。",
+            "Hold outreach if domain rejects mail or sender alignment fails"
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "核查场景：如何确认 餐饮酒店HoReCa餐厨具进 的有效跟进条件？",
+        "Verification scenario: confirming readiness for horeca tableware importer role check"
+      ],
+      "example": [
+        "业务团队整理了一批候选企业记录，准备转入本机 SQLite 跟进队列，但部分域名尚未完成登记主体、供应商入口与 MX/SPF 状态核对。",
+        "An export desk prepares a batch of candidate company records for local SQLite outreach, before confirming legal entity match, supplier intake, and MX/SPF readiness."
+      ],
+      "choices": [
+        [
+          [
+            "直接全部导入发信序列",
+            "Queue all records immediately"
+          ],
+          [
+            "跳过主体与 MX/Null-MX 校验会拉高硬退信并触碰主域名停发阈值。",
+            "Skipping entity and MX/Null-MX checks increases hard bounces and risks mailbox suspension."
+          ]
+        ],
+        [
+          [
+            "先核对官方登记、采购角色与域名 MX 状态",
+            "Verify entity register, buyer role, and MX/SPF status first"
+          ],
+          [
+            "先过滤停业重名主体与拒收域名，再在本地 SQLite 记录核查日期与证据链接。",
+            "Filtering inactive entities and Null-MX domains protects sender reputation and leaves auditable local SQLite notes."
+          ]
+        ],
+        [
+          [
+            "把原始客户表上传到共享云池对比",
+            "Upload raw prospect list to a shared cloud pool"
+          ],
+          [
+            "共享云端线索库存在客户名单外泄与按席位涨价风险，不适合工厂私有客户资产。",
+            "Uploading proprietary factory prospect lists to multi-tenant cloud pools creates data sovereignty and seat-cost risks."
+          ]
+        ]
+      ],
+      "worked": {
+        "title": [
+          "餐饮酒店HoReCa餐厨具进口商采购：24 条候选名单经三步核验保留多少客户？",
+          "How many of 24 horeca tableware importer role check accounts qualify after three gates?"
+        ],
+        "context": [
+          "假设模拟复核场景：某外贸团队初筛得到 24 家目标企业，在本机按主体登记、采购入口和域名 MX 存活逐级过滤（示意内部练习算例）。",
+          "Illustrative internal review scenario: an export desk starts with 24 candidate firms and filters sequentially by legal register status, purchasing scope, and MX/Null-MX readiness."
+        ],
+        "labels": [
+          [
+            "核验环节",
+            "Verification Gate"
+          ],
+          [
+            "复算过程",
+            "Calculation"
+          ],
+          [
+            "保留结果",
+            "Retained Accounts"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "1. 法定主体与重名去重",
+              "1. Entity & domain deduplication"
+            ],
+            [
+              "24 - 9 重复或停业记录 = 15",
+              "24 - 9 duplicate or inactive listings = 15"
+            ],
+            [
+              "保留 15 家真实在营企业",
+              "15 active operating entities"
+            ]
+          ],
+          [
+            [
+              "2. 采购入口与 MX/Null-MX 校验",
+              "2. Intake & RFC 7505 Null-MX check"
+            ],
+            [
+              "15 - 6 零售门店或 Null-MX 域名 = 9",
+              "15 - 6 retail-only or Null-MX domains = 9"
+            ],
+            [
+              "保留 9 家可触达采购主体",
+              "9 reachable buyer accounts"
+            ]
+          ],
+          [
+            [
+              "3. 单邮箱 30/天节奏分配",
+              "3. 30/day local mailbox pacing"
+            ],
+            [
+              "9 家 <= 30/天首联上限（占当日 30.0%）",
+              "9 accounts <= 30/day ceiling (30.0% of daily cap)"
+            ],
+            [
+              "9 家进入本地 SQLite 跟进表",
+              "9 accounts queued in local SQLite CRM"
+            ]
+          ]
+        ],
+        "takeaway": [
+          "先做 3 步本地核验可将无效触达从 24 家收敛至 9 家高依据客户，降低硬退信并保留完整交接证据。",
+          "Three local verification gates narrow 24 raw listings to 9 evidence-backed accounts while keeping bounce risk low."
+        ],
+        "steps": [
+          [
+            "核对官方网站条款中的法定主体名称并记录查询日期。",
+            "Match the legal entity name in website terms and log the lookup date."
+          ],
+          [
+            "用域名体检工具确认目标域名存在有效 MX 路由且未配置 Null-MX 拒收记录。",
+            "Confirm valid recipient MX routing and absence of explicit Null-MX rejection records."
+          ],
+          [
+            "将核查链接、缺口备注与跟进责任人保存在本机 SQLite 档案。",
+            "Store verification URLs, open gaps, and owner notes in your local SQLite workspace."
+          ]
+        ]
+      },
+      "handoff": [
+        "交接时保留目标官网链接、主体登记号、MX/SPF 检测结果与未确认的采购归属问题，查不到时保持待核状态。",
+        "Hand over the trading URL, register reference, MX/SPF check output, and open purchasing-authority questions in local SQLite."
+      ],
+      "faq": [
+        [
+          [
+            "为什么在联系酒店餐饮HoReCa商用餐厨具进口批发商前要先查官方登记与官网目录？",
+            "Why verify official registers during hospitality horeca tableware importer purchasing role check?"
+          ],
+          [
+            "核对官方登记信息与官网在售产品线可以确认对方具备真实存续的批发采购职能，避免把报价精力浪费在停业主体或纯零售小店上。",
+            "Checking official corporate registers and website legal disclosures confirms the company is an active commercial operator with matching wholesale scope rather than a dormant shell or retail-only shop."
+          ]
+        ],
+        [
+          [
+            "域名存在 MX 记录是否代表可以直接发送大附件报价单？",
+            "Does an active MX record prove a buyer mailbox wants cold attachments?"
+          ],
+          [
+            "不是。MX 记录仅说明该域名配置了邮件接收服务器，首次联系仍应遵守对方官网采购说明，先发送简洁的纯文本工程核对沟通。",
+            "No. An MX record only confirms the domain operates a mail server. Always verify the company's published supplier-intake instructions and send concise plain-text introductions without unsolicited heavy attachments."
+          ]
+        ],
+        [
+          [
+            "核验通过的买家档案与报价记录保存在哪里？",
+            "Where does BuyerNova store verified distributor and quotation records?"
+          ],
+          [
+            "所有买家主体核验标签、沟通记录与报价版本均保存在您本机 macOS 或 Windows 电脑的本地 SQLite 数据库中，随时可离线查阅与备份。",
+            "BuyerNova stores company profiles, verification tags, email history, and quotation files locally in an inspectable SQLite database on your macOS or Windows computer."
+          ]
+        ]
+      ],
+      "related": [
+        "延伸阅读：本地优先外贸工作流与合规教程",
+        "Related local-first export playbooks"
+      ],
+      "route": "/tools/domain-health-checker",
+      "go": [
+        "打开域名认证体检工具",
+        "Open domain authentication checker"
+      ],
+      "source": "autopilot"
+    },
+    {
+      "slug": "stage-lighting-pro-audio-rental-integrator-audit",
+      "group": "market",
+      "docs": [
+        "safe-cold-email-warmup-5-gate-verification",
+        "b2b-cold-email-verification-zero-bounce-mx-smtp-guide"
+      ],
+      "refs": [
+        "eu-data-protection-regulation",
+        "germany-ddg-provider-information",
+        "iana-enhanced-mail-status-codes",
+        "european-e-justice-business-registers"
+      ],
+      "correct": 1,
+      "title": [
+        "舞台灯光与专业音响AV系统集成商采购核验方案 | BuyerNova",
+        "Pro Audio AV Integrator Verification Guide | BuyerNova"
+      ],
+      "heading": [
+        "舞台灯光与专业音响AV系统集成商采购核验方案",
+        "Stage Lighting & Pro Audio AV Integrator Verification Workflow"
+      ],
+      "ids": [
+        "checklist-table",
+        "practice-case",
+        "handover-notes",
+        "official-sources",
+        "faq"
+      ],
+      "marker": [
+        "BN-F-0042",
+        "BN-F-0041",
+        "BN-F-0225",
+        "BN-F-0070"
+      ],
+      "short": [
+        "舞台灯光与专业音响AV系",
+        "Pro Audio Av Integrator Ve"
+      ],
+      "meta": [
+        "在本地电脑完成专业舞台灯光与商用音视频系统集成批发商主体登记核对、采购入口甄别以及收发件域名 MX、SPF、DMARC 预检，保护企业邮声誉并沉淀本地 SQLite 客户资产。",
+        "Run pro audio av integrator verification locally on macOS and Windows. Check official corporate registers, procurement intake channels, and MX and SPF."
+      ],
+      "intro": [
+        "围绕舞台灯光与专业音响AV系统集成商采购核验方案，开展专业舞台灯光与商用音视频系统集成批发商开发前，应先核对目标企业官方工商登记主体、在售批发产品线及官网公布的供应商接洽入口。BuyerNova 将核验记录保存在本机 SQLite 数据库，并在发信前完成收件域 MX/Null-MX 与发件域 SPF、DKIM、DMARC 对齐检查。",
+        "Running pro audio av integrator verification requires cross-checking official business register disclosures, active wholesale product lines, and designated supplier intake channels before initiating contact. BuyerNova stores these entity checks in a local."
+      ],
+      "table": [
+        "如何核实专业舞台灯光与商用音视频系统集成批发商的真实进口与批发分",
+        "How do you confirm real wholesale distribution scope for commerc"
+      ],
+      "rows": [
+        [
+          [
+            "如何核实专业舞台灯光与商用音视频系统集成批发商的",
+            "Legal entity & trade scope"
+          ],
+          [
+            "event production warehouse registry filings and ",
+            "event production warehouse registry filings and "
+          ],
+          [
+            "公开名录常将终端零售门店、维修服务点与真实专业舞台灯光与商用音视频系统集成批发商混在一起。外贸团队在建档前应核对官网法务披露、演出工程仓储工商登记与专业音视频代理品牌目录以及在售品牌目录。",
+            "Proceed only when wholesale or importer scope matches your catalog"
+          ]
+        ],
+        [
+          [
+            "如何区分采购接洽入口与售后、隐私保护邮箱？",
+            "Procurement channel Separation"
+          ],
+          [
+            "Official website vendor or buyer contact page",
+            "Official website vendor or buyer contact page"
+          ],
+          [
+            "向终端售后、法务或隐私合规邮箱投递开发资料不仅无效，还会损伤企业域名信誉。建联前必须将供应商申报入口与普通消费者客服渠道严格分开。",
+            "Exclude privacy, legal, and retail consumer support addresses"
+          ]
+        ],
+        [
+          [
+            "长周期寄样与报价交接如何在本机闭环管理？",
+            "Mail routing & sender readiness"
+          ],
+          [
+            "Recipient MX / Null-MX + sender SPF, DKIM, DMARC",
+            "Recipient MX / Null-MX + sender SPF, DKIM, DMARC"
+          ],
+          [
+            "专业渠道买家通常需要跨季度评估样品与认证资料。将主体核验结论、往来邮件与报价单版本统一保存在本地 SQLite 档案中，可避免人员交接时重复打扰客户。",
+            "Hold outreach if domain rejects mail or sender alignment fails"
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "核查场景：如何确认 舞台灯光与专业音响AV系统集 的有效跟进条件？",
+        "Verification scenario: confirming readiness for pro audio av integrator verification"
+      ],
+      "example": [
+        "业务团队整理了一批候选企业记录，准备转入本机 SQLite 跟进队列，但部分域名尚未完成登记主体、供应商入口与 MX/SPF 状态核对。",
+        "An export desk prepares a batch of candidate company records for local SQLite outreach, before confirming legal entity match, supplier intake, and MX/SPF readiness."
+      ],
+      "choices": [
+        [
+          [
+            "直接全部导入发信序列",
+            "Queue all records immediately"
+          ],
+          [
+            "跳过主体与 MX/Null-MX 校验会拉高硬退信并触碰主域名停发阈值。",
+            "Skipping entity and MX/Null-MX checks increases hard bounces and risks mailbox suspension."
+          ]
+        ],
+        [
+          [
+            "先核对官方登记、采购角色与域名 MX 状态",
+            "Verify entity register, buyer role, and MX/SPF status first"
+          ],
+          [
+            "先过滤停业重名主体与拒收域名，再在本地 SQLite 记录核查日期与证据链接。",
+            "Filtering inactive entities and Null-MX domains protects sender reputation and leaves auditable local SQLite notes."
+          ]
+        ],
+        [
+          [
+            "把原始客户表上传到共享云池对比",
+            "Upload raw prospect list to a shared cloud pool"
+          ],
+          [
+            "共享云端线索库存在客户名单外泄与按席位涨价风险，不适合工厂私有客户资产。",
+            "Uploading proprietary factory prospect lists to multi-tenant cloud pools creates data sovereignty and seat-cost risks."
+          ]
+        ]
+      ],
+      "worked": {
+        "title": [
+          "舞台灯光与专业音响AV系统集成商采购：24 条候选名单经三步核验保留多少客户？",
+          "How many of 24 pro audio av integrator verification accounts qualify after three gates?"
+        ],
+        "context": [
+          "假设模拟复核场景：某外贸团队初筛得到 24 家目标企业，在本机按主体登记、采购入口和域名 MX 存活逐级过滤（示意内部练习算例）。",
+          "Illustrative internal review scenario: an export desk starts with 24 candidate firms and filters sequentially by legal register status, purchasing scope, and MX/Null-MX readiness."
+        ],
+        "labels": [
+          [
+            "核验环节",
+            "Verification Gate"
+          ],
+          [
+            "复算过程",
+            "Calculation"
+          ],
+          [
+            "保留结果",
+            "Retained Accounts"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "1. 法定主体与重名去重",
+              "1. Entity & domain deduplication"
+            ],
+            [
+              "24 - 9 重复或停业记录 = 15",
+              "24 - 9 duplicate or inactive listings = 15"
+            ],
+            [
+              "保留 15 家真实在营企业",
+              "15 active operating entities"
+            ]
+          ],
+          [
+            [
+              "2. 采购入口与 MX/Null-MX 校验",
+              "2. Intake & RFC 7505 Null-MX check"
+            ],
+            [
+              "15 - 6 零售门店或 Null-MX 域名 = 9",
+              "15 - 6 retail-only or Null-MX domains = 9"
+            ],
+            [
+              "保留 9 家可触达采购主体",
+              "9 reachable buyer accounts"
+            ]
+          ],
+          [
+            [
+              "3. 单邮箱 30/天节奏分配",
+              "3. 30/day local mailbox pacing"
+            ],
+            [
+              "9 家 <= 30/天首联上限（占当日 30.0%）",
+              "9 accounts <= 30/day ceiling (30.0% of daily cap)"
+            ],
+            [
+              "9 家进入本地 SQLite 跟进表",
+              "9 accounts queued in local SQLite CRM"
+            ]
+          ]
+        ],
+        "takeaway": [
+          "先做 3 步本地核验可将无效触达从 24 家收敛至 9 家高依据客户，降低硬退信并保留完整交接证据。",
+          "Three local verification gates narrow 24 raw listings to 9 evidence-backed accounts while keeping bounce risk low."
+        ],
+        "steps": [
+          [
+            "核对官方网站条款中的法定主体名称并记录查询日期。",
+            "Match the legal entity name in website terms and log the lookup date."
+          ],
+          [
+            "用域名体检工具确认目标域名存在有效 MX 路由且未配置 Null-MX 拒收记录。",
+            "Confirm valid recipient MX routing and absence of explicit Null-MX rejection records."
+          ],
+          [
+            "将核查链接、缺口备注与跟进责任人保存在本机 SQLite 档案。",
+            "Store verification URLs, open gaps, and owner notes in your local SQLite workspace."
+          ]
+        ]
+      },
+      "handoff": [
+        "交接时保留目标官网链接、主体登记号、MX/SPF 检测结果与未确认的采购归属问题，查不到时保持待核状态。",
+        "Hand over the trading URL, register reference, MX/SPF check output, and open purchasing-authority questions in local SQLite."
+      ],
+      "faq": [
+        [
+          [
+            "为什么在联系专业舞台灯光与商用音视频系统集成批发商前要先查官方登记与官网目录？",
+            "Why verify official registers during stage lighting pro audio av integrator procurement verification?"
+          ],
+          [
+            "核对官方登记信息与官网在售产品线可以确认对方具备真实存续的批发采购职能，避免把报价精力浪费在停业主体或纯零售小店上。",
+            "Checking official corporate registers and website legal disclosures confirms the company is an active commercial operator with matching wholesale scope rather than a dormant shell or retail-only shop."
+          ]
+        ],
+        [
+          [
+            "域名存在 MX 记录是否代表可以直接发送大附件报价单？",
+            "Does an active MX record prove a buyer mailbox wants cold attachments?"
+          ],
+          [
+            "不是。MX 记录仅说明该域名配置了邮件接收服务器，首次联系仍应遵守对方官网采购说明，先发送简洁的纯文本工程核对沟通。",
+            "No. An MX record only confirms the domain operates a mail server. Always verify the company's published supplier-intake instructions and send concise plain-text introductions without unsolicited heavy attachments."
+          ]
+        ],
+        [
+          [
+            "核验通过的买家档案与报价记录保存在哪里？",
+            "Where does BuyerNova store verified distributor and quotation records?"
+          ],
+          [
+            "所有买家主体核验标签、沟通记录与报价版本均保存在您本机 macOS 或 Windows 电脑的本地 SQLite 数据库中，随时可离线查阅与备份。",
+            "BuyerNova stores company profiles, verification tags, email history, and quotation files locally in an inspectable SQLite database on your macOS or Windows computer."
+          ]
+        ]
+      ],
+      "related": [
+        "延伸阅读：本地优先外贸工作流与合规教程",
+        "Related local-first export playbooks"
+      ],
+      "route": "/tools/domain-health-checker",
+      "go": [
+        "打开域名认证体检工具",
+        "Open domain authentication checker"
+      ],
+      "source": "autopilot"
+    },
+    {
+      "slug": "commercial-laundry-equipment-regional-dealer-check",
+      "group": "market",
+      "docs": [
+        "hardware-tools-b2b-distributor-outreach-guide",
+        "uk-nordic-b2b-distributor-research-pecr-local-crm-guide"
+      ],
+      "refs": [
+        "netherlands-kvk-business-checks",
+        "us-ftc-commercial-email-guidance",
+        "iana-enhanced-mail-status-codes",
+        "european-e-justice-business-registers"
+      ],
+      "correct": 1,
+      "title": [
+        "商用洗涤设备区域经销商与工程服务商核验方案 | BuyerNova",
+        "Commercial Laundry Equipment Distributor Audit | BuyerNova"
+      ],
+      "heading": [
+        "商用洗涤设备区域经销商与工程服务商核验方案",
+        "Commercial Laundry Equipment Distributor & Service Dealer Check"
+      ],
+      "ids": [
+        "checklist-table",
+        "practice-case",
+        "handover-notes",
+        "official-sources",
+        "faq"
+      ],
+      "marker": [
+        "BN-F-0042",
+        "BN-F-0041",
+        "BN-F-0225",
+        "BN-F-0070"
+      ],
+      "short": [
+        "商用洗涤设备区域经销商与",
+        "Commercial Laundry Equipme"
+      ],
+      "meta": [
+        "在本地电脑完成酒店与工业商用洗涤设备区域经销商主体登记核对、采购入口甄别以及收发件域名 MX、SPF、DMARC 预检，保护企业邮声誉并沉淀本地 SQLite 客户资产。",
+        "Run commercial laundry equipment distributor locally on macOS and Windows. Check official corporate registers, procurement intake channels, and MX and."
+      ],
+      "intro": [
+        "围绕商用洗涤设备区域经销商与工程服务商核验方案，开展酒店与工业商用洗涤设备区域经销商开发前，应先核对目标企业官方工商登记主体、在售批发产品线及官网公布的供应商接洽入口。BuyerNova 将核验记录保存在本机 SQLite 数据库，并在发信前完成收件域 MX/Null-MX 与发件域 SPF、DKIM、DMARC 对齐检查。",
+        "Running commercial laundry equipment distributor requires cross-checking official business register disclosures, active wholesale product lines, and designated supplier intake channels before initiating contact. BuyerNova stores these entity checks in a."
+      ],
+      "table": [
+        "如何核实酒店与工业商用洗涤设备区域经销商的真实进口与批发分销资质",
+        "How do you confirm real wholesale distribution scope for industr"
+      ],
+      "rows": [
+        [
+          [
+            "如何核实酒店与工业商用洗涤设备区域经销商的真实进",
+            "Legal entity & trade scope"
+          ],
+          [
+            "commercial boiler and laundry service technician",
+            "commercial boiler and laundry service technician"
+          ],
+          [
+            "公开名录常将终端零售门店、维修服务点与真实酒店与工业商用洗涤设备区域经销商混在一起。外贸团队在建档前应核对官网法务披露、商用洗涤工程维保资质披露与原厂备件经销目录以及在售品牌目录。",
+            "Proceed only when wholesale or importer scope matches your catalog"
+          ]
+        ],
+        [
+          [
+            "如何区分采购接洽入口与售后、隐私保护邮箱？",
+            "Procurement channel Separation"
+          ],
+          [
+            "Official website vendor or buyer contact page",
+            "Official website vendor or buyer contact page"
+          ],
+          [
+            "向终端售后、法务或隐私合规邮箱投递开发资料不仅无效，还会损伤企业域名信誉。建联前必须将供应商申报入口与普通消费者客服渠道严格分开。",
+            "Exclude privacy, legal, and retail consumer support addresses"
+          ]
+        ],
+        [
+          [
+            "长周期寄样与报价交接如何在本机闭环管理？",
+            "Mail routing & sender readiness"
+          ],
+          [
+            "Recipient MX / Null-MX + sender SPF, DKIM, DMARC",
+            "Recipient MX / Null-MX + sender SPF, DKIM, DMARC"
+          ],
+          [
+            "专业渠道买家通常需要跨季度评估样品与认证资料。将主体核验结论、往来邮件与报价单版本统一保存在本地 SQLite 档案中，可避免人员交接时重复打扰客户。",
+            "Hold outreach if domain rejects mail or sender alignment fails"
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "核查场景：如何确认 商用洗涤设备区域经销商与工程 的有效跟进条件？",
+        "Verification scenario: confirming readiness for commercial laundry equipment distributor"
+      ],
+      "example": [
+        "业务团队整理了一批候选企业记录，准备转入本机 SQLite 跟进队列，但部分域名尚未完成登记主体、供应商入口与 MX/SPF 状态核对。",
+        "An export desk prepares a batch of candidate company records for local SQLite outreach, before confirming legal entity match, supplier intake, and MX/SPF readiness."
+      ],
+      "choices": [
+        [
+          [
+            "直接全部导入发信序列",
+            "Queue all records immediately"
+          ],
+          [
+            "跳过主体与 MX/Null-MX 校验会拉高硬退信并触碰主域名停发阈值。",
+            "Skipping entity and MX/Null-MX checks increases hard bounces and risks mailbox suspension."
+          ]
+        ],
+        [
+          [
+            "先核对官方登记、采购角色与域名 MX 状态",
+            "Verify entity register, buyer role, and MX/SPF status first"
+          ],
+          [
+            "先过滤停业重名主体与拒收域名，再在本地 SQLite 记录核查日期与证据链接。",
+            "Filtering inactive entities and Null-MX domains protects sender reputation and leaves auditable local SQLite notes."
+          ]
+        ],
+        [
+          [
+            "把原始客户表上传到共享云池对比",
+            "Upload raw prospect list to a shared cloud pool"
+          ],
+          [
+            "共享云端线索库存在客户名单外泄与按席位涨价风险，不适合工厂私有客户资产。",
+            "Uploading proprietary factory prospect lists to multi-tenant cloud pools creates data sovereignty and seat-cost risks."
+          ]
+        ]
+      ],
+      "worked": {
+        "title": [
+          "商用洗涤设备区域经销商与工程服务商核：24 条候选名单经三步核验保留多少客户？",
+          "How many of 24 commercial laundry equipment distribut accounts qualify after three gates?"
+        ],
+        "context": [
+          "假设模拟复核场景：某外贸团队初筛得到 24 家目标企业，在本机按主体登记、采购入口和域名 MX 存活逐级过滤（示意内部练习算例）。",
+          "Illustrative internal review scenario: an export desk starts with 24 candidate firms and filters sequentially by legal register status, purchasing scope, and MX/Null-MX readiness."
+        ],
+        "labels": [
+          [
+            "核验环节",
+            "Verification Gate"
+          ],
+          [
+            "复算过程",
+            "Calculation"
+          ],
+          [
+            "保留结果",
+            "Retained Accounts"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "1. 法定主体与重名去重",
+              "1. Entity & domain deduplication"
+            ],
+            [
+              "24 - 9 重复或停业记录 = 15",
+              "24 - 9 duplicate or inactive listings = 15"
+            ],
+            [
+              "保留 15 家真实在营企业",
+              "15 active operating entities"
+            ]
+          ],
+          [
+            [
+              "2. 采购入口与 MX/Null-MX 校验",
+              "2. Intake & RFC 7505 Null-MX check"
+            ],
+            [
+              "15 - 6 零售门店或 Null-MX 域名 = 9",
+              "15 - 6 retail-only or Null-MX domains = 9"
+            ],
+            [
+              "保留 9 家可触达采购主体",
+              "9 reachable buyer accounts"
+            ]
+          ],
+          [
+            [
+              "3. 单邮箱 30/天节奏分配",
+              "3. 30/day local mailbox pacing"
+            ],
+            [
+              "9 家 <= 30/天首联上限（占当日 30.0%）",
+              "9 accounts <= 30/day ceiling (30.0% of daily cap)"
+            ],
+            [
+              "9 家进入本地 SQLite 跟进表",
+              "9 accounts queued in local SQLite CRM"
+            ]
+          ]
+        ],
+        "takeaway": [
+          "先做 3 步本地核验可将无效触达从 24 家收敛至 9 家高依据客户，降低硬退信并保留完整交接证据。",
+          "Three local verification gates narrow 24 raw listings to 9 evidence-backed accounts while keeping bounce risk low."
+        ],
+        "steps": [
+          [
+            "核对官方网站条款中的法定主体名称并记录查询日期。",
+            "Match the legal entity name in website terms and log the lookup date."
+          ],
+          [
+            "用域名体检工具确认目标域名存在有效 MX 路由且未配置 Null-MX 拒收记录。",
+            "Confirm valid recipient MX routing and absence of explicit Null-MX rejection records."
+          ],
+          [
+            "将核查链接、缺口备注与跟进责任人保存在本机 SQLite 档案。",
+            "Store verification URLs, open gaps, and owner notes in your local SQLite workspace."
+          ]
+        ]
+      },
+      "handoff": [
+        "交接时保留目标官网链接、主体登记号、MX/SPF 检测结果与未确认的采购归属问题，查不到时保持待核状态。",
+        "Hand over the trading URL, register reference, MX/SPF check output, and open purchasing-authority questions in local SQLite."
+      ],
+      "faq": [
+        [
+          [
+            "为什么在联系酒店与工业商用洗涤设备区域经销商前要先查官方登记与官网目录？",
+            "Why verify official registers during commercial laundry equipment regional distributor service audit?"
+          ],
+          [
+            "核对官方登记信息与官网在售产品线可以确认对方具备真实存续的批发采购职能，避免把报价精力浪费在停业主体或纯零售小店上。",
+            "Checking official corporate registers and website legal disclosures confirms the company is an active commercial operator with matching wholesale scope rather than a dormant shell or retail-only shop."
+          ]
+        ],
+        [
+          [
+            "域名存在 MX 记录是否代表可以直接发送大附件报价单？",
+            "Does an active MX record prove a buyer mailbox wants cold attachments?"
+          ],
+          [
+            "不是。MX 记录仅说明该域名配置了邮件接收服务器，首次联系仍应遵守对方官网采购说明，先发送简洁的纯文本工程核对沟通。",
+            "No. An MX record only confirms the domain operates a mail server. Always verify the company's published supplier-intake instructions and send concise plain-text introductions without unsolicited heavy attachments."
+          ]
+        ],
+        [
+          [
+            "核验通过的买家档案与报价记录保存在哪里？",
+            "Where does BuyerNova store verified distributor and quotation records?"
+          ],
+          [
+            "所有买家主体核验标签、沟通记录与报价版本均保存在您本机 macOS 或 Windows 电脑的本地 SQLite 数据库中，随时可离线查阅与备份。",
+            "BuyerNova stores company profiles, verification tags, email history, and quotation files locally in an inspectable SQLite database on your macOS or Windows computer."
+          ]
+        ]
+      ],
+      "related": [
+        "延伸阅读：本地优先外贸工作流与合规教程",
+        "Related local-first export playbooks"
+      ],
+      "route": "/tools/domain-health-checker",
+      "go": [
+        "打开域名认证体检工具",
+        "Open domain authentication checker"
+      ],
+      "source": "autopilot"
+    },
+    {
+      "slug": "glasshouse-horticulture-grow-system-wholesaler-audit",
+      "group": "market",
+      "docs": [
+        "export-soho-1-person-crm-and-outreach-system",
+        "pet-supplies-private-label-wholesaler-research-guide"
+      ],
+      "refs": [
+        "iana-enhanced-mail-status-codes",
+        "european-e-justice-business-registers",
+        "uk-companies-house-search",
+        "eu-data-protection-regulation"
+      ],
+      "correct": 1,
+      "title": [
+        "商业温室园艺资材批发商资质与采购通道核验方案 | BuyerNova",
+        "Greenhouse Horticulture Supply Wholesaler | BuyerNova"
+      ],
+      "heading": [
+        "商业温室园艺资材批发商资质与采购通道核验方案",
+        "Commercial Greenhouse Horticulture Supply Wholesaler Intake Audit"
+      ],
+      "ids": [
+        "checklist-table",
+        "practice-case",
+        "handover-notes",
+        "official-sources",
+        "faq"
+      ],
+      "marker": [
+        "BN-F-0042",
+        "BN-F-0041",
+        "BN-F-0225",
+        "BN-F-0070"
+      ],
+      "short": [
+        "商业温室园艺资材批发商资",
+        "Greenhouse Horticulture Su"
+      ],
+      "meta": [
+        "在本地电脑完成商业温室设施与园艺灌溉资材批发商主体登记核对、采购入口甄别以及收发件域名 MX、SPF、DMARC 预检，保护企业邮声誉并沉淀本地 SQLite 客户资产。",
+        "Run greenhouse horticulture supply wholesaler locally on macOS and Windows. Check official corporate registers, procurement intake channels, and MX and."
+      ],
+      "intro": [
+        "围绕商业温室园艺资材批发商资质与采购通道核验方案，开展商业温室设施与园艺灌溉资材批发商开发前，应先核对目标企业官方工商登记主体、在售批发产品线及官网公布的供应商接洽入口。BuyerNova 将核验记录保存在本机 SQLite 数据库，并在发信前完成收件域 MX/Null-MX 与发件域 SPF、DKIM、DMARC 对齐检查。",
+        "Running greenhouse horticulture supply wholesaler requires cross-checking official business register disclosures, active wholesale product lines, and designated supplier intake channels before initiating contact. BuyerNova stores these entity checks in a."
+      ],
+      "table": [
+        "如何核实商业温室设施与园艺灌溉资材批发商的真实进口与批发分销资质",
+        "How do you confirm real wholesale distribution scope for commerc"
+      ],
+      "rows": [
+        [
+          [
+            "如何核实商业温室设施与园艺灌溉资材批发商的真实进",
+            "Legal entity & trade scope"
+          ],
+          [
+            "agronomic grower wholesale portals and commercia",
+            "agronomic grower wholesale portals and commercia"
+          ],
+          [
+            "公开名录常将终端零售门店、维修服务点与真实商业温室设施与园艺灌溉资材批发商混在一起。外贸团队在建档前应核对官网法务披露、商业种植园批发门户披露与温室工程项目配套目录以及在售品牌目录。",
+            "Proceed only when wholesale or importer scope matches your catalog"
+          ]
+        ],
+        [
+          [
+            "如何区分采购接洽入口与售后、隐私保护邮箱？",
+            "Procurement channel Separation"
+          ],
+          [
+            "Official website vendor or buyer contact page",
+            "Official website vendor or buyer contact page"
+          ],
+          [
+            "向终端售后、法务或隐私合规邮箱投递开发资料不仅无效，还会损伤企业域名信誉。建联前必须将供应商申报入口与普通消费者客服渠道严格分开。",
+            "Exclude privacy, legal, and retail consumer support addresses"
+          ]
+        ],
+        [
+          [
+            "长周期寄样与报价交接如何在本机闭环管理？",
+            "Mail routing & sender readiness"
+          ],
+          [
+            "Recipient MX / Null-MX + sender SPF, DKIM, DMARC",
+            "Recipient MX / Null-MX + sender SPF, DKIM, DMARC"
+          ],
+          [
+            "专业渠道买家通常需要跨季度评估样品与认证资料。将主体核验结论、往来邮件与报价单版本统一保存在本地 SQLite 档案中，可避免人员交接时重复打扰客户。",
+            "Hold outreach if domain rejects mail or sender alignment fails"
+          ]
+        ]
+      ],
+      "caseTitle": [
+        "核查场景：如何确认 商业温室园艺资材批发商资质与 的有效跟进条件？",
+        "Verification scenario: confirming readiness for greenhouse horticulture supply wholesaler"
+      ],
+      "example": [
+        "业务团队整理了一批候选企业记录，准备转入本机 SQLite 跟进队列，但部分域名尚未完成登记主体、供应商入口与 MX/SPF 状态核对。",
+        "An export desk prepares a batch of candidate company records for local SQLite outreach, before confirming legal entity match, supplier intake, and MX/SPF readiness."
+      ],
+      "choices": [
+        [
+          [
+            "直接全部导入发信序列",
+            "Queue all records immediately"
+          ],
+          [
+            "跳过主体与 MX/Null-MX 校验会拉高硬退信并触碰主域名停发阈值。",
+            "Skipping entity and MX/Null-MX checks increases hard bounces and risks mailbox suspension."
+          ]
+        ],
+        [
+          [
+            "先核对官方登记、采购角色与域名 MX 状态",
+            "Verify entity register, buyer role, and MX/SPF status first"
+          ],
+          [
+            "先过滤停业重名主体与拒收域名，再在本地 SQLite 记录核查日期与证据链接。",
+            "Filtering inactive entities and Null-MX domains protects sender reputation and leaves auditable local SQLite notes."
+          ]
+        ],
+        [
+          [
+            "把原始客户表上传到共享云池对比",
+            "Upload raw prospect list to a shared cloud pool"
+          ],
+          [
+            "共享云端线索库存在客户名单外泄与按席位涨价风险，不适合工厂私有客户资产。",
+            "Uploading proprietary factory prospect lists to multi-tenant cloud pools creates data sovereignty and seat-cost risks."
+          ]
+        ]
+      ],
+      "worked": {
+        "title": [
+          "商业温室园艺资材批发商资质与采购通道：24 条候选名单经三步核验保留多少客户？",
+          "How many of 24 greenhouse horticulture supply wholesa accounts qualify after three gates?"
+        ],
+        "context": [
+          "假设模拟复核场景：某外贸团队初筛得到 24 家目标企业，在本机按主体登记、采购入口和域名 MX 存活逐级过滤（示意内部练习算例）。",
+          "Illustrative internal review scenario: an export desk starts with 24 candidate firms and filters sequentially by legal register status, purchasing scope, and MX/Null-MX readiness."
+        ],
+        "labels": [
+          [
+            "核验环节",
+            "Verification Gate"
+          ],
+          [
+            "复算过程",
+            "Calculation"
+          ],
+          [
+            "保留结果",
+            "Retained Accounts"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "1. 法定主体与重名去重",
+              "1. Entity & domain deduplication"
+            ],
+            [
+              "24 - 9 重复或停业记录 = 15",
+              "24 - 9 duplicate or inactive listings = 15"
+            ],
+            [
+              "保留 15 家真实在营企业",
+              "15 active operating entities"
+            ]
+          ],
+          [
+            [
+              "2. 采购入口与 MX/Null-MX 校验",
+              "2. Intake & RFC 7505 Null-MX check"
+            ],
+            [
+              "15 - 6 零售门店或 Null-MX 域名 = 9",
+              "15 - 6 retail-only or Null-MX domains = 9"
+            ],
+            [
+              "保留 9 家可触达采购主体",
+              "9 reachable buyer accounts"
+            ]
+          ],
+          [
+            [
+              "3. 单邮箱 30/天节奏分配",
+              "3. 30/day local mailbox pacing"
+            ],
+            [
+              "9 家 <= 30/天首联上限（占当日 30.0%）",
+              "9 accounts <= 30/day ceiling (30.0% of daily cap)"
+            ],
+            [
+              "9 家进入本地 SQLite 跟进表",
+              "9 accounts queued in local SQLite CRM"
+            ]
+          ]
+        ],
+        "takeaway": [
+          "先做 3 步本地核验可将无效触达从 24 家收敛至 9 家高依据客户，降低硬退信并保留完整交接证据。",
+          "Three local verification gates narrow 24 raw listings to 9 evidence-backed accounts while keeping bounce risk low."
+        ],
+        "steps": [
+          [
+            "核对官方网站条款中的法定主体名称并记录查询日期。",
+            "Match the legal entity name in website terms and log the lookup date."
+          ],
+          [
+            "用域名体检工具确认目标域名存在有效 MX 路由且未配置 Null-MX 拒收记录。",
+            "Confirm valid recipient MX routing and absence of explicit Null-MX rejection records."
+          ],
+          [
+            "将核查链接、缺口备注与跟进责任人保存在本机 SQLite 档案。",
+            "Store verification URLs, open gaps, and owner notes in your local SQLite workspace."
+          ]
+        ]
+      },
+      "handoff": [
+        "交接时保留目标官网链接、主体登记号、MX/SPF 检测结果与未确认的采购归属问题，查不到时保持待核状态。",
+        "Hand over the trading URL, register reference, MX/SPF check output, and open purchasing-authority questions in local SQLite."
+      ],
+      "faq": [
+        [
+          [
+            "为什么在联系商业温室设施与园艺灌溉资材批发商前要先查官方登记与官网目录？",
+            "Why verify official registers during commercial greenhouse horticulture supply wholesaler intake check?"
+          ],
+          [
+            "核对官方登记信息与官网在售产品线可以确认对方具备真实存续的批发采购职能，避免把报价精力浪费在停业主体或纯零售小店上。",
+            "Checking official corporate registers and website legal disclosures confirms the company is an active commercial operator with matching wholesale scope rather than a dormant shell or retail-only shop."
+          ]
+        ],
+        [
+          [
+            "域名存在 MX 记录是否代表可以直接发送大附件报价单？",
+            "Does an active MX record prove a buyer mailbox wants cold attachments?"
+          ],
+          [
+            "不是。MX 记录仅说明该域名配置了邮件接收服务器，首次联系仍应遵守对方官网采购说明，先发送简洁的纯文本工程核对沟通。",
+            "No. An MX record only confirms the domain operates a mail server. Always verify the company's published supplier-intake instructions and send concise plain-text introductions without unsolicited heavy attachments."
+          ]
+        ],
+        [
+          [
+            "核验通过的买家档案与报价记录保存在哪里？",
+            "Where does BuyerNova store verified distributor and quotation records?"
+          ],
+          [
+            "所有买家主体核验标签、沟通记录与报价版本均保存在您本机 macOS 或 Windows 电脑的本地 SQLite 数据库中，随时可离线查阅与备份。",
+            "BuyerNova stores company profiles, verification tags, email history, and quotation files locally in an inspectable SQLite database on your macOS or Windows computer."
+          ]
+        ]
+      ],
+      "related": [
+        "延伸阅读：本地优先外贸工作流与合规教程",
+        "Related local-first export playbooks"
+      ],
+      "route": "/tools/domain-health-checker",
+      "go": [
+        "打开域名认证体检工具",
+        "Open domain authentication checker"
+      ],
+      "source": "autopilot"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "/": {
-    "fp": "d8abc6c84fd0cf14",
+    "fp": "564d409d9028c307",
     "lastmod": "2026-12-28"
   },
   "/about": {
@@ -64,7 +64,7 @@
     "lastmod": "2026-12-26"
   },
   "/docs": {
-    "fp": "5248ecfa5760b677",
+    "fp": "f0d9a54d89215b47",
     "lastmod": "2026-12-28"
   },
   "/download": {
@@ -112,7 +112,11 @@
     "lastmod": "2026-12-22"
   },
   "/solutions": {
-    "fp": "ee6e0771845d7567",
+    "fp": "6e2089504f5e99d2",
+    "lastmod": "2026-12-28"
+  },
+  "/solutions/acquired-subsidiary-identity-continuity-during-mail": {
+    "fp": "88837bd991cfdb2a",
     "lastmod": "2026-12-28"
   },
   "/solutions/agricultural-irrigation-valve-distributor-lookup": {
@@ -122,6 +126,10 @@
   "/solutions/bakery-foodservice-machinery-importer-spare-parts-check": {
     "fp": "3e524dd990eca9a8",
     "lastmod": "2026-12-27"
+  },
+  "/solutions/bicycle-ebike-component-oem-assembler-discovery": {
+    "fp": "1734ce62f4f2f27c",
+    "lastmod": "2026-12-28"
   },
   "/solutions/ceramic-sanitary-ware-tile-wholesaler-showroom-lookup": {
     "fp": "6cd6c7fe4a02241d",
@@ -143,13 +151,25 @@
     "fp": "cc3e84d231175dd5",
     "lastmod": "2026-12-28"
   },
+  "/solutions/cross-time-zone-distributor-support-coverage-planning": {
+    "fp": "f0a9ebe02e289f50",
+    "lastmod": "2026-12-28"
+  },
   "/solutions/dach-b2b-distributor-outreach": {
     "fp": "3ba86ff4a76c1c3a",
     "lastmod": "2026-12-22"
   },
+  "/solutions/delegated-subdomain-aggregate-report-triage-for-regional": {
+    "fp": "c50b13b94233b12c",
+    "lastmod": "2026-12-28"
+  },
   "/solutions/dental-clinic-consumables-importer-license-check": {
     "fp": "ac85031ca433a777",
     "lastmod": "2026-12-27"
+  },
+  "/solutions/distributor-rebate-negotiation-after-exchange-rate-shock": {
+    "fp": "e21794c51406549b",
+    "lastmod": "2026-12-28"
   },
   "/solutions/europe-b2b-importer-discovery": {
     "fp": "e0c26d1fd074e11d",
@@ -199,6 +219,10 @@
     "fp": "cf17d0eb9efc2583",
     "lastmod": "2026-12-22"
   },
+  "/solutions/legacy-helpdesk-retirement-dependency-inventory": {
+    "fp": "6c3027f70af7a1ef",
+    "lastmod": "2026-12-28"
+  },
   "/solutions/marine-chandlery-boating-hardware-dealer-audit": {
     "fp": "1684cc60f128dee5",
     "lastmod": "2026-12-27"
@@ -211,6 +235,14 @@
     "fp": "f242afe6483dd6b3",
     "lastmod": "2026-12-22"
   },
+  "/solutions/multilingual-order-reference-visibility-review-for-export": {
+    "fp": "27c61d5c04636b41",
+    "lastmod": "2026-12-28"
+  },
+  "/solutions/new-territory-staffing-capacity-scenario-with-holiday": {
+    "fp": "6f5e5b6f894c1fe4",
+    "lastmod": "2026-12-28"
+  },
   "/solutions/optical-eyewear-frame-independent-distributor-discovery": {
     "fp": "b390e2fa8d9df140",
     "lastmod": "2026-12-27"
@@ -219,9 +251,21 @@
     "fp": "14827720029f6fa9",
     "lastmod": "2026-12-27"
   },
+  "/solutions/outdoor-camping-rv-awning-gear-importer-catalog-audit": {
+    "fp": "2d6709f3c53be9d6",
+    "lastmod": "2026-12-28"
+  },
   "/solutions/packaging-printing-machinery-regional-agent-discovery": {
     "fp": "217742c68ba7e53e",
     "lastmod": "2026-12-27"
+  },
+  "/solutions/parallel-freight-forwarder-bids-with-mismatched-port": {
+    "fp": "237f9d749c5841fd",
+    "lastmod": "2026-12-28"
+  },
+  "/solutions/partial-pallet-replenishment-versus-full-shipment": {
+    "fp": "4b304f1b2e3588c4",
+    "lastmod": "2026-12-28"
   },
   "/solutions/precision-cnc-machining-casting-european-oem-buyer-lookup": {
     "fp": "a072b74ae5c341ee",
@@ -235,8 +279,20 @@
     "fp": "87394d8329c10e56",
     "lastmod": "2026-12-27"
   },
+  "/solutions/sales-enablement-handoff-for-translated-campaign-copy": {
+    "fp": "9c6d2bd98d048901",
+    "lastmod": "2026-12-28"
+  },
+  "/solutions/seasonal-trade-fair-team-software-procurement-worksheet": {
+    "fp": "ff6f6e671d5c4173",
+    "lastmod": "2026-12-28"
+  },
   "/solutions/stage-lighting-pro-audio-rental-integrator-audit": {
     "fp": "441707e4b878c9c4",
+    "lastmod": "2026-12-28"
+  },
+  "/solutions/supplier-onboarding-domain-exception-handling-for": {
+    "fp": "9554d247039f8683",
     "lastmod": "2026-12-28"
   },
   "/solutions/trade-show-badge-list-entity-deduplication": {
@@ -316,7 +372,7 @@
     "lastmod": "2026-12-26"
   },
   "/zh": {
-    "fp": "990a6419206294a6",
+    "fp": "5c253652ca3c4336",
     "lastmod": "2026-12-28"
   },
   "/zh/about": {
@@ -380,7 +436,7 @@
     "lastmod": "2026-12-26"
   },
   "/zh/docs": {
-    "fp": "94ea7071743fadcd",
+    "fp": "780d65ad4b501baa",
     "lastmod": "2026-12-28"
   },
   "/zh/download": {
@@ -428,7 +484,11 @@
     "lastmod": "2026-12-22"
   },
   "/zh/solutions": {
-    "fp": "c586a4a6524a775d",
+    "fp": "a6d0394240730bb2",
+    "lastmod": "2026-12-28"
+  },
+  "/zh/solutions/acquired-subsidiary-identity-continuity-during-mail": {
+    "fp": "893c752840656b54",
     "lastmod": "2026-12-28"
   },
   "/zh/solutions/agricultural-irrigation-valve-distributor-lookup": {
@@ -438,6 +498,10 @@
   "/zh/solutions/bakery-foodservice-machinery-importer-spare-parts-check": {
     "fp": "42a0840e14937040",
     "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/bicycle-ebike-component-oem-assembler-discovery": {
+    "fp": "40bc0ee7aee33f0c",
+    "lastmod": "2026-12-28"
   },
   "/zh/solutions/ceramic-sanitary-ware-tile-wholesaler-showroom-lookup": {
     "fp": "5088f940d39e2139",
@@ -459,13 +523,25 @@
     "fp": "32c0bbf56df3cf64",
     "lastmod": "2026-12-28"
   },
+  "/zh/solutions/cross-time-zone-distributor-support-coverage-planning": {
+    "fp": "e57782c619bbb38e",
+    "lastmod": "2026-12-28"
+  },
   "/zh/solutions/dach-b2b-distributor-outreach": {
     "fp": "e789881aa24a9b3e",
     "lastmod": "2026-12-22"
   },
+  "/zh/solutions/delegated-subdomain-aggregate-report-triage-for-regional": {
+    "fp": "221a692faf33d146",
+    "lastmod": "2026-12-28"
+  },
   "/zh/solutions/dental-clinic-consumables-importer-license-check": {
     "fp": "f1b04c7709a207d0",
     "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/distributor-rebate-negotiation-after-exchange-rate-shock": {
+    "fp": "fda317cbaa7d8608",
+    "lastmod": "2026-12-28"
   },
   "/zh/solutions/europe-b2b-importer-discovery": {
     "fp": "9811d4507cceadf8",
@@ -515,6 +591,10 @@
     "fp": "a6697900e0bc1fbb",
     "lastmod": "2026-12-22"
   },
+  "/zh/solutions/legacy-helpdesk-retirement-dependency-inventory": {
+    "fp": "71b0a6a7f283ac59",
+    "lastmod": "2026-12-28"
+  },
   "/zh/solutions/marine-chandlery-boating-hardware-dealer-audit": {
     "fp": "81418731e0b7be51",
     "lastmod": "2026-12-27"
@@ -527,6 +607,14 @@
     "fp": "352c19f814ef2a21",
     "lastmod": "2026-12-22"
   },
+  "/zh/solutions/multilingual-order-reference-visibility-review-for-export": {
+    "fp": "4fb7d0330495efa7",
+    "lastmod": "2026-12-28"
+  },
+  "/zh/solutions/new-territory-staffing-capacity-scenario-with-holiday": {
+    "fp": "73b5456920c41fb2",
+    "lastmod": "2026-12-28"
+  },
   "/zh/solutions/optical-eyewear-frame-independent-distributor-discovery": {
     "fp": "801a9bd358a4abe9",
     "lastmod": "2026-12-27"
@@ -535,9 +623,21 @@
     "fp": "688f6e6227f6282d",
     "lastmod": "2026-12-27"
   },
+  "/zh/solutions/outdoor-camping-rv-awning-gear-importer-catalog-audit": {
+    "fp": "61a9d6eebaa4059a",
+    "lastmod": "2026-12-28"
+  },
   "/zh/solutions/packaging-printing-machinery-regional-agent-discovery": {
     "fp": "471561900944bfef",
     "lastmod": "2026-12-27"
+  },
+  "/zh/solutions/parallel-freight-forwarder-bids-with-mismatched-port": {
+    "fp": "d53759a6108e0cc7",
+    "lastmod": "2026-12-28"
+  },
+  "/zh/solutions/partial-pallet-replenishment-versus-full-shipment": {
+    "fp": "6a6b59b5f8e39b7f",
+    "lastmod": "2026-12-28"
   },
   "/zh/solutions/precision-cnc-machining-casting-european-oem-buyer-lookup": {
     "fp": "60d98168bc182432",
@@ -551,8 +651,20 @@
     "fp": "7a4fc83c454df4d5",
     "lastmod": "2026-12-27"
   },
+  "/zh/solutions/sales-enablement-handoff-for-translated-campaign-copy": {
+    "fp": "13e0b294cf8b110c",
+    "lastmod": "2026-12-28"
+  },
+  "/zh/solutions/seasonal-trade-fair-team-software-procurement-worksheet": {
+    "fp": "ac36ae39c0f8fc51",
+    "lastmod": "2026-12-28"
+  },
   "/zh/solutions/stage-lighting-pro-audio-rental-integrator-audit": {
     "fp": "0f5b32f206d28c35",
+    "lastmod": "2026-12-28"
+  },
+  "/zh/solutions/supplier-onboarding-domain-exception-handling-for": {
+    "fp": "b8c4e3e04e149f57",
     "lastmod": "2026-12-28"
   },
   "/zh/solutions/trade-show-badge-list-entity-deduplication": {

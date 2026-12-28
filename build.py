@@ -1015,6 +1015,31 @@ def build_site() -> None:
             for a in latest_guides
         )
 
+        sol_routes = list(markets.get("routes") or [])
+        sol_idx = 0 if zh else 1
+        featured_sols = list(reversed(sol_routes[-6:])) if len(sol_routes) >= 6 else sol_routes
+        sol_group_labels = {
+            "market": ("区域主体核验", "REGIONAL REGISTER CHECK"),
+            "sector": ("行业采购核验", "SECTOR SOURCING PLAYBOOK"),
+            "work": ("域名与交接核查", "DOMAIN & CRM HANDOVER"),
+        }
+        featured_solution_cards = "".join(
+            f"""
+        <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+          <div>
+            <span class="card-badge">{esc(sol_group_labels.get(c.get('group', 'sector'), ('行业采购核验', 'VERIFICATION PLAYBOOK'))[sol_idx])}</span>
+            <h3 style="font-size:18px;line-height:1.35"><a href="{pfx}/solutions/{esc(c['slug'])}">{esc((c.get('heading') or c['title'])[sol_idx])}</a></h3>
+            <p style="margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{esc((c.get('short') or c.get('meta') or ['',''])[sol_idx])}</p>
+          </div>
+          <div><a class="btn btn-secondary btn-sm" href="{pfx}/solutions/{esc(c['slug'])}">{'查看核验表 →' if zh else 'Open Playbook →'}</a></div>
+        </article>"""
+            for c in featured_sols
+        )
+        all_solution_chips = " · ".join(
+            f'<a href="{pfx}/solutions/{esc(c["slug"])}">{esc((c.get("heading") or c["title"])[sol_idx])}</a>'
+            for c in sol_routes
+        )
+
         # The transcript stays readable with no script and no MP4 request.
         film_transcript = "".join(
             f'<li><a href="{film_url}#t={cue["start"]}" data-film-cue="{cue["start"]}" aria-controls="bnProductFilm">'
@@ -1677,6 +1702,22 @@ def build_site() -> None:
         <div style="text-align:center;margin-top:28px">
           <a class="btn btn-secondary" href="{pfx}/docs">{'查看全部实战指南 →' if zh else 'Browse all guides →'}</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="industry-verification-solutions" style="padding-top:12px">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">🧭 {'行业与买家核验方案' if zh else 'INDUSTRY & DOMAIN VERIFICATION PLAYBOOKS'}</div>
+          <h2>{'按行业与域名场景直接打开本地核验清单' if zh else 'Industry Buyer Verification & Domain Handover Playbooks'}</h2>
+          <p>{'结合官方工商名录、收件域 MX/Null-MX 校验与本机 SQLite 客户交接表，减少退信与错配跟进。' if zh else 'Combine official corporate registers, recipient MX and Null-MX checks, and local SQLite handovers across vertical export sectors.'}</p>
+        </div>
+        <div class="bento-grid">{featured_solution_cards}</div>
+        <details class="card" style="margin-top:20px;padding:16px 20px">
+          <summary style="cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ink)">{'展开全部行业核验方案、免费校验工具与软件对比索引（' + str(len(sol_routes)) + ' 项）' if zh else 'Browse all ' + str(len(sol_routes)) + ' industry verification playbooks, free DNS tools & comparisons'}</summary>
+          <p style="margin:12px 0 10px;line-height:1.8;font-size:13.5px">{all_solution_chips}</p>
+          <p style="margin:0;line-height:1.8;font-size:13.5px;color:var(--muted)"><strong>{'常用工具与对比：' if zh else 'Core Tools & Comparisons: '}</strong><a href="{pfx}/tools/mx-smtp-mailbox-verifier">{'买家域名 MX 与 Null-MX 校验器' if zh else 'MX & Null-MX Domain Verifier'}</a> · <a href="{pfx}/tools/spf-lookup-flattening-inspector">{'SPF 10 次 DNS 查询检测器' if zh else 'SPF 10-Lookup Inspector'}</a> · <a href="{pfx}/tools/cold-email-deliverability-checker">{'发信认证就绪检测' if zh else 'Deliverability Readiness Checker'}</a> · <a href="{pfx}/products/seo-geo-auditor">{'SEO 与 GEO 审计插件与 MCP' if zh else 'SEO & GEO Auditor Extension & MCP'}</a> · <a href="{pfx}/alternatives/cognism">{'Cognism 与本地优先桌面端对比' if zh else 'Cognism vs Local-First Desktop Comparison'}</a> · <a href="{pfx}/alternatives/apollo">{'Apollo 与本地优先方案对比' if zh else 'Apollo vs Local-First Comparison'}</a></p>
+        </details>
       </div>
     </section>
 

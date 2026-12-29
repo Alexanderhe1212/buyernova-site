@@ -5213,12 +5213,12 @@ def build_site() -> None:
 
         <div class="dhc-cta-box">
           <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
-          <h2 style="margin:10px 0 8px;font-size:24px">{'继续检查发件账号、授权范围与收件地址' if zh else 'Review the sender, permissions and recipient'}</h2>
-          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'BuyerNova 在 Mac 或 Windows 电脑上保存客户档案。启用在线检索、邮箱、远程模型或云同步前，请检查将传输哪些数据。如需协助，请联系 support@buyernova.com。<!-- kb:BN-F-0003 BN-F-0209 -->' if zh else 'BuyerNova keeps CRM records on a Mac or Windows computer. Check the data sent by search, email, remote models and cloud sync before enabling them. Contact support@buyernova.com for help.<!-- kb:BN-F-0003 BN-F-0209 -->'}</p>
+          <h2 style="margin:10px 0 8px;font-size:24px">{'单封文案排查完，如何在不泄露客户名单的前提下批量稳态外发？' if zh else 'Copy Cleared. Now Run Batch Domain Verification and Private Local Outreach.'}</h2>
+          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'大多数外贸团队把发件凭据和买家清单上传到云端群发 SaaS，结果账号关联、退信率失控。BuyerNova 把买家搜索、MX/SPF/DMARC 体检、30 封/天阶梯养号与本地 CRM 全部装在你的 Mac 或 Windows 电脑硬盘里，一次性买断无月费。如需协助，请联系 support@buyernova.com。<!-- kb:BN-F-0003 BN-F-0209 -->' if zh else 'Most export teams upload buyer lists and mailbox credentials to cloud sequencers, then lose sender reputation to unverified domains. BuyerNova runs buyer discovery, batch MX/SPF/DMARC checks, conservative daily ramp-up caps, and your full CRM locally on your Mac or Windows disk with a one-time license. Contact support@buyernova.com for help.<!-- kb:BN-F-0003 BN-F-0209 -->'}</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-            <a class="btn btn-primary" href="{pfx}/products/buyer-radar">⬇️ {'查看桌面版功能' if zh else 'Review the desktop features'}</a>
+            <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载 BuyerNova 桌面版' if zh else 'Download BuyerNova Desktop'}</a>
             <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡 →' if zh else 'Try 24-Hour Pass ($9) →'}</a>
-            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'价格与开通方式 →' if zh else 'Pricing &amp; activation →'}</a>
+            <a class="btn btn-secondary" href="{pfx}/pricing">💳 {'一次性买断价格 →' if zh else 'One-Time License Pricing →'}</a>
             <a class="btn btn-secondary" href="{pfx}/tools/domain-health-checker">🛡️ {'免费检测域名 DNS →' if zh else 'Check Domain DNS Health →'}</a>
           </div>
           <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">{'配套实战教程：' if zh else 'Related technical playbooks: '}<a href="{pfx}/docs/spf-10-dns-lookup-limit-rfc-8058-one-click-unsubscribe-guide">{'SPF 十次查询上限与 RFC 8058 一键退订配置指南' if zh else 'SPF 10 DNS Lookup Limit & RFC 8058 Setup Guide'}</a> · <a href="{pfx}/tools/mx-smtp-mailbox-verifier">{'买家域名 MX 与 Null-MX 在线检测' if zh else 'MX & Null-MX Domain Verifier'}</a> · <a href="{pfx}/docs/handle-b2b-export-price-objections-without-discounting-guide">{'海外买家嫌报价太高不降价回复指南' if zh else 'Handle B2B Export Price Objections Without Discounting'}</a> · <a href="{pfx}/docs/win-back-dormant-b2b-export-buyers-follow-up-guide">{'老客户激活与 A/B/C 选择题跟进手册' if zh else 'Dormant Buyer A/B/C Win-Back Playbook'}</a> · <a href="{pfx}/docs/filter-generic-role-inboxes-find-b2b-decision-makers-guide">{'过滤泛用客服信箱与定位 B2B 决策人指南' if zh else 'Filter Generic Role Inboxes & Find B2B Decision-Makers'}</a> · <a href="{pfx}/docs/hard-bounce-vs-soft-bounce-cold-email-5-percent-rule">{'硬退信、软退信与暂停条件' if zh else 'Hard and soft bounces and when to pause'}</a> · <a href="{pfx}/docs/cold-email-out-of-office-reply-handling">{'开发信遇到自动回复（OOO）如何专业跟进' if zh else 'Cold Email Out-of-Office (OOO) Reply Handling'}</a></p>
@@ -5512,9 +5512,9 @@ def build_site() -> None:
             <ul id="dgDkimHints" style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink-2);display:grid;gap:5px"></ul>
           </div>
           <div class="tool-inline-cta">
-            <span>{'还要复核买家和发件节奏？可在桌面端检查来源、退订和每个邮箱的退信记录。' if zh else 'Review prospect sources, opt-outs and bounce history per mailbox on the desktop app.'}</span>
+            <span>{'DNS 记录配好后，把发件域名体检、买家挖掘与退信止损留在自己的电脑本地运行，不上传客户名单。' if zh else 'Once your DNS records are live, run batch mailbox verification, buyer discovery, and bounce guardrails locally on your own disk without uploading prospect lists.'}</span>
             <span style="display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center">
-              <a class="tool-inline-cta-link" href="{pfx}/products/buyer-radar">{'免费下载 BuyerNova 桌面版 →' if zh else 'Free Download BuyerNova Desktop →'}</a>
+              <a class="tool-inline-cta-link" href="{pfx}/download">{'免费下载 BuyerNova 桌面版 →' if zh else 'Download BuyerNova Desktop →'}</a>
               <a class="tool-inline-cta-link" style="color:var(--ink-2)" href="{pfx}/activate?plan=trial">{'¥39 试用 24h 体验卡 →' if zh else 'Try 24h Pass ($9) →'}</a>
             </span>
           </div>

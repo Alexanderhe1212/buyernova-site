@@ -4937,6 +4937,19 @@ def build_site() -> None:
           <p role="status" id="rampSummary" style="margin:14px 0 0;font-size:13.5px;color:var(--ink-2)">{'启用 JavaScript 即可计算。' if zh else 'Enable JavaScript to calculate.'}</p>
         </div>
 
+        <div class="dhc-card" style="margin-top:20px;border-left:4px solid var(--accent,#2563eb)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+            <div style="flex:1 1 380px">
+              <h2 style="margin:0 0 6px;font-size:19px">{'需要批量体检发件域名并把客户资料留在本地？' if zh else 'Need Bulk Domain Checks and Local-First Credential Privacy?'}</h2>
+              <p style="margin:0;font-size:14px;color:var(--ink-2)">{'网页工具适合单次快速排查；BuyerNova 桌面端在您的 macOS / Windows 本机运行批量 MX、SPF、DMARC 体检、买家发现与邮件跟进，无需把客户名单或发件凭据上传至第三方云端。' if zh else 'This web checker handles single-domain spot checks. BuyerNova Desktop runs batch MX, SPF, and DMARC checks, buyer discovery, and local CRM outreach directly on your macOS or Windows machine so prospect lists and mail credentials stay on your own disk.'}</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary" href="{pfx}/download">{'免费下载 BuyerNova 桌面端' if zh else 'Download BuyerNova Desktop'}</a>
+              <a class="btn btn-secondary" href="{pfx}/pricing">{'查看一次性买断方案' if zh else 'See One-Time License Pricing'}</a>
+            </div>
+          </div>
+        </div>
+
         {faq_block(tool_faqs, zh)}
       </div>
     </section>"""

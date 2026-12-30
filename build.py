@@ -6115,6 +6115,21 @@ def build_site() -> None:
         </div>
 
         {cbm_controls}
+
+        <div class="dhc-card" style="margin:20px 0;border-left:4px solid var(--accent,#2563eb)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+            <div style="flex:1 1 380px">
+              <h2 style="margin:0 0 6px;font-size:19px">{'装柜体积算清后，如何在本机管理海外买家、邮箱与 WhatsApp 跟进？' if zh else 'Container Volume Calculated. Now Manage Importers, Email, and WhatsApp Locally.'}</h2>
+              <p style="margin:0;font-size:14px;color:var(--ink-2)">{'装柜测算只是报价前的一步。BuyerNova 桌面端把外贸买家发现、邮箱 MX/SPF/DMARC 核验、邮箱 + WhatsApp 本地 CRM 与跟进提醒全部留在你的 Mac / Windows 本机硬盘里，不上传客户名单。' if zh else 'CBM planning is one step before quoting. BuyerNova Desktop keeps importer discovery, MX/SPF/DMARC verification, and your Email + WhatsApp CRM directly on your Mac or Windows disk without uploading prospect lists.'}</p>
+              <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">{'相关方案与实战文档：' if zh else 'Related solutions &amp; docs: '}<a href="{pfx}/solutions/export-factory-local-crm">{'外贸工厂本地化 CRM 方案' if zh else 'Export Factory Local-First CRM'}</a> · <a href="{pfx}/docs/handle-b2b-export-price-objections-without-discounting-guide">{'外贸不降价报价谈判手册' if zh else 'Handle Export Price Objections'}</a> · <a href="{pfx}/tools/export-quote-fob-cif-calculator">{'FOB/CIF 报价计算器' if zh else 'FOB/CIF Quote Calculator'}</a></p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary" href="{pfx}/download">{'免费下载 BuyerNova 桌面端' if zh else 'Download BuyerNova Desktop'}</a>
+              <a class="btn btn-secondary" href="{pfx}/pricing">{'查看一次性买断方案' if zh else 'One-Time License Pricing'}</a>
+            </div>
+          </div>
+        </div>
+
         {request_form(zh, "cbm")}
         {faq_block(cbm_faqs, zh)}
       </div>

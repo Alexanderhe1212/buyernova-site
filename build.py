@@ -1713,7 +1713,16 @@ def build_site() -> None:
           <p>{'结合官方工商名录、收件域 MX/Null-MX 校验与本机 SQLite 客户交接表，减少退信与错配跟进。' if zh else 'Combine official corporate registers, recipient MX and Null-MX checks, and local SQLite handovers across vertical export sectors.'}</p>
         </div>
         <div class="bento-grid">{featured_solution_cards}</div>
-        <details class="card" style="margin-top:20px;padding:16px 20px">
+        <p style="margin:16px 0 8px;line-height:1.8;font-size:13.5px;color:var(--muted)">
+          <strong>{'高频直达工具与核验清单：' if zh else 'Direct Verification Tools & Playbooks: '}</strong>
+          <a href="{pfx}/tools/mx-smtp-mailbox-verifier">{'买家域名 MX 与 Null-MX 校验器' if zh else 'MX & Null-MX Verifier'}</a> ·
+          <a href="{pfx}/solutions/outbound-domain-spf-dmarc-pre-launch-handover">{'发信域名 SPF/DMARC 上线交接清单' if zh else 'Outbound Domain SPF/DMARC Pre-Launch Handover'}</a> ·
+          <a href="{pfx}/solutions/dental-clinic-consumables-importer-license-check">{'牙科耗材进口商资质核验' if zh else 'Dental Consumables Importer License Check'}</a> ·
+          <a href="{pfx}/solutions/ceramic-sanitary-ware-tile-wholesaler-showroom-lookup">{'陶瓷卫浴批发商展厅核查' if zh else 'Ceramic Sanitary Ware Wholesaler Lookup'}</a> ·
+          <a href="{pfx}/solutions/new-territory-staffing-capacity-scenario-with-holiday">{'新市场团队排班与节假日容量测算' if zh else 'New Territory Staffing Capacity Scenario'}</a> ·
+          <a href="{pfx}/alternatives/cognism">{'Cognism 本地优先对比' if zh else 'Cognism Local-First Comparison'}</a>
+        </p>
+        <details class="card" style="margin-top:12px;padding:16px 20px">
           <summary style="cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ink)">{'展开全部行业核验方案、免费校验工具与软件对比索引（' + str(len(sol_routes)) + ' 项）' if zh else 'Browse all ' + str(len(sol_routes)) + ' industry verification playbooks, free DNS tools & comparisons'}</summary>
           <p style="margin:12px 0 10px;line-height:1.8;font-size:13.5px">{all_solution_chips}</p>
           <p style="margin:0;line-height:1.8;font-size:13.5px;color:var(--muted)"><strong>{'常用工具与对比：' if zh else 'Core Tools & Comparisons: '}</strong><a href="{pfx}/tools/mx-smtp-mailbox-verifier">{'买家域名 MX 与 Null-MX 校验器' if zh else 'MX & Null-MX Domain Verifier'}</a> · <a href="{pfx}/tools/spf-lookup-flattening-inspector">{'SPF 10 次 DNS 查询检测器' if zh else 'SPF 10-Lookup Inspector'}</a> · <a href="{pfx}/tools/cold-email-deliverability-checker">{'发信认证就绪检测' if zh else 'Deliverability Readiness Checker'}</a> · <a href="{pfx}/products/seo-geo-auditor">{'SEO 与 GEO 审计插件与 MCP' if zh else 'SEO & GEO Auditor Extension & MCP'}</a> · <a href="{pfx}/alternatives/cognism">{'Cognism 与本地优先桌面端对比' if zh else 'Cognism vs Local-First Desktop Comparison'}</a> · <a href="{pfx}/alternatives/apollo">{'Apollo 与本地优先方案对比' if zh else 'Apollo vs Local-First Comparison'}</a></p>

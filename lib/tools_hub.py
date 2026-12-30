@@ -102,6 +102,16 @@ def build_tools(zh, site, version, date_token, copy_checker):
         <p class="bh-caption">{t('BuyerNova 工具与练习','BuyerNova field tools')}</p>
         <h1>{heading}</h1>
         <p>{t('免费外贸邮箱工具箱可检查域名记录、整理 DNS 草稿、复核邮件措辞。若你还没确认对方是否负责采购，先用虚构项目练习判断。需要核价时，可以在下方按外箱尺寸估算装柜量。','Use these free B2B email deliverability tools to check DNS records and review a message draft. If you are still identifying the buyer, try the sample enquiry below. When a real request arrives, the shipping tools can help you check the outer carton size before you quote.')}</p>
+        <div class="card" style="margin:16px 0 18px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--border)">
+          <div style="font-size:13.5px;line-height:1.55">
+            <strong>{t('网页一次只能查一个域名：','Single web checks stop at one domain:')}</strong>
+            {t('用 BuyerNova 本地优先桌面端批量核验 MX/SPF/DMARC，并把已确认买家直接沉淀到本机 SQLite 客户库与 WhatsApp 跟进台账。','Run batch MX/SPF/DMARC verification inside the BuyerNova local-first desktop app and keep verified accounts in your local SQLite CRM.')}
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary btn-sm" href="{prefix}/download">{t('下载桌面端 (macOS / Windows) →','Download Desktop App →')}</a>
+            <a class="btn btn-secondary btn-sm" href="{prefix}/products/buyer-radar">{t('了解本地 CRM 流程','See Local CRM Workflow')}</a>
+          </div>
+        </div>
         <nav aria-label="{t('页面目录','On this page')}">
           <a href="#bn-practice">{t('练习判断买家','Review a buyer')}</a>
           <a href="#tool-index">{t('全部工具','All tools')}</a>

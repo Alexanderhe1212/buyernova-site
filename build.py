@@ -6743,6 +6743,10 @@ def build_site() -> None:
         encoding="utf-8",
     )
     (DIST / "_redirects").write_text(
+        "/tools/container-loading-calculator /tools/container-cbm-load-calculator 301\n"
+        "/tools/container-loading-calculator/ /tools/container-cbm-load-calculator 301\n"
+        "/zh/tools/container-loading-calculator /zh/tools/container-cbm-load-calculator 301\n"
+        "/zh/tools/container-loading-calculator/ /zh/tools/container-cbm-load-calculator 301\n"
         "/docs/best-apollo-io-alternatives /docs/best-apollo-io-alternatives-for-export-factories-local-crm 301\n"
         "/zh/docs/best-apollo-io-alternatives /zh/docs/best-apollo-io-alternatives-for-export-factories-local-crm 301\n"
         "/docs/spf-dkim-dmarc-b2b-email-deliverability-guide /docs/b2b-cold-email-domain-authentication-benchmark-2026 301\n"

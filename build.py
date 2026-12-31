@@ -505,6 +505,7 @@ def build_site() -> None:
   <meta name="twitter:image:alt" content="{esc(image_alt)}">
   <link rel="alternate" type="application/rss+xml" title="{esc(bname)} {'中文教程' if zh else 'Guides'} RSS" href="{esc(site_url)}{'/zh' if zh else ''}/feed.xml">
   <link rel="icon" type="image/svg+xml" href="{icon}">
+  {('<link rel="preload" as="image" type="image/webp" href="/assets/screenshots-webp/app-crm.webp" imagesrcset="/assets/screenshots-webp/app-crm-640.webp 640w, /assets/screenshots-webp/app-crm.webp 1280w" imagesizes="(max-width: 760px) 92vw, 620px" fetchpriority="high">' if en_path == "/" else "")}
   <link rel="stylesheet" href="{css_href}">{extra_css}
   <script type="application/ld+json">{schema_json}</script>
 </head>
@@ -1475,7 +1476,10 @@ def build_site() -> None:
           <div class="hw-label" id="bnHwLabel">BuyerNova {esc(dl['latestVersion'])} · {'客户跟进概览' if zh else 'Customer follow-up'}</div>
           <div class="hw-badge">{'桌面端' if zh else 'Desktop'}</div>
         </div>
-        <img id="bnHwImg" src="{screenshot_url('crm')}" alt="{'BuyerNova 桌面端 CRM 4.0 与外贸买家研究真实界面截图' if zh else 'BuyerNova desktop app real interface screenshot showing local CRM and buyer research'}" width="1280" height="800" fetchpriority="high" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="/assets/screenshots-webp/app-crm-640.webp 640w, /assets/screenshots-webp/app-crm.webp 1280w" sizes="(max-width: 760px) 92vw, 620px">
+          <img id="bnHwImg" src="{screenshot_url('crm')}" alt="{'BuyerNova 桌面端 CRM 4.0 与外贸买家研究真实界面截图' if zh else 'BuyerNova desktop app real interface screenshot showing local CRM and buyer research'}" width="1280" height="800" fetchpriority="high" decoding="async">
+        </picture>
       </div>
     </section>
 

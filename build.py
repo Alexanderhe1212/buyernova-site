@@ -4951,14 +4951,16 @@ def build_site() -> None:
         </div>
 
         <div class="dhc-card" style="margin-top:20px;border-left:4px solid var(--accent,#2563eb)">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-            <div style="flex:1 1 380px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+            <img src="/assets/screenshots-webp/app-deliverability-640.webp" alt="{'BuyerNova 桌面端批量送达率体检界面' if zh else 'BuyerNova Desktop batch deliverability and local CRM interface'}" width="320" height="200" loading="lazy" decoding="async" style="border-radius:10px;border:1px solid rgba(148,163,184,0.22);max-width:260px;height:auto;flex:0 0 auto">
+            <div style="flex:1 1 320px">
               <h2 style="margin:0 0 6px;font-size:19px">{'需要批量体检发件域名并把客户资料留在本地？' if zh else 'Need Bulk Domain Checks and Local-First Credential Privacy?'}</h2>
-              <p style="margin:0;font-size:14px;color:var(--ink-2)">{'网页工具适合单次快速排查；BuyerNova 桌面端在您的 macOS / Windows 本机运行批量 MX、SPF、DMARC 体检、买家发现与邮件跟进，无需把客户名单或发件凭据上传至第三方云端。' if zh else 'This web checker handles single-domain spot checks. BuyerNova Desktop runs batch MX, SPF, and DMARC checks, buyer discovery, and local CRM outreach directly on your macOS or Windows machine so prospect lists and mail credentials stay on your own disk.'}</p>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="btn btn-primary" href="{pfx}/download">{'免费下载 BuyerNova 桌面端' if zh else 'Download BuyerNova Desktop'}</a>
-              <a class="btn btn-secondary" href="{pfx}/pricing">{'查看一次性买断方案' if zh else 'See One-Time License Pricing'}</a>
+              <p style="margin:0 0 12px;font-size:14px;color:var(--ink-2)">{'网页工具适合单次快速排查；BuyerNova 桌面端在您的 macOS / Windows 本机运行批量 MX、SPF、DMARC 体检、买家发现与邮件跟进，无需把客户名单或发件凭据上传至第三方云端。' if zh else 'This web checker handles single-domain spot checks. BuyerNova Desktop runs batch MX, SPF, and DMARC checks, buyer discovery, and local CRM outreach directly on your macOS or Windows machine so prospect lists and mail credentials stay on your own disk.'}</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <a class="btn btn-primary" href="{pfx}/download">{'免费下载 BuyerNova 桌面端' if zh else 'Download BuyerNova Desktop'}</a>
+                <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">{'¥39 体验 24h 试用卡' if zh else 'Try 24-Hour Pass ($9)'}</a>
+                <a class="btn btn-secondary" href="{pfx}/pricing">{'查看一次性买断方案' if zh else 'See One-Time License Pricing'}</a>
+              </div>
             </div>
           </div>
         </div>
@@ -5225,9 +5227,14 @@ def build_site() -> None:
         </div>
 
         <div class="dhc-cta-box">
-          <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
-          <h2 style="margin:10px 0 8px;font-size:24px">{'单封文案排查完，如何在不泄露客户名单的前提下批量稳态外发？' if zh else 'Copy Cleared. Now Run Batch Domain Verification and Private Local Outreach.'}</h2>
-          <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'大多数外贸团队把发件凭据和买家清单上传到云端群发 SaaS，结果账号关联、退信率失控。BuyerNova 把买家搜索、MX/SPF/DMARC 体检、30 封/天阶梯养号与本地 CRM 全部装在你的 Mac 或 Windows 电脑硬盘里，一次性买断无月费。如需协助，请联系 support@buyernova.com。<!-- kb:BN-F-0003 BN-F-0209 -->' if zh else 'Most export teams upload buyer lists and mailbox credentials to cloud sequencers, then lose sender reputation to unverified domains. BuyerNova runs buyer discovery, batch MX/SPF/DMARC checks, conservative daily ramp-up caps, and your full CRM locally on your Mac or Windows disk with a one-time license. Contact support@buyernova.com for help.<!-- kb:BN-F-0003 BN-F-0209 -->'}</p>
+          <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+            <img src="/assets/screenshots-webp/app-deliverability-640.webp" alt="{'BuyerNova 桌面端送达率与本地 CRM 实拍' if zh else 'BuyerNova Desktop deliverability and local CRM screenshot'}" width="320" height="200" loading="lazy" decoding="async" style="border-radius:10px;border:1px solid rgba(148,163,184,0.22);max-width:250px;height:auto;flex:0 0 auto">
+            <div style="flex:1 1 420px">
+              <span class="card-badge">{'⚡ 本地优先 B2B 买家研究与外贸 CRM' if zh else '⚡ LOCAL-FIRST B2B BUYER RESEARCH & EXPORT CRM'}</span>
+              <h2 style="margin:10px 0 8px;font-size:24px">{'单封文案排查完，如何在不泄露客户名单的前提下批量稳态外发？' if zh else 'Copy Cleared. Now Run Batch Domain Verification and Private Local Outreach.'}</h2>
+              <p style="margin:0 0 18px;color:var(--ink-2);max-width:800px">{'大多数外贸团队把发件凭据和买家清单上传到云端群发 SaaS，结果账号关联、退信率失控。BuyerNova 把买家搜索、MX/SPF/DMARC 体检、30 封/天阶梯养号与本地 CRM 全部装在你的 Mac 或 Windows 电脑硬盘里，一次性买断无月费。如需协助，请联系 support@buyernova.com。<!-- kb:BN-F-0003 BN-F-0209 -->' if zh else 'Most export teams upload buyer lists and mailbox credentials to cloud sequencers, then lose sender reputation to unverified domains. BuyerNova runs buyer discovery, batch MX/SPF/DMARC checks, conservative daily ramp-up caps, and your full CRM locally on your Mac or Windows disk with a one-time license. Contact support@buyernova.com for help.<!-- kb:BN-F-0003 BN-F-0209 -->'}</p>
+            </div>
+          </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
             <a class="btn btn-primary" href="{pfx}/download">⬇️ {'免费下载 BuyerNova 桌面版' if zh else 'Download BuyerNova Desktop'}</a>
             <a class="btn btn-secondary" href="{pfx}/activate?plan=trial">⚡ {'¥39 试用 24h 体验卡 →' if zh else 'Try 24-Hour Pass ($9) →'}</a>
